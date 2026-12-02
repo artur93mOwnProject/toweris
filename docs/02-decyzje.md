@@ -1,0 +1,14 @@
+# Dziennik decyzji
+
+## 2026-12-02
+- Nowa gra zamiast Godsunder: jasna, weselsza, turowe RPG jak FF (projektant).
+- Bohater zaczyna od poziomu 1 z mieczem i tarczą, tylko Atak; rozwój w klasy (projektant).
+- Gra polega na wspinaczce z dna na powierzchnię, piętro = misje + boss (projektant).
+- Widok: klasyczne 2D z góry, kafelki 16 px z Ninja Adventure (projektant).
+- Bohater generowany w PixelLab, 32 px, pod kafelki 16 px (projektant).
+- Nazwa gry: **Toweris** (tower + rise), wybrana przez projektanta; „Upwell” odpada, bo zajęte na Steamie.
+- Świat jako gigantyczna wieża-Studnia w głąb ziemi [?] (propozycja AI).
+
+## Otwarte pytania
+- Jak działa wybór klasy (w jednym momencie czy stopniowo)?
+- Czy bohater ma drużynę jak w FF, czy idzie sam?
