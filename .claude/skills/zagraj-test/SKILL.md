@@ -7,8 +7,15 @@ description: Uruchamia grę z symulowanymi klawiszami według scenariusza (chodz
 
 Silnik testu: `tools/play_test.gd` (opis komend w nagłówku pliku). Najpierw zawsze `/godot-check`.
 
+## Zasada: testuj tylko to, co właśnie robimy
+Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rzeczy i kończy, gdy ją sprawdzi:
+- **start:x,y** – postaw bohatera od razu obok testowanego miejsca (np. przy nowym potworze, przy wyjściu), zamiast iść tam z punktu startu,
+- **3. argument: scena** – jeśli element ma własną scenę (np. ekran walki), uruchom tylko ją, nie całą mapę,
+- krótki scenariusz: 1–3 ruchy, jedna asercja `cell`, 1–2 zrzuty. Wcześniejsze elementy były już przetestowane, gdy je robiliśmy; testuj je ponownie tylko, gdy zmiana mogła je zepsuć (np. zmiana w `hero.gd` → szybki test chodzenia).
+
 ## Kroki
 1. Ułóż scenariusz pod to, co sprawdzasz. Komendy oddzielone spacjami:
+   - `start:x,y` – przenieś bohatera na kratkę (zwykle pierwsza komenda),
    - `up:N` `down:N` `left:N` `right:N` – trzymaj kierunek do N kroków (zatrzyma się, jeśli bohater utknie),
    - `wait:K` – K klatek,
    - `shot:nazwa` – zrzut ekranu,

@@ -8,7 +8,8 @@ extends SceneTree
 ##
 ## Scenariusz to komendy oddzielone spacjami:
 ##   up:5 / down:5 / left:5 / right:5   trzymaj kierunek, aż bohater zrobi 5 kroków (albo utknie)
-##   wait:30                             odczekaj 30 klatek
+##   start:14,16                         przenieś bohatera od razu na kratkę (test od miejsca, które sprawdzamy)
+##   wait:30                            odczekaj 30 klatek
 ##   shot:nazwa                          zrzut ekranu do <katalog>/nazwa.png
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
 ## Domyślna scena: główna scena projektu.
@@ -73,6 +74,11 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				await process_frame
 			var note := "" if _steps >= _want else " (utknął po %d krokach)" % _steps
 			print("%s: %s -> %s, kroki %d/%d%s" % [command, before, hero.cell, _steps, _want, note])
+		elif verb == "start":
+			var sxy := arg.split(",")
+			hero.place_at(Vector2i(int(sxy[0]), int(sxy[1])))
+			await _frames(2)
+			print("START cell=%s (przeniesiony)" % hero.cell)
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":

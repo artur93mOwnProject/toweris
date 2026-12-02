@@ -57,6 +57,12 @@ func _process(_delta: float) -> void:
 		_try_step()
 
 
+## Przenosi bohatera od razu na kratkę (wejście na mapę, teleport, testy).
+func place_at(c: Vector2i) -> void:
+	cell = c
+	position = _cell_to_position(c)
+
+
 func can_enter(target: Vector2i) -> bool:
 	if ground == null or ground.get_cell_source_id(target) == -1:
 		return false
