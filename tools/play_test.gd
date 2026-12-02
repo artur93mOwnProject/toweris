@@ -17,6 +17,9 @@ extends SceneTree
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
+##   until:poziom                        naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
+##                                       (np. komunikat w walce; potem shot). Liczenie klatek jest zawodne,
+##                                       bo bez vsync klatki lecą znacznie szybciej niż 60 na sekundę.
 ## Spotkania z potworami są wypisywane same (BATTLE ...), jeśli scena ma sygnał battle_started.
 ## Domyślna scena: główna scena projektu.
 ## Kod wyjścia: 0 = wszystko OK, 1 = jakiś FAIL.
@@ -103,7 +106,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			for m in get_nodes_in_group("monsters"):
 				print("  %s cell=%s" % [m.name, m.get("cell")])
 			for member in scene.get("party") if scene.get("party") != null else []:
-				print("  %s HP %d/%d" % [member.display_name(), member.hp, member.stats.max_hp])
+				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d" % [member.display_name(), member.level,
+						member.xp, member.xp_to_next_level(), member.hp, member.max_hp()])
 		elif verb == "accept":
 			_action("ui_accept", true)
 			await _frames(2)
@@ -121,6 +125,19 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
+		elif verb == "until":
+			var found := false
+			for i in 5000:  # bezpiecznik testu (60 s) i tak przerwie
+				if _visible_text(root, arg):
+					found = true
+					break
+				if i % 12 == 0:
+					_action("ui_accept", true)
+					await _frames(2)
+					_action("ui_accept", false)
+				await process_frame
+			_failed = _failed or not found
+			print("%s until: napis '%s'%s" % ["OK" if found else "FAIL", arg, "" if found else " nie pojawił się"])
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":
@@ -153,6 +170,15 @@ func _release() -> void:
 		Input.action_release(_held_action)
 		_action(_held_action, false)
 		_held_action = ""
+
+
+func _visible_text(node: Node, text: String) -> bool:
+	if node is Label and node.is_visible_in_tree() and node.text.findn(text) != -1:
+		return true
+	for child in node.get_children():
+		if _visible_text(child, text):
+			return true
+	return false
 
 
 func _find_hero(node: Node) -> Node:

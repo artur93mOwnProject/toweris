@@ -24,7 +24,8 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `monsters:N` – asercja liczby potworów na mapie,
    - `log` – wypisz pozycje potworów i HP drużyny,
    - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
-   - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy.
+   - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy,
+   - `until:tekst` – naciskaj Enter, aż na ekranie pojawi się napis z tym tekstem (np. `until:poziom shot:awans`). Do zrzutów chwil w walce używaj tego zamiast `wait`, bo klatki bez vsync lecą szybciej niż 60/s.
    Spotkania wypisują się same: `BATTLE z Slime1 na (17, 20)` i `BATTLE koniec (Slime1): wygrana`.
    Walkę zaczyna ruch w stronę potwora (np. `left:1` obok slime'a; ruch „utknie”, bo zamiast kroku jest spotkanie). Zrzut ekranu walki: `wait:90 shot:walka` po spotkaniu.
    Zachowania losowe (np. potwór sam wchodzi na bohatera) sprawdzaj bez `still`, z długim `wait`, i pamiętaj, że wynik może się różnić między uruchomieniami.

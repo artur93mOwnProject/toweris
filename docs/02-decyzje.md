@@ -16,6 +16,8 @@
 - Drużyna: na razie bohater idzie sam, ale ekran walki ma od początku miejsce na maksymalnie 4 bohaterów jak w FF, w jednej prostej kolumnie po prawej (projektant).
 - Pierwsza walka: tury po kolei (drużyna, potem potwory), jedna komenda Atak; wygrana usuwa potwora z mapy, przegrana wraca na start piętra z pełnym HP [?] (propozycja AI).
 - Statystyki startowe: bohater 30 HP, atak 4–6; slime 12 HP, atak 1–3 [?] (propozycja AI).
+- Wygląd okienek walki jest tymczasowy (prosty styl pierwszych FF); później własna ramka, pikselowa czcionka, kursor, tło piętra (projektant).
+- PD i poziomy: łącznie 10 PD na poziom 2, 30 na 3, 60 na 4, 100 na 5 (5·(p−1)·p); slime daje 4 PD; bohater +6 max HP i +1 atak na poziom; awans leczy do pełna; PD dostają tylko żywi bohaterowie [?] (propozycja AI).
 
 ## Otwarte pytania
 - Jak działa wybór klasy (w jednym momencie czy stopniowo)?

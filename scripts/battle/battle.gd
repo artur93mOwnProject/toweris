@@ -17,7 +17,8 @@ const SLOT_SPACING := 40.0  # odstęp bohaterów w kolumnie (4 × 40 mieści si�
 const LUNGE := 10.0  # o ile atakujący wyskakuje do przodu
 const ROW_HEIGHT := 16
 const FONT_SIZE := 10
-const END_DELAY := 1.4
+const END_DELAY := 1.0
+const MESSAGE_TIME := 1.2
 
 const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika tła)
 const COLOR_GROUND := Color("79a447")
@@ -115,10 +116,27 @@ func _attack(attacker: Battler, target: Battler) -> void:
 
 
 func _end(won: bool) -> void:
-	_say("Zwycięstwo!" if won else "Porażka…")
-	await get_tree().create_timer(END_DELAY).timeout
+	await _say("Zwycięstwo!" if won else "Porażka…", END_DELAY)
+	if won:
+		await _give_rewards()
 	finished.emit(won)
 	queue_free()
+
+
+## PD dostają tylko bohaterowie, którzy dotrwali do końca walki (jak w FF).
+func _give_rewards() -> void:
+	var xp := 0
+	for e in _enemies:
+		xp += e.stats.xp_reward
+	if xp <= 0:
+		return
+	await _say("Zdobyto %d PD" % xp, MESSAGE_TIME)
+	for member in _party:
+		if not member.is_alive():
+			continue
+		if member.gain_xp(xp) > 0:
+			_refresh()
+			await _say("%s: poziom %d!" % [member.display_name(), member.level], MESSAGE_TIME)
 
 
 # --- Efekty ---
@@ -229,7 +247,7 @@ func _refresh(active: Battler = null) -> void:
 	_enemy_list.text = "\n".join(lines)
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]
-		row.text = "%-10s HP %3d/%d" % [member.display_name(), member.hp, member.stats.max_hp]
+		row.text = "%-10s Poz.%2d   HP %3d/%d" % [member.display_name(), member.level, member.hp, member.max_hp()]
 		var color := COLOR_ACTIVE if member == active else (COLOR_TEXT if member.is_alive() else COLOR_KO)
 		row.add_theme_color_override("font_color", color)
 

@@ -10,3 +10,5 @@ max_hp = 30
 attack_min = 4
 attack_max = 6
 battle_texture = ExtResource("2_tex")
+hp_per_level = 6
+attack_per_level = 1

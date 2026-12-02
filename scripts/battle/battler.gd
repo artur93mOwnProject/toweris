@@ -1,18 +1,42 @@
 class_name Battler
 extends RefCounted
-## Uczestnik walki w trakcie gry: statystyki + aktualne HP (HP drużyny zostaje między walkami).
+## Uczestnik walki w trakcie gry: statystyki, poziom, PD i aktualne HP
+## (HP, poziom i PD drużyny zostają między walkami).
 
 var stats: BattlerStats
+var level := 1
+var xp := 0  # suma PD od początku gry
 var hp: int
 
 
 func _init(s: BattlerStats) -> void:
 	stats = s
-	hp = s.max_hp
+	hp = max_hp()
+
+
+## Łączna liczba PD potrzebna do osiągnięcia poziomu: 2 → 10, 3 → 30, 4 → 60, 5 → 100…
+static func xp_for_level(lvl: int) -> int:
+	return 5 * (lvl - 1) * lvl
 
 
 func display_name() -> String:
 	return stats.display_name
+
+
+func max_hp() -> int:
+	return stats.max_hp + (level - 1) * stats.hp_per_level
+
+
+func attack_min() -> int:
+	return stats.attack_min + (level - 1) * stats.attack_per_level
+
+
+func attack_max() -> int:
+	return stats.attack_max + (level - 1) * stats.attack_per_level
+
+
+func xp_to_next_level() -> int:
+	return xp_for_level(level + 1) - xp
 
 
 func is_alive() -> bool:
@@ -20,7 +44,7 @@ func is_alive() -> bool:
 
 
 func roll_attack(rng: RandomNumberGenerator) -> int:
-	return rng.randi_range(stats.attack_min, stats.attack_max)
+	return rng.randi_range(attack_min(), attack_max())
 
 
 func take_damage(amount: int) -> void:
@@ -28,4 +52,16 @@ func take_damage(amount: int) -> void:
 
 
 func heal_full() -> void:
-	hp = stats.max_hp
+	hp = max_hp()
+
+
+## Dodaje PD; zwraca, o ile poziomów bohater awansował. Awans leczy do pełna.
+func gain_xp(amount: int) -> int:
+	xp += amount
+	var gained := 0
+	while xp >= xp_for_level(level + 1):
+		level += 1
+		gained += 1
+	if gained > 0:
+		heal_full()
+	return gained
