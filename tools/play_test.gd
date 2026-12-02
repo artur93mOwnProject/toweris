@@ -1,0 +1,129 @@
+extends SceneTree
+## Test gry z symulowanymi klawiszami: uruchamia scenę, wykonuje scenariusz,
+## robi zrzuty ekranu i wypisuje, gdzie stoi bohater.
+## Używane przez skill /zagraj-test.
+##
+## Uruchomienie (z oknem, bo zrzuty wymagają renderowania):
+##   godot --path . --script res://tools/play_test.gd -- <katalog_na_zrzuty> "<scenariusz>" [scena]
+##
+## Scenariusz to komendy oddzielone spacjami:
+##   up:5 / down:5 / left:5 / right:5   trzymaj kierunek, aż bohater zrobi 5 kroków (albo utknie)
+##   wait:30                             odczekaj 30 klatek
+##   shot:nazwa                          zrzut ekranu do <katalog>/nazwa.png
+##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
+## Domyślna scena: główna scena projektu.
+## Kod wyjścia: 0 = wszystko OK, 1 = jakiś FAIL.
+
+const MOVES := {"up": "move_up", "down": "move_down", "left": "move_left", "right": "move_right"}
+const STUCK_FRAMES := 30  # tyle klatek bez kroku = bohater utknął
+const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
+
+var _failed := false
+var _held_action := ""
+var _steps := 0
+var _want := 0
+
+
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 2:
+		printerr("Użycie: -- <katalog_na_zrzuty> \"<scenariusz>\" [scena]")
+		quit(1)
+		return
+	var scene_path: String = args[2] if args.size() > 2 else ProjectSettings.get_setting("application/run/main_scene")
+	var scene: Node = (load(scene_path) as PackedScene).instantiate()
+	root.add_child(scene)
+	create_timer(TIMEOUT_SEC).timeout.connect(func() -> void:
+		printerr("FAIL: test przekroczył %d s" % TIMEOUT_SEC)
+		quit(1))
+	_run(scene, args[0], args[1].split(" ", false))
+
+
+func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var hero := _find_hero(scene)
+	if hero == null:
+		printerr("FAIL: nie znaleziono bohatera (węzła z sygnałem 'stepped')")
+		quit(1)
+		return
+	hero.connect("stepped", _on_stepped)
+	await _frames(10)
+	print("START cell=%s" % hero.cell)
+
+	for command in commands:
+		var parts := command.split(":", true, 1)
+		var verb := parts[0]
+		var arg := parts[1] if parts.size() > 1 else ""
+		if MOVES.has(verb):
+			_want = int(arg) if arg != "" else 1
+			_steps = 0
+			var before: Vector2i = hero.cell
+			_held_action = MOVES[verb]
+			var idle := 0
+			var last := 0
+			while _steps < _want and idle < STUCK_FRAMES:
+				# Ponawiaj wciśnięcie: utrata fokusu okna kasuje wciśnięte klawisze.
+				if _held_action != "" and not Input.is_action_pressed(_held_action):
+					_action(_held_action, true)
+				await process_frame
+				idle = idle + 1 if _steps == last else 0
+				last = _steps
+			_release()
+			while hero.get("_moving"):
+				await process_frame
+			var note := "" if _steps >= _want else " (utknął po %d krokach)" % _steps
+			print("%s: %s -> %s, kroki %d/%d%s" % [command, before, hero.cell, _steps, _want, note])
+		elif verb == "wait":
+			await _frames(int(arg))
+		elif verb == "shot":
+			await _frames(2)
+			var path := out_dir.path_join(arg + ".png")
+			root.get_texture().get_image().save_png(path)
+			print("SHOT %s" % path)
+		elif verb == "cell":
+			var xy := arg.split(",")
+			var expected := Vector2i(int(xy[0]), int(xy[1]))
+			var ok: bool = hero.cell == expected
+			_failed = _failed or not ok
+			print("%s cell: oczekiwano %s, jest %s" % ["OK" if ok else "FAIL", expected, hero.cell])
+		else:
+			printerr("FAIL: nieznana komenda '%s'" % command)
+			_failed = true
+
+	print("END cell=%s facing=%s -> %s" % [hero.cell, hero.facing, "FAIL" if _failed else "OK"])
+	quit(1 if _failed else 0)
+
+
+func _on_stepped(_cell: Vector2i) -> void:
+	_steps += 1
+	if _steps >= _want:
+		_release()  # puść od razu, zanim bohater zacznie kolejny krok
+
+
+func _release() -> void:
+	if _held_action != "":
+		Input.action_release(_held_action)
+		_action(_held_action, false)
+		_held_action = ""
+
+
+func _find_hero(node: Node) -> Node:
+	if node.has_signal("stepped"):
+		return node
+	for child in node.get_children():
+		var found := _find_hero(child)
+		if found:
+			return found
+	return null
+
+
+func _action(action: String, pressed: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await process_frame
