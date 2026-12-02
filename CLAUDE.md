@@ -12,7 +12,8 @@ Role: użytkownik jest **głównym projektantem**. AI proponuje opcje, pisze kod
 ## Struktura
 - `assets/tiles/` kafelki 16 px z Ninja Adventure (CC0), `assets/sprites/` postacie
 - `art/SOURCES.md` rejestr pochodzenia grafik
-- Nazwy plików po angielsku, teksty w grze po polsku
+- Nazwy plików po angielsku. Gra jest po angielsku: teksty w grze tylko przez klucze z `locale/translations.csv` (`tr("KLUCZ")`, nazwy postaci w `.tres` też jako klucze); kolumna `en` główna, `pl` i kolejne języki to tłumaczenia. Nowy tekst = nowy wiersz w CSV (en + pl).
+- Komentarze w kodzie i dokumenty projektowe po polsku.
 
 ## Stack
 Godot 4.7 (GDScript). Rozdzielczość 480×270, skalowanie całkowite, filtr nearest.

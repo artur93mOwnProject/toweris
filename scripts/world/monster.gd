@@ -12,6 +12,7 @@ const BOB_HEIGHT := 2.0
 
 @export var stats: BattlerStats  # statystyki w walce (data/battlers/)
 @export var wander := true
+@export var footprint := Vector2i.ONE  # kratki zajmowane przez dużego potwora (szerokość nieparzysta, w górę od `cell`)
 @export var wander_radius := 3  # jak daleko (w kratkach) odchodzi od miejsca startu
 @export var step_time := 0.3
 @export var pause_min := 0.8  # przerwa między krokami (s)
@@ -61,10 +62,19 @@ func _can_enter(target: Vector2i) -> bool:
 		return false
 	if obstacles and obstacles.get_cell_source_id(target) != -1:
 		return false
-	for other in get_tree().get_nodes_in_group("monsters"):
-		if other != self and other.cell == target:
+	for other: Monster in get_tree().get_nodes_in_group("monsters"):
+		if other != self and other.occupies(target):
+			return false
+	for blocker in get_tree().get_nodes_in_group("blockers"):
+		if blocker.blocks(target):
 			return false
 	return true
+
+
+## Czy potwór zajmuje kratkę `c` (duży potwór zajmuje kilka kratek).
+func occupies(c: Vector2i) -> bool:
+	var half := (footprint.x - 1) / 2
+	return c.x >= cell.x - half and c.x <= cell.x + half and c.y <= cell.y and c.y > cell.y - footprint.y
 
 
 func _step(target: Vector2i) -> void:

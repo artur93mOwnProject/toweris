@@ -4,6 +4,8 @@
 [ext_resource type="TileSet" path="res://scenes/world/forest_tileset.tres" id="2_vne2n"]
 [ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="3_bpg03"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="4_uh88i"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/king_slime.tscn" id="5_king"]
+[ext_resource type="PackedScene" path="res://scenes/world/tree_exit.tscn" id="6_tree"]
 
 [node name="Forest1" type="Node2D" unique_id=1865819021]
 y_sort_enabled = true
@@ -48,5 +50,15 @@ obstacles = NodePath("../Obstacles")
 
 [node name="Slime5" parent="." unique_id=1860770105 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("4_uh88i")]
 position = Vector2(200, 232)
+ground = NodePath("../Ground")
+obstacles = NodePath("../Obstacles")
+
+[node name="TreeExit" parent="." instance=ExtResource("6_tree")]
+position = Vector2(344, 72)
+target_floor = "res://scenes/world/forest_2.tscn"
+spawn_cell = Vector2i(21, 22)
+
+[node name="KingSlime" parent="." node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("5_king")]
+position = Vector2(344, 88)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")

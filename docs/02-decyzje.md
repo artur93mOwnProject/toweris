@@ -18,6 +18,13 @@
 - Statystyki startowe: bohater 30 HP, atak 4–6; slime 12 HP, atak 1–3 [?] (propozycja AI).
 - Wygląd okienek walki jest tymczasowy (prosty styl pierwszych FF); później własna ramka, pikselowa czcionka, kursor, tło piętra (projektant).
 - PD i poziomy: łącznie 10 PD na poziom 2, 30 na 3, 60 na 4, 100 na 5 (5·(p−1)·p); slime daje 4 PD; bohater +6 max HP i +1 atak na poziom; awans leczy do pełna; PD dostają tylko żywi bohaterowie [?] (propozycja AI).
+- Gra po angielsku; teksty przez klucze tłumaczeń (`locale/translations.csv`), polski od razu jako pierwsze tłumaczenie, kolejne języki później (projektant).
+- Na razie język wymuszony na angielski (`locale/test="en"` w project.godot), wybór języka w menu później [?] (propozycja AI).
+- Strażnik piętra 1: King Slime, wielki slime w koronie (projektant).
+- Wyjście z piętra bez napisów: schody / pnącza / wejście do dużego drzewa, przejście prowadzi od razu na piętro 2 (projektant).
+- King Slime: 36 HP, atak 2–5, 20 PD; stoi na drodze tuż przed wejściem do wielkiego drzewa u góry mapy [?] (propozycja AI).
+- Piętro 2 na razie tymczasowe: ten sam układ lasu, cieplejsze światło, bez potworów; bohater pojawia się na dole drogi [?] (propozycja AI).
+- Drużyna (HP, poziom, PD) przechodzi między piętrami w autoloadzie `Game` (projektant zatwierdził plan).
 
 ## Otwarte pytania
 - Jak działa wybór klasy (w jednym momencie czy stopniowo)?

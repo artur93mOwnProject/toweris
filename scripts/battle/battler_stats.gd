@@ -2,7 +2,7 @@ class_name BattlerStats
 extends Resource
 ## Statystyki uczestnika walki (bohater albo potwór). Pliki w data/battlers/.
 
-@export var display_name := ""
+@export var display_name := ""  # klucz tłumaczenia, np. NAME_SLIME (locale/translations.csv)
 @export var max_hp := 10
 @export var attack_min := 1
 @export var attack_max := 2

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/monster.gd" id="1_monster"]
+[ext_resource type="Texture2D" path="res://assets/sprites/king_slime/south.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/battlers/king_slime.tres" id="3_stats"]
+
+[node name="KingSlime" type="Node2D"]
+script = ExtResource("1_monster")
+stats = ExtResource("3_stats")
+wander = false
+footprint = Vector2i(3, 1)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -24)

@@ -24,5 +24,6 @@ Godot: `/opt/homebrew/bin/godot` (4.7). Uruchamiaj z katalogu głównego projekt
 ## Raport
 - Jeśli czysto: jedno zdanie „Godot: brak błędów” (+ ile skryptów sprawdzono).
 - Jeśli są błędy: lista `plik:linia – opis` po polsku, potem propozycja poprawki. Napraw tylko to, o co chodzi w bieżącym zadaniu; resztę zgłoś.
+- Krok 2 sprawdza skrypty pojedynczo i nie zna autoloadów: `Identifier not found: Game` to fałszywy alarm, jeśli krok 3 (uruchomienie sceny) jest czysty.
 - Ignoruj szum: ostrzeżenia o braku audio/GPU w trybie headless, komunikaty o imporcie.
 - Nie commituj; folder `.godot/` jest w `.gitignore`.

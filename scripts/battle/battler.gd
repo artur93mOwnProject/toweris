@@ -19,8 +19,9 @@ static func xp_for_level(lvl: int) -> int:
 	return 5 * (lvl - 1) * lvl
 
 
+## Nazwa w bieżącym języku (display_name w .tres to klucz z locale/translations.csv).
 func display_name() -> String:
-	return stats.display_name
+	return TranslationServer.translate(stats.display_name)
 
 
 func max_hp() -> int:

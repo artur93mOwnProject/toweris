@@ -17,7 +17,8 @@ extends SceneTree
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
-##   until:poziom                        naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
+##   floor:forest_2                      czekaj, aż gra przejdzie na piętro (scena, której ścieżka zawiera tekst)
+##   until:level                         naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
 ##                                       (np. komunikat w walce; potem shot). Liczenie klatek jest zawodne,
 ##                                       bo bez vsync klatki lecą znacznie szybciej niż 60 na sekundę.
 ## Spotkania z potworami są wypisywane same (BATTLE ...), jeśli scena ma sygnał battle_started.
@@ -29,6 +30,8 @@ const STUCK_FRAMES := 30  # tyle klatek bez kroku = bohater utknął
 const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
 
 var _failed := false
+var _scene: Node
+var _hero: Node
 var _held_action := ""
 var _steps := 0
 var _want := 0
@@ -43,6 +46,7 @@ func _initialize() -> void:
 	var scene_path: String = args[2] if args.size() > 2 else ProjectSettings.get_setting("application/run/main_scene")
 	var scene: Node = (load(scene_path) as PackedScene).instantiate()
 	root.add_child(scene)
+	current_scene = scene  # żeby zmiana piętra (change_scene_to_file) działała jak w grze
 	create_timer(TIMEOUT_SEC).timeout.connect(func() -> void:
 		printerr("FAIL: test przekroczył %d s" % TIMEOUT_SEC)
 		quit(1))
@@ -51,31 +55,26 @@ func _initialize() -> void:
 
 func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var hero := _find_hero(scene)
-	if hero == null:
-		printerr("FAIL: nie znaleziono bohatera (węzła z sygnałem 'stepped')")
+	if not _bind(scene):
 		quit(1)
 		return
-	hero.connect("stepped", _on_stepped)
-	if scene.has_signal("battle_started"):
-		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
-		scene.connect("battle_finished", func(m: Node, won: bool) -> void:
-			print("BATTLE koniec (%s): %s" % [m.name, "wygrana" if won else "przegrana"]))
 	await _frames(10)
-	print("START cell=%s" % hero.cell)
+	print("START cell=%s" % _hero.cell)
 
 	for command in commands:
 		var parts := command.split(":", true, 1)
 		var verb := parts[0]
 		var arg := parts[1] if parts.size() > 1 else ""
+		if current_scene != _scene and current_scene != null:
+			_bind(current_scene)  # gra zmieniła piętro
 		if MOVES.has(verb):
 			_want = int(arg) if arg != "" else 1
 			_steps = 0
-			var before: Vector2i = hero.cell
+			var before: Vector2i = _hero.cell
 			_held_action = MOVES[verb]
 			var idle := 0
 			var last := 0
-			while _steps < _want and idle < STUCK_FRAMES:
+			while _steps < _want and idle < STUCK_FRAMES and is_instance_valid(_hero):
 				# Ponawiaj wciśnięcie: utrata fokusu okna kasuje wciśnięte klawisze.
 				if _held_action != "" and not Input.is_action_pressed(_held_action):
 					_action(_held_action, true)
@@ -83,15 +82,33 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				idle = idle + 1 if _steps == last else 0
 				last = _steps
 			_release()
-			while hero.get("_moving"):
+			if not is_instance_valid(_hero):
+				print("%s: bohater zniknął ze sceny (zmiana piętra?)" % command)
+				continue
+			while _hero.get("_moving"):
 				await process_frame
 			var note := "" if _steps >= _want else " (utknął po %d krokach)" % _steps
-			print("%s: %s -> %s, kroki %d/%d%s" % [command, before, hero.cell, _steps, _want, note])
+			print("%s: %s -> %s, kroki %d/%d%s" % [command, before, _hero.cell, _steps, _want, note])
+		elif verb == "floor":
+			# czekaj na zmianę piętra (wygaszenie ekranu) i nową scenę o nazwie zawierającej arg
+			var ok_f := false
+			for i in 5000:
+				var cs := current_scene
+				if cs != null and cs != _scene and cs.is_node_ready() and cs.scene_file_path.findn(arg) != -1:
+					_bind(cs)
+					ok_f = true
+					break
+				await process_frame
+			var game := root.get_node_or_null("Game")
+			while game and game.get("changing_floor"):  # koniec rozjaśniania ekranu
+				await process_frame
+			_failed = _failed or not ok_f
+			print("%s floor: %s" % ["OK" if ok_f else "FAIL", _scene.scene_file_path])
 		elif verb == "start":
 			var sxy := arg.split(",")
-			hero.place_at(Vector2i(int(sxy[0]), int(sxy[1])))
+			_hero.place_at(Vector2i(int(sxy[0]), int(sxy[1])))
 			await _frames(2)
-			print("START cell=%s (przeniesiony)" % hero.cell)
+			print("START cell=%s (przeniesiony)" % _hero.cell)
 		elif verb == "still":
 			for m in get_nodes_in_group("monsters"):
 				m.set("wander", false)
@@ -105,7 +122,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		elif verb == "log":
 			for m in get_nodes_in_group("monsters"):
 				print("  %s cell=%s" % [m.name, m.get("cell")])
-			for member in scene.get("party") if scene.get("party") != null else []:
+			for member in _scene.get("party") if _scene.get("party") != null else []:
 				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d" % [member.display_name(), member.level,
 						member.xp, member.xp_to_next_level(), member.hp, member.max_hp()])
 		elif verb == "accept":
@@ -114,11 +131,11 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			_action("ui_accept", false)
 			await _frames(2)
 		elif verb == "fight":
-			if not scene.get("in_battle"):
+			if not _scene.get("in_battle"):
 				printerr("FAIL: fight bez trwającej walki")
 				_failed = true
 			var presses := 0
-			while scene.get("in_battle"):
+			while _scene.get("in_battle"):
 				_action("ui_accept", true)
 				await _frames(2)
 				_action("ui_accept", false)
@@ -141,22 +158,41 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":
+			# Wymuś narysowanie klatki: zasłonięte okno (macOS) nie rysuje samo i zrzut byłby stary.
 			await _frames(2)
+			RenderingServer.force_draw(false)
 			var path := out_dir.path_join(arg + ".png")
 			root.get_texture().get_image().save_png(path)
 			print("SHOT %s" % path)
 		elif verb == "cell":
 			var xy := arg.split(",")
 			var expected := Vector2i(int(xy[0]), int(xy[1]))
-			var ok: bool = hero.cell == expected
+			var ok: bool = _hero.cell == expected
 			_failed = _failed or not ok
-			print("%s cell: oczekiwano %s, jest %s" % ["OK" if ok else "FAIL", expected, hero.cell])
+			print("%s cell: oczekiwano %s, jest %s" % ["OK" if ok else "FAIL", expected, _hero.cell])
 		else:
 			printerr("FAIL: nieznana komenda '%s'" % command)
 			_failed = true
 
-	print("END cell=%s facing=%s -> %s" % [hero.cell, hero.facing, "FAIL" if _failed else "OK"])
+	print("END cell=%s facing=%s -> %s" % [_hero.cell, _hero.facing, "FAIL" if _failed else "OK"])
 	quit(1 if _failed else 0)
+
+
+## Podpina test pod scenę piętra (na starcie i po zmianie piętra).
+func _bind(scene: Node) -> bool:
+	_scene = scene
+	_hero = _find_hero(scene)
+	if _hero == null:
+		printerr("FAIL: nie znaleziono bohatera (węzła z sygnałem 'stepped')")
+		_failed = true
+		return false
+	_hero.connect("stepped", _on_stepped)
+	if scene.has_signal("battle_started"):
+		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
+		scene.connect("battle_finished", func(m: Node, won: bool) -> void:
+			print("BATTLE koniec (%s): %s" % [m.name, "wygrana" if won else "przegrana"]))
+	print("SCENE %s" % scene.scene_file_path)
+	return true
 
 
 func _on_stepped(_cell: Vector2i) -> void:

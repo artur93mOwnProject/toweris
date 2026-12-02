@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_stats")
-display_name = "Bohater"
+display_name = "NAME_HERO"
 max_hp = 30
 attack_min = 4
 attack_max = 6

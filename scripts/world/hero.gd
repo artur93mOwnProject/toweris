@@ -68,7 +68,12 @@ func place_at(c: Vector2i) -> void:
 func can_enter(target: Vector2i) -> bool:
 	if ground == null or ground.get_cell_source_id(target) == -1:
 		return false
-	return obstacles == null or obstacles.get_cell_source_id(target) == -1
+	if obstacles and obstacles.get_cell_source_id(target) != -1:
+		return false
+	for blocker in get_tree().get_nodes_in_group("blockers"):
+		if blocker.blocks(target):
+			return false
+	return true
 
 
 func _try_step() -> void:
@@ -86,7 +91,7 @@ func _try_step() -> void:
 
 func _monster_at(target: Vector2i) -> Monster:
 	for m: Monster in get_tree().get_nodes_in_group("monsters"):
-		if m.cell == target:
+		if m.occupies(target):
 			return m
 	return null
 

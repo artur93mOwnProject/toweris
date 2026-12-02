@@ -27,7 +27,7 @@ const COLOR_BORDER := Color("e8ecff")
 const COLOR_TEXT := Color.WHITE
 const COLOR_ACTIVE := Color("ffe066")
 const COLOR_KO := Color("9aa0b5")
-const COMMANDS := ["Atak"]
+const COMMANDS := ["CMD_ATTACK"]  # klucze z locale/translations.csv
 
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
@@ -68,7 +68,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _run() -> void:
 	var names := ", ".join(_enemies.map(func(e: Battler) -> String: return e.display_name()))
-	await _say("Pojawia się: %s!" % names, 1.0)
+	await _say(tr("BATTLE_APPEARS") % names, 1.0)
 	while true:
 		for member in _party:
 			if not member.is_alive():
@@ -99,7 +99,7 @@ func _choose_command(member: Battler) -> void:
 func _attack(attacker: Battler, target: Battler) -> void:
 	var sprite: Sprite2D = _sprites[attacker]
 	var forward := -1.0 if _party.has(attacker) else 1.0
-	_say("%s atakuje!" % attacker.display_name())
+	_say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	var lunge := create_tween()
 	lunge.tween_property(sprite, "position:x", sprite.position.x + LUNGE * forward, 0.12)
 	lunge.tween_property(sprite, "position:x", sprite.position.x, 0.12)
@@ -116,7 +116,7 @@ func _attack(attacker: Battler, target: Battler) -> void:
 
 
 func _end(won: bool) -> void:
-	await _say("Zwycięstwo!" if won else "Porażka…", END_DELAY)
+	await _say(tr("BATTLE_VICTORY") if won else tr("BATTLE_DEFEAT"), END_DELAY)
 	if won:
 		await _give_rewards()
 	finished.emit(won)
@@ -130,13 +130,13 @@ func _give_rewards() -> void:
 		xp += e.stats.xp_reward
 	if xp <= 0:
 		return
-	await _say("Zdobyto %d PD" % xp, MESSAGE_TIME)
+	await _say(tr("BATTLE_XP_GAINED") % xp, MESSAGE_TIME)
 	for member in _party:
 		if not member.is_alive():
 			continue
 		if member.gain_xp(xp) > 0:
 			_refresh()
-			await _say("%s: poziom %d!" % [member.display_name(), member.level], MESSAGE_TIME)
+			await _say(tr("BATTLE_LEVEL_UP") % [member.display_name(), member.level], MESSAGE_TIME)
 
 
 # --- Efekty ---
@@ -201,7 +201,7 @@ func _slot_y(index: int, count: int) -> float:
 func _add_sprite(battler: Battler, pos: Vector2) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = battler.stats.battle_texture
-	sprite.offset = Vector2(0, -16)  # stopy na pozycji slotu
+	sprite.offset = Vector2(0, -sprite.texture.get_height() / 2.0)  # stopy na pozycji slotu
 	sprite.position = pos
 	add_child(sprite)
 	_sprites[battler] = sprite
@@ -217,7 +217,7 @@ func _build_windows() -> void:
 
 	_command_panel = _make_panel(Rect2(156, top, 72, height))
 	for i in COMMANDS.size():
-		var cmd := _make_label("> " + COMMANDS[i] if i == 0 else "  " + COMMANDS[i], COLOR_TEXT)
+		var cmd := _make_label(("> " if i == 0 else "  ") + tr(COMMANDS[i]), COLOR_TEXT)
 		cmd.position = Vector2(8, 4 + i * ROW_HEIGHT)
 		_command_panel.add_child(cmd)
 	_command_panel.hide()
@@ -247,7 +247,7 @@ func _refresh(active: Battler = null) -> void:
 	_enemy_list.text = "\n".join(lines)
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]
-		row.text = "%-10s Poz.%2d   HP %3d/%d" % [member.display_name(), member.level, member.hp, member.max_hp()]
+		row.text = tr("BATTLE_PARTY_ROW") % [member.display_name(), member.level, member.hp, member.max_hp()]
 		var color := COLOR_ACTIVE if member == active else (COLOR_TEXT if member.is_alive() else COLOR_KO)
 		row.add_theme_color_override("font_color", color)
 

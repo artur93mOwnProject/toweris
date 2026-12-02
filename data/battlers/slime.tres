@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_stats")
-display_name = "Slime"
+display_name = "NAME_SLIME"
 max_hp = 12
 attack_min = 1
 attack_max = 3

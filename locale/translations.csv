@@ -1,0 +1,12 @@
+keys,en,pl
+NAME_HERO,Hero,Bohater
+NAME_SLIME,Slime,Slime
+CMD_ATTACK,Attack,Atak
+BATTLE_APPEARS,%s appeared!,Pojawia się: %s!
+BATTLE_ATTACKS,%s attacks!,%s atakuje!
+BATTLE_VICTORY,Victory!,Zwycięstwo!
+BATTLE_DEFEAT,Defeat…,Porażka…
+BATTLE_XP_GAINED,Gained %d EXP,Zdobyto %d PD
+BATTLE_LEVEL_UP,%s reached level %d!,%s: poziom %d!
+BATTLE_PARTY_ROW,%-10s Lv.%2d   HP %3d/%d,%-10s Poz.%2d   HP %3d/%d
+NAME_KING_SLIME,King Slime,Król Slime
