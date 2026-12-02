@@ -22,8 +22,11 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `cell:x,y` – asercja pozycji bohatera (FAIL, jeśli stoi gdzie indziej),
    - `still` – potwory przestają krążyć (używaj, gdy test ma być powtarzalny),
    - `monsters:N` – asercja liczby potworów na mapie,
-   - `log` – wypisz pozycje potworów.
-   Spotkania wypisują się same: `BATTLE z Slime1 na (17, 20)` i `BATTLE koniec`.
+   - `log` – wypisz pozycje potworów i HP drużyny,
+   - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
+   - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy.
+   Spotkania wypisują się same: `BATTLE z Slime1 na (17, 20)` i `BATTLE koniec (Slime1): wygrana`.
+   Walkę zaczyna ruch w stronę potwora (np. `left:1` obok slime'a; ruch „utknie”, bo zamiast kroku jest spotkanie). Zrzut ekranu walki: `wait:90 shot:walka` po spotkaniu.
    Zachowania losowe (np. potwór sam wchodzi na bohatera) sprawdzaj bez `still`, z długim `wait`, i pamiętaj, że wynik może się różnić między uruchomieniami.
    Przykład: `shot:start up:6 left:10 cell:14,17 shot:po_marszu`
 2. Uruchom **z oknem** (bez `--headless`, bo zrzuty wymagają renderowania; okno samo się zamknie). Zrzuty zapisuj w scratchpadzie, nie w repo:

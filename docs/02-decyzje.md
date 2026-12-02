@@ -13,7 +13,10 @@
 - Potwory widoczne na mapie zamiast losowych spotkań; gracz może je ominąć albo zaatakować (projektant).
 - Potwory rosną z piętrami: piętro 1 klasyczne najsłabsze (slime), potem grzybek, na piętrze 2 np. wilk; później „szalejemy” z pomysłami (projektant).
 - Ruch potworów: na start krążą losowo po kilku kratkach, później niektóre gonią lub uciekają [?] (propozycja AI).
+- Drużyna: na razie bohater idzie sam, ale ekran walki ma od początku miejsce na maksymalnie 4 bohaterów jak w FF, w jednej prostej kolumnie po prawej (projektant).
+- Pierwsza walka: tury po kolei (drużyna, potem potwory), jedna komenda Atak; wygrana usuwa potwora z mapy, przegrana wraca na start piętra z pełnym HP [?] (propozycja AI).
+- Statystyki startowe: bohater 30 HP, atak 4–6; slime 12 HP, atak 1–3 [?] (propozycja AI).
 
 ## Otwarte pytania
 - Jak działa wybór klasy (w jednym momencie czy stopniowo)?
-- Czy bohater ma drużynę jak w FF, czy idzie sam?
+- Skąd dołączają kolejni bohaterowie drużyny (do 4)?

@@ -14,7 +14,9 @@ extends SceneTree
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
 ##   still                               potwory przestają krążyć (test jest powtarzalny)
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
-##   log                                 wypisz, gdzie stoją potwory
+##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
+##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
+##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
 ## Spotkania z potworami są wypisywane same (BATTLE ...), jeśli scena ma sygnał battle_started.
 ## Domyślna scena: główna scena projektu.
 ## Kod wyjścia: 0 = wszystko OK, 1 = jakiś FAIL.
@@ -54,7 +56,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 	hero.connect("stepped", _on_stepped)
 	if scene.has_signal("battle_started"):
 		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
-		scene.connect("battle_finished", func(m: Node) -> void: print("BATTLE koniec (%s)" % m.name))
+		scene.connect("battle_finished", func(m: Node, won: bool) -> void:
+			print("BATTLE koniec (%s): %s" % [m.name, "wygrana" if won else "przegrana"]))
 	await _frames(10)
 	print("START cell=%s" % hero.cell)
 
@@ -99,6 +102,25 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		elif verb == "log":
 			for m in get_nodes_in_group("monsters"):
 				print("  %s cell=%s" % [m.name, m.get("cell")])
+			for member in scene.get("party") if scene.get("party") != null else []:
+				print("  %s HP %d/%d" % [member.display_name(), member.hp, member.stats.max_hp])
+		elif verb == "accept":
+			_action("ui_accept", true)
+			await _frames(2)
+			_action("ui_accept", false)
+			await _frames(2)
+		elif verb == "fight":
+			if not scene.get("in_battle"):
+				printerr("FAIL: fight bez trwającej walki")
+				_failed = true
+			var presses := 0
+			while scene.get("in_battle"):
+				_action("ui_accept", true)
+				await _frames(2)
+				_action("ui_accept", false)
+				presses += 1
+				await _frames(10)
+			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":

@@ -1,28 +1,39 @@
 class_name FloorMap
 extends Node2D
 ## Piętro Studni: łączy bohatera z potworami i obsługuje spotkania.
-## Na razie spotkanie = napis „Walka!” i potwór znika (prawdziwa walka w kroku 4).
+## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
+## przegrana przenosi bohatera na start piętra z pełnym HP.
 
 signal battle_started(monster: Monster)
-signal battle_finished(monster: Monster)
+signal battle_finished(monster: Monster, won: bool)
 
-const PLACEHOLDER_BATTLE_TIME := 1.5  # s; tymczasowo, zanim powstanie ekran walki
+const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
+const HERO_STATS := preload("res://data/battlers/hero.tres")
+
+## Drużyna (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
+@export var party_stats: Array[BattlerStats] = []
 
 var in_battle := false
+var party: Array[Battler] = []  # HP zostaje między walkami
 
-var _banner: Label
+var _hero: Hero
+var _hero_start := Vector2i.ZERO
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # działa też, gdy świat jest zapauzowany
+	for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
+		party.append(Battler.new(stats))
 	for child in get_children():
 		if child is Hero or child is Monster:
 			child.process_mode = Node.PROCESS_MODE_PAUSABLE
 		if child is Hero:
+			_hero = child
 			child.encountered.connect(_on_encounter)
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
-	_banner = _make_banner()
+	if _hero:
+		_hero_start = _hero.cell
 
 
 func _on_encounter(monster: Monster) -> void:
@@ -30,29 +41,18 @@ func _on_encounter(monster: Monster) -> void:
 		return
 	in_battle = true
 	get_tree().paused = true
-	_banner.text = "Walka! %s" % monster.display_name
-	_banner.show()
 	battle_started.emit(monster)
-	await get_tree().create_timer(PLACEHOLDER_BATTLE_TIME).timeout
-	_banner.hide()
-	monster.queue_free()  # tymczasowo: bohater zawsze wygrywa
+	var battle: Battle = BATTLE_SCENE.instantiate()
+	add_child(battle)
+	var enemies: Array[Battler] = [Battler.new(monster.stats)]
+	battle.start(party, enemies)
+	var won: bool = await battle.finished
+	if won:
+		monster.queue_free()
+	else:
+		for member in party:
+			member.heal_full()
+		_hero.place_at(_hero_start)
 	get_tree().paused = false
 	in_battle = false
-	battle_finished.emit(monster)
-
-
-func _make_banner() -> Label:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	var label := Label.new()
-	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	label.grow_vertical = Control.GROW_DIRECTION_BOTH
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 24)
-	label.add_theme_color_override("font_color", Color.WHITE)
-	label.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.2))
-	label.add_theme_constant_override("outline_size", 6)
-	label.hide()
-	layer.add_child(label)
-	return label
+	battle_finished.emit(monster, won)

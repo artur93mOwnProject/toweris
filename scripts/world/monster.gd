@@ -10,7 +10,7 @@ const DIRS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const SPRITE_OFFSET_Y := -8.0
 const BOB_HEIGHT := 2.0
 
-@export var display_name := "Slime"
+@export var stats: BattlerStats  # statystyki w walce (data/battlers/)
 @export var wander := true
 @export var wander_radius := 3  # jak daleko (w kratkach) odchodzi od miejsca startu
 @export var step_time := 0.3
