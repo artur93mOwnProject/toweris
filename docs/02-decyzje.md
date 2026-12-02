@@ -10,6 +10,9 @@
 - Świat jako gigantyczna wieża-Studnia w głąb ziemi [?] (propozycja AI).
 - Ruch bohatera po kratkach (1 krok = 1 kafelek 16 px), klasycznie jak w FF (projektant).
 - Kolejność budowy: chodzenie → kolizje i kamera → spotkanie z potworem → walka turowa → XP i poziom → strażnik i wyjście wyżej [?] (propozycja AI).
+- Potwory widoczne na mapie zamiast losowych spotkań; gracz może je ominąć albo zaatakować (projektant).
+- Potwory rosną z piętrami: piętro 1 klasyczne najsłabsze (slime), potem grzybek, na piętrze 2 np. wilk; później „szalejemy” z pomysłami (projektant).
+- Ruch potworów: na start krążą losowo po kilku kratkach, później niektóre gonią lub uciekają [?] (propozycja AI).
 
 ## Otwarte pytania
 - Jak działa wybór klasy (w jednym momencie czy stopniowo)?

@@ -9,6 +9,9 @@ extends SceneTree
 const TILESET_PATH := "res://scenes/world/forest_tileset.tres"
 const SCENE_PATH := "res://scenes/world/forest_1.tscn"
 const HERO_SCENE := "res://scenes/hero/hero.tscn"
+const SLIME_SCENE := "res://scenes/monsters/slime.tscn"
+const FLOOR_SCRIPT := "res://scripts/world/floor_map.gd"
+const SLIME_SPOTS := [Vector2i(17, 20), Vector2i(26, 12), Vector2i(10, 6), Vector2i(32, 18), Vector2i(12, 14)]
 
 const FLOOR := 0  # TilesetFloor.png
 const NATURE := 1  # TilesetNature.png
@@ -47,7 +50,7 @@ func _build_tileset() -> TileSet:
 	var err := ResourceSaver.save(ts, TILESET_PATH, ResourceSaver.FLAG_CHANGE_PATH)
 	assert(err == OK, "Nie zapisano TileSetu")
 	print("Zapisano ", TILESET_PATH)
-	return ts
+	return load(TILESET_PATH)  # scena ma używać pliku .tres, a nie własnej kopii
 
 
 func _atlas(path: String) -> TileSetAtlasSource:
@@ -68,6 +71,8 @@ func _build_scene(tileset: TileSet) -> void:
 
 	var root := Node2D.new()
 	root.name = "Forest1"
+	root.set_script(load(FLOOR_SCRIPT))
+	root.y_sort_enabled = true  # bohater i potwory zasłaniają się wg pozycji Y
 	var ground := _layer("Ground", tileset, root)
 	var decor := _layer("Decor", tileset, root)
 	var obstacles := _layer("Obstacles", tileset, root)
@@ -118,6 +123,19 @@ func _build_scene(tileset: TileSet) -> void:
 	hero.set("ground", ground)
 	hero.set("obstacles", obstacles)
 
+	# Slime'y (na najbliższej wolnej kratce od zaplanowanego miejsca)
+	var slime_scene := load(SLIME_SCENE) as PackedScene
+	for spot: Vector2i in SLIME_SPOTS:
+		var c := _nearest_free(spot, blocked)
+		var slime: Node2D = slime_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		slime.name = "Slime%d" % (SLIME_SPOTS.find(spot) + 1)
+		root.add_child(slime)
+		slime.owner = root
+		slime.position = Vector2(c * 16) + Vector2(8, 8)
+		slime.set("ground", ground)
+		slime.set("obstacles", obstacles)
+		blocked[c] = true
+
 	var packed := PackedScene.new()
 	var err := packed.pack(root)
 	assert(err == OK, "Nie spakowano sceny")
@@ -142,3 +160,13 @@ func _tree(layer: TileMapLayer, blocked: Dictionary, at: Vector2i, atlas_origin:
 			var d := Vector2i(dx, dy)
 			layer.set_cell(at + d, NATURE, atlas_origin + d)
 			blocked[at + d] = true
+
+
+func _nearest_free(spot: Vector2i, blocked: Dictionary) -> Vector2i:
+	for r in 6:
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c := spot + Vector2i(dx, dy)
+				if not blocked.has(c) and c.x > 1 and c.y > 1 and c.x < W - 2 and c.y < H - 2:
+					return c
+	return spot

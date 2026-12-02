@@ -4,6 +4,7 @@ extends Node2D
 ## Nie wejdzie na kafelek z warstwy Obstacles ani poza warstwę Ground.
 
 signal stepped(cell: Vector2i)
+signal encountered(monster: Monster)  # bohater wszedł na potwora
 
 const TILE_SIZE := 16
 const ACTIONS := {
@@ -36,7 +37,8 @@ var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na
 
 
 func _ready() -> void:
-	cell = Vector2i((position / TILE_SIZE).floor())
+	add_to_group("hero")
+	cell =Vector2i((position / TILE_SIZE).floor())
 	position = _cell_to_position(cell)
 	_set_facing(facing)
 	_fit_camera_to_map()
@@ -74,8 +76,19 @@ func _try_step() -> void:
 	if dir == Vector2i.ZERO:
 		return
 	_set_facing(dir)
-	if can_enter(cell + dir):
+	var monster := _monster_at(cell + dir)
+	if monster:
+		_held.clear()  # po walce bohater nie rusza sam dalej
+		encountered.emit(monster)
+	elif can_enter(cell + dir):
 		_step(dir)
+
+
+func _monster_at(target: Vector2i) -> Monster:
+	for m: Monster in get_tree().get_nodes_in_group("monsters"):
+		if m.cell == target:
+			return m
+	return null
 
 
 func _current_direction() -> Vector2i:

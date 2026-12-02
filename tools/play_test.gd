@@ -12,6 +12,10 @@ extends SceneTree
 ##   wait:30                            odczekaj 30 klatek
 ##   shot:nazwa                          zrzut ekranu do <katalog>/nazwa.png
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
+##   still                               potwory przestają krążyć (test jest powtarzalny)
+##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
+##   log                                 wypisz, gdzie stoją potwory
+## Spotkania z potworami są wypisywane same (BATTLE ...), jeśli scena ma sygnał battle_started.
 ## Domyślna scena: główna scena projektu.
 ## Kod wyjścia: 0 = wszystko OK, 1 = jakiś FAIL.
 
@@ -48,6 +52,9 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		quit(1)
 		return
 	hero.connect("stepped", _on_stepped)
+	if scene.has_signal("battle_started"):
+		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
+		scene.connect("battle_finished", func(m: Node) -> void: print("BATTLE koniec (%s)" % m.name))
 	await _frames(10)
 	print("START cell=%s" % hero.cell)
 
@@ -79,6 +86,19 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			hero.place_at(Vector2i(int(sxy[0]), int(sxy[1])))
 			await _frames(2)
 			print("START cell=%s (przeniesiony)" % hero.cell)
+		elif verb == "still":
+			for m in get_nodes_in_group("monsters"):
+				m.set("wander", false)
+			print("STILL potwory stoją")
+		elif verb == "monsters":
+			await _frames(2)  # queue_free usuwa potwora dopiero w kolejnej klatce
+			var count := get_nodes_in_group("monsters").size()
+			var ok_m := count == int(arg)
+			_failed = _failed or not ok_m
+			print("%s monsters: oczekiwano %s, jest %d" % ["OK" if ok_m else "FAIL", arg, count])
+		elif verb == "log":
+			for m in get_nodes_in_group("monsters"):
+				print("  %s cell=%s" % [m.name, m.get("cell")])
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":
