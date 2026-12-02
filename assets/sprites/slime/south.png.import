@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dajo1nuvwh0g1"
-path="res://.godot/imported/placeholder.png-df66bd52255670d030fb5bfe6528f7a3.ctex"
+uid="uid://bgk2mxqbalybn"
+path="res://.godot/imported/south.png-91bd9c3d6566019da313c9eb986b8d4c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/slime/placeholder.png"
-dest_files=["res://.godot/imported/placeholder.png-df66bd52255670d030fb5bfe6528f7a3.ctex"]
+source_file="res://assets/sprites/slime/south.png"
+dest_files=["res://.godot/imported/south.png-91bd9c3d6566019da313c9eb986b8d4c.ctex"]
 
 [params]
 
