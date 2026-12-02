@@ -8,6 +8,8 @@
 - Bohater generowany w PixelLab, 32 px, pod kafelki 16 px (projektant).
 - Nazwa gry: **Toweris** (tower + rise), wybrana przez projektanta; „Upwell” odpada, bo zajęte na Steamie.
 - Świat jako gigantyczna wieża-Studnia w głąb ziemi [?] (propozycja AI).
+- Ruch bohatera po kratkach (1 krok = 1 kafelek 16 px), klasycznie jak w FF (projektant).
+- Kolejność budowy: chodzenie → kolizje i kamera → spotkanie z potworem → walka turowa → XP i poziom → strażnik i wyjście wyżej [?] (propozycja AI).
 
 ## Otwarte pytania
 - Jak działa wybór klasy (w jednym momencie czy stopniowo)?

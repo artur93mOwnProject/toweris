@@ -14,7 +14,7 @@ Godot: `/opt/homebrew/bin/godot` (4.7). Uruchamiaj z katalogu głównego projekt
    ```
 2. **Każdy skrypt osobno** (błędy składni i typów w GDScript):
    ```bash
-   find scripts -name '*.gd' -print0 | while IFS= read -r -d '' f; do out=$(godot --headless --path . --check-only --script "$f" 2>&1); echo "$out" | grep -qiE 'error|parse' && { echo "== $f"; echo "$out" | grep -iE 'error|warning' ; }; done; echo "check done"
+   find scripts tools -name '*.gd' -print0 | while IFS= read -r -d '' f; do out=$(godot --headless --path . --check-only --script "$f" 2>&1); echo "$out" | grep -qiE 'error|parse' && { echo "== $f"; echo "$out" | grep -iE 'error|warning' ; }; done; echo "check done"
    ```
 3. **Uruchomienie głównej sceny na chwilę** (tylko jeśli w `project.godot` jest `run/main_scene`) – łapie błędy w `_ready()`:
    ```bash

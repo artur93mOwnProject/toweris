@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hero.gd" id="1_hero"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/south.png" id="2_south"]
+
+[node name="Hero" type="Node2D"]
+script = ExtResource("1_hero")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_south")
+offset = Vector2(0, -8)
+
+[node name="Camera" type="Camera2D" parent="."]
