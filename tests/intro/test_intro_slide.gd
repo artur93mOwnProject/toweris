@@ -60,3 +60,15 @@ func test_title_appears_after_picture() -> void:
 	assert_almost(slide.title_alpha(0.0), 0.0)
 	assert_true(slide.title_alpha(0.3) > 0.0 and slide.title_alpha(0.3) < 1.0, "tytuł w trakcie pojawiania się")
 	assert_almost(slide.title_alpha(1.0), 1.0)
+
+
+func test_title_image_scale_fits_title_width() -> void:
+	var slide := IntroSlide.new()
+	slide.title_image = PlaceholderTexture2D.new()
+	slide.title_image.size = Vector2(750, 200)
+	slide.title_width = 250.0
+	assert_almost(slide.title_image_scale(), 1.0 / 3.0)
+
+
+func test_title_image_scale_without_image_is_one() -> void:
+	assert_almost(IntroSlide.new().title_image_scale(), 1.0)

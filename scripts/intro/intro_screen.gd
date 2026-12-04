@@ -21,6 +21,7 @@ var _logo: Sprite2D
 
 
 func _ready() -> void:
+	ScreenRendering.set_smooth(get_tree().root, true)
 	_build()
 	_timeline.slide_started.connect(_show_slide)
 	_timeline.finished.connect(_on_finished)
@@ -53,6 +54,7 @@ func _show_slide(index: int) -> void:
 	_title.text = tr(slide.title) if not slide.title.is_empty() else ""
 	_title.position = slide.title_center(VIEW) - _title.size / 2.0
 	_logo.texture = slide.title_image
+	_logo.scale = Vector2.ONE * slide.title_image_scale()
 	_logo.position = slide.title_center(VIEW)
 	_apply_camera()
 
@@ -74,6 +76,7 @@ func _on_finished() -> void:
 	_text.hide()
 	_title.hide()
 	_logo.hide()
+	ScreenRendering.set_smooth(get_tree().root, false)  # dialog i mapy to już pixel art
 	await DialogueService.play(sequence.outro_dialogue)
 	Game.change_map(next_map, next_spawn, Vector2i.DOWN)
 

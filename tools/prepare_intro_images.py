@@ -1,6 +1,6 @@
-"""Przygotowuje kadry intro do gry: art/concepts/intro/intro<NN>.(jpeg|jpg|png) -> assets/intro/intro_<NN>.png.
+"""Przygotowuje kadry intro do gry: art/concepts/intro/intro<NN>.(jpeg|jpg|png) -> assets/intro/intro_<NN>.jpg.
 
-Zmniejsza obrazy do szerokości WIDTH (gra ma 480x270; zapas na powolne przybliżanie i przesuwanie).
+Zmniejsza obrazy do szerokości WIDTH (intro rysuje się gładko w rozdzielczości okna; zapas na przybliżanie).
 Gdy kadr ma kilka plików (np. intro03.jpeg, intro03b.png, intro03v2.jpeg), bierze najnowszy.
 Logo (art/concepts/intro/logo.*, napis na czarnym tle) -> assets/intro/logo.png: czarne tło staje się przezroczyste
 (poświata zostaje jako półprzezroczysta), obraz przycięty do napisu i zmniejszony do LOGO_WIDTH.
@@ -15,9 +15,10 @@ from PIL import Image, ImageFilter
 
 SOURCE = Path("art/concepts/intro")
 TARGET = Path("assets/intro")
-WIDTH = 640
+WIDTH = 1920  # gładkie rysowanie w rozdzielczości okna (1440 px i więcej) + zapas na przybliżanie
+JPEG_QUALITY = 90
 LOGO_PATTERN = re.compile(r"^logo(?:v\d+)?\.(jpe?g|png)$", re.IGNORECASE)
-LOGO_WIDTH = 250  # szerokość logo na ekranie 480x270 (rysowane 1:1, bez skalowania w grze)
+LOGO_WIDTH = 750  # 3× szerokość logo na ekranie (250 px z 480); gra skaluje je do title_width
 LOGO_SOLID = 0.45  # jasność, od której piksel jest w pełni nieprzezroczysty; ciemniejsza poświata przenika
 LOGO_BLACK = 0.05  # jasność tła (z szumem JPEG) traktowana jako czysta czerń
 LOGO_SHADOW = 0.55  # siła miękkiego ciemnego cienia pod napisem (czytelność na jasnym niebie)
@@ -51,7 +52,7 @@ def remove_black(image: Image.Image) -> Image.Image:
 
 def add_shadow(logo: Image.Image) -> Image.Image:
     """Miękki ciemny cień (rozmyta alfa napisu) pod logo."""
-    shadow_alpha = logo.getchannel("A").filter(ImageFilter.GaussianBlur(3)).point(lambda a: round(a * LOGO_SHADOW))
+    shadow_alpha = logo.getchannel("A").filter(ImageFilter.GaussianBlur(LOGO_WIDTH / 80)).point(lambda a: round(a * LOGO_SHADOW))
     shadow = Image.new("RGBA", logo.size, (30, 15, 40, 0))
     shadow.putalpha(shadow_alpha)
     shadow.alpha_composite(logo)
@@ -87,8 +88,8 @@ def main() -> int:
     for number, path in sorted(frames.items()):
         image = Image.open(path).convert("RGB")
         height = round(image.height * WIDTH / image.width)
-        image.resize((WIDTH, height), Image.LANCZOS).save(TARGET / f"intro_{number}.png", optimize=True)
-        print(f"{path.name} -> intro_{number}.png ({WIDTH}x{height})")
+        image.resize((WIDTH, height), Image.LANCZOS).save(TARGET / f"intro_{number}.jpg", quality=JPEG_QUALITY)
+        print(f"{path.name} -> intro_{number}.jpg ({WIDTH}x{height})")
     prepare_logo(SOURCE)
     return 0
 
