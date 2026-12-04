@@ -25,13 +25,14 @@ func is_due(has_flag: Callable) -> bool:
 	return monster != null and FlagGate.new(trigger_flag, monster.defeat_flag).is_open(has_flag)
 
 
-## Potwór wyskakuje obok bohatera, bohater się do niego odwraca, ziemia się trzęsie, leci dialog;
+## Potwór wyskakuje obok bohatera i ląduje, bohater się do niego odwraca, ziemia się trzęsie, leci dialog;
 ## po tym trzeba zacząć walkę z `monster`.
 func spring(hero: Hero) -> void:
 	var footprint := Grid.centered_footprint(monster.footprint)
 	var spot := AmbushSpot.find(hero.cell, hero.facing, footprint, _is_free.bind(hero))
 	monster.appear_at(monster.home if spot == AmbushSpot.NONE else spot)
 	hero.face(AmbushSpot.direction(hero.cell, monster.cell))
+	await monster.land()  # spada z góry; ziemia trzęsie się przy lądowaniu
 	await _shake(get_viewport().get_camera_2d())
 	await DialogueService.play(dialogue)
 

@@ -8,7 +8,6 @@ extends Node2D
 signal encountered(monster: Monster)
 
 const DIRS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
-const SPRITE_OFFSET_Y := -8.0
 const BOB_HEIGHT := 2.0
 
 @export var stats: BattlerStats  # statystyki w walce (data/battlers/)
@@ -35,8 +34,9 @@ var has_flag := Callable()
 var _moving := false
 var _pause := 0.0
 var _rng := RandomNumberGenerator.new()
+var _sprite_offset_y := 0.0  # przesunięcie sprite'a w spoczynku (podskok przy kroku wraca do niego)
 
-@onready var _sprite: Sprite2D = $Sprite
+@onready var _sprite: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -46,6 +46,10 @@ func _ready() -> void:
 	position = Grid.to_position(cell)
 	_rng.randomize()
 	_pause = _rng.randf_range(pause_min, pause_max)
+	_sprite_offset_y = _sprite.offset.y
+	MonsterLook.play_idle(_sprite, _rng)
+	if stats:
+		Breathing.start(_sprite, stats.breathing)
 	if not has_flag.is_valid():
 		has_flag = Game.has_flag
 	if not defeat_flag.is_empty() and has_flag.call(defeat_flag):
@@ -68,6 +72,18 @@ func appear_at(c: Vector2i) -> void:
 	show()
 	set_process(true)
 	add_to_group("monsters")
+
+
+## Wyskok z zasadzki: potwór spada z góry i ląduje (animacja `land`, jeśli ją ma), potem wraca do spoczynku.
+## Gra też w pauzie świata, bo zasadzka zatrzymuje bohatera.
+func land() -> void:
+	if not MonsterLook.can_land(_sprite.sprite_frames):
+		return
+	_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	_sprite.play(MonsterLook.LAND)
+	await _sprite.animation_finished
+	_sprite.process_mode = Node.PROCESS_MODE_INHERIT
+	MonsterLook.play_idle(_sprite, _rng)
 
 
 ## Chowa potwora: nie blokuje ruchu, nie krąży i nie zaczyna walki.
@@ -115,7 +131,7 @@ func _step(target: Vector2i) -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
 	var bob := create_tween()
-	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y - BOB_HEIGHT, step_time / 2)
-	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y, step_time / 2)
+	bob.tween_property(_sprite, "offset:y", _sprite_offset_y - BOB_HEIGHT, step_time / 2)
+	bob.tween_property(_sprite, "offset:y", _sprite_offset_y, step_time / 2)
 	await tween.finished
 	_moving = false

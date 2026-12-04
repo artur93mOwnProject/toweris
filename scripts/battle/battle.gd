@@ -29,10 +29,11 @@ const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika 
 const COLOR_GROUND := Color("79a447")
 const MAX_SKILL_ROWS := 4  # tyle umiejętności mieści się w okienku listy
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  # potwór w całym pancerzu jest chłodniejszy, „lśniący”
+const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  # i przebiega po nim połysk
 
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
-var _sprites := {}  # Battler -> Sprite2D
+var _sprites := {}  # Battler -> Node2D (Sprite2D albo AnimatedSprite2D potwora)
 var _party_rows := {}  # Battler -> Label
 var _enemy_list: Label
 var _commands: BattleCommandMenu
@@ -118,7 +119,7 @@ func _change_equipment(member: Battler) -> bool:
 
 ## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios).
 func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
-	var sprite: Sprite2D = _sprites[attacker]
+	var sprite: Node2D = _sprites[attacker]
 	var forward := -1.0 if _party.has(attacker) else 1.0
 	if skill:
 		attacker.spend_sp(skill)
@@ -193,7 +194,7 @@ func _give_rewards() -> void:
 
 # --- Efekty ---
 
-func _flash(sprite: Sprite2D) -> void:
+func _flash(sprite: Node2D) -> void:
 	var base := sprite.modulate
 	var tween := create_tween()
 	for i in 2:
@@ -208,7 +209,7 @@ func _base_color(battler: Battler) -> Color:
 
 
 func _knock_out(battler: Battler) -> void:
-	var sprite: Sprite2D = _sprites[battler]
+	var sprite: Node2D = _sprites[battler]
 	var tween := create_tween()
 	if _party.has(battler):
 		tween.tween_property(sprite, "modulate", UiStyle.COLOR_DISABLED, 0.3)
@@ -217,7 +218,7 @@ func _knock_out(battler: Battler) -> void:
 	await tween.finished
 
 
-func _popup_number(sprite: Sprite2D, value: int) -> void:
+func _popup_number(sprite: Node2D, value: int) -> void:
 	var label := UiStyle.make_label(str(value))
 	UiStyle.add_outline(label)
 	label.position = sprite.position + Vector2(-6, -36)
@@ -255,12 +256,26 @@ func _slot_y(index: int, count: int) -> float:
 
 
 func _add_sprite(battler: Battler, pos: Vector2) -> void:
-	var sprite := Sprite2D.new()
-	sprite.texture = battler.stats.battle_texture
-	sprite.offset = Vector2(0, -sprite.texture.get_height() / 2.0)  # stopy na pozycji slotu
+	var sprite := _make_sprite(battler.stats)
 	sprite.position = pos
 	add_child(sprite)
+	Breathing.start(sprite, battler.stats.breathing)
 	_sprites[battler] = sprite
+
+
+## Potwór z klatkami animacji gra je (spoczynek w pętli), reszta stoi na jednej grafice; stopy na pozycji slotu.
+func _make_sprite(stats: BattlerStats) -> Node2D:
+	if stats.battle_frames:
+		var animated := AnimatedSprite2D.new()
+		animated.sprite_frames = stats.battle_frames
+		MonsterLook.play_idle(animated, _rng)
+		var height := stats.battle_frames.get_frame_texture(MonsterLook.IDLE, 0).get_height()
+		animated.offset = Vector2(0, -height / 2.0)
+		return animated
+	var sprite := Sprite2D.new()
+	sprite.texture = stats.battle_texture
+	sprite.offset = Vector2(0, -sprite.texture.get_height() / 2.0)
+	return sprite
 
 
 func _build_windows() -> void:
@@ -299,6 +314,7 @@ func _refresh(active: Battler = null) -> void:
 		if e.is_alive():
 			lines.append(e.display_name() + (" " + tr("BATTLE_GUARD_TAG") if e.has_guard_up() else ""))
 			_sprites[e].modulate = _base_color(e)
+			_sprites[e].material = GUARD_SHEEN if e.has_guard_up() else null
 	_enemy_list.text = "\n".join(lines)
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]

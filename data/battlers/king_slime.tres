@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/king_slime/south.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/skills/cleave.tres" id="3_cleave"]
 [ext_resource type="Resource" path="res://data/dialogues/lesson_cleave.tres" id="4_lesson"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/king_slime_frames.tres" id="9_frames"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -12,6 +13,8 @@ max_hp = 50
 attack_min = 3
 attack_max = 5
 battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
+breathing = 0.04
 xp_reward = 20
 guard_regrow_turns = 3
 guard_lesson = ExtResource("3_cleave")

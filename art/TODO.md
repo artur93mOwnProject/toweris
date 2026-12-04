@@ -59,8 +59,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 |---|---|---|---|---|
 | Teren lasu | **w grze:** kafelki i obiekty z kroku 2, polany przy kłodach, szczelny brzeg (`tools/maps/build_forest.gd`) | — | (kafelki z kroku 2) | 0 |
 | Zwalona kłoda | **w grze:** `assets/objects/forest/fallen_log.png` (porąbana znika, osobny stan niepotrzebny) | — | `create_map_object` | 1 |
-| Slime | PixelLab, jedna klatka | sprawdzić skalę przy nowym bohaterze; podskok w miejscu i kierunki | `animate_character` | ok. 8 |
-| King Slime | PixelLab, jedna klatka | boss 64 px: oddech, wyskok z zasadzki, wersja „w pancerzu” (połysk) | `animate_character` / `create_character_state` | ok. 12 |
+| ~~Slime~~ | zrobione 2026-12-04: nowy turkusowy slime + skok w miejscu (`animate_image`) | zostały ewentualnie kierunki | | 6 (wydane) |
+| ~~King Slime~~ | zrobione 2026-12-04: lądowanie z zasadzki (`animate_image`), oddech i połysk pancerza w kodzie | ewentualnie prawdziwa animacja oddechu | | 1 (wydana) |
 
 ## 5. Walka
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |

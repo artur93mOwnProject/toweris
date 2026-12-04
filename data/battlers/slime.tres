@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/slime/south.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/slime_frames.tres" id="9_frames"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -10,4 +11,5 @@ max_hp = 12
 attack_min = 1
 attack_max = 3
 battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
 xp_reward = 4
