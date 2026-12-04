@@ -14,7 +14,7 @@ Role: użytkownik jest **głównym projektantem**. AI proponuje opcje, pisze kod
 
 ## Struktura
 - `assets/tiles/` kafelki 16 px z Ninja Adventure (CC0), `assets/sprites/` postacie
-- `art/SOURCES.md` rejestr pochodzenia grafik, `art/TODO.md` grafiki tymczasowe do zrobienia na nowo (nowa grafika tymczasowa = nowy wiersz)
+- `art/SOURCES.md` rejestr pochodzenia grafik, `art/TODO.md` plan grafiki: co generujemy na nowo i w jakiej kolejności (nowa grafika tymczasowa = nowy wiersz)
 - Nazwy plików po angielsku. Gra jest po angielsku: teksty w grze tylko przez klucze z `locale/translations.csv` (`tr("KLUCZ")`, nazwy postaci w `.tres` też jako klucze); kolumna `en` główna, `pl` i kolejne języki to tłumaczenia. Nowy tekst = nowy wiersz w CSV (en + pl).
 - Komentarze w kodzie i dokumenty projektowe po polsku.
 

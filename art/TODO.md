@@ -1,33 +1,94 @@
-# Grafiki do zrobienia na nowo
+# Plan grafiki: co generujemy i w jakiej kolejności
 
-Grafiki tymczasowe albo „na razie wystarczą”, do podmiany, gdy ustalimy nowoczesny styl pixel artu
-(próbka stylu na mapie domu, zob. `docs/04-roadmap.md`). Pochodzenie obecnych plików: `art/SOURCES.md`.
-Każda nowa grafika tymczasowa dostaje tu wiersz; po podmianie wiersz usuwamy.
+Prolog jest grywalny od intra do planszy „End of Prologue”, ale prawie cała grafika jest tymczasowa
+(Ninja Adventure, pierwsze próby z PixelLab). Ten plik to lista grafik do zrobienia na nowo i kolejność
+pracy. Pochodzenie obecnych plików: `art/SOURCES.md`. Nowa grafika tymczasowa = nowy wiersz tutaj;
+po podmianie wiersz przenosimy do „Gotowe”.
 
-Priorytet: **1** = widać ciągle (bohater, mapy), **2** = ważne sceny, **3** = drobiazgi.
+Kierunek (zatwierdzony): ładny, nowoczesny pixel art „na miarę 2026”, jak Octopath Traveler / Sea of Stars:
+światło i cienie, pora dnia, cząsteczki, ruch trawy i wody, bogatsze animacje. Intro i ważne sceny
+zostają malowane (jak kadry intro).
 
-## Postacie
-| Co | Plik | Teraz | Czego brakuje | Priorytet |
+Koszt podany w **generacjach PixelLab** (abonament: 2000 na miesiąc, stan 2026-12-04: 1880 do 2027-01-01).
+Szacunki z cennika narzędzi, bez poprawek; na poprawki liczymy drugie tyle. Każdą generację projektant
+zatwierdza osobno (skill `/grafika`: prompt, parametry, koszt, potem „tak”).
+
+## 0. Decyzje przed generowaniem [?]
+Do ustalenia raz, na początku, bo od nich zależy cała reszta:
+- **Rozmiary:** kafelki 16 px, postacie ok. 32 px wzrostu (płótno PixelLab 48 px), boss 64 px, ekran 480×270
+  bez zmian [?].
+- **Paleta:** jedna wspólna paleta (ok. 32–48 kolorów) wyciągnięta z próbki stylu (krok 2); wszystkie
+  kolejne grafiki do niej dopasowujemy [?].
+- **Wzorzec stylu:** nowy bohater jest wzorcem dla PixelLab (referencja stylu przy każdej kolejnej postaci) [?].
+- **Kontur i cieniowanie:** ciemny, kolorowy kontur (nie czysto czarny), cieniowanie 3–4 tony, światło
+  z lewej u góry [?].
+
+## 1. Bohater (wzorzec stylu) — najpierw
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Bohater | `assets/sprites/hero/*` | PixelLab, 4 kierunki, z mieczem i tarczą | nowy wygląd z grafik koncepcyjnych, bez broni (broń z ekwipunku), animacja chodu, grafika śpiącego w łóżku | 1 |
-| Mama | `assets/sprites/mom/*` | PixelLab tryb standard (najtańszy), w grze tylko przód | styl jak bohater, odwracanie się do rozmówcy | 2 |
-| Slime | `assets/sprites/slime/south.png` | PixelLab, jeden kierunek | kierunki, animacja | 2 |
-| King Slime | `assets/sprites/king_slime/south.png` | PixelLab, jeden kierunek | animacja, scenka ataku | 2 |
+| Grafika koncepcyjna bohatera | brak | projektant generuje kilka wersji (malowane, jak intro), wybieramy jedną | poza PixelLab (jak kadry intro) | 0 |
+| Bohater na mapie | PixelLab, 4 kierunki, z mieczem i tarczą | nowy wygląd z koncepcji, **bez broni** (broń z ekwipunku), 4 kierunki | `create_character` | 2 |
+| Animacje bohatera | brak (podskok w kodzie) | chód i oddech (4 kierunki) | `animate_character` | ok. 8 |
+| Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
+| Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 
-## Mapy i obiekty
-| Co | Plik | Teraz | Czego brakuje | Priorytet |
+## 2. Próbka stylu: okolica domu (jeden ekran) — ustala wygląd całej gry
+Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero po akceptacji kafelki i obiekty.
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Kafelki map (trawa, ścieżki, drzewa, woda, skały) | `assets/tiles/Tileset*.png` | Ninja Adventure (CC0) | własne kafelki w jednej palecie | 1 |
-| Wnętrza domu (ściany, podłogi, meble, łóżka, schody) | `assets/tiles/TilesetInterior*.png`, `TilesetElement.png`, `TilesetBed.png`, `TilesetWallSimple.png` | Ninja Adventure; ściany cienkie, schody małe | ściany z wysokością, większe schody, kuchnia i łazienka bardziej czytelne | 2 |
-| Dom bohatera z zewnątrz | `assets/tiles/TilesetHouse.png` | Ninja Adventure | dom piętrowy pasujący do wnętrza | 2 |
-| Stos drewna | `scenes/world/objects/woodpile.tscn` | Ninja Adventure | — | 3 |
-| Pieniek z siekierą | `assets/objects/chopping_log.png`, `assets/items/axe.png` | sklejone z Ninja Adventure | jeden obrazek, siekiera lepiej wbita | 3 |
-| Zwalona kłoda w lesie | `scenes/world/objects/fallen_log.tscn` | kafelek z TilesetNature (Ninja Adventure) | kłoda wyraźniejsza, animacja rąbania | 3 |
+| Podgląd ekranu przed domem | brak | 2–3 wersje makiety ekranu z nowym bohaterem | `create_image_pro_flash` | ok. 3 |
+| Teren: trawa ↔ ścieżka | Ninja Adventure | zestaw kafelków 16 px z przejściami | `create_topdown_tileset` | 15 |
+| Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
+| Drzewa, krzaki, kwiaty, kamienie | Ninja Adventure | 3–4 drzewa, krzaki, kępy kwiatów i trawy | `create_map_object` | ok. 10 |
+| Dom bohatera z zewnątrz | Ninja Adventure, parterowy | dom **piętrowy**, pasujący do wnętrza | `create_map_object` | 1–3 |
+| Pieniek z siekierą, stos drewna | sklejone z Ninja Adventure | jeden obrazek pieńka z wbitą siekierą, stos drewna | `create_map_object` | 2 |
+| Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
+| Cząsteczki, kołysanie trawy, poświata | brak | w kodzie (shadery, GPUParticles2D), bez generowania | — | 0 |
 
-## Interfejs
-| Co | Gdzie | Teraz | Czego brakuje | Priorytet |
+## 3. Dom w środku (pokój bohatera, salon z kuchnią, pokój mamy, łazienka)
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Okienka (dialog, walka, ekwipunek) | `scripts/ui/ui_style.gd` | prosty styl jak pierwsze Final Fantasy, domyślna czcionka | ramki, czcionka pixelowa, ikony przedmiotów w menu | 2 |
+| Ściany i podłogi | Ninja Adventure; ściany cienkie | ściany z wysokością, drewniana podłoga, kafelki łazienki | `create_tiles_pro` / `create_room` | 20–40 |
+| Meble | Ninja Adventure | łóżko, komoda, regał, stół, stołki, piec, kuchnia, balia, roślina, beczka, większe schody | `create_map_object` | ok. 15 |
+| Mama | PixelLab tryb standard, tylko przód | wygląd w stylu bohatera, 4 kierunki (odwraca się do rozmówcy), oddech | `create_character` + `animate_character` | ok. 6 |
 
-## Gotowe (nie trzeba)
-- Kadry intro i logo TOWERIS (`assets/intro/`) – malowane, zatwierdzone.
+## 4. Las
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
+|---|---|---|---|---|
+| Teren lasu | Ninja Adventure | gęstszy las na bazie kafelków z kroku 2, polany | (kafelki z kroku 2) | 0 |
+| Zwalona kłoda | kafelek Ninja Adventure | kłoda i jej porąbany stan | `create_map_object` | 2 |
+| Slime | PixelLab, jedna klatka | podskok w miejscu i kierunki | `animate_character` | ok. 8 |
+| King Slime | PixelLab, jedna klatka | boss 64 px: oddech, wyskok z zasadzki, wersja „w pancerzu” (połysk) | `animate_character` / `create_character_state` | ok. 12 |
+
+## 5. Walka
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
+|---|---|---|---|---|
+| Tło walki w lesie | dwa kolorowe prostokąty | tło 480×190: las, polana, niebo | `create_image_pro_flash` | ok. 2 |
+| Efekty ciosów | błysk sprite'a w kodzie | cięcie, Cleave, odbicie od pancerza, pęknięcie pancerza | `vfx_workbench` | 0 |
+
+## 6. Interfejs
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
+|---|---|---|---|---|
+| Ramki okienek | prosty styl pierwszych FF w kodzie (`ui_style.gd`) | ramka okna, zakładka z imieniem, kursor | `create_ui_asset` | ok. 10 |
+| Czcionka | domyślna czcionka Godota | czcionka pixelowa z polskimi znakami | `create_font` | 15 |
+| Ikony przedmiotów | siekiera z Ninja Adventure, drewno bez ikony | ikony 16 px: siekiera, drewno (później mikstura, kamień) | `create_image_pixen` | 2 |
+| Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |
+
+## Razem dla prologu
+Ok. **200 generacji** bez poprawek, ok. **400** z poprawkami, czyli mieści się w obecnym miesiącu (1880).
+Muzyka i dźwięki z PixelLab wymagają wyższego planu (Tier 2); na razie poza tym planem.
+
+## Jak pracujemy przy każdej grafice
+1. Prompt i parametry (`/grafika`), projektant zatwierdza koszt.
+2. Generowanie, podgląd powiększony, poprawka albo akceptacja.
+3. Podmiana w grze, `/zagraj-test` ze zrzutem ekranu.
+4. Wiersz w `art/SOURCES.md` (id z PixelLab), wiersz tutaj przenosimy do „Gotowe”.
+5. Gdy zniknie ostatnia grafika Ninja Adventure z danego zestawu, usuwamy jej plik z `assets/tiles/`.
+
+## Później (po prologu)
+- Wioska Erabara (szkic: `art/concepts/erabara/plan_01.png`): domy, sklep, studnia, strumień z mostkiem,
+  skałki; starzec ze sklepu i mieszkańcy.
+- Ilustracje ważnych scen (malowane jak intro), np. koniec prologu.
+
+## Gotowe
+- Kadry intro i logo TOWERIS (`assets/intro/`): malowane, zatwierdzone.

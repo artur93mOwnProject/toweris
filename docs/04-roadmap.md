@@ -30,8 +30,16 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Komenda Equip w walce: zmiana broni kosztuje turę
 - [ ] Słabe i mocne strony (żywioły, odporności, leczenie żywiołem), nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
-- [ ] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
-- [ ] Nowy wygląd bohatera (z grafik koncepcyjnych)
+- [x] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
+
+## Grafika prologu (kolejność i koszty: `art/TODO.md`)
+- [ ] Decyzje o stylu: rozmiary, paleta, kontur [?]
+- [ ] Nowy wygląd bohatera (grafiki koncepcyjne → PixelLab, animacje chodu i walki)
+- [ ] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki)
+- [ ] Wnętrze domu i mama
+- [ ] Las, slime'y i King Slime
+- [ ] Tło walki i efekty ciosów
+- [ ] Interfejs: ramki okien, czcionka pixelowa, ikony
 
 ## Później w etapie 1 (po prologu)
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem
@@ -39,7 +47,6 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Mama i mieszkańcy wioski (NPC z dialogami)
 - [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
 - [ ] Przedmioty w walce (komenda Item)
-- [ ] Próbka nowoczesnego pixel artu na mapie domu: światło, pora dnia, cząsteczki, kołysząca się trawa, poświata
 
 ## Etap 2: droga do stolicy
 - [ ] Mapa świata (pierwszy region) z losowymi walkami i opcją ich wyłączenia
