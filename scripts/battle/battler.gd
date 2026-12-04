@@ -10,12 +10,15 @@ var hp: int
 var sp: int
 var skills: Array[Skill] = []
 var equipment := Equipment.new()
+var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 
 
 func _init(s: BattlerStats) -> void:
 	stats = s
 	hp = max_hp()
 	sp = max_sp()
+	if stats.guard_regrow_turns > 0:
+		guard = Guard.new(stats.guard_regrow_turns)
 
 
 ## Łączna liczba PD potrzebna do osiągnięcia poziomu: 2 → 10, 3 → 30, 4 → 60, 5 → 100…
@@ -67,6 +70,15 @@ func roll_attack(rng: RandomNumberGenerator) -> int:
 func roll_damage(skill: Skill, rng: RandomNumberGenerator) -> int:
 	var damage := roll_attack(rng)
 	return roundi(damage * skill.power) if skill else damage
+
+
+func has_guard_up() -> bool:
+	return guard != null and guard.is_up()
+
+
+## Czy postać zna cios rozbijający pancerz.
+func knows_guard_breaker() -> bool:
+	return skills.any(func(skill: Skill) -> bool: return skill.breaks_guard)
 
 
 func learn(skill: Skill) -> void:

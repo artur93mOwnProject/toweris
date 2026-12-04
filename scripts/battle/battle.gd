@@ -3,6 +3,8 @@ extends CanvasLayer
 ## Ekran walki turowej w stylu klasycznych FF.
 ## Potwory po lewej, drużyna (do 4 bohaterów) w jednej kolumnie po prawej.
 ## Tura: każdy żywy bohater wybiera komendę (Attack albo umiejętność za SP), potem atakują potwory.
+## Potwór z pancerzem (Guard) odbija zwykłe ataki; cios rozbijający pancerz go rozbija, a pancerz
+## po kilku rundach odrasta. Pierwsze odbicie może nauczyć bohatera takiego ciosu (BattlerStats.guard_lesson).
 ## Użycie: add_child(battle); battle.start(party, enemies); var won: bool = await battle.finished
 ## Pierwsza walka w grze może dostać podpowiedzi (dialogi): przed pierwszą komendą i po zwycięstwie.
 
@@ -24,6 +26,7 @@ const MESSAGE_TIME := 1.2
 const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika tła)
 const COLOR_GROUND := Color("79a447")
 const MAX_SKILL_ROWS := 4  # tyle umiejętności mieści się w okienku listy
+const GUARD_TINT := Color(0.72, 0.85, 1.0)  # potwór w całym pancerzu jest chłodniejszy, „lśniący”
 
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
@@ -39,6 +42,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	add_to_group("battles")  # DialogueService pokazuje wtedy dialogi u góry, nad okienkami walki
 	_rng.randomize()
 
 
@@ -62,6 +66,7 @@ func _run() -> void:
 	await _say(tr("BATTLE_APPEARS") % names, 1.0)
 	await DialogueService.play(_intro_hint)  # pusty = nic
 	while true:
+		await _regrow_guards()
 		for member in _party:
 			if not member.is_alive():
 				continue
@@ -102,6 +107,12 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	lunge.tween_property(sprite, "position:x", sprite.position.x + (SKILL_LUNGE if skill else LUNGE) * forward, 0.12)
 	lunge.tween_property(sprite, "position:x", sprite.position.x, 0.12)
 	await lunge.finished
+	if target.guard and target.guard.blocks(skill):
+		await _blocked(attacker, target)
+		return
+	if target.guard and target.guard.breaks(skill):
+		target.guard.shatter()
+		_say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
 	var damage := attacker.roll_damage(skill, _rng)
 	target.take_damage(damage)
 	_popup_number(_sprites[target], damage)
@@ -111,6 +122,25 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 		await _knock_out(target)
 	await get_tree().create_timer(0.35).timeout
 	_message_panel.hide()
+
+
+## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.
+func _blocked(attacker: Battler, target: Battler) -> void:
+	_popup_number(_sprites[target], 0)
+	await _say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
+	var lesson := target.stats.guard_lesson
+	if lesson and _party.has(attacker) and not attacker.knows_guard_breaker():
+		await DialogueService.play(target.stats.guard_lesson_dialogue)
+		attacker.learn(lesson)
+		await _say(tr("BATTLE_LEARNED") % [attacker.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
+
+
+## Początek rundy: rozbite pancerze, którym minął czas, odrastają.
+func _regrow_guards() -> void:
+	for enemy in _enemies:
+		if enemy.is_alive() and enemy.guard and enemy.guard.tick():
+			_refresh()
+			await _say(tr("BATTLE_GUARD_RESTORED") % enemy.display_name(), MESSAGE_TIME)
 
 
 func _end(won: bool) -> void:
@@ -141,11 +171,17 @@ func _give_rewards() -> void:
 # --- Efekty ---
 
 func _flash(sprite: Sprite2D) -> void:
+	var base := sprite.modulate
 	var tween := create_tween()
 	for i in 2:
-		tween.tween_property(sprite, "modulate", Color(1, 1, 1, 0.2), 0.06)
-		tween.tween_property(sprite, "modulate", Color.WHITE, 0.06)
+		tween.tween_property(sprite, "modulate", Color(base, 0.2), 0.06)
+		tween.tween_property(sprite, "modulate", base, 0.06)
 	await tween.finished
+
+
+## Kolor postaci na polu walki: potwór w całym pancerzu ma chłodny odcień.
+func _base_color(battler: Battler) -> Color:
+	return GUARD_TINT if battler.has_guard_up() else Color.WHITE
 
 
 func _knock_out(battler: Battler) -> void:
@@ -239,7 +275,8 @@ func _refresh(active: Battler = null) -> void:
 	var lines := PackedStringArray()
 	for e in _enemies:
 		if e.is_alive():
-			lines.append(e.display_name())
+			lines.append(e.display_name() + (" " + tr("BATTLE_GUARD_TAG") if e.has_guard_up() else ""))
+			_sprites[e].modulate = _base_color(e)
 	_enemy_list.text = "\n".join(lines)
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]

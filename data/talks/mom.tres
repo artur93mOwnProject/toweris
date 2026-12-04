@@ -4,12 +4,30 @@
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
 [ext_resource type="Resource" path="res://data/dialogues/mom_firewood.tres" id="3_firewood"]
 [ext_resource type="Resource" path="res://data/dialogues/mom_firewood_reminder.tres" id="4_reminder"]
+[ext_resource type="Resource" path="res://data/dialogues/mom_firewood_thanks.tres" id="5_thanks"]
+[ext_resource type="Resource" path="res://data/dialogues/mom_after_prologue.tres" id="6_after"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="7_wood"]
 
 [sub_resource type="Resource" id="Rule_firewood"]
 script = ExtResource("2_rule")
 missing_flags = Array[String](["quest_firewood"])
 dialogue = ExtResource("3_firewood")
 sets_flag = "quest_firewood"
+
+[sub_resource type="Resource" id="Rule_thanks"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["firewood_collected", "king_slime_defeated"])
+missing_flags = Array[String](["prologue_done"])
+dialogue = ExtResource("5_thanks")
+sets_flag = "prologue_done"
+takes_item = ExtResource("7_wood")
+takes_amount = 3
+chapter_end = "CHAPTER_END_PROLOGUE"
+
+[sub_resource type="Resource" id="Rule_after"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["prologue_done"])
+dialogue = ExtResource("6_after")
 
 [sub_resource type="Resource" id="Rule_reminder"]
 script = ExtResource("2_rule")
@@ -18,4 +36,4 @@ dialogue = ExtResource("4_reminder")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_reminder")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_thanks"), SubResource("Rule_after"), SubResource("Rule_reminder")])

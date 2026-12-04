@@ -22,7 +22,10 @@ extends SceneTree
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi
 ##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
-##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
+##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
+##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
+##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy;
+##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
 ##   map:forest_1                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
@@ -150,6 +153,10 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			if party.is_empty() or not party[0].equipment.equip(item, game.get("inventory")):
 				printerr("FAIL: nie udało się założyć %s" % arg)
 				_failed = true
+		elif verb == "xp":
+			var heroes: Array = root.get_node("Game").get("party")
+			if not heroes.is_empty():
+				heroes[0].gain_xp(int(arg))
 		elif verb == "learn":
 			var party: Array = root.get_node("Game").get("party")
 			if party.is_empty():
@@ -173,9 +180,17 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var presses := 0
 			while _scene.get("in_battle"):
-				_action("ui_accept", true)
-				await _frames(2)
-				_action("ui_accept", false)
+				# Potwór w pancerzu: Skill → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
+				if _should_use_skill(root):
+					for step: String in ["move_down", "ui_accept", "ui_accept"]:
+						_action(step, true)
+						await _frames(2)
+						_action(step, false)
+						await _frames(4)
+				else:
+					_action("ui_accept", true)
+					await _frames(2)
+					_action("ui_accept", false)
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
@@ -192,19 +207,19 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				dialog_presses += 1
 				await _frames(10)
 			print("DIALOG koniec po %d naciśnięciach Enter" % dialog_presses)
-		elif verb == "until":
+		elif verb == "until" or verb == "see":
 			var found := false
 			for i in 5000:  # bezpiecznik testu (60 s) i tak przerwie
 				if _visible_text(root, arg):
 					found = true
 					break
-				if i % 12 == 0:
+				if verb == "until" and i % 12 == 0:
 					_action("ui_accept", true)
 					await _frames(2)
 					_action("ui_accept", false)
 				await process_frame
 			_failed = _failed or not found
-			print("%s until: napis '%s'%s" % ["OK" if found else "FAIL", arg, "" if found else " nie pojawił się"])
+			print("%s %s: napis '%s'%s" % ["OK" if found else "FAIL", verb, arg, "" if found else " nie pojawił się"])
 		elif verb == "wait":
 			await _frames(int(arg))
 		elif verb == "shot":
@@ -315,3 +330,15 @@ func _action(action: String, pressed: bool) -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await process_frame
+
+
+## Czy w walce warto użyć umiejętności: menu czeka na komendę, potwór ma cały pancerz, a postać
+## może użyć umiejętności (pierwsza na liście to cios rozbijający pancerz).
+func _should_use_skill(root: Node) -> bool:
+	var menu: BattleCommandMenu = null
+	for node in root.find_children("*", "Control", true, false):
+		if node is BattleCommandMenu:
+			menu = node
+	if menu == null:
+		return false
+	return menu.is_choosing_command() and menu.has_usable_skill() and _visible_text(root, tr("BATTLE_GUARD_TAG"))

@@ -14,3 +14,10 @@ extends Resource
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom
 @export var attack_per_level := 0  # bohaterowie: przyrost ataku (min i max) na poziom
 @export var sp_per_level := 0  # bohaterowie: przyrost max SP na poziom
+
+@export_group("Pancerz")
+@export var guard_regrow_turns := 0  # 0 = bez pancerza; inaczej po ilu rundach rozbity pancerz odrasta
+## Lekcja: gdy zwykły atak bohatera odbije się od pancerza, a bohater nie zna ciosu rozbijającego
+## pancerz, leci ten dialog i bohater uczy się tej umiejętności (King Slime uczy cięcia).
+@export var guard_lesson: Skill
+@export var guard_lesson_dialogue: Dialogue

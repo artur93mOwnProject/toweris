@@ -74,3 +74,21 @@ func test_falls_back_to_next_rule_without_item() -> void:
 	assert_eq(talk.pick(context), need_axe)
 	equipped = axe
 	assert_eq(talk.pick(context), chop)
+
+
+func test_apply_gives_takes_items_and_sets_flag() -> void:
+	var wood := Item.new()
+	var axe := Item.new()
+	var inventory := Inventory.new()
+	for i in 4:
+		inventory.add(wood)
+	var flags: Array[String] = []
+	var rule := TalkRule.new()
+	rule.gives_item = axe
+	rule.takes_item = wood
+	rule.takes_amount = 3
+	rule.sets_flag = "done"
+	rule.apply(inventory, func(flag: String) -> void: flags.append(flag))
+	assert_eq(inventory.count(wood), 1, "zabrano 3 z 4")
+	assert_true(inventory.has(axe))
+	assert_eq(flags, ["done"] as Array[String])

@@ -1,7 +1,7 @@
 extends Node
 ## Autoload „DialogueService”: pokazuje dialog z dowolnego miejsca gry i zatrzymuje świat,
-## dopóki gracz go nie przeczyta. Gdy bohater stoi na dole ekranu, okno pojawia się u góry,
-## żeby nie zasłaniać go ani tego, co dzieje się obok niego.
+## dopóki gracz go nie przeczyta. W walce i gdy bohater stoi na dole ekranu okno pojawia się u góry,
+## żeby nie zasłaniać okienek walki, bohatera ani tego, co dzieje się obok niego.
 ## Użycie: await DialogueService.play(dialogue)
 
 signal started(dialogue: Dialogue)
@@ -26,7 +26,7 @@ func play(dialogue: Dialogue) -> void:
 	tree.paused = true
 	started.emit(dialogue)
 	var box: DialogueBox = BOX_SCENE.instantiate()
-	box.at_top = _hero_covered_by_bottom_box()
+	box.at_top = tree.get_node_count_in_group("battles") > 0 or _hero_covered_by_bottom_box()
 	add_child(box)
 	box.play(dialogue)
 	await box.finished

@@ -108,8 +108,15 @@
 - SP: bohater ma 10 SP i +2 na poziom; SP odnawia awans i porażka, po walce nie wracają (później odpoczynek w domu i mikstury) [?] (propozycja AI).
 - Pierwsza umiejętność Cleave (pl. „Potężne cięcie”): 4 SP, podwójne obrażenia, wymaga założonej broni siecznej (siekiera, miecz) [?] (propozycja AI).
 - Komenda Skill pojawia się w walce dopiero, gdy bohater zna jakąś umiejętność; nieużywalna umiejętność jest szara, u góry ekranu widać opis albo powód (za mało SP, brak broni siecznej) [?] (propozycja AI).
+- Pancerz: dopóki jest cały, zwykłe ciosy zadają 0 („Cios odbija się od pancerza!”), a potwór ma chłodny odcień i dopisek „(pancerz)”; Cleave go rozbija i zadaje obrażenia; pancerz odrasta po 3 rundach [?] (propozycja AI).
+- Lekcja cięcia: pierwszy zwykły cios w King Slime'a się odbija, bohater mówi, że potrzebuje pełnego zamachu siekierą taty, i uczy się Cleave; kolejne potwory z pancerzem też mogą czegoś uczyć (dane w statystykach potwora) [?] (propozycja AI).
+- King Slime: 50 HP, atak 3–5, 20 PD; z symulacji: bohater na 2. poziomie wygrywa w ok. 6 rund i kończy z 9–17 HP [?] (propozycja AI).
+- W walce okno dialogu jest zawsze u góry, nad okienkami walki [?] (propozycja AI).
+- Koniec prologu: bohater oddaje mamie 3 drewna i opowiada o King Slime'ie; mama mówi, że jest synem swojego ojca, który wracał do domu tak samo „lepki i uśmiechnięty”; bohater zapowiada, że zostanie Cruxerem i wejdzie na szczyt Hanataki; mama: „Najpierw śniadanie” [?] (propozycja AI).
+- Po rozmowie plansza na czarnym tle: logo TOWERIS, „End of Prologue”, Enter = dalej; potem gra trwa w domu, a mama ma nową kwestię (zmyj śluz, śniadanie prawie gotowe) [?] (propozycja AI).
 
 ## Otwarte pytania
+- Zmiana ekwipunku w trakcie walki: komenda Equip, która zużywa turę bohatera [?] (propozycja AI); przy okazji rozwiązuje walkę z King Slime'em bez założonej siekiery.
 - Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).
 - Tajemnica szczytu Hanataki i co się stało z ojcem? („los świata” zbyt oklepany)

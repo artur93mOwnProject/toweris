@@ -8,6 +8,7 @@ extends Node2D
 ## Obiekt pilnowany przez potwora (Interactable.guard) zamiast rozmowy zaczyna walkę ze strażnikiem.
 ## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
 ## po wygranej z zasadzki bohater wychodzi dalej, po przegranej zostaje na mapie.
+## Rozmowa może zamknąć rozdział planszą (ChapterCard), np. koniec prologu u mamy.
 ## Esc otwiera menu ekwipunku.
 
 signal battle_started(monster: Monster)
@@ -93,14 +94,22 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		return
 	_hero.release_keys()
 	await DialogueService.play(rule.dialogue)
-	if rule.gives_item:
-		Game.inventory.add(rule.gives_item)
-	if not rule.sets_flag.is_empty():
-		Game.set_flag(rule.sets_flag)
+	rule.apply(Game.inventory, Game.set_flag)
 	if rule.marks_done and not target.done_flag.is_empty():
 		Game.set_flag(target.done_flag)
 	for quest in Game.complete_quests():
 		await DialogueService.play(quest.done_dialogue)
+	if not rule.chapter_end.is_empty():
+		await _show_chapter_end(rule.chapter_end)
+
+
+## Plansza końca rozdziału na czarnym ekranie; świat stoi, dopóki gracz jej nie zamknie.
+func _show_chapter_end(title_key: String) -> void:
+	get_tree().paused = true
+	var card := ChapterCard.new()
+	add_child(card)
+	await card.play(title_key)
+	get_tree().paused = false
 
 
 func _due_ambush() -> Ambush:

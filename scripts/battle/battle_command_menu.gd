@@ -69,6 +69,16 @@ func open(member: Battler) -> void:
 	_set_mode(Mode.COMMANDS)
 
 
+## Czy menu czeka na wybór komendy (np. dla automatycznego testu gry).
+func is_choosing_command() -> bool:
+	return _mode == Mode.COMMANDS
+
+
+## Czy wybierająca postać może teraz użyć którejś umiejętności.
+func has_usable_skill() -> bool:
+	return _member != null and _member.skills.any(_member.can_use)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _mode == Mode.CLOSED:
 		return

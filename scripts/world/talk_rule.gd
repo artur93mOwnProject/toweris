@@ -2,7 +2,8 @@ class_name TalkRule
 extends Resource
 ## Jedna możliwa rozmowa z postacią albo obiektem: dialog pokazywany, gdy stan gry pasuje do warunków
 ## (flagi fabularne, założony przedmiot). Po rozmowie może ustawić flagę (np. „zadanie przyjęte”),
-## dać przedmiot do plecaka (np. siekierę z pieńka) i „zakończyć” obiekt (np. porąbany kloc znika).
+## dać przedmiot do plecaka (np. siekierę z pieńka), zabrać przedmioty (drewno dla mamy),
+## „zakończyć” obiekt (np. porąbany kloc znika) i zamknąć rozdział planszą (koniec prologu).
 
 @export var requires_flags: Array[String] = []  ## wszystkie muszą być ustawione
 @export var missing_flags: Array[String] = []  ## żadna nie może być ustawiona
@@ -10,7 +11,10 @@ extends Resource
 @export var dialogue: Dialogue
 @export var sets_flag := ""  ## ustawiana po rozmowie; pusta = nic
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
+@export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic
+@export var takes_amount := 1
 @export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
+@export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 
 
 ## Czy rozmowa pasuje do stanu gry.
@@ -22,3 +26,15 @@ func applies(context: TalkContext) -> bool:
 		if context.has_flag(flag):
 			return false
 	return requires_equipped == null or context.is_equipped(requires_equipped)
+
+
+## Skutki rozmowy dla plecaka i flag (bez obiektu i planszy, które obsługuje mapa).
+## `set_flag`: funkcja (flag: String) -> void, w grze Game.set_flag.
+func apply(inventory: Inventory, set_flag: Callable) -> void:
+	if gives_item:
+		inventory.add(gives_item)
+	if takes_item:
+		for i in takes_amount:
+			inventory.remove(takes_item)
+	if not sets_flag.is_empty():
+		set_flag.call(sets_flag)

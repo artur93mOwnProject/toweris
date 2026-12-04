@@ -9,3 +9,4 @@ description = "SKILL_CLEAVE_DESC"
 sp_cost = 4
 power = 2.0
 required_weapon = 1
+breaks_guard = true

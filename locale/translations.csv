@@ -8,7 +8,15 @@ SKILL_COST,%d SP,%d SP
 SKILL_NOT_ENOUGH_SP,Not enough SP.,Za mało SP.
 SKILL_NEEDS_BLADE,Needs a blade weapon equipped (axe or sword).,Wymaga założonej broni siecznej (siekiera albo miecz).
 SKILL_CLEAVE,Cleave,Potężne cięcie
-SKILL_CLEAVE_DESC,A mighty blade strike: double damage.,Potężny cios bronią sieczną: podwójne obrażenia.
+BATTLE_GUARD_TAG,(armour),(pancerz)
+BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
+BATTLE_GUARD_BROKEN,%s's armour shatters!,Pancerz pęka: %s!
+BATTLE_GUARD_RESTORED,%s's armour hardens again!,%s znów twardnieje!
+BATTLE_LEARNED,%s learned %s!,%s: nowa umiejętność %s!
+LESSON_CLEAVE_1,"It just bounced off! That slimy armour is too tough...","Odbiło się! Ten śluzowy pancerz jest za twardy…"
+LESSON_CLEAVE_2,I need a stronger blow. A full swing with Dad's axe!,Potrzebuję mocniejszego ciosu. Pełny zamach siekierą taty!
+LESSON_CLEAVE_3,"New skill: Cleave! Choose Skill in battle. It costs SP and breaks armour, but only with a blade weapon equipped.","Nowa umiejętność: Potężne cięcie! Wybierz Umiejętności w walce. Kosztuje SP i rozbija pancerz, ale tylko z założoną bronią sieczną."
+SKILL_CLEAVE_DESC,A mighty blade strike: double damage and breaks armour.,"Potężny cios bronią sieczną: podwójne obrażenia, rozbija pancerz."
 BATTLE_APPEARS,%s appeared!,Pojawia się: %s!
 BATTLE_ATTACKS,%s attacks!,%s atakuje!
 BATTLE_VICTORY,Victory!,Zwycięstwo!
@@ -63,3 +71,13 @@ AMBUSH_KING_SLIME_1,The ground trembles...,Ziemia drży…
 AMBUSH_KING_SLIME_2,What was that?!,Co to było?!
 AMBUSH_KING_SLIME_3,A King Slime bursts out of the bushes!,Z krzaków wyskakuje King Slime!
 KING_SLIME_DEFEATED,Phew... That was close. Mom must be waiting for the firewood!,Uff… Było blisko. Mama pewnie czeka na drewno!
+MOM_THANKS_1,I'm back! Here's the firewood.,Wróciłem! Oto drewno.
+MOM_THANKS_2,"Thank you, dear! ...Wait, why are you covered in slime?","Dziękuję, kochanie! …Zaraz, czemu jesteś cały w śluzie?"
+MOM_THANKS_3,"A King Slime jumped out at me on the way back! I beat it with Dad's axe.","W drodze powrotnej wyskoczył na mnie King Slime! Pokonałem go siekierą taty."
+MOM_THANKS_4,A King Slime?! ...You really are your father's son.,King Slime?! …Naprawdę jesteś synem swojego ojca.
+MOM_THANKS_5,"He used to come home just like this. Sticky, scratched, and grinning from ear to ear.","Wracał do domu dokładnie taki. Lepki, podrapany i uśmiechnięty od ucha do ucha."
+MOM_THANKS_6,"One day I'll be a Cruxer like him, Mom. And I'll climb Hanataka all the way to the top!","Kiedyś będę Cruxerem jak on, mamo. I wejdę na Hanatakę, aż na sam szczyt!"
+MOM_THANKS_7,"First, breakfast. Then we'll talk about the top of the world.","Najpierw śniadanie. O szczycie świata pogadamy potem."
+MOM_AFTER_PROLOGUE,"Breakfast is almost ready. Go wash that slime off, Cruxer!","Śniadanie prawie gotowe. Idź zmyć ten śluz, Cruxerze!"
+CHAPTER_END_PROLOGUE,End of Prologue,Koniec prologu
+CHAPTER_CONTINUE,Press Enter,Naciśnij Enter

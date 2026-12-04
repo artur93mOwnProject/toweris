@@ -8,3 +8,4 @@ extends Resource
 @export var sp_cost := 0
 @export var power := 1.0  ## mnożnik obrażeń zwykłego ataku
 @export var required_weapon := Item.WeaponKind.NONE  ## NONE = bez wymagań
+@export var breaks_guard := false  ## rozbija pancerz potwora (Guard)
