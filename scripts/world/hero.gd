@@ -3,6 +3,7 @@ extends Node2D
 ## Bohater na mapie: chodzi po kratkach (1 krok = 1 kafelek 16 px).
 ## Nie wejdzie na kafelek z warstwy Obstacles ani poza warstwę Ground.
 
+signal step_started(cell: Vector2i)  # bohater rusza na kratkę `cell` (krok jeszcze trwa)
 signal stepped(cell: Vector2i)
 signal encountered(monster: Monster)  # bohater wszedł na potwora
 signal bumped(cell: Vector2i)  # bohater próbował wejść na zablokowaną kratkę
@@ -125,6 +126,7 @@ func _current_direction() -> Vector2i:
 func _step(dir: Vector2i) -> void:
 	_moving = true
 	cell += dir
+	step_started.emit(cell)
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
 	tween.tween_method(_show_walk_frame, 0.0, 1.0, step_time)

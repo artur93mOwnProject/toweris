@@ -10,6 +10,7 @@ extends SceneTree
 const SCENE_PATH := "res://scenes/world/home.tscn"
 const SIZE := Vector2i(36, 24)
 const HOUSE_LOT := Rect2i(11, 9, 14, 7)  # podwórko przed domem: bez drzew, krzaków i kwiatków (za domem może rosnąć las)
+const HOUSE_AROUND := Rect2i(12, 3, 11, 7)  # przejście za domem i po bokach: bez drzew i krzaków
 const HOUSE_SCENE := "res://scenes/world/objects/hero_house.tscn"
 const HOUSE_DOOR := Vector2i(17, 12)
 const WOODPILE_SCENE := "res://scenes/world/objects/woodpile.tscn"
@@ -53,6 +54,7 @@ func _initialize() -> void:
 		map.add_path(typed, PATH_WIDTH)
 	map.paint_ground()
 	map.reserve(HOUSE_LOT)
+	map.reserve(HOUSE_AROUND)
 	map.add_object(HOUSE_SCENE, HOUSE_DOOR)
 	map.add_object(WOODPILE_SCENE, WOODPILE)
 	map.add_object(CHOPPING_LOG_SCENE, CHOPPING_LOG)

@@ -4,7 +4,7 @@ extends Node2D
 ## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
 ## przegrana przenosi bohatera na start mapy z pełnym HP.
 ## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
-## Drzwi (Door) na kratce przejścia otwierają się przed wyjściem i zamykają za bohaterem, który z nich wyszedł.
+## Drzwi (Door) na kratce przejścia otwierają się, gdy bohater rusza w ich stronę, i zamykają za bohaterem, który z nich wyszedł.
 ## Klawisz akcji przed postacią albo obiektem (Interactable) zaczyna rozmowę dobraną do flag fabularnych.
 ## Obiekt pilnowany przez potwora (Interactable.guard) zamiast rozmowy zaczyna walkę ze strażnikiem.
 ## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
@@ -45,6 +45,7 @@ func _ready() -> void:
 		if child is Hero:
 			_hero = child
 			child.encountered.connect(_on_encounter)
+			child.step_started.connect(_on_hero_step_started)
 			child.stepped.connect(_on_hero_stepped)
 			child.bumped.connect(_on_hero_bumped)
 			child.interacted.connect(_on_hero_interacted)
@@ -68,14 +69,24 @@ func _on_hero_stepped(cell: Vector2i) -> void:
 	if exit == null or exit.is_locked():
 		return
 	_hero.release_keys()
+	var door := _door_at(cell)
 	var ambush := _due_ambush()
 	if ambush and not await _spring(ambush):
+		if door:
+			door.set_open(false)  # przegrana: bohater wraca na start mapy, drzwi się zamykają
 		return
-	var door := _door_at(cell)
 	if door:
-		get_tree().paused = true  # bohater nie wycofa się, gdy drzwi się otwierają
+		get_tree().paused = true  # bohater nie wycofa się, gdy drzwi stoją otwarte
 		await door.open()
 	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
+
+
+## Bohater rusza na kratkę drzwi, przez które da się wyjść: drzwi otwierają się, zanim do nich dojdzie.
+func _on_hero_step_started(cell: Vector2i) -> void:
+	var door := _door_at(cell)
+	var exit := _exit_at(cell)
+	if door and exit and not exit.is_locked():
+		door.set_open(true)
 
 
 func _on_hero_bumped(cell: Vector2i) -> void:

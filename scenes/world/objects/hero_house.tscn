@@ -7,7 +7,7 @@
 
 [node name="HeroHouse" type="Node2D"]
 script = ExtResource("1_obj")
-footprint = Rect2i(-4, -10, 9, 11)
+footprint = Rect2i(-3, -6, 7, 7)
 openings = Array[Vector2i]([Vector2i(0, 0)])
 
 [node name="Sprite" type="Sprite2D" parent="."]
