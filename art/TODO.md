@@ -28,7 +28,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 ## 1. Bohater (wzorzec stylu) — najpierw
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Grafika koncepcyjna bohatera | brak | projektant generuje kilka wersji wg `art/concepts/hero/PROMPTS.md`, wybieramy jedną | poza PixelLab (jak kadry intro) | 0 |
+| Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
 | Bohater na mapie | PixelLab, 4 kierunki, z mieczem i tarczą | nowy wygląd z koncepcji, **bez broni** (broń z ekwipunku), 4 kierunki | `create_character` | 2 |
 | Animacje bohatera | brak (podskok w kodzie) | chód i oddech (4 kierunki) | `animate_character` | ok. 8 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |

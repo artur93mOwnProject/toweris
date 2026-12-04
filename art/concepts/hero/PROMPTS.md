@@ -5,6 +5,10 @@ stylu dla wszystkich kolejnych grafik gry.
 
 Zapisuj obrazy tutaj jako `hero_A1.png`, `hero_A2.png`, `hero_B1.png`… (litera = wariant, cyfra = próba).
 
+## Wybrany: wariant A (`hero_A1.jpeg`, projektant 2026-12-04)
+Zielona tunika z podwiniętymi rękawami, pas z sakiewką, brązowe spodnie i buty, długi postrzępiony czerwony szal.
+Szczegół do zachowania: na szalu przy szyi małe metalowe oczko po przypinanej odznace (Liściu ojca), puste.
+
 ## Ustalone (projektant, 2026-12-04)
 - Ok. **14 lat**, energiczny, trochę łobuziak, pewny siebie marzyciel.
 - **Szal ojca-Cruxera:** długi, wyblakły, w ciepłej czerwieni, za długi na niego, postrzępione końce.

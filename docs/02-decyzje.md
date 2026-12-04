@@ -119,6 +119,10 @@
 - Znak rozpoznawczy bohatera: długi, wyblakły szal ojca-Cruxera (projektant).
 - Kolory bohatera: kasztanowe, rozczochrane włosy, strój w zieleniach i brązach, szal w ciepłej czerwieni; to podstawa palety gry (projektant).
 - Postacie na mapie ok. 32 px wzrostu, kafelki 16 px, ekran 480×270 bez zmian (projektant).
+- Wygląd bohatera: wariant A z grafik koncepcyjnych (`art/concepts/hero/hero_A1.jpeg`): zielona tunika z podwiniętymi rękawami, pas z sakiewką, brązowe spodnie i buty, długi postrzępiony czerwony szal (projektant).
+- Licencja Cruxera to Liść Hanataki (odznaka przypinana do szala, klucz do drzwi drzewa) oraz Karta Cruxera z informacjami (projektant); Karta jako ekran statusu z pieczęciami za bossów pięter [?] (propozycja AI).
+- Szale Cruxerów to tradycja, nie dokument gildii; szal zmarłego Cruxera przywiązuje się do jego broni przy grobie (propozycja AI, zatwierdzona 2026-12-04).
+- Znak szczególny: na szalu ojca jest puste miejsce po Liściu; brak licencji ojca to wątek jego tajemnicy (propozycja AI, zatwierdzona 2026-12-04).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

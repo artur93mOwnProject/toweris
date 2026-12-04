@@ -59,6 +59,19 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 ## Fabuła (projektant)
 - **Gildia Cruxerów** bada Wielkie Drzewo; wejść na drzewo można tylko z **licencją**,
   którą zdobywa się na **egzaminie gildii**.
+- **Licencja (projektant, 2026-12-04)** ma dwie części:
+  - **Liść Hanataki:** odznaka z prawdziwego liścia drzewa, twarda jak metal, przypinana do szala.
+    To klucz: wielkie drzwi u podstawy pnia otwierają się tylko przed nim.
+  - **Karta Cruxera:** dokument z informacjami o Cruxerze. Propozycja [?]: w grze to ekran statusu
+    (imię, poziom, etap bloomu, najwyżej zdobyte piętro) z **pieczęciami** za pokonanych bossów pięter,
+    do zbierania jak odznaki.
+- **Szale Cruxerów (propozycja AI, zatwierdzona 2026-12-04):** tradycja, nie dokument gildii. Po egzaminie
+  szal zawiązuje młodemu Cruxerowi mistrz albo rodzina. Gdy Cruxer zginie na drzewie, towarzysze
+  przywiązują jego szal do broni przy grobie (kadr 5 intro). Bohater nosi szal ojca, choć jeszcze na niego
+  nie zasłużył; na egzaminie ktoś może się z tego śmiać.
+- **Znak szczególny bohatera (propozycja AI, zatwierdzona 2026-12-04):** na szalu ojca jest miejsce po
+  przypiętym Liściu, ale samego Liścia brak. Gdzie jest licencja ojca? To wątek tajemnicy ojca. Bohater
+  przypnie tam własny Liść po egzaminie.
 - **Bohater:** młody chłopak (energia i ciekawość świata w duchu Gona z HxH).
 - **Przyjaciel z egzaminu:** na egzaminie bohater poznaje przyjaciela (dynamika w duchu Killuy),
   są nierozłączni przez całą grę. Postać własna, nie kopia.
