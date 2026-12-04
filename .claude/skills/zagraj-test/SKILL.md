@@ -26,6 +26,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `log` – wypisz pozycje potworów i HP drużyny,
    - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
    - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy,
+   - `press:akcja` – naciśnij raz dowolną akcję, np. `press:ui_cancel` (Esc = menu ekwipunku), `press:move_down` (ruch kursora w menu),
    - `accept` przed postacią (bohater obok niej, patrzy na nią, np. `start:2,2 left:1`) = rozmowa z NPC,
    - `dialog` – naciskaj Enter, aż trwający dialog się skończy (dialog zatrzymuje świat, więc bez tego ruch nie działa),
    **Scena główna to intro** (bez bohatera; `accept` = następny kadr, komendy ruchu dają FAIL). Mapę testuj, podając ją jako 3. argument

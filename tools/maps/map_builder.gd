@@ -138,7 +138,7 @@ func scatter_decor(chance: float) -> void:
 				decor.set_cell(c, NATURE, DECOR[rng.randi() % DECOR.size()])
 
 
-## Stawia obiekt (scena z MapObject, także postać Npc) na kratce i rezerwuje jego kratki.
+## Stawia obiekt (scena z MapObject, także Interactable: postać albo obiekt do obejrzenia) na kratce i rezerwuje jego kratki.
 func add_object(scene_path: String, cell: Vector2i) -> void:
 	var obj: MapObject = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	root.add_child(obj)

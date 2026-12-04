@@ -4,7 +4,8 @@ extends Node2D
 ## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
 ## przegrana przenosi bohatera na start mapy z pełnym HP.
 ## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
-## Klawisz akcji przed postacią (Npc) zaczyna rozmowę dobraną do flag fabularnych.
+## Klawisz akcji przed postacią albo obiektem (Interactable) zaczyna rozmowę dobraną do flag fabularnych.
+## Esc otwiera menu ekwipunku.
 
 signal battle_started(monster: Monster)
 signal battle_finished(monster: Monster, won: bool)
@@ -39,6 +40,7 @@ func _ready() -> void:
 			child.stepped.connect(_on_hero_stepped)
 			child.bumped.connect(_on_hero_bumped)
 			child.interacted.connect(_on_hero_interacted)
+			child.menu_requested.connect(_on_menu_requested)
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
 	if _hero:
@@ -64,22 +66,36 @@ func _on_hero_bumped(cell: Vector2i) -> void:
 
 
 func _on_hero_interacted(cell: Vector2i) -> void:
-	var npc := _npc_at(cell)
-	if npc == null or npc.talk == null or DialogueService.is_playing or Game.changing_map:
+	var target := _interactable_at(cell)
+	if target == null or target.talk == null or DialogueService.is_playing or Game.changing_map:
 		return
-	var rule := npc.talk.pick(Game.has_flag)
+	var rule := target.talk.pick(Game.has_flag)
 	if rule == null:
 		return
 	_hero.release_keys()
 	await DialogueService.play(rule.dialogue)
+	if rule.gives_item:
+		Game.inventory.add(rule.gives_item)
 	if not rule.sets_flag.is_empty():
 		Game.set_flag(rule.sets_flag)
 
 
-func _npc_at(cell: Vector2i) -> Npc:
-	for npc: Npc in get_tree().get_nodes_in_group("npcs"):
-		if npc.blocks(cell):
-			return npc
+func _on_menu_requested() -> void:
+	if in_battle or DialogueService.is_playing or Game.changing_map or get_tree().paused:
+		return
+	_hero.release_keys()
+	get_tree().paused = true
+	var menu := EquipmentMenu.new()
+	add_child(menu)
+	menu.open(Game.party[0], Game.inventory)
+	await menu.closed
+	get_tree().paused = false
+
+
+func _interactable_at(cell: Vector2i) -> Interactable:
+	for target: Interactable in get_tree().get_nodes_in_group("interactables"):
+		if target.blocks(cell):
+			return target
 	return null
 
 

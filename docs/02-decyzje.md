@@ -86,9 +86,11 @@
 - Dom jest piętrowy i trochę realistyczny: pokój bohatera na piętrze, schodami w dół do salonu z kuchnią; na parterze też pokój mamy i łazienka (projektant).
 - Układ parteru: kuchnia przy górnej ścianie salonu, stół na środku, schody na piętro w rogu, po prawej pokój mamy (góra) i łazienka z balią (dół), drzwi wyjściowe na dole [?] (propozycja AI).
 - Mama stoi w kuchni przy piecu (projektant).
-- Rozmowa z NPC: bohater staje obok, patrzy na postać i naciska Enter; co mówi NPC, zależy od flag fabularnych (dane w `data/npcs/`) [?] (propozycja AI).
+- Rozmowa z NPC: bohater staje obok, patrzy na postać i naciska Enter; co mówi NPC, zależy od flag fabularnych (dane w `data/talks/`) [?] (propozycja AI).
 - Mama przy pierwszej rozmowie: piec prawie wygasł, bez drewna nie ugotuje śniadania, siekiera wbita w pieniek na dworze, uwaga na slime'y; potem tylko przypomina [?] (propozycja AI).
 - Wyjście do lasu otwiera się dopiero po rozmowie z mamą; wcześniej bohater mówi: „Najpierw zajrzę do mamy w kuchni” [?] (propozycja AI).
+- Pieniek z siekierą stoi przed domem obok stosu drewna; to stara siekiera taty; po podniesieniu podpowiedź, żeby założyć ją w ekwipunku [?] (propozycja AI).
+- Ekwipunek: Esc na mapie otwiera ekran ekwipunku (na razie tylko broń) z podglądem ataku; siekiera daje +2 do ataku [?] (propozycja AI).
 - Po intro bohater stoi przy łóżku (nie leży, bo nie ma jeszcze takiej grafiki); drzwi domu są otwarte, zamknięte zostają tylko wyjścia na skałki i do wioski [?] (propozycja AI).
 
 ## Otwarte pytania

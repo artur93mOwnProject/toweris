@@ -17,6 +17,7 @@ extends SceneTree
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
+##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu)
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
@@ -133,6 +134,11 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			for member in _scene.get("party") if _scene.get("party") != null else []:
 				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d" % [member.display_name(), member.level,
 						member.xp, member.xp_to_next_level(), member.hp, member.max_hp()])
+		elif verb == "press":
+			_action(arg, true)
+			await _frames(2)
+			_action(arg, false)
+			await _frames(2)
 		elif verb == "accept":
 			_action("ui_accept", true)
 			await _frames(2)

@@ -25,3 +25,18 @@ MOM_FIREWOOD_3,"The axe is outside, stuck in the chopping log. And be careful, s
 HERO_FIREWOOD_4,"Leave it to me, Mom!","Zostaw to mnie, mamo!"
 MOM_FIREWOOD_REMINDER,"The axe is in the chopping log outside. Firewood from the forest, please!","Siekiera jest w pieńku na dworze. Drewno z lasu, proszę!"
 EXIT_LOCKED_SEE_MOM,I should see Mom in the kitchen first.,Najpierw zajrzę do mamy w kuchni.
+ITEM_AXE,Axe,Siekiera
+ITEM_AXE_DESC,An old woodcutting axe. +2 attack.,Stara siekiera do rąbania drewna. +2 do ataku.
+LOG_AXE_1,Dad's old axe is stuck deep in the chopping log.,W pieńku tkwi głęboko wbita stara siekiera taty.
+LOG_AXE_2,Hnngh... Got it!,Hmmpf... Mam ją!
+LOG_AXE_3,You got the Axe!,Zdobyto: Siekiera!
+LOG_AXE_4,Press Esc to open your equipment and put the axe on.,"Naciśnij Esc, żeby otworzyć ekwipunek i założyć siekierę."
+LOG_EMPTY,"An old chopping log, covered in notches.","Stary pieniek do rąbania, cały w nacięciach."
+EQUIP_TITLE,Equipment,Ekwipunek
+EQUIP_STATS,%s   Lv %d   ATK %d–%d,%s   Poz. %d   Atak %d–%d
+EQUIP_WEAPON,Weapon:,Broń:
+EQUIP_NONE,(none),(brak)
+EQUIP_REMOVE,Remove,Zdejmij
+EQUIP_PREVIEW,ATK %d–%d  »  %d–%d,Atak %d–%d  »  %d–%d
+EQUIP_EMPTY,No weapons in the bag.,Brak broni w plecaku.
+EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć

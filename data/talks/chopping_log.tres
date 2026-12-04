@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/chopping_log_axe.tres" id="3_axe_dialogue"]
+[ext_resource type="Resource" path="res://data/dialogues/chopping_log_empty.tres" id="4_empty"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="5_axe"]
+
+[sub_resource type="Resource" id="Rule_take_axe"]
+script = ExtResource("2_rule")
+missing_flags = Array[String](["axe_taken"])
+dialogue = ExtResource("3_axe_dialogue")
+sets_flag = "axe_taken"
+gives_item = ExtResource("5_axe")
+
+[sub_resource type="Resource" id="Rule_empty"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["axe_taken"])
+dialogue = ExtResource("4_empty")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_take_axe"), SubResource("Rule_empty")])

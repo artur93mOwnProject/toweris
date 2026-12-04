@@ -14,6 +14,8 @@ const HOUSE_SCENE := "res://scenes/world/objects/hero_house.tscn"
 const HOUSE_DOOR := Vector2i(17, 12)
 const WOODPILE_SCENE := "res://scenes/world/objects/woodpile.tscn"
 const WOODPILE := Vector2i(20, 12)  # przy prawej ścianie domu (2 kratki w górę)
+const CHOPPING_LOG_SCENE := "res://scenes/world/objects/chopping_log.tscn"
+const CHOPPING_LOG := Vector2i(21, 13)  # przed stosem drewna; wbita siekiera (samouczek ekwipunku)
 const HERO_START := Vector2i(17, 13)  # przed drzwiami domu (zwykle bohater przychodzi z pokoju)
 
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
@@ -50,6 +52,7 @@ func _initialize() -> void:
 	map.reserve(HOUSE_LOT)
 	map.add_object(HOUSE_SCENE, HOUSE_DOOR)
 	map.add_object(WOODPILE_SCENE, WOODPILE)
+	map.add_object(CHOPPING_LOG_SCENE, CHOPPING_LOG)
 	map.tree_border()
 	map.scatter_trees(Rect2i(2, 2, SIZE.x - 4, SIZE.y - 4), TREE_CHANCE, 1)
 	map.scatter_decor(DECOR_CHANCE)

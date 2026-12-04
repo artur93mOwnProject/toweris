@@ -1,12 +1,13 @@
 class_name Battler
 extends RefCounted
-## Uczestnik walki w trakcie gry: statystyki, poziom, PD i aktualne HP
-## (HP, poziom i PD drużyny zostają między walkami).
+## Uczestnik walki w trakcie gry: statystyki, poziom, PD, aktualne HP i założony ekwipunek
+## (HP, poziom, PD i ekwipunek drużyny zostają między walkami).
 
 var stats: BattlerStats
 var level := 1
 var xp := 0  # suma PD od początku gry
 var hp: int
+var equipment := Equipment.new()
 
 
 func _init(s: BattlerStats) -> void:
@@ -29,11 +30,18 @@ func max_hp() -> int:
 
 
 func attack_min() -> int:
-	return stats.attack_min + (level - 1) * stats.attack_per_level
+	return stats.attack_min + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
 
 
 func attack_max() -> int:
-	return stats.attack_max + (level - 1) * stats.attack_per_level
+	return stats.attack_max + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
+
+
+## Atak (min, max), gdyby postać miała założoną broń `weapon` zamiast obecnej (null = bez broni);
+## podgląd w menu ekwipunku.
+func attack_with(weapon: Item) -> Vector2i:
+	var bonus := (weapon.attack_bonus if weapon else 0) - equipment.attack_bonus()
+	return Vector2i(attack_min() + bonus, attack_max() + bonus)
 
 
 func xp_to_next_level() -> int:

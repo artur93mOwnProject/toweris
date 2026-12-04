@@ -22,7 +22,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
   (później: bohater leżący w łóżku, gdy będzie grafika)
 - [x] Rozmowa z NPC klawiszem akcji; mama przy piecu zleca zadanie z drewnem (flaga `quest_firewood`); las otwiera się dopiero po rozmowie
 - [x] Grafika mamy (PixelLab, tania wersja statyczna; do poprawy, gdy ustalimy styl grafiki)
-- [ ] Siekiera wbita w pień przed domem: podniesienie i zakładanie przedmiotów (samouczek ekwipunku)
+- [x] Siekiera wbita w pieniek przed domem: podniesienie (plecak), ekran ekwipunku pod Esc, siekiera +2 do ataku w walce
 - [ ] Las prologu: miejsca z drewnem do zebrania, licznik drewna, podpowiedzi w pierwszej walce
 - [ ] King Slime atakuje po zebraniu drewna (scenka + walka)
 - [ ] Powrót z drewnem, rozmowa z mamą, koniec prologu

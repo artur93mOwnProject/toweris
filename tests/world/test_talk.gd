@@ -1,8 +1,8 @@
 extends TestCase
-## Testy wyboru rozmowy NPC (NpcTalk, TalkRule) według flag fabularnych.
+## Testy wyboru rozmowy (Talk, TalkRule) według flag fabularnych.
 
 var flags := {}
-var talk: NpcTalk
+var talk: Talk
 var first_time: TalkRule
 var reminder: TalkRule
 
@@ -14,7 +14,7 @@ func before_each() -> void:
 	first_time.sets_flag = "quest"
 	reminder = TalkRule.new()
 	reminder.requires_flags = ["quest"]
-	talk = NpcTalk.new()
+	talk = Talk.new()
 	talk.rules = [first_time, reminder]
 
 
