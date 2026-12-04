@@ -5,6 +5,7 @@ extends Node2D
 
 signal stepped(cell: Vector2i)
 signal encountered(monster: Monster)  # bohater wszedł na potwora
+signal bumped(cell: Vector2i)  # bohater próbował wejść na zablokowaną kratkę
 
 const ACTIONS := {
 	"move_up": Vector2i.UP,
@@ -64,6 +65,16 @@ func place_at(c: Vector2i) -> void:
 	position = Grid.to_position(c)
 
 
+## Ustawia kierunek patrzenia (np. po przejściu na nową mapę).
+func face(dir: Vector2i) -> void:
+	_set_facing(dir)
+
+
+## Zapomina wciśnięte kierunki: bohater nie idzie dalej sam (po walce, dialogu, przejściu).
+func release_keys() -> void:
+	_held.clear()
+
+
 func can_enter(target: Vector2i) -> bool:
 	return Grid.is_walkable(get_tree(), ground, obstacles, target)
 
@@ -75,10 +86,12 @@ func _try_step() -> void:
 	_set_facing(dir)
 	var monster := _monster_at(cell + dir)
 	if monster:
-		_held.clear()  # po walce bohater nie rusza sam dalej
+		release_keys()  # po walce bohater nie rusza sam dalej
 		encountered.emit(monster)
 	elif can_enter(cell + dir):
 		_step(dir)
+	else:
+		bumped.emit(cell + dir)
 
 
 func _monster_at(target: Vector2i) -> Monster:

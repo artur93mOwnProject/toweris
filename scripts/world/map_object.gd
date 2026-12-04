@@ -6,6 +6,8 @@ extends Node2D
 
 ## Blokowane kratki względem kratki obiektu, np. Rect2i(-1, -4, 4, 5) = 4 kratki szerokości, 5 w górę.
 @export var footprint := Rect2i(0, 0, 1, 1)
+## Kratki wewnątrz footprintu, które nie blokują (np. drzwi, przez które przechodzi MapExit).
+@export var openings: Array[Vector2i] = []
 
 var cell := Vector2i.ZERO
 
@@ -17,7 +19,7 @@ func _ready() -> void:
 
 
 func blocks(c: Vector2i) -> bool:
-	return Grid.covers(cell, footprint, c)
+	return Grid.covers(cell, footprint, c) and not openings.has(c - cell)
 
 
 ## Wszystkie kratki zajmowane przez obiekt (np. żeby generator mapy nie sadził tam drzew).

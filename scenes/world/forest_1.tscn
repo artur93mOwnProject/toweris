@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="4_uh88i"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/king_slime.tscn" id="5_king"]
 [ext_resource type="PackedScene" path="res://scenes/world/tree_exit.tscn" id="6_tree"]
-[ext_resource type="Script" path="res://scripts/world/scene_intro.gd" id="7_intro"]
-[ext_resource type="Resource" path="res://data/dialogues/forest_intro.tres" id="8_intro_dialogue"]
+[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="7_exit"]
 
 [node name="Forest1" type="Node2D" unique_id=1865819021]
 y_sort_enabled = true
@@ -57,14 +56,22 @@ obstacles = NodePath("../Obstacles")
 
 [node name="TreeExit" parent="." instance=ExtResource("6_tree")]
 position = Vector2(344, 72)
-target_floor = "res://scenes/world/forest_2.tscn"
-spawn_cell = Vector2i(21, 22)
 
 [node name="KingSlime" parent="." node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("5_king")]
 position = Vector2(344, 88)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")
 
-[node name="Intro" type="Node" parent="."]
-script = ExtResource("7_intro")
-dialogue = ExtResource("8_intro_dialogue")
+[node name="ExitTree" type="Node2D" parent="."]
+position = Vector2(344, 72)
+script = ExtResource("7_exit")
+target_map = "res://scenes/world/forest_2.tscn"
+spawn_cell = Vector2i(21, 22)
+spawn_facing = Vector2i(0, -1)
+
+[node name="ExitHome" type="Node2D" parent="."]
+position = Vector2(328, 376)
+script = ExtResource("7_exit")
+target_map = "res://scenes/world/home.tscn"
+spawn_cell = Vector2i(26, 1)
+area = Rect2i(0, 0, 3, 1)

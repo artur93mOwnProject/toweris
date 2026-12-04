@@ -20,7 +20,7 @@ extends SceneTree
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
-##   floor:forest_2                      czekaj, aż gra przejdzie na piętro (scena, której ścieżka zawiera tekst)
+##   map:forest_2                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
 ##   until:level                         naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
 ##                                       (np. komunikat w walce; potem shot). Liczenie klatek jest zawodne,
 ##                                       bo bez vsync klatki lecą znacznie szybciej niż 60 na sekundę.
@@ -69,7 +69,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		var verb := parts[0]
 		var arg := parts[1] if parts.size() > 1 else ""
 		if current_scene != _scene and current_scene != null:
-			_bind(current_scene)  # gra zmieniła piętro
+			_bind(current_scene)  # gra zmieniła mapę
 		if MOVES.has(verb):
 			_want = int(arg) if arg != "" else 1
 			_steps = 0
@@ -86,27 +86,28 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				last = _steps
 			_release()
 			if not is_instance_valid(_hero):
-				print("%s: bohater zniknął ze sceny (zmiana piętra?)" % command)
+				print("%s: bohater zniknął ze sceny (zmiana mapy?)" % command)
 				continue
 			while _hero.get("_moving"):
 				await process_frame
 			var note := "" if _steps >= _want else " (utknął po %d krokach)" % _steps
 			print("%s: %s -> %s, kroki %d/%d%s" % [command, before, _hero.cell, _steps, _want, note])
-		elif verb == "floor":
-			# czekaj na zmianę piętra (wygaszenie ekranu) i nową scenę o nazwie zawierającej arg
+		elif verb == "map":
+			# czekaj na zmianę mapy (wygaszenie ekranu) i nową scenę o nazwie zawierającej arg
 			var ok_f := false
 			for i in 5000:
 				var cs := current_scene
-				if cs != null and cs != _scene and cs.is_node_ready() and cs.scene_file_path.findn(arg) != -1:
-					_bind(cs)
+				if cs != null and cs.is_node_ready() and cs.scene_file_path.findn(arg) != -1:
+					if cs != _scene:
+						_bind(cs)
 					ok_f = true
 					break
 				await process_frame
 			var game := root.get_node_or_null("Game")
-			while game and game.get("changing_floor"):  # koniec rozjaśniania ekranu
+			while game and game.get("changing_map"):  # koniec rozjaśniania ekranu
 				await process_frame
 			_failed = _failed or not ok_f
-			print("%s floor: %s" % ["OK" if ok_f else "FAIL", _scene.scene_file_path])
+			print("%s map: %s" % ["OK" if ok_f else "FAIL", _scene.scene_file_path])
 		elif verb == "start":
 			var sxy := arg.split(",")
 			_hero.place_at(Vector2i(int(sxy[0]), int(sxy[1])))

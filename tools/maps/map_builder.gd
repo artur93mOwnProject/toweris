@@ -7,6 +7,8 @@ extends RefCounted
 const TILESET_PATH := "res://scenes/world/forest_tileset.tres"
 const HERO_SCENE := "res://scenes/hero/hero.tscn"
 const MAP_SCRIPT := "res://scripts/world/floor_map.gd"
+const EXIT_SCRIPT := "res://scripts/world/map_exit.gd"
+const INTRO_SCRIPT := "res://scripts/world/scene_intro.gd"
 
 const FLOOR := 0  # źródło TilesetFloor.png
 const NATURE := 1  # źródło TilesetNature.png
@@ -64,6 +66,26 @@ func paint_paths() -> void:
 	TerrainAutotile.smooth(_path, Rect2i(Vector2i.ZERO, size))
 	for cell: Vector2i in _path:
 		ground.set_cell(cell, FLOOR, TerrainAutotile.tile_for(cell, _path))
+
+
+## Prostokąt komórek ścieżki leżących na krawędzi mapy po stronie `side` (np. Vector2i.UP = górna);
+## to tam ścieżka wychodzi z mapy, więc tam stawiamy przejście. Pusty, gdy ścieżka tam nie dochodzi.
+func edge_area(side: Vector2i) -> Rect2i:
+	var area := Rect2i()
+	var found := false
+	for c: Vector2i in _path:
+		var on_edge := (side == Vector2i.UP and c.y == 0) or (side == Vector2i.DOWN and c.y == size.y - 1) \
+				or (side == Vector2i.LEFT and c.x == 0) or (side == Vector2i.RIGHT and c.x == size.x - 1)
+		if on_edge:
+			var one := Rect2i(c, Vector2i.ONE)
+			area = area.merge(one) if found else one
+			found = true
+	return area
+
+
+## Kratka przybycia przy przejściu na krawędzi: środek obszaru, jeden krok w głąb mapy.
+static func arrival_cell(edge: Rect2i, side: Vector2i) -> Vector2i:
+	return edge.position + edge.size / 2 - side
 
 
 ## Rezerwuje miejsce (np. pod dom), żeby nie wyrosły tam drzewa ani kwiatki.
@@ -126,6 +148,35 @@ func add_object(scene_path: String, cell: Vector2i) -> void:
 	for c in obj.covered_cells():
 		_blocked[c] = true
 		_reserved[c] = true
+
+
+## Dodaje przejście na inną mapę na kratkach `area` (współrzędne mapy).
+## `locked_dialogue_path` niepuste = przejście zamknięte, bohater mówi, dlaczego.
+func add_exit(exit_name: String, area: Rect2i, target_map: String, spawn: Vector2i,
+		facing := Vector2i.DOWN, locked_dialogue_path := "") -> void:
+	var exit := Node2D.new()
+	exit.name = exit_name
+	exit.set_script(load(EXIT_SCRIPT))
+	exit.position = Grid.to_position(area.position)
+	exit.set("area", Rect2i(Vector2i.ZERO, area.size))
+	exit.set("target_map", target_map)
+	exit.set("spawn_cell", spawn)
+	exit.set("spawn_facing", facing)
+	if not locked_dialogue_path.is_empty():
+		exit.set("locked_dialogue", load(locked_dialogue_path))
+	root.add_child(exit)
+	exit.owner = root
+
+
+## Dialog na wejście na mapę; z `once_flag` tylko za pierwszym razem w grze.
+func add_intro(dialogue_path: String, once_flag := "") -> void:
+	var intro := Node.new()
+	intro.name = "Intro"
+	intro.set_script(load(INTRO_SCRIPT))
+	intro.set("dialogue", load(dialogue_path))
+	intro.set("once_flag", once_flag)
+	root.add_child(intro)
+	intro.owner = root
 
 
 func add_hero(cell: Vector2i) -> void:

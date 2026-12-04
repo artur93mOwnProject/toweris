@@ -68,6 +68,9 @@
 - Okolica wioski to kilka osobnych map: dom bohatera (start gry; wyjścia do lasu, wioski, na skałki), wioska (wyjścia nad staw i w świat), skałki, staw (projektant).
 - Dom bohatera: chatka ze strzechą z kafelków Ninja Adventure (TilesetHouse), stos drewna przy ścianie; płotek później [?] (propozycja AI).
 - Do domu bohatera będzie można wejść (wnętrze w osobnym kroku) (projektant).
+- Przejścia między mapami jednym mechanizmem (MapExit): krawędź mapy, drzwi i wejście do drzewa działają tak samo [?] (propozycja AI).
+- Zamknięte przejścia w prologu (skałki, wioska, drzwi domu) blokują drogę, a bohater mówi: „Mama prosiła, żebym najpierw przyniósł drewno z lasu” [?] (propozycja AI).
+- Gra zaczyna się przed domem bohatera; narracja o Hanatace pokazuje się tylko raz, na początku gry [?] (propozycja AI).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

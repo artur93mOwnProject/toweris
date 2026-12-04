@@ -1,9 +1,9 @@
 class_name FloorMap
 extends Node2D
-## Piętro Studni: łączy bohatera z potworami i wyjściem na wyższe piętro.
+## Mapa w grze (okolica domu, las, wioska, piętro drzewa): łączy bohatera z potworami i przejściami.
 ## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
-## przegrana przenosi bohatera na start piętra z pełnym HP.
-## Wejście na kratkę wyjścia (FloorExit) przenosi na kolejne piętro.
+## przegrana przenosi bohatera na start mapy z pełnym HP.
+## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
 
 signal battle_started(monster: Monster)
 signal battle_finished(monster: Monster, won: bool)
@@ -36,24 +36,40 @@ func _ready() -> void:
 			_hero = child
 			child.encountered.connect(_on_encounter)
 			child.stepped.connect(_on_hero_stepped)
+			child.bumped.connect(_on_hero_bumped)
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
 	if _hero:
 		if Game.spawn_cell != Game.NO_SPAWN:
 			_hero.place_at(Game.spawn_cell)
+			_hero.face(Game.spawn_facing)
 			Game.spawn_cell = Game.NO_SPAWN
 		_hero_start = _hero.cell
 
 
 func _on_hero_stepped(cell: Vector2i) -> void:
-	for exit: FloorExit in get_tree().get_nodes_in_group("floor_exits"):
-		if exit.cell == cell and exit.target_floor != "":
-			Game.change_floor(exit.target_floor, exit.spawn_cell)
-			return
+	var exit := _exit_at(cell)
+	if exit and not exit.is_locked():
+		_hero.release_keys()
+		Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
+
+
+func _on_hero_bumped(cell: Vector2i) -> void:
+	var exit := _exit_at(cell)
+	if exit and exit.locked_dialogue and not DialogueService.is_playing:
+		_hero.release_keys()  # inaczej trzymany klawisz od razu powtórzyłby dialog
+		DialogueService.play(exit.locked_dialogue)
+
+
+func _exit_at(cell: Vector2i) -> MapExit:
+	for exit: MapExit in get_tree().get_nodes_in_group("map_exits"):
+		if exit.contains(cell):
+			return exit
+	return null
 
 
 func _on_encounter(monster: Monster) -> void:
-	if in_battle or Game.changing_floor:
+	if in_battle or Game.changing_map:
 		return
 	in_battle = true
 	get_tree().paused = true

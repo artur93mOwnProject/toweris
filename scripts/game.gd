@@ -1,13 +1,15 @@
 extends Node
-## Autoload „Game”: stan gry, który przeżywa zmianę piętra (drużyna z HP, poziomem i PD)
-## oraz przejście między piętrami z wygaszeniem ekranu.
+## Autoload „Game”: stan gry, który przeżywa zmianę mapy (drużyna z HP, poziomem i PD,
+## flagi fabularne) oraz przejście między mapami z wygaszeniem ekranu.
 
 const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 
 var party: Array[Battler] = []
-var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowym piętrze (NO_SPAWN = miejsce ze sceny)
-var changing_floor := false
+var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN = miejsce ze sceny)
+var spawn_facing := Vector2i.DOWN
+var changing_map := false
+var flags := {}  # flagi fabularne, np. "intro_seen" (co już się wydarzyło)
 
 var _fade: ColorRect
 
@@ -24,18 +26,27 @@ func _ready() -> void:
 	layer.add_child(_fade)
 
 
-func change_floor(scene_path: String, spawn: Vector2i) -> void:
-	if changing_floor:
+func has_flag(flag: String) -> bool:
+	return flags.has(flag)
+
+
+func set_flag(flag: String) -> void:
+	flags[flag] = true
+
+
+func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN) -> void:
+	if changing_map:
 		return
-	changing_floor = true
+	changing_map = true
 	get_tree().paused = true
 	await _fade_to(1.0)
 	spawn_cell = spawn
+	spawn_facing = facing
 	get_tree().change_scene_to_file(scene_path)
 	await get_tree().scene_changed
 	get_tree().paused = false
 	await _fade_to(0.0)
-	changing_floor = false
+	changing_map = false
 
 
 func _fade_to(alpha: float) -> void:

@@ -1,7 +1,8 @@
 extends SceneTree
 ## Buduje mapę „dom bohatera i okolica” (pierwszy ekran gry): polana w lasku,
 ## miejsce pod dom i trzy ścieżki do wyjść: do lasu (północ), na skałki (zachód), do wioski (wschód).
-## Przejścia na inne mapy i wejście do domu dochodzą w kolejnych krokach.
+## Przejścia: do lasu otwarte; na skałki, do wioski i drzwi domu zamknięte (najpierw drewno dla mamy).
+## Na start gry narracja (tylko raz).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_home.gd [-- --force]
 
@@ -13,6 +14,12 @@ const HOUSE_DOOR := Vector2i(17, 12)
 const WOODPILE_SCENE := "res://scenes/world/objects/woodpile.tscn"
 const WOODPILE := Vector2i(20, 12)  # przy prawej ścianie domu (2 kratki w górę)
 const HERO_START := Vector2i(17, 13)  # przed drzwiami domu
+
+const FOREST_MAP := "res://scenes/world/forest_1.tscn"
+const FOREST_ARRIVAL := Vector2i(21, 22)  # dół ścieżki w lesie
+const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
+const INTRO_DIALOGUE := "res://data/dialogues/forest_intro.tres"
+const INTRO_FLAG := "intro_seen"
 
 ## Kręte ścieżki przez punkty kontrolne (punkty poza mapą = wyjście za krawędź).
 const PATHS := [
@@ -43,6 +50,18 @@ func _initialize() -> void:
 	map.tree_border()
 	map.scatter_trees(Rect2i(2, 2, SIZE.x - 4, SIZE.y - 4), TREE_CHANCE, 1)
 	map.scatter_decor(DECOR_CHANCE)
+	_add_exits(map)
+	map.add_intro(INTRO_DIALOGUE, INTRO_FLAG)
 	map.add_hero(HERO_START)
 	map.save(SCENE_PATH)
 	quit()
+
+
+func _add_exits(map: MapBuilder) -> void:
+	var north := map.edge_area(Vector2i.UP)
+	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP)
+	map.add_exit("ExitRocks", map.edge_area(Vector2i.LEFT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	map.add_exit("ExitVillage", map.edge_area(Vector2i.RIGHT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	# Las wraca tutaj: tę kratkę wpisz w ExitHome w forest_1.tscn (spawn_cell).
+	print("Przybycie z lasu: ", MapBuilder.arrival_cell(north, Vector2i.UP), " (obszar ", north, ")")

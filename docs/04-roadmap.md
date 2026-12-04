@@ -14,8 +14,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)
 - [x] Mapa „dom bohatera i okolica”: teren (trawa, kręte ścieżki, drzewa dookoła)
 - [x] Dom bohatera i stos drewna, które blokują ruch (płotek później)
-- [ ] Wspólne wyjścia z map (przejście na inną mapę w podanym miejscu) zamiast osobnego wyjścia pięter
-- [ ] Połączenie dom ↔ las; gra zaczyna się przed domem
+- [x] Wspólne przejścia między mapami (MapExit): krawędzie map, drzwi, wejście do drzewa; zamknięte przejścia z kwestią bohatera
+- [x] Połączenie dom ↔ las; gra zaczyna się przed domem, narracja tylko za pierwszym razem
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem
 - [ ] Mapy skałek i stawu
 - [ ] Wchodzenie do budynków (osobne mapy wnętrz)
