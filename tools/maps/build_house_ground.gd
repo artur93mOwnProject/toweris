@@ -23,7 +23,7 @@ const BATHROOM := Rect2i(PARTITION_X + 1, PARTITION_Y + 1, 5, 4)  # podłoga ła
 const HOME_MAP := "res://scenes/world/home.tscn"
 const HOME_ARRIVAL := Vector2i(17, 13)  # przed drzwiami domu
 const ROOM_MAP := "res://scenes/world/hero_room.tscn"
-const ROOM_ARRIVAL := Vector2i(10, 8)  # w pokoju bohatera obok schodów w dół
+const ROOM_ARRIVAL := Vector2i(9, 12)  # w pokoju bohatera nad schodami w dół (build_hero_room.gd)
 
 const FLOOR_PATTERN := Rect2i(0, 12, 4, 4)  # żółte kamienie z deskami
 const BATH_FLOOR_PATTERN := Rect2i(11, 0, 3, 4)  # jasne płyty
@@ -78,7 +78,7 @@ func _initialize() -> void:
 		room.decoration(item[0], item[1], item[2])
 	map.add_object(MOM_SCENE, MOM)
 	map.add_exit("ExitFrontDoor", Rect2i(FRONT_DOOR, Vector2i.ONE), HOME_MAP, HOME_ARRIVAL, Vector2i.DOWN)
-	map.add_exit("ExitStairs", Rect2i(STAIRS_UP, Vector2i.ONE), ROOM_MAP, ROOM_ARRIVAL, Vector2i.LEFT)
+	map.add_exit("ExitStairs", Rect2i(STAIRS_UP, Vector2i.ONE), ROOM_MAP, ROOM_ARRIVAL, Vector2i.UP)
 	map.add_hero(FRONT_DOOR + Vector2i.UP)
 	map.save(SCENE_PATH)
 	quit()

@@ -126,7 +126,9 @@
 - Karta Cruxera zawiera bestiariusz: widziane stwory i bossowie wraz z ich słabościami i odpornościami (projektant).
 - Skala postaci: płótno 48 px, postać ok. 39 px wzrostu (bohater „Toweris Hero A”); całą grę (mama, potwory, boss, obiekty) dopasowujemy do tej skali (projektant).
 - Styl gry: makieta A (słoneczny poranek, nasycone kolory, w duchu Sea of Stars) z piętrowym domem z kominem z makiety B (`art/concepts/style/`) (projektant).
-- Slime turkusowy (odcina się od trawy), skacze w miejscu w losowych chwilach; King Slime w zasadzce spada z góry przed bohatera, oddycha (lekkie rozpłaszczanie w kodzie), a w pancerzu w walce przebiega po nim ukośny połysk [?] (propozycja AI).
+- Slime turkusowy (odcina się od trawy), skacze w miejscu w losowych chwilach; King Slime w zasadzce spada z góry przed bohatera, oddycha (lekkie rozpłaszczanie w kodzie), a w pancerzu w walce przebiega po nim ukośny połysk (propozycja AI, zatwierdzona 2026-12-04).
+- Wnętrza z `create_room` w PixelLab (cały namalowany pokój, meble wycięte jako obiekty sortowane po Y), w surowych kolorach bez przemalowania na paletę (projektant).
+- Parter w prologu to jeden pokój (kuchnia z salonem); pokój mamy i łazienka później, za zamkniętymi drzwiami [?] (propozycja AI).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

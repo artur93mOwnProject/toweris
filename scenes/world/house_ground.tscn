@@ -35,8 +35,8 @@ spawn_cell = Vector2i(17, 13)
 position = Vector2(168, 24)
 script = ExtResource("4_bxiqj")
 target_map = "res://scenes/world/hero_room.tscn"
-spawn_cell = Vector2i(10, 8)
-spawn_facing = Vector2i(-1, 0)
+spawn_cell = Vector2i(9, 12)
+spawn_facing = Vector2i(0, -1)
 
 [node name="Hero" parent="." unique_id=1223360849 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("5_oi0ko")]
 position = Vector2(104, 168)

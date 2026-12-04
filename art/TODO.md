@@ -50,8 +50,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 ## 3. Dom w środku (pokój bohatera, salon z kuchnią, pokój mamy, łazienka)
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Ściany i podłogi | Ninja Adventure; ściany cienkie | ściany z wysokością, drewniana podłoga, kafelki łazienki | `create_tiles_pro` / `create_room` | 20–40 |
-| Meble | Ninja Adventure | łóżko, komoda, regał, stół, stołki, piec, kuchnia, balia, roślina, beczka, większe schody | `create_map_object` | ok. 15 |
+| Pokój bohatera (piętro) | **w grze:** `create_room` z wyciętymi meblami (`assets/rooms/hero_room/`, mapa z `tools/maps/build_hero_room.gd`) | — | `create_room` + `cut_out_room_furniture` | 30 (wydane) |
+| Parter: kuchnia z salonem | Ninja Adventure; ściany cienkie | `create_room` w stylu pokoju bohatera (`style_room_id`), drzwi wyjściowe i do pokoju mamy; pokój mamy i łazienka później | `create_room` + `cut_out_room_furniture` | 30 |
 | Mama | PixelLab tryb standard, mniejsza od nowego bohatera | wygląd i skala bohatera (`style_character_id`), kierunki, oddech | `create_character` (pro) + `animate_character` | ok. 14 |
 
 ## 4. Las

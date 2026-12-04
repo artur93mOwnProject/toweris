@@ -16,3 +16,4 @@
 | `assets/sprites/slime/hop_*.png` | PixelLab `animate_image` 32×32, 8 klatek skoku w miejscu, 2026-12-04 (job `a7051a92-dd06-4b28-8c51-7746ea623e0e`, asset `738343ed-6cc7-53c5-871d-d5f354d46be1`; surowe: `art/pixellab/slime_v2/hop/`) | wygenerowane |
 | `assets/sprites/mom/*` | PixelLab, postać „Toweris Mom” (id `36a9b9e9-738d-45c0-b03c-c997c46009a1`), tryb standard, 4 kierunki, 48×48 (surowe: `art/pixellab/mom/`) | wygenerowane |
 | `assets/items/axe.png` | Ninja Adventure Asset Pack, `Items/Weapons/AxeTool/Sprite.png` | CC0 |
+| `assets/rooms/hero_room/*` | PixelLab `create_room` (top-down, 7×6 pól po 32 px) + wycięte meble, 2026-12-04, pokój „Toweris hero room” (room `49ee41d0-5da9-40ca-961d-fb13fff0bc93`); rozpakowane `tools/art/extract_room.py` z `art/pixellab/rooms/hero_room/layers.json`, kolory surowe (bez przemalowania) | wygenerowane |

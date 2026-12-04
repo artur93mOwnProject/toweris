@@ -1,0 +1,38 @@
+[
+ {
+  "name": "bed",
+  "x": 18,
+  "y": 41,
+  "foot": 118
+ },
+ {
+  "name": "bookshelf",
+  "x": 81,
+  "y": 39,
+  "foot": 74
+ },
+ {
+  "name": "round_table_with_books",
+  "x": 115,
+  "y": 123,
+  "foot": 161
+ },
+ {
+  "name": "stool",
+  "x": 108,
+  "y": 154,
+  "foot": 174
+ },
+ {
+  "name": "potted_plant",
+  "x": 17,
+  "y": 183,
+  "foot": 237
+ },
+ {
+  "name": "cabinet_with_cloth",
+  "x": 214,
+  "y": 74,
+  "foot": 141
+ }
+]
