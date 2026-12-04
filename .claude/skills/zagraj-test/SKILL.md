@@ -19,6 +19,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `up:N` `down:N` `left:N` `right:N` – trzymaj kierunek do N kroków (zatrzyma się, jeśli bohater utknie),
    - `wait:K` – K klatek,
    - `shot:nazwa` – zrzut ekranu,
+   - `hold:move_right` … `release:move_right` – trzymaj / puść klawisz na stałe; razem z `film:nazwa,1000` (nagranie 1000 ms jako klatki 60 kl./s) do oglądania płynności ruchu i animacji (sklej klatki w GIF),
    - `overview:nazwa` – zrzut całej mapy naraz (dobry do pokazania projektantowi nowej mapy),
    - `cell:x,y` – asercja pozycji bohatera (FAIL, jeśli stoi gdzie indziej),
    - `still` – potwory przestają krążyć (używaj, gdy test ma być powtarzalny),

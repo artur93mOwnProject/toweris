@@ -12,6 +12,9 @@ extends SceneTree
 ##   wait:30                            odczekaj 30 klatek
 ##   shot:nazwa                          zrzut ekranu do <katalog>/nazwa.png
 ##   overview:nazwa                      zrzut całej mapy naraz (kamera oddalona), potem kamera wraca do bohatera
+##   hold:move_right / release:move_right  wciśnij / puść akcję na stałe (np. chód w trakcie nagrywania)
+##   film:nazwa,1000                     nagraj 1000 ms jako klatki 60 kl./s (<katalog>/nazwa_000.png ...),
+##                                       do oglądania płynności ruchu i animacji
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
 ##   still                               potwory przestają krążyć (test jest powtarzalny)
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
@@ -229,6 +232,12 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var path := out_dir.path_join(arg + ".png")
 			root.get_texture().get_image().save_png(path)
 			print("SHOT %s" % path)
+		elif verb == "hold":
+			_action(arg, true)
+		elif verb == "release":
+			_action(arg, false)
+		elif verb == "film":
+			await _film(out_dir, arg)
 		elif verb == "overview":
 			await _overview(out_dir.path_join(arg + ".png"))
 		elif verb == "cell":
@@ -342,3 +351,20 @@ func _should_use_skill(root: Node) -> bool:
 	if menu == null:
 		return false
 	return menu.is_choosing_command() and menu.has_usable_skill() and _visible_text(root, tr("BATTLE_GUARD_TAG"))
+
+
+## Nagrywa ekran przez `ms` milisekund w tempie 60 klatek na sekundę (gra bez vsync liczy klatki szybciej,
+## więc zapisujemy tylko klatki co ok. 16,7 ms czasu rzeczywistego).
+func _film(out_dir: String, arg: String) -> void:
+	var parts := arg.split(",")
+	var duration := int(parts[1]) if parts.size() > 1 else 1000
+	var start := Time.get_ticks_msec()
+	var saved := 0
+	while Time.get_ticks_msec() - start < duration:
+		await process_frame
+		if Time.get_ticks_msec() - start >= saved * 1000.0 / 60.0:
+			RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(out_dir.path_join("%s_%03d.png" % [parts[0], saved]))
+			saved += 1
+	print("FILM %s: %d klatek" % [parts[0], saved])
+

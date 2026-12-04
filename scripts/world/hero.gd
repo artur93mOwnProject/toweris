@@ -24,7 +24,7 @@ const DIRECTION_NAMES := {
 const IDLE := "idle_"  ## animacje w `frames`: idle_south, walk_south, ...
 const WALK := "walk_"
 
-@export var step_time := 0.16
+@export var step_time := 0.27  ## ok. 60 px/s: przy 60 kl./s bohater przesuwa się o 1 px na klatkę, ruch jest płynny (bez szarpania)
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
