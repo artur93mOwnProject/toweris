@@ -1,0 +1,37 @@
+---
+name: kolizje
+description: Pilnuje kolizji na mapach Toweris – footprinty obiektów dopasowane do grafiki, szczelny brzeg mapy (wyjście tylko przejściami), dojście do każdego przejścia – i pokazuje projektantowi mapę z nałożonymi kolizjami. Używaj przy każdej zmianie mapy, obiektu na mapie (dom, drzewo, NPC) albo jego footprintu, zanim powiesz, że mapa jest gotowa.
+---
+
+# /kolizje: kolizje map pod kontrolą
+
+## Zasady (zatwierdzone przez projektanta)
+1. **Wyjście tylko przejściami.** Brzeg mapy jest szczelny: żadnych przerw między drzewami, krzakami czy ścianami;
+   z mapy wychodzi się wyłącznie przez `MapExit` (ścieżki na brzegu, drzwi).
+2. **Kolizja nie wystaje poza grafikę.** Footprint obiektu (`MapObject.footprint`) obejmuje tylko to, co stoi na ziemi
+   (ściany, pień), nie dach ani koronę drzewa. Za budynek i za drzewa da się wejść; postać chowa się za nimi
+   dzięki sortowaniu po Y.
+3. **Do każdego przejścia da się dojść** ze startu bohatera, a start stoi na wolnej kratce.
+
+## Co pilnuje automatycznie
+- Test `tests/maps/test_map_collisions.gd` (w `/godot-check` i `/testy`) sprawdza zasady 1 i 3 dla **każdej**
+  mapy `scenes/world/*.tscn` z bohaterem. Czerwony test = mapa łamie zasadę; napraw mapę, nie test.
+- Logika: `MapCollision` (`tools/maps/map_collision.gd`, odczyt kolizji ze sceny) i `MapReach` (zasięg, dziury w brzegu).
+- Generator `WangMapBuilder`: `seal_border()` zatyka brzeg krzakami, `report_leaks()` wypisuje dziury już przy budowie.
+
+## Kroki przy zmianie mapy
+1. Zmień mapę przez jej builder w `tools/maps/build_*.gd` (nie ręcznie w `.tscn`, jeśli mapa ma builder), przebuduj z `-- --force`.
+   Nowa mapa plenerowa: `WangMapBuilder` + `forest_border()` + `seal_border()` + `report_leaks()`.
+2. Nowy obiekt: footprint tylko pod częścią stojącą na ziemi; otwory (`openings`) np. na drzwi z `MapExit`.
+3. Wyrenderuj mapę dwa razy (z oknem, wynik do scratchpadu):
+   ```bash
+   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map.png" --scale=2
+   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions --scale=2
+   ```
+   Czerwone = zablokowane, niebieskie = przejścia, żółte = dziury w brzegu. Konsola wypisuje `Dziury w brzegu` i `Przejścia bez dojścia`.
+4. Obejrzyj mapę kolizji: czy czerwone nie wystaje poza grafikę, czy da się obejść budynki, czy nie ma żółtych kratek.
+5. Uruchom testy (`/godot-check`) i krótki `/zagraj-test` przy zmienionym miejscu (np. obejście domu, dojście do wyjścia).
+6. **Zawsze** wyślij projektantowi oba obrazy (mapa i mapa kolizji) z jednym zdaniem podpisu.
+
+## Raport
+- Co zmieniono w kolizjach, wynik testu `test_map_collisions`, dziury (powinno być: brak), oba obrazy.

@@ -31,6 +31,6 @@ Godot 4.7 (GDScript). Rozdzielczość 480×270, skalowanie całkowite, filtr nea
   globalnych (`Game`, `DialogueService`).
 - **Typy statyczne** wszędzie (`var x: int`, `-> void`), `class_name` dla klas używanych w innych plikach,
   stałe zamiast magicznych liczb, nazwy po angielsku, komentarze `##` po polsku.
-- **Testy:** każda nowa logika ma testy jednostkowe w `tests/` (skill `/testy`); widok sprawdza `/zagraj-test`.
+- **Testy:** każda nowa logika ma testy jednostkowe w `tests/` (skill `/testy`); widok sprawdza `/zagraj-test`, kolizje map `/kolizje` (wyjście z mapy tylko przejściami).
   Przed oddaniem pracy: `/godot-check` (uruchamia też testy) i przegląd zmian (`/code-review`, `/simplify`).
 - Gdy przy okazji widzę bałagan w starym kodzie, naprawiam go w małym kroku albo zgłaszam projektantowi.

@@ -50,13 +50,8 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
 4. **Obejrzyj zrzuty** (Read na PNG; dla czytelności powiększ 2–3× filtrem NEAREST albo sklej kilka obok siebie). Sprawdź: czy bohater stoi tam, gdzie powinien, kolejność rysowania (czy coś go nie zasłania), kamerę, artefakty pikseli.
 5. Najlepszy zrzut wyślij projektantowi (SendUserFile) z jednym zdaniem podpisu.
 
-## Zmiana mapy: zawsze podgląd z mapą kolizji
-Po każdej zmianie mapy (budowa, obiekty, footprinty) wyrenderuj całą mapę dwa razy i wyślij projektantowi oba obrazy:
-```bash
-godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map.png" --scale=2
-godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions --scale=2
-```
-Czerwone = nie da się wejść, niebieskie = przejścia, żółte = dziury w brzegu (w konsoli: `Dziury w brzegu: ...`). Sprawdź, czy kolizje nie wystają za grafikę obiektów, czy da się obejść budynki i czy z mapy wychodzi się **tylko przejściami** (brak żółtych kratek, brak przejść między drzewami na brzegu).
+## Zmiana mapy
+Przy każdej zmianie mapy użyj też `/kolizje` (mapa kolizji dla projektanta, szczelny brzeg, footprinty).
 
 ## Raport
 - Scenariusz, wynik (OK/FAIL), co widać na zrzutach – krótko po polsku.

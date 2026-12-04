@@ -15,31 +15,22 @@ var _leaks: Array[Vector2i] = []
 var _bounds := Rect2i()
 
 
-## Zbiera kratki z mapy, która jest już w drzewie sceny (blokery muszą mieć gotowe _ready).
+## Zbiera kratki z mapy (MapCollision czyta scenę, drzewo sceny nie jest potrzebne).
 func read_map(map: Node) -> void:
-	var ground: TileMapLayer = map.get_node("Ground")
-	var obstacles: TileMapLayer = map.get_node_or_null("Obstacles")
-	_bounds = ground.get_used_rect()
+	var collision := MapCollision.new(map)
+	_bounds = collision.bounds
 	for y in range(_bounds.position.y, _bounds.end.y):
 		for x in range(_bounds.position.x, _bounds.end.x):
 			var c := Vector2i(x, y)
-			if _is_exit(c):
+			if collision.is_exit(c):
 				_exits.append(c)
-			elif not Grid.is_walkable(get_tree(), ground, obstacles, c):
+			elif not collision.is_walkable(c):
 				_blocked.append(c)
-	var hero := map.get_node_or_null("Hero") as Node2D
-	if hero:
-		var walkable := func(c: Vector2i) -> bool: return Grid.is_walkable(get_tree(), ground, obstacles, c) or _is_exit(c)
-		_leaks = MapReach.edge_leaks(Grid.to_cell(hero.position), _bounds, walkable, _is_exit)
+	if collision.has_hero:
+		_leaks = collision.leaks()
 		print("Dziury w brzegu: ", _leaks if not _leaks.is_empty() else "brak")
+		print("Przejścia bez dojścia: ", collision.unreachable_exits())
 	queue_redraw()
-
-
-func _is_exit(c: Vector2i) -> bool:
-	for exit: MapExit in get_tree().get_nodes_in_group("map_exits"):
-		if exit.contains(c):
-			return true
-	return false
 
 
 func _draw() -> void:
