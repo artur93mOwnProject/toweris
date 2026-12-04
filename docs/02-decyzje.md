@@ -125,6 +125,7 @@
 - Znak szczególny: na szalu ojca jest puste miejsce po Liściu; brak licencji ojca to wątek jego tajemnicy (propozycja AI, zatwierdzona 2026-12-04).
 - Karta Cruxera zawiera bestiariusz: widziane stwory i bossowie wraz z ich słabościami i odpornościami (projektant).
 - Skala postaci: płótno 48 px, postać ok. 39 px wzrostu (bohater „Toweris Hero A”); całą grę (mama, potwory, boss, obiekty) dopasowujemy do tej skali (projektant).
+- Styl gry: makieta A (słoneczny poranek, nasycone kolory, w duchu Sea of Stars) z piętrowym domem z kominem z makiety B (`art/concepts/style/`) (projektant).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

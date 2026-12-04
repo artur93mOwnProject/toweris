@@ -18,8 +18,9 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 - **Rozmiary:** kafelki 16 px, ekran 480×270 bez zmian; postacie ok. **39 px** wzrostu na płótnie 48 px, w skali nowego bohatera (projektant 2026-12-04); boss większy (64–96 px) [?].
 - **Bohater:** ok. 14 lat, kasztanowe włosy, zielono-brązowy strój, czerwony szal ojca (projektant);
   po przeskoku czasowym druga, starsza wersja z tymi samymi znakami (szal, kolory).
-- **Paleta:** jedna wspólna paleta (ok. 32–48 kolorów) wyciągnięta z próbki stylu (krok 2); wszystkie
-  kolejne grafiki do niej dopasowujemy [?].
+- **Paleta:** 48 kolorów wyciągniętych z makiety A i domu z B (`art/concepts/style/palette_48.png`, `.hex`);
+  brakuje niebieskich (woda, niebo) i odcieni skóry, dopiszemy je przy wodzie i postaciach [?].
+  Do kafelków i obiektów podajemy makietę A jako obraz stylu (`style_image_url`) [?].
 - **Wzorzec stylu:** nowy bohater jest wzorcem dla PixelLab (referencja stylu przy każdej kolejnej postaci) [?].
 - **Kontur i cieniowanie:** ciemny, kolorowy kontur (nie czysto czarny), cieniowanie 3–4 tony, światło
   z lewej u góry [?].
@@ -37,7 +38,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero po akceptacji kafelki i obiekty.
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Podgląd ekranu przed domem | brak | 2–3 wersje makiety ekranu z nowym bohaterem | `create_image_pro_flash` | ok. 3 |
+| Podgląd ekranu przed domem | **gotowe:** wybrana makieta A z domem z B (`art/concepts/style/`) | — | `create_image_pro_flash` | 27 |
 | Teren: trawa ↔ ścieżka | Ninja Adventure | zestaw kafelków 16 px z przejściami | `create_topdown_tileset` | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
 | Drzewa, krzaki, kwiaty, kamienie | Ninja Adventure | 3–4 drzewa, krzaki, kępy kwiatów i trawy | `create_map_object` | ok. 10 |
