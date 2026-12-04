@@ -1,0 +1,38 @@
+[
+ {
+  "name": "iron_cauldron",
+  "x": 16,
+  "y": 8,
+  "foot": 89
+ },
+ {
+  "name": "wooden_dish_cupboard",
+  "x": 82,
+  "y": 21,
+  "foot": 68
+ },
+ {
+  "name": "wooden_dining_table",
+  "x": 58,
+  "y": 127,
+  "foot": 175
+ },
+ {
+  "name": "wooden_stool_left",
+  "x": 38,
+  "y": 146,
+  "foot": 170
+ },
+ {
+  "name": "wooden_stool_below_table",
+  "x": 82,
+  "y": 171,
+  "foot": 195
+ },
+ {
+  "name": "wooden_barrel",
+  "x": 211,
+  "y": 140,
+  "foot": 178
+ }
+]

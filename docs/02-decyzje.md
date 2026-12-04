@@ -130,6 +130,9 @@
 - Wnętrza z `create_room` w PixelLab (cały namalowany pokój, meble wycięte jako obiekty sortowane po Y), w surowych kolorach bez przemalowania na paletę (projektant).
 - Parter w prologu to jeden pokój (kuchnia z salonem); pokój mamy i łazienka później, za zamkniętymi drzwiami [?] (propozycja AI).
 
+## 2026-12-05
+- Mama: ok. 40 lat, kasztanowe włosy w koku, długa suknia w zieleni i brązie, kremowy fartuch; wygenerowana w stylu bohatera; stoi przy palenisku na parterze [?] (propozycja AI).
+
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.

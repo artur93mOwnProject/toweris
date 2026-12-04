@@ -428,7 +428,7 @@ locked_dialogue = ExtResource("16_qrfjf")
 position = Vector2(280, 200)
 script = ExtResource("14_jxxfb")
 target_map = "res://scenes/world/house_ground.tscn"
-spawn_cell = Vector2i(6, 10)
+spawn_cell = Vector2i(7, 14)
 spawn_facing = Vector2i(0, -1)
 
 [node name="OutdoorAmbience" parent="." unique_id=412726502 instance=ExtResource("17_gphav")]

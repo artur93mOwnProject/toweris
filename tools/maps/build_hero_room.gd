@@ -27,7 +27,7 @@ const FOOTPRINTS := {
 }
 
 const GROUND_MAP := "res://scenes/world/house_ground.tscn"
-const GROUND_ARRIVAL := Vector2i(10, 2)  # na parterze tuż pod schodami w górę
+const GROUND_ARRIVAL := Vector2i(11, 6)  # na parterze pod schodami w górę (build_house_ground.gd)
 
 
 func _initialize() -> void:

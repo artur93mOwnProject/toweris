@@ -25,7 +25,7 @@ const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
 const LOCKED_SEE_MOM := "res://data/dialogues/locked_see_mom.tres"
 const QUEST_FIREWOOD := "quest_firewood"  # mama zleciła drewno: las się otwiera
 const HOUSE_MAP := "res://scenes/world/house_ground.tscn"
-const HOUSE_ARRIVAL := Vector2i(6, 10)  # na parterze tuż za drzwiami
+const HOUSE_ARRIVAL := Vector2i(7, 14)  # na parterze tuż za drzwiami (build_house_ground.gd)
 
 ## Dróżka spod drzwi: 2 wierzchołki szerokości, więc jest wyśrodkowana na kolumnie drzwi.
 const DOOR_WALKWAY := Rect2i(17, 13, 2, 4)

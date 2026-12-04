@@ -16,6 +16,7 @@ import base64
 import io
 import json
 import os
+import re
 import sys
 
 from PIL import Image
@@ -26,7 +27,7 @@ def _image(data_url: str) -> Image.Image:
 
 
 def _slug(name: str) -> str:
-    return name.strip().lower().replace(" ", "_")
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 def main() -> None:

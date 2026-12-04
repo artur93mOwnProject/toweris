@@ -51,8 +51,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Pokój bohatera (piętro) | **w grze:** `create_room` z wyciętymi meblami (`assets/rooms/hero_room/`, mapa z `tools/maps/build_hero_room.gd`) | — | `create_room` + `cut_out_room_furniture` | 30 (wydane) |
-| Parter: kuchnia z salonem | Ninja Adventure; ściany cienkie | `create_room` w stylu pokoju bohatera (`style_room_id`), drzwi wyjściowe i do pokoju mamy; pokój mamy i łazienka później | `create_room` + `cut_out_room_furniture` | 30 |
-| Mama | PixelLab tryb standard, mniejsza od nowego bohatera | wygląd i skala bohatera (`style_character_id`), kierunki, oddech | `create_character` (pro) + `animate_character` | ok. 14 |
+| Parter: kuchnia z salonem | **w grze:** `create_room` w stylu pokoju bohatera (`assets/rooms/house_ground/`, mapa z `tools/maps/build_house_ground.gd`); drzwi do pokoju mamy namalowane, zamknięte | pokój mamy i łazienka później | `create_room` + `cut_out_room_furniture` | 30 (wydane) |
+| Mama | **w grze:** pro w stylu bohatera, 38 px, 8 kierunków | oddech w miejscu | `animate_character` | ok. 4 |
 
 ## 4. Las
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |

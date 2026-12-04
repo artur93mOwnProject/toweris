@@ -36,7 +36,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Decyzje o stylu: rozmiary, paleta, kontur [?]
 - [ ] Nowy wygląd bohatera (grafiki koncepcyjne → PixelLab, animacje chodu i walki)
 - [x] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki); pora dnia później
-- [ ] Wnętrze domu i mama (pokój bohatera gotowy: `create_room` z meblami jako obiektami; zostały parter i mama)
+- [x] Wnętrze domu i mama: pokój bohatera i parter z `create_room` (meble jako obiekty), nowa mama w stylu bohatera; pokój mamy i łazienka później
 - [x] Las, slime'y i King Slime: teren i kłody w nowym stylu, turkusowy skaczący slime, King Slime spada z góry w zasadzce, oddycha i lśni w pancerzu
 - [ ] Tło walki i efekty ciosów
 - [ ] Interfejs: ramki okien, czcionka pixelowa, ikony
