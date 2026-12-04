@@ -3,7 +3,6 @@ extends TestCase
 ## i ma wszystkie klucze w tłumaczeniach (en i pl).
 
 const DIALOGUES_DIR := "res://data/dialogues"
-const LOCALES := ["en", "pl"]
 
 
 func test_dialogue_files_exist() -> void:
@@ -25,12 +24,8 @@ func test_every_key_is_translated() -> void:
 			continue
 		for line in dialogue.lines:
 			for key in [line.speaker, line.text]:
-				if key.is_empty():
-					continue
-				for locale: String in LOCALES:
-					var translation := TranslationServer.get_translation_object(locale)
-					var found := translation != null and translation.get_message(key) != &""
-					assert_true(found, "%s: brak klucza %s w języku %s" % [path.get_file(), key, locale])
+				if not key.is_empty():
+					assert_translated(key, path.get_file())
 
 
 func _dialogue_paths() -> PackedStringArray:

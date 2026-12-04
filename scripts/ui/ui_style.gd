@@ -4,6 +4,8 @@ extends RefCounted
 ## Tymczasowo prosty styl pierwszych Final Fantasy; zmiana tutaj zmienia wszystkie okienka.
 
 const FONT_SIZE := 10
+const TITLE_FONT_SIZE := 40
+const OUTLINE_SIZE := 4
 const BORDER_WIDTH := 2
 const CORNER_RADIUS := 3
 
@@ -36,3 +38,9 @@ static func make_label(text: String, color := COLOR_TEXT) -> Label:
 	label.add_theme_font_size_override("font_size", FONT_SIZE)
 	label.add_theme_color_override("font_color", color)
 	return label
+
+
+## Ciemny obrys liter: tekst czytelny na obrazie (intro, liczby obrażeń).
+static func add_outline(label: Label, size := OUTLINE_SIZE) -> void:
+	label.add_theme_color_override("font_outline_color", COLOR_OUTLINE)
+	label.add_theme_constant_override("outline_size", size)

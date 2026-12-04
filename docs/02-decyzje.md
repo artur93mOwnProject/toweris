@@ -71,6 +71,12 @@
 - Przejścia między mapami jednym mechanizmem (MapExit): krawędź mapy, drzwi i wejście do drzewa działają tak samo [?] (propozycja AI).
 - Zamknięte przejścia w prologu (skałki, wioska, drzwi domu) blokują drogę, a bohater mówi: „Mama prosiła, żebym najpierw przyniósł drewno z lasu” [?] (propozycja AI).
 - Gra zaczyna się przed domem bohatera; narracja o Hanatace pokazuje się tylko raz, na początku gry [?] (propozycja AI).
+- Najpierw cały prolog (dom, las, walki, King Slime, drewno, rozmowa z mamą), wioska potem (projektant).
+- Początek gry: intro jak w anime (napisy, animacja drzewa, legenda o Hanatace i Cruxerach), potem bohater budzi się w łóżku, bo mama woła po drewno (projektant).
+- Siekiery nie daje mama: jest na zewnątrz, wbita w pień do rąbania; bohater ją bierze i uczy się zakładać przedmioty (projektant).
+- Grafiki intro: malowane ilustracje w stylu anime generowane przez projektanta (projektant); motywy: nasiono w człowieku, kwiat rozkwitający na 5 płatków, drzewo, wspinający się, groby (projektant); scenariusz kadrów [?] (propozycja AI).
+- Hanataka jest pionowa jak wieża (nie rozłożysta), z wielkim kwiatem na szczycie; w intro śmiałkowie wchodzą przez ogromne drzwi u podstawy pnia (projektant).
+- Intro: 7 kadrów po 6–8 s, teksty narratora po angielsku (klucze INTRO_SLIDE_1–6), ostatni kadr z napisem TOWERIS; Enter = następny kadr, Esc = pomiń całe intro [?] (propozycja AI).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

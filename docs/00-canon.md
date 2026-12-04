@@ -9,7 +9,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 
 ## Świat
 - **Nemoto:** świat na dole, kilka kontynentów na morzu, mapa świata jak w JRPG.
-- **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata. Cel gry to dojść na szczyt.
+- **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata; pionowe jak wieża, z wielkim kwiatem na szczycie. Cel gry to dojść na szczyt.
 - Poziomy drzewa to lochy wewnątrz pnia, każdy w innym stylu i z trudnym bossem.
 - Co kilka poziomów jest mniejszy świat wyżej, po którym się lata.
 - Walki: losowe na mapie świata (z możliwością wyłączenia), widoczne potwory w lokacjach.

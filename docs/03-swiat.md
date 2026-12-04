@@ -11,6 +11,7 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Nemoto**: świat na dole (od jap. *ki no nemoto*, „u podnóża drzewa”).
 - **Cruxer**: ktoś, kto wspina się na drzewo (od *crux*, najtrudniejsze miejsce na drodze wspinaczkowej). Gildia Cruxerów, licencja Cruxera.
 - **Hanataka**: Wielkie Drzewo (inspiracja *Takane no hana*, „kwiat na wysokim szczycie”).
+  Wygląd (projektant): pionowe jak wieża, nie rozłożyste; na samym szczycie kwitnie wielki kwiat.
 
 ```
             ★ Szczyt drzewa (cel gry)
@@ -104,6 +105,21 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
   2. **Wioska:** rynek, sklep, domy mieszkańców; wyjścia: do domu bohatera, nad staw, w świat.
   3. **Skałki:** trening wspinaczki. 4. **Staw:** z pomostem.
 - **Nazwa wioski: Erabara** (od jap. *erabareta*, „wybrany”: wioska wybrańca) (projektant).
+
+## Przebieg prologu (projektant, 2026-12-04)
+1. **Intro jak w anime:** po uruchomieniu gry napisy i animacja z drzewem. Krótka opowieść o świecie:
+   pośrodku rośnie Hanataka, śmiałkowie próbują wspiąć się na szczyt, droga jest trudna, nikomu się
+   nie udało, wielu straciło życie, a ci, którzy się wspinają, to Cruxerzy.
+2. **Pobudka:** cięcie, bohater budzi się w łóżku, bo mama woła, żeby przyniósł drewno (intro to jego sen).
+3. **Rozmowa z mamą** w domu: zadanie przyniesienia drewna.
+4. **Las:** pierwsze walki ze slime'ami (samouczek), zbieranie drewna.
+5. **King Slime** atakuje; walka z bossem lasu.
+6. **Powrót do domu z drewnem**, rozmowa z mamą, koniec prologu.
+**Siekiera (projektant):** mama nie daje siekiery, tylko mówi, że jest na zewnątrz: wbita w pień do rąbania
+drewna. Bohater ją wyciąga i uczy się zakładać przedmioty (samouczek ekwipunku).
+**Intro:** kadry, teksty narratora i prompty w `art/concepts/intro/PROMPTS.md` [?].
+Propozycja AI [?]: wejście do drzewa (forest_2) znika z lasu przy wiosce,
+bo Hanataka jest daleko (las to ślepa polana z drewnem i King Slime'em).
 
 ## Egzamin gildii (projektant, 2026-12-04)
 - Egzamin jest znany i bardzo popularny: każde dziecko chce zostać Cruxerem, tak jak u nas

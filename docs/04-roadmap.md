@@ -10,21 +10,29 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Teksty po angielsku przez klucze tłumaczeń
 - [x] Testy jednostkowe (`/testy`) i zasady jakości kodu (CLAUDE.md)
 
-## Etap 1: prolog (wioska i las)
+## Etap 1: prolog (dom, las, King Slime)
 - [x] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)
 - [x] Mapa „dom bohatera i okolica”: teren (trawa, kręte ścieżki, drzewa dookoła)
 - [x] Dom bohatera i stos drewna, które blokują ruch (płotek później)
 - [x] Wspólne przejścia między mapami (MapExit): krawędzie map, drzwi, wejście do drzewa; zamknięte przejścia z kwestią bohatera
 - [x] Połączenie dom ↔ las; gra zaczyna się przed domem, narracja tylko za pierwszym razem
+- [x] Intro jak w anime: plansze z tekstem narratora, powolny najazd kamery, przenikanie, Enter = dalej, Esc = pomiń; po intro mama woła i gra przechodzi przed dom
+  (łóżko dojdzie z wnętrzem domu)
+- [ ] Wnętrze domu: pokój z łóżkiem; bohater budzi się, mama woła (wejście i wyjście drzwiami)
+- [ ] Rozmowa z NPC klawiszem akcji; mama zleca zadanie z drewnem (flagi zadania)
+- [ ] Siekiera wbita w pień przed domem: podniesienie i zakładanie przedmiotów (samouczek ekwipunku)
+- [ ] Las prologu: miejsca z drewnem do zebrania, licznik drewna, podpowiedzi w pierwszej walce
+- [ ] King Slime atakuje po zebraniu drewna (scenka + walka)
+- [ ] Powrót z drewnem, rozmowa z mamą, koniec prologu
+- [ ] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
+- [ ] Nowy wygląd bohatera (z grafik koncepcyjnych)
+
+## Później w etapie 1 (po prologu)
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem
 - [ ] Mapy skałek i stawu
-- [ ] Wchodzenie do budynków (osobne mapy wnętrz)
-- [ ] Mama i mieszkańcy (NPC z dialogami)
+- [ ] Mama i mieszkańcy wioski (NPC z dialogami)
 - [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
 - [ ] Przedmioty w walce (komenda Item)
-- [ ] Las przy wiosce: zadanie z drewnem, slime'y jako samouczek, narrator o Cruxerach i ojcu
-- [ ] Atak King Slime'a i zakończenie prologu
-- [ ] Nowy wygląd bohatera (z grafik koncepcyjnych)
 
 ## Etap 2: droga do stolicy
 - [ ] Mapa świata (pierwszy region) z losowymi walkami i opcją ich wyłączenia

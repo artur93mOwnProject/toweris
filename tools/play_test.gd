@@ -58,11 +58,10 @@ func _initialize() -> void:
 
 func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	if not _bind(scene):
-		quit(1)
-		return
+	_bind(scene)
 	await _frames(10)
-	print("START cell=%s" % _hero.cell)
+	if _hero:
+		print("START cell=%s" % _hero.cell)
 
 	for command in commands:
 		var parts := command.split(":", true, 1)
@@ -70,6 +69,11 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		var arg := parts[1] if parts.size() > 1 else ""
 		if current_scene != _scene and current_scene != null:
 			_bind(current_scene)  # gra zmieniła mapę
+		if MOVES.has(verb) or verb in ["start", "cell"]:
+			if _hero == null:
+				printerr("FAIL: %s na scenie bez bohatera" % command)
+				_failed = true
+				continue
 		if MOVES.has(verb):
 			_want = int(arg) if arg != "" else 1
 			_steps = 0
@@ -193,7 +197,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			printerr("FAIL: nieznana komenda '%s'" % command)
 			_failed = true
 
-	print("END cell=%s facing=%s -> %s" % [_hero.cell, _hero.facing, "FAIL" if _failed else "OK"])
+	var where := "cell=%s facing=%s" % [_hero.cell, _hero.facing] if is_instance_valid(_hero) else "bez bohatera"
+	print("END %s -> %s" % [where, "FAIL" if _failed else "OK"])
 	quit(1 if _failed else 0)
 
 
@@ -223,21 +228,20 @@ func _overview(path: String) -> void:
 		hero_cam.make_current()
 
 
-## Podpina test pod scenę piętra (na starcie i po zmianie piętra).
-func _bind(scene: Node) -> bool:
+## Podpina test pod scenę (na starcie i po zmianie mapy). Scena bez bohatera (np. intro) też jest OK:
+## komendy ruchu zgłoszą wtedy FAIL.
+func _bind(scene: Node) -> void:
 	_scene = scene
 	_hero = _find_hero(scene)
 	if _hero == null:
-		printerr("FAIL: nie znaleziono bohatera (węzła z sygnałem 'stepped')")
-		_failed = true
-		return false
+		print("SCENE %s (bez bohatera)" % scene.scene_file_path)
+		return
 	_hero.connect("stepped", _on_stepped)
 	if scene.has_signal("battle_started"):
 		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
 		scene.connect("battle_finished", func(m: Node, won: bool) -> void:
 			print("BATTLE koniec (%s): %s" % [m.name, "wygrana" if won else "przegrana"]))
 	print("SCENE %s" % scene.scene_file_path)
-	return true
 
 
 func _on_stepped(_cell: Vector2i) -> void:

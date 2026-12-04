@@ -26,8 +26,9 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `log` – wypisz pozycje potworów i HP drużyny,
    - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
    - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy,
-   - `dialog` – naciskaj Enter, aż trwający dialog się skończy. **Gra zaczyna się przed domem (home) narracją** (tylko za pierwszym razem), która zatrzymuje świat:
-     scenariusz na scenie głównej zaczynaj od `dialog` (albo `until:tekst` + `shot`, gdy testujesz sam dialog),
+   - `dialog` – naciskaj Enter, aż trwający dialog się skończy (dialog zatrzymuje świat, więc bez tego ruch nie działa),
+   **Scena główna to intro** (bez bohatera; `accept` = następny kadr, komendy ruchu dają FAIL). Mapę testuj, podając ją jako 3. argument
+   (np. `res://scenes/world/home.tscn`); całe intro: `accept`… → `dialog` (mama) → `map:home`,
    - `map:forest_1` – czekaj, aż gra przejdzie na inną mapę (ścieżka sceny zawiera tekst) i ekran się rozjaśni; test sam podpina się pod nową scenę,
    - `until:tekst` – naciskaj Enter, aż na ekranie pojawi się napis z tym tekstem (np. `until:level shot:awans`; gra jest po angielsku). Do zrzutów chwil w walce używaj tego zamiast `wait`, bo klatki bez vsync lecą szybciej niż 60/s.
    Spotkania wypisują się same: `BATTLE z Slime1 na (17, 20)` i `BATTLE koniec (Slime1): wygrana` (komunikaty samego testu zostają po polsku).

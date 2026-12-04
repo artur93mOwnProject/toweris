@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="IntroSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/intro/intro_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/intro/intro_slide.gd" id="2_slide"]
+[ext_resource type="Resource" path="res://data/dialogues/wake_up.tres" id="3_wake"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_01.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_02.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_03.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_04.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_05.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_06.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_07.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/intro/logo.png" id="logo"]
+
+[sub_resource type="Resource" id="Slide_1"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_1")
+text = "INTRO_SLIDE_1"
+duration = 6.0
+zoom_from = 1.0
+zoom_to = 1.12
+pan = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Slide_2"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_2")
+text = "INTRO_SLIDE_2"
+duration = 7.0
+zoom_from = 1.05
+zoom_to = 1.15
+pan = Vector2(0.4, 0)
+
+[sub_resource type="Resource" id="Slide_3"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_3")
+text = "INTRO_SLIDE_3"
+duration = 8.0
+zoom_from = 1.15
+zoom_to = 1.0
+pan = Vector2(0, -1)
+
+[sub_resource type="Resource" id="Slide_4"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_4")
+text = "INTRO_SLIDE_4"
+duration = 7.0
+zoom_from = 1.0
+zoom_to = 1.12
+pan = Vector2(0, -0.5)
+
+[sub_resource type="Resource" id="Slide_5"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_5")
+text = "INTRO_SLIDE_5"
+duration = 8.0
+zoom_from = 1.12
+zoom_to = 1.02
+pan = Vector2(1, 0)
+
+[sub_resource type="Resource" id="Slide_6"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_6")
+text = "INTRO_SLIDE_6"
+duration = 7.0
+zoom_from = 1.0
+zoom_to = 1.15
+pan = Vector2(0, -1)
+
+[sub_resource type="Resource" id="Slide_7"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_7")
+title_image = ExtResource("logo")
+title_anchor = Vector2(0.3, 0.36)
+duration = 6.0
+zoom_from = 1.06
+zoom_to = 1.0
+pan = Vector2(0, 0)
+
+[resource]
+script = ExtResource("1_seq")
+slides = Array[ExtResource("2_slide")]([SubResource("Slide_1"), SubResource("Slide_2"), SubResource("Slide_3"), SubResource("Slide_4"), SubResource("Slide_5"), SubResource("Slide_6"), SubResource("Slide_7")])
+outro_dialogue = ExtResource("3_wake")

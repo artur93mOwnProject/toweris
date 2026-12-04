@@ -4,6 +4,8 @@ extends RefCounted
 ## na każdy test i woła kolejno before_each(), metodę test_* i after_each(). Asercje zbierają błędy,
 ## zamiast przerywać test, więc jeden test może zgłosić kilka problemów.
 
+const LOCALES := ["en", "pl"]
+
 var failures := PackedStringArray()
 
 
@@ -40,6 +42,14 @@ func assert_false(condition: bool, message := "") -> void:
 func assert_almost(actual: float, expected: float, epsilon := 0.0001, message := "") -> void:
 	if absf(actual - expected) > epsilon:
 		_fail("oczekiwano %s (±%s), jest %s" % [expected, epsilon, actual], message)
+
+
+## Klucz ma tekst we wszystkich językach gry (en, pl).
+func assert_translated(key: String, context := "") -> void:
+	for locale: String in LOCALES:
+		var translation := TranslationServer.get_translation_object(locale)
+		var found := translation != null and translation.get_message(key) != &""
+		assert_true(found, "%sbrak klucza %s w języku %s" % ["" if context.is_empty() else context + ": ", key, locale])
 
 
 func _same(a: Variant, b: Variant) -> bool:

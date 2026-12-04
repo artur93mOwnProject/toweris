@@ -2,7 +2,7 @@ extends SceneTree
 ## Buduje mapę „dom bohatera i okolica” (pierwszy ekran gry): polana w lasku,
 ## miejsce pod dom i trzy ścieżki do wyjść: do lasu (północ), na skałki (zachód), do wioski (wschód).
 ## Przejścia: do lasu otwarte; na skałki, do wioski i drzwi domu zamknięte (najpierw drewno dla mamy).
-## Na start gry narracja (tylko raz).
+## Narracja jest w intro (scenes/intro/intro.tscn), które przenosi bohatera tutaj.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_home.gd [-- --force]
 
@@ -18,8 +18,6 @@ const HERO_START := Vector2i(17, 13)  # przed drzwiami domu
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
 const FOREST_ARRIVAL := Vector2i(21, 22)  # dół ścieżki w lesie
 const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
-const INTRO_DIALOGUE := "res://data/dialogues/forest_intro.tres"
-const INTRO_FLAG := "intro_seen"
 
 ## Kręte ścieżki przez punkty kontrolne (punkty poza mapą = wyjście za krawędź).
 const PATHS := [
@@ -51,7 +49,6 @@ func _initialize() -> void:
 	map.scatter_trees(Rect2i(2, 2, SIZE.x - 4, SIZE.y - 4), TREE_CHANCE, 1)
 	map.scatter_decor(DECOR_CHANCE)
 	_add_exits(map)
-	map.add_intro(INTRO_DIALOGUE, INTRO_FLAG)
 	map.add_hero(HERO_START)
 	map.save(SCENE_PATH)
 	quit()

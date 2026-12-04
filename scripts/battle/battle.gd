@@ -155,8 +155,7 @@ func _knock_out(battler: Battler) -> void:
 
 func _popup_number(sprite: Sprite2D, value: int) -> void:
 	var label := UiStyle.make_label(str(value))
-	label.add_theme_color_override("font_outline_color", UiStyle.COLOR_OUTLINE)
-	label.add_theme_constant_override("outline_size", 4)
+	UiStyle.add_outline(label)
 	label.position = sprite.position + Vector2(-6, -36)
 	add_child(label)
 	var tween := create_tween()
