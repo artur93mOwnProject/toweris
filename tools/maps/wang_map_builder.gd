@@ -3,7 +3,8 @@ extends MapBuilder
 ## Buduje mapę w nowym stylu (grafiki PixelLab): podłoże z kafelków Wang (trawa ↔ ścieżka),
 ## a drzewa, krzaki, kamienie i kwiaty jako osobne obiekty z cieniami (scenes/world/objects/nature/).
 ## Ścieżki to zbiór wierzchołków siatki (patrz WangTiles): kratka jest wolna dla obiektów,
-## gdy żaden z jej 4 rogów nie leży na ścieżce.
+## gdy żaden z jej 4 rogów nie leży na ścieżce. Brzeg mapy jest szczelny: z mapy wychodzi się
+## tylko przejściami (seal_border + sprawdzenie dziur w report_leaks).
 
 const WANG_TILESET := "res://scenes/world/grass_path_tileset.tres"
 const WANG_TILES := preload("res://data/tiles/grass_path_wang.tres")
@@ -15,9 +16,11 @@ const BORDER_TREE_SCENES := ["tree_oak", "tree_round", "tree_round"]  # na brzeg
 const SHRUB_SCENES := ["bush_round", "bush_wide", "rock"]
 const DECORATION_SCENES := ["flowers_white", "flowers_yellow", "grass_tuft", "grass_tuft"]
 const BORDER_STEP := 3  # co ile kratek drzewo na brzegu mapy
+const SEAL_SCENE := "bush_round"  # krzak 1×1 zatyka dziury między drzewami na brzegu
 const SCATTER_STEP := 3  # siatka losowania drzew w środku mapy
 
 var _decorated := {}  # kratki z kwiatkami i kępkami trawy (nie blokują, ale się nie nakładają)
+var _solid := {}  # kratki, na które bohater naprawdę nie wejdzie (obiekty), bez miejsc tylko zarezerwowanych
 
 
 func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
@@ -69,7 +72,61 @@ func place_nature(scene_name: String, cell: Vector2i, margin := 0) -> bool:
 	obj.cell = cell
 	for c in obj.covered_cells():
 		_blocked[c] = true
+		_solid[c] = true
 	return true
+
+
+func add_object(scene_path: String, cell: Vector2i) -> void:
+	super(scene_path, cell)
+	var obj := root.get_child(root.get_child_count() - 1) as MapObject
+	for c in obj.covered_cells():
+		if obj.blocks(c):
+			_solid[c] = true
+
+
+## Kratki przejścia na krawędzi `side`: kratki brzegu, na których jest choć kawałek ścieżki
+## (ścieżka to wierzchołki, więc kafelek z rogiem ścieżki też należy do wyjścia).
+func edge_area(side: Vector2i) -> Rect2i:
+	var area := Rect2i()
+	var found := false
+	for c in _edge_cells(side):
+		if WangTiles.mask_at(c, _path) != 0:
+			var one := Rect2i(c, Vector2i.ONE)
+			area = area.merge(one) if found else one
+			found = true
+	return area
+
+
+func _edge_cells(side: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	var along_x := side == Vector2i.UP or side == Vector2i.DOWN
+	var fixed := 0 if side == Vector2i.UP or side == Vector2i.LEFT else (size.y - 1 if along_x else size.x - 1)
+	for i in (size.x if along_x else size.y):
+		cells.append(Vector2i(i, fixed) if along_x else Vector2i(fixed, i))
+	return cells
+
+
+## Zatyka brzeg mapy: każda wolna kratka w pasie `depth` kratek od krawędzi dostaje krzak,
+## więc między drzewami brzegu nie ma przejść (ścieżki do wyjść zostają wolne).
+func seal_border(depth := 2) -> void:
+	for y in size.y:
+		for x in size.x:
+			var c := Vector2i(x, y)
+			var in_band := x < depth or y < depth or x >= size.x - depth or y >= size.y - depth
+			if in_band and is_free(c):
+				place_nature(SEAL_SCENE, c)
+
+
+## Wypisuje dziury w brzegu: kratki krawędzi, do których bohater dojdzie ze `start`, a które nie są przejściem.
+func report_leaks(start: Vector2i, exits: Array[Rect2i]) -> Array[Vector2i]:
+	var walkable := func(c: Vector2i) -> bool: return not _solid.has(c)
+	var is_exit := func(c: Vector2i) -> bool: return exits.any(func(e: Rect2i) -> bool: return e.has_point(c))
+	var leaks := MapReach.edge_leaks(start, Rect2i(Vector2i.ZERO, size), walkable, is_exit)
+	if leaks.is_empty():
+		print("Brzeg mapy szczelny: wyjście tylko przejściami")
+	else:
+		push_warning("Dziury w brzegu mapy (bohater dojdzie do krawędzi poza przejściem): %s" % [leaks])
+	return leaks
 
 
 ## Gęsty las wzdłuż brzegów mapy (ścieżki wychodzące za krawędź zostają wolne).

@@ -56,7 +56,7 @@ Po każdej zmianie mapy (budowa, obiekty, footprinty) wyrenderuj całą mapę dw
 godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map.png" --scale=2
 godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions --scale=2
 ```
-Czerwone = nie da się wejść, niebieskie = przejścia. Sprawdź, czy kolizje nie wystają za grafikę obiektów i czy da się obejść budynki.
+Czerwone = nie da się wejść, niebieskie = przejścia, żółte = dziury w brzegu (w konsoli: `Dziury w brzegu: ...`). Sprawdź, czy kolizje nie wystają za grafikę obiektów, czy da się obejść budynki i czy z mapy wychodzi się **tylko przejściami** (brak żółtych kratek, brak przejść między drzewami na brzegu).
 
 ## Raport
 - Scenariusz, wynik (OK/FAIL), co widać na zrzutach – krótko po polsku.

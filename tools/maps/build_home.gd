@@ -60,19 +60,25 @@ func _initialize() -> void:
 	map.add_object(CHOPPING_LOG_SCENE, CHOPPING_LOG)
 	map.forest_border()
 	map.scatter_nature_trees(Rect2i(3, 3, SIZE.x - 6, SIZE.y - 6), TREE_CHANCE)
+	map.seal_border()
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)
-	_add_exits(map)
+	var edge_exits := _add_exits(map)
+	map.report_leaks(HERO_START, edge_exits)
 	map.add_hero(HERO_START)
 	map.save(SCENE_PATH)
 	quit()
 
 
-func _add_exits(map: MapBuilder) -> void:
+## Dodaje przejścia; zwraca obszary przejść na brzegu mapy (do sprawdzenia dziur w brzegu).
+func _add_exits(map: WangMapBuilder) -> Array[Rect2i]:
 	var north := map.edge_area(Vector2i.UP)
+	var west := map.edge_area(Vector2i.LEFT)
+	var east := map.edge_area(Vector2i.RIGHT)
 	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP, LOCKED_SEE_MOM, QUEST_FIREWOOD)
-	map.add_exit("ExitRocks", map.edge_area(Vector2i.LEFT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
-	map.add_exit("ExitVillage", map.edge_area(Vector2i.RIGHT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	map.add_exit("ExitRocks", west, "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	map.add_exit("ExitVillage", east, "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
 	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), HOUSE_MAP, HOUSE_ARRIVAL, Vector2i.UP)
 	# Las wraca tutaj: tę kratkę wpisz w ExitHome w forest_1.tscn (spawn_cell).
 	print("Przybycie z lasu: ", MapBuilder.arrival_cell(north, Vector2i.UP), " (obszar ", north, ")")
+	return [north, west, east]

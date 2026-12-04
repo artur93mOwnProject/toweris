@@ -1,219 +1,436 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/world/floor_map.gd" id="1_ee7h2"]
-[ext_resource type="TileSet" path="res://scenes/world/grass_path_tileset.tres" id="2_volsg"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/hero_house.tscn" id="3_tma3w"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/woodpile.tscn" id="4_qf4ig"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/chopping_log.tscn" id="5_m0hjm"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_round.tscn" id="6_2u6hf"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_oak.tscn" id="7_ur2ni"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_young.tscn" id="8_66dyq"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/rock.tscn" id="9_i6tii"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/flowers_white.tscn" id="10_6vjml"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/grass_tuft.tscn" id="11_2wlyf"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/flowers_yellow.tscn" id="12_8r5nt"]
-[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="13_hfifl"]
-[ext_resource type="Resource" path="res://data/dialogues/locked_see_mom.tres" id="14_snm2k"]
-[ext_resource type="Resource" path="res://data/dialogues/locked_chores.tres" id="15_42rhp"]
-[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="16_jxxfb"]
+[ext_resource type="Script" path="res://scripts/world/floor_map.gd" id="1_volsg"]
+[ext_resource type="TileSet" path="res://scenes/world/grass_path_tileset.tres" id="2_tma3w"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/hero_house.tscn" id="3_qf4ig"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/woodpile.tscn" id="4_m0hjm"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/chopping_log.tscn" id="5_2u6hf"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_round.tscn" id="6_ur2ni"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_oak.tscn" id="7_66dyq"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/tree_young.tscn" id="8_i6tii"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/bush_round.tscn" id="9_6vjml"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/rock.tscn" id="10_2wlyf"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/flowers_white.tscn" id="11_8r5nt"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/grass_tuft.tscn" id="12_hfifl"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nature/flowers_yellow.tscn" id="13_snm2k"]
+[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="14_42rhp"]
+[ext_resource type="Resource" path="res://data/dialogues/locked_see_mom.tres" id="15_jxxfb"]
+[ext_resource type="Resource" path="res://data/dialogues/locked_chores.tres" id="16_7x7j8"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="17_qrfjf"]
 
-[node name="Home" type="Node2D" unique_id=1774242573]
+[node name="Home" type="Node2D" unique_id=932458160]
 y_sort_enabled = true
-script = ExtResource("1_ee7h2")
+script = ExtResource("1_volsg")
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=301352191]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1097997831]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAAAAAMAAAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAATAAAAAAAAAAMAAAAUAAAAAAAAAAMAAAAVAAAAAAAAAAMAAAAWAAAAAAAAAAMAAAAXAAAAAAAAAAMAAAAYAAAAAAABAAAAAAAZAAAAAAACAAEAAAAaAAAAAAACAAEAAAAbAAAAAAADAAIAAAAcAAAAAAAAAAMAAAAdAAAAAAAAAAMAAAAeAAAAAAAAAAMAAAAfAAAAAAAAAAMAAAAgAAAAAAAAAAMAAAAhAAAAAAAAAAMAAAAiAAAAAAAAAAMAAAAjAAAAAAAAAAMAAAAAAAEAAAAAAAMAAAABAAEAAAAAAAMAAAACAAEAAAAAAAMAAAADAAEAAAAAAAMAAAAEAAEAAAAAAAMAAAAFAAEAAAAAAAMAAAAGAAEAAAAAAAMAAAAHAAEAAAAAAAMAAAAIAAEAAAAAAAMAAAAJAAEAAAAAAAMAAAAKAAEAAAAAAAMAAAALAAEAAAAAAAMAAAAMAAEAAAAAAAMAAAANAAEAAAAAAAMAAAAOAAEAAAAAAAMAAAAPAAEAAAAAAAMAAAAQAAEAAAAAAAMAAAARAAEAAAAAAAMAAAASAAEAAAAAAAMAAAATAAEAAAAAAAMAAAAUAAEAAAAAAAMAAAAVAAEAAAAAAAMAAAAWAAEAAAAAAAMAAAAXAAEAAAAAAAMAAAAYAAEAAAABAAAAAAAZAAEAAAACAAEAAAAaAAEAAAACAAEAAAAbAAEAAAADAAIAAAAcAAEAAAAAAAMAAAAdAAEAAAAAAAMAAAAeAAEAAAAAAAMAAAAfAAEAAAAAAAMAAAAgAAEAAAAAAAMAAAAhAAEAAAAAAAMAAAAiAAEAAAAAAAMAAAAjAAEAAAAAAAMAAAAAAAIAAAAAAAMAAAABAAIAAAAAAAMAAAACAAIAAAAAAAMAAAADAAIAAAAAAAMAAAAEAAIAAAAAAAMAAAAFAAIAAAAAAAMAAAAGAAIAAAAAAAMAAAAHAAIAAAAAAAMAAAAIAAIAAAAAAAMAAAAJAAIAAAAAAAMAAAAKAAIAAAAAAAMAAAALAAIAAAAAAAMAAAAMAAIAAAAAAAMAAAANAAIAAAAAAAMAAAAOAAIAAAAAAAMAAAAPAAIAAAAAAAMAAAAQAAIAAAAAAAMAAAARAAIAAAAAAAMAAAASAAIAAAAAAAMAAAATAAIAAAAAAAMAAAAUAAIAAAAAAAMAAAAVAAIAAAAAAAMAAAAWAAIAAAAAAAMAAAAXAAIAAAAAAAMAAAAYAAIAAAABAAAAAAAZAAIAAAACAAEAAAAaAAIAAAACAAEAAAAbAAIAAAADAAIAAAAcAAIAAAAAAAMAAAAdAAIAAAAAAAMAAAAeAAIAAAAAAAMAAAAfAAIAAAAAAAMAAAAgAAIAAAAAAAMAAAAhAAIAAAAAAAMAAAAiAAIAAAAAAAMAAAAjAAIAAAAAAAMAAAAAAAMAAAAAAAMAAAABAAMAAAAAAAMAAAACAAMAAAAAAAMAAAADAAMAAAAAAAMAAAAEAAMAAAAAAAMAAAAFAAMAAAAAAAMAAAAGAAMAAAAAAAMAAAAHAAMAAAAAAAMAAAAIAAMAAAAAAAMAAAAJAAMAAAAAAAMAAAAKAAMAAAAAAAMAAAALAAMAAAAAAAMAAAAMAAMAAAAAAAMAAAANAAMAAAAAAAMAAAAOAAMAAAAAAAMAAAAPAAMAAAAAAAMAAAAQAAMAAAAAAAMAAAARAAMAAAAAAAMAAAASAAMAAAAAAAMAAAATAAMAAAAAAAMAAAAUAAMAAAAAAAMAAAAVAAMAAAAAAAMAAAAWAAMAAAAAAAMAAAAXAAMAAAAAAAMAAAAYAAMAAAABAAAAAAAZAAMAAAACAAEAAAAaAAMAAAACAAEAAAAbAAMAAAADAAIAAAAcAAMAAAAAAAMAAAAdAAMAAAAAAAMAAAAeAAMAAAAAAAMAAAAfAAMAAAAAAAMAAAAgAAMAAAAAAAMAAAAhAAMAAAAAAAMAAAAiAAMAAAAAAAMAAAAjAAMAAAAAAAMAAAAAAAQAAAAAAAMAAAABAAQAAAAAAAMAAAACAAQAAAAAAAMAAAADAAQAAAAAAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAAAAAMAAAAGAAQAAAAAAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAAAAAMAAAAJAAQAAAAAAAMAAAAKAAQAAAAAAAMAAAALAAQAAAAAAAMAAAAMAAQAAAAAAAMAAAANAAQAAAAAAAMAAAAOAAQAAAAAAAMAAAAPAAQAAAAAAAMAAAAQAAQAAAAAAAMAAAARAAQAAAAAAAMAAAASAAQAAAAAAAMAAAATAAQAAAAAAAMAAAAUAAQAAAAAAAMAAAAVAAQAAAAAAAMAAAAWAAQAAAAAAAMAAAAXAAQAAAAAAAMAAAAYAAQAAAABAAAAAAAZAAQAAAACAAEAAAAaAAQAAAACAAEAAAAbAAQAAAADAAIAAAAcAAQAAAAAAAMAAAAdAAQAAAAAAAMAAAAeAAQAAAAAAAMAAAAfAAQAAAAAAAMAAAAgAAQAAAAAAAMAAAAhAAQAAAAAAAMAAAAiAAQAAAAAAAMAAAAjAAQAAAAAAAMAAAAAAAUAAAAAAAMAAAABAAUAAAAAAAMAAAACAAUAAAAAAAMAAAADAAUAAAAAAAMAAAAEAAUAAAAAAAMAAAAFAAUAAAAAAAMAAAAGAAUAAAAAAAMAAAAHAAUAAAAAAAMAAAAIAAUAAAAAAAMAAAAJAAUAAAAAAAMAAAAKAAUAAAAAAAMAAAALAAUAAAAAAAMAAAAMAAUAAAAAAAMAAAANAAUAAAAAAAMAAAAOAAUAAAAAAAMAAAAPAAUAAAAAAAMAAAAQAAUAAAAAAAMAAAARAAUAAAAAAAMAAAASAAUAAAAAAAMAAAATAAUAAAAAAAMAAAAUAAUAAAAAAAMAAAAVAAUAAAAAAAMAAAAWAAUAAAAAAAMAAAAXAAUAAAAAAAMAAAAYAAUAAAABAAAAAAAZAAUAAAACAAEAAAAaAAUAAAACAAEAAAAbAAUAAAADAAIAAAAcAAUAAAAAAAMAAAAdAAUAAAAAAAMAAAAeAAUAAAAAAAMAAAAfAAUAAAAAAAMAAAAgAAUAAAAAAAMAAAAhAAUAAAAAAAMAAAAiAAUAAAAAAAMAAAAjAAUAAAAAAAMAAAAAAAYAAAAAAAMAAAABAAYAAAAAAAMAAAACAAYAAAAAAAMAAAADAAYAAAAAAAMAAAAEAAYAAAAAAAMAAAAFAAYAAAAAAAMAAAAGAAYAAAAAAAMAAAAHAAYAAAAAAAMAAAAIAAYAAAAAAAMAAAAJAAYAAAAAAAMAAAAKAAYAAAAAAAMAAAALAAYAAAAAAAMAAAAMAAYAAAAAAAMAAAANAAYAAAAAAAMAAAAOAAYAAAAAAAMAAAAPAAYAAAAAAAMAAAAQAAYAAAAAAAMAAAARAAYAAAAAAAMAAAASAAYAAAAAAAMAAAATAAYAAAAAAAMAAAAUAAYAAAAAAAMAAAAVAAYAAAAAAAMAAAAWAAYAAAAAAAMAAAAXAAYAAAAAAAMAAAAYAAYAAAAAAAIAAAAZAAYAAAACAAIAAAAaAAYAAAACAAEAAAAbAAYAAAACAAAAAAAcAAYAAAAAAAAAAAAdAAYAAAAAAAMAAAAeAAYAAAAAAAMAAAAfAAYAAAAAAAMAAAAgAAYAAAAAAAMAAAAhAAYAAAAAAAMAAAAiAAYAAAAAAAMAAAAjAAYAAAAAAAMAAAAAAAcAAAAAAAMAAAABAAcAAAAAAAMAAAACAAcAAAAAAAMAAAADAAcAAAAAAAMAAAAEAAcAAAAAAAMAAAAFAAcAAAAAAAMAAAAGAAcAAAAAAAMAAAAHAAcAAAAAAAMAAAAIAAcAAAAAAAMAAAAJAAcAAAAAAAMAAAAKAAcAAAAAAAMAAAALAAcAAAAAAAMAAAAMAAcAAAAAAAMAAAANAAcAAAAAAAMAAAAOAAcAAAAAAAMAAAAPAAcAAAAAAAMAAAAQAAcAAAAAAAMAAAARAAcAAAAAAAMAAAASAAcAAAAAAAMAAAATAAcAAAAAAAMAAAAUAAcAAAAAAAMAAAAVAAcAAAAAAAMAAAAWAAcAAAAAAAMAAAAXAAcAAAAAAAMAAAAYAAcAAAAAAAMAAAAZAAcAAAABAAAAAAAaAAcAAAACAAEAAAAbAAcAAAACAAEAAAAcAAcAAAADAAIAAAAdAAcAAAAAAAMAAAAeAAcAAAAAAAMAAAAfAAcAAAAAAAMAAAAgAAcAAAAAAAMAAAAhAAcAAAAAAAMAAAAiAAcAAAAAAAMAAAAjAAcAAAAAAAMAAAAAAAgAAAADAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAMAAAADAAgAAAAAAAMAAAAEAAgAAAAAAAMAAAAFAAgAAAAAAAMAAAAGAAgAAAAAAAMAAAAHAAgAAAAAAAMAAAAIAAgAAAAAAAMAAAAJAAgAAAAAAAMAAAAKAAgAAAAAAAMAAAALAAgAAAAAAAMAAAAMAAgAAAAAAAMAAAANAAgAAAAAAAMAAAAOAAgAAAAAAAMAAAAPAAgAAAAAAAMAAAAQAAgAAAAAAAMAAAARAAgAAAAAAAMAAAASAAgAAAAAAAMAAAATAAgAAAAAAAMAAAAUAAgAAAAAAAMAAAAVAAgAAAAAAAMAAAAWAAgAAAAAAAMAAAAXAAgAAAAAAAMAAAAYAAgAAAAAAAMAAAAZAAgAAAABAAAAAAAaAAgAAAACAAEAAAAbAAgAAAACAAEAAAAcAAgAAAACAAAAAAAdAAgAAAAAAAAAAAAeAAgAAAAAAAMAAAAfAAgAAAAAAAMAAAAgAAgAAAAAAAMAAAAhAAgAAAAAAAMAAAAiAAgAAAAAAAMAAAAjAAgAAAAAAAMAAAAAAAkAAAACAAEAAAABAAkAAAACAAAAAAACAAkAAAADAAAAAAADAAkAAAADAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAMAAAAGAAkAAAAAAAMAAAAHAAkAAAAAAAMAAAAIAAkAAAAAAAMAAAAJAAkAAAAAAAMAAAAKAAkAAAAAAAMAAAALAAkAAAAAAAMAAAAMAAkAAAAAAAMAAAANAAkAAAAAAAMAAAAOAAkAAAAAAAMAAAAPAAkAAAAAAAMAAAAQAAkAAAAAAAMAAAARAAkAAAAAAAMAAAASAAkAAAAAAAMAAAATAAkAAAAAAAMAAAAUAAkAAAAAAAMAAAAVAAkAAAAAAAMAAAAWAAkAAAAAAAMAAAAXAAkAAAAAAAMAAAAYAAkAAAAAAAMAAAAZAAkAAAAAAAIAAAAaAAkAAAACAAIAAAAbAAkAAAACAAEAAAAcAAkAAAACAAEAAAAdAAkAAAADAAIAAAAeAAkAAAAAAAMAAAAfAAkAAAAAAAMAAAAgAAkAAAAAAAMAAAAhAAkAAAAAAAMAAAAiAAkAAAAAAAMAAAAjAAkAAAAAAAMAAAAAAAoAAAACAAEAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAMAAAAHAAoAAAAAAAMAAAAIAAoAAAAAAAMAAAAJAAoAAAAAAAMAAAAKAAoAAAAAAAMAAAALAAoAAAAAAAMAAAAMAAoAAAAAAAMAAAANAAoAAAAAAAMAAAAOAAoAAAAAAAMAAAAPAAoAAAAAAAMAAAAQAAoAAAAAAAMAAAARAAoAAAAAAAMAAAASAAoAAAAAAAMAAAATAAoAAAAAAAMAAAAUAAoAAAAAAAMAAAAVAAoAAAAAAAMAAAAWAAoAAAAAAAMAAAAXAAoAAAAAAAMAAAAYAAoAAAAAAAMAAAAZAAoAAAAAAAMAAAAaAAoAAAABAAAAAAAbAAoAAAACAAEAAAAcAAoAAAACAAEAAAAdAAoAAAADAAIAAAAeAAoAAAAAAAMAAAAfAAoAAAAAAAMAAAAgAAoAAAAAAAMAAAAhAAoAAAAAAAMAAAAiAAoAAAAAAAMAAAAjAAoAAAAAAAMAAAAAAAsAAAABAAIAAAABAAsAAAACAAIAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAMAAAAIAAsAAAAAAAMAAAAJAAsAAAAAAAMAAAAKAAsAAAAAAAMAAAALAAsAAAAAAAMAAAAMAAsAAAAAAAMAAAANAAsAAAAAAAMAAAAOAAsAAAAAAAMAAAAPAAsAAAAAAAMAAAAQAAsAAAAAAAMAAAARAAsAAAAAAAMAAAASAAsAAAAAAAMAAAATAAsAAAAAAAMAAAAUAAsAAAAAAAMAAAAVAAsAAAAAAAMAAAAWAAsAAAAAAAMAAAAXAAsAAAAAAAMAAAAYAAsAAAAAAAMAAAAZAAsAAAAAAAMAAAAaAAsAAAABAAAAAAAbAAsAAAACAAEAAAAcAAsAAAACAAEAAAAdAAsAAAADAAIAAAAeAAsAAAAAAAMAAAAfAAsAAAAAAAMAAAAgAAsAAAAAAAMAAAAhAAsAAAAAAAMAAAAiAAsAAAAAAAMAAAAjAAsAAAAAAAMAAAAAAAwAAAAAAAMAAAABAAwAAAAAAAIAAAACAAwAAAABAAIAAAADAAwAAAACAAIAAAAEAAwAAAACAAEAAAAFAAwAAAACAAEAAAAGAAwAAAACAAAAAAAHAAwAAAAAAAAAAAAIAAwAAAAAAAMAAAAJAAwAAAAAAAMAAAAKAAwAAAAAAAMAAAALAAwAAAAAAAMAAAAMAAwAAAAAAAMAAAANAAwAAAAAAAMAAAAOAAwAAAAAAAMAAAAPAAwAAAAAAAMAAAAQAAwAAAABAAMAAAARAAwAAAADAAAAAAASAAwAAAAAAAAAAAATAAwAAAAAAAMAAAAUAAwAAAAAAAMAAAAVAAwAAAAAAAMAAAAWAAwAAAAAAAMAAAAXAAwAAAAAAAMAAAAYAAwAAAAAAAMAAAAZAAwAAAABAAMAAAAaAAwAAAABAAEAAAAbAAwAAAACAAEAAAAcAAwAAAACAAEAAAAdAAwAAAADAAIAAAAeAAwAAAAAAAMAAAAfAAwAAAAAAAMAAAAgAAwAAAAAAAMAAAAhAAwAAAAAAAMAAAAiAAwAAAAAAAMAAAAjAAwAAAAAAAMAAAAAAA0AAAAAAAMAAAABAA0AAAAAAAMAAAACAA0AAAAAAAMAAAADAA0AAAABAAAAAAAEAA0AAAACAAEAAAAFAA0AAAACAAEAAAAGAA0AAAACAAEAAAAHAA0AAAACAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAMAAAAKAA0AAAAAAAMAAAALAA0AAAAAAAMAAAAMAA0AAAAAAAMAAAANAA0AAAAAAAMAAAAOAA0AAAAAAAMAAAAPAA0AAAAAAAMAAAAQAA0AAAABAAAAAAARAA0AAAACAAEAAAASAA0AAAADAAIAAAATAA0AAAAAAAMAAAAUAA0AAAAAAAMAAAAVAA0AAAAAAAMAAAAWAA0AAAAAAAMAAAAXAA0AAAAAAAMAAAAYAA0AAAAAAAMAAAAZAA0AAAABAAAAAAAaAA0AAAACAAEAAAAbAA0AAAACAAEAAAAcAA0AAAADAAEAAAAdAA0AAAADAAMAAAAeAA0AAAAAAAMAAAAfAA0AAAAAAAMAAAAgAA0AAAAAAAMAAAAhAA0AAAAAAAMAAAAiAA0AAAAAAAMAAAAjAA0AAAAAAAMAAAAAAA4AAAAAAAMAAAABAA4AAAAAAAMAAAACAA4AAAAAAAMAAAADAA4AAAAAAAIAAAAEAA4AAAACAAIAAAAFAA4AAAACAAEAAAAGAA4AAAACAAEAAAAHAA4AAAACAAEAAAAIAA4AAAACAAAAAAAJAA4AAAAAAAAAAAAKAA4AAAAAAAMAAAALAA4AAAAAAAMAAAAMAA4AAAAAAAMAAAANAA4AAAAAAAMAAAAOAA4AAAAAAAMAAAAPAA4AAAAAAAMAAAAQAA4AAAABAAAAAAARAA4AAAACAAEAAAASAA4AAAACAAAAAAATAA4AAAAAAAAAAAAUAA4AAAAAAAMAAAAVAA4AAAAAAAMAAAAWAA4AAAAAAAMAAAAXAA4AAAAAAAMAAAAYAA4AAAABAAMAAAAZAA4AAAABAAEAAAAaAA4AAAACAAEAAAAbAA4AAAACAAEAAAAcAA4AAAACAAAAAAAdAA4AAAADAAAAAAAeAA4AAAADAAAAAAAfAA4AAAADAAAAAAAgAA4AAAADAAAAAAAhAA4AAAADAAAAAAAiAA4AAAAAAAAAAAAjAA4AAAAAAAMAAAAAAA8AAAAAAAMAAAABAA8AAAAAAAMAAAACAA8AAAAAAAMAAAADAA8AAAAAAAMAAAAEAA8AAAAAAAIAAAAFAA8AAAACAAIAAAAGAA8AAAACAAEAAAAHAA8AAAACAAEAAAAIAA8AAAACAAEAAAAJAA8AAAACAAAAAAAKAA8AAAAAAAAAAAALAA8AAAAAAAMAAAAMAA8AAAAAAAMAAAANAA8AAAAAAAMAAAAOAA8AAAABAAMAAAAPAA8AAAADAAAAAAAQAA8AAAABAAEAAAARAA8AAAACAAEAAAASAA8AAAACAAEAAAATAA8AAAACAAAAAAAUAA8AAAADAAAAAAAVAA8AAAAAAAAAAAAWAA8AAAAAAAMAAAAXAA8AAAABAAMAAAAYAA8AAAABAAEAAAAZAA8AAAACAAEAAAAaAA8AAAACAAEAAAAbAA8AAAACAAEAAAAcAA8AAAACAAEAAAAdAA8AAAACAAEAAAAeAA8AAAACAAEAAAAfAA8AAAACAAEAAAAgAA8AAAACAAEAAAAhAA8AAAACAAEAAAAiAA8AAAACAAAAAAAjAA8AAAADAAAAAAAAABAAAAAAAAMAAAABABAAAAAAAAMAAAACABAAAAAAAAMAAAADABAAAAAAAAMAAAAEABAAAAAAAAMAAAAFABAAAAAAAAIAAAAGABAAAAABAAIAAAAHABAAAAACAAIAAAAIABAAAAACAAEAAAAJABAAAAACAAEAAAAKABAAAAACAAAAAAALABAAAAADAAAAAAAMABAAAAADAAAAAAANABAAAAADAAAAAAAOABAAAAABAAEAAAAPABAAAAACAAEAAAAQABAAAAACAAEAAAARABAAAAACAAEAAAASABAAAAACAAEAAAATABAAAAACAAEAAAAUABAAAAACAAEAAAAVABAAAAACAAAAAAAWABAAAAADAAAAAAAXABAAAAABAAEAAAAYABAAAAACAAEAAAAZABAAAAACAAEAAAAaABAAAAACAAEAAAAbABAAAAACAAEAAAAcABAAAAACAAEAAAAdABAAAAACAAEAAAAeABAAAAACAAEAAAAfABAAAAACAAEAAAAgABAAAAACAAEAAAAhABAAAAACAAEAAAAiABAAAAACAAEAAAAjABAAAAACAAEAAAAAABEAAAAAAAMAAAABABEAAAAAAAMAAAACABEAAAAAAAMAAAADABEAAAAAAAMAAAAEABEAAAAAAAMAAAAFABEAAAAAAAMAAAAGABEAAAAAAAMAAAAHABEAAAAAAAIAAAAIABEAAAACAAIAAAAJABEAAAACAAEAAAAKABEAAAACAAEAAAALABEAAAACAAEAAAAMABEAAAACAAEAAAANABEAAAACAAEAAAAOABEAAAACAAEAAAAPABEAAAACAAEAAAAQABEAAAACAAEAAAARABEAAAADAAEAAAASABEAAAACAAIAAAATABEAAAACAAEAAAAUABEAAAACAAEAAAAVABEAAAACAAEAAAAWABEAAAACAAEAAAAXABEAAAACAAEAAAAYABEAAAACAAEAAAAZABEAAAACAAEAAAAaABEAAAACAAEAAAAbABEAAAACAAEAAAAcABEAAAADAAEAAAAdABEAAAABAAIAAAAeABEAAAABAAIAAAAfABEAAAABAAIAAAAgABEAAAABAAIAAAAhABEAAAABAAIAAAAiABEAAAACAAIAAAAjABEAAAACAAEAAAAAABIAAAAAAAMAAAABABIAAAAAAAMAAAACABIAAAAAAAMAAAADABIAAAAAAAMAAAAEABIAAAAAAAMAAAAFABIAAAAAAAMAAAAGABIAAAAAAAMAAAAHABIAAAAAAAMAAAAIABIAAAAAAAIAAAAJABIAAAABAAIAAAAKABIAAAACAAIAAAALABIAAAACAAEAAAAMABIAAAACAAEAAAANABIAAAACAAEAAAAOABIAAAADAAEAAAAPABIAAAABAAIAAAAQABIAAAABAAIAAAARABIAAAADAAMAAAASABIAAAAAAAIAAAATABIAAAABAAIAAAAUABIAAAACAAIAAAAVABIAAAACAAEAAAAWABIAAAACAAEAAAAXABIAAAACAAEAAAAYABIAAAACAAEAAAAZABIAAAADAAEAAAAaABIAAAABAAIAAAAbABIAAAABAAIAAAAcABIAAAADAAMAAAAdABIAAAAAAAMAAAAeABIAAAAAAAMAAAAfABIAAAAAAAMAAAAgABIAAAAAAAMAAAAhABIAAAAAAAMAAAAiABIAAAAAAAIAAAAjABIAAAABAAIAAAAAABMAAAAAAAMAAAABABMAAAAAAAMAAAACABMAAAAAAAMAAAADABMAAAAAAAMAAAAEABMAAAAAAAMAAAAFABMAAAAAAAMAAAAGABMAAAAAAAMAAAAHABMAAAAAAAMAAAAIABMAAAAAAAMAAAAJABMAAAAAAAMAAAAKABMAAAAAAAIAAAALABMAAAABAAIAAAAMABMAAAABAAIAAAANABMAAAABAAIAAAAOABMAAAADAAMAAAAPABMAAAAAAAMAAAAQABMAAAAAAAMAAAARABMAAAAAAAMAAAASABMAAAAAAAMAAAATABMAAAAAAAMAAAAUABMAAAAAAAIAAAAVABMAAAABAAIAAAAWABMAAAABAAIAAAAXABMAAAABAAIAAAAYABMAAAABAAIAAAAZABMAAAADAAMAAAAaABMAAAAAAAMAAAAbABMAAAAAAAMAAAAcABMAAAAAAAMAAAAdABMAAAAAAAMAAAAeABMAAAAAAAMAAAAfABMAAAAAAAMAAAAgABMAAAAAAAMAAAAhABMAAAAAAAMAAAAiABMAAAAAAAMAAAAjABMAAAAAAAMAAAAAABQAAAAAAAMAAAABABQAAAAAAAMAAAACABQAAAAAAAMAAAADABQAAAAAAAMAAAAEABQAAAAAAAMAAAAFABQAAAAAAAMAAAAGABQAAAAAAAMAAAAHABQAAAAAAAMAAAAIABQAAAAAAAMAAAAJABQAAAAAAAMAAAAKABQAAAAAAAMAAAALABQAAAAAAAMAAAAMABQAAAAAAAMAAAANABQAAAAAAAMAAAAOABQAAAAAAAMAAAAPABQAAAAAAAMAAAAQABQAAAAAAAMAAAARABQAAAAAAAMAAAASABQAAAAAAAMAAAATABQAAAAAAAMAAAAUABQAAAAAAAMAAAAVABQAAAAAAAMAAAAWABQAAAAAAAMAAAAXABQAAAAAAAMAAAAYABQAAAAAAAMAAAAZABQAAAAAAAMAAAAaABQAAAAAAAMAAAAbABQAAAAAAAMAAAAcABQAAAAAAAMAAAAdABQAAAAAAAMAAAAeABQAAAAAAAMAAAAfABQAAAAAAAMAAAAgABQAAAAAAAMAAAAhABQAAAAAAAMAAAAiABQAAAAAAAMAAAAjABQAAAAAAAMAAAAAABUAAAAAAAMAAAABABUAAAAAAAMAAAACABUAAAAAAAMAAAADABUAAAAAAAMAAAAEABUAAAAAAAMAAAAFABUAAAAAAAMAAAAGABUAAAAAAAMAAAAHABUAAAAAAAMAAAAIABUAAAAAAAMAAAAJABUAAAAAAAMAAAAKABUAAAAAAAMAAAALABUAAAAAAAMAAAAMABUAAAAAAAMAAAANABUAAAAAAAMAAAAOABUAAAAAAAMAAAAPABUAAAAAAAMAAAAQABUAAAAAAAMAAAARABUAAAAAAAMAAAASABUAAAAAAAMAAAATABUAAAAAAAMAAAAUABUAAAAAAAMAAAAVABUAAAAAAAMAAAAWABUAAAAAAAMAAAAXABUAAAAAAAMAAAAYABUAAAAAAAMAAAAZABUAAAAAAAMAAAAaABUAAAAAAAMAAAAbABUAAAAAAAMAAAAcABUAAAAAAAMAAAAdABUAAAAAAAMAAAAeABUAAAAAAAMAAAAfABUAAAAAAAMAAAAgABUAAAAAAAMAAAAhABUAAAAAAAMAAAAiABUAAAAAAAMAAAAjABUAAAAAAAMAAAAAABYAAAAAAAMAAAABABYAAAAAAAMAAAACABYAAAAAAAMAAAADABYAAAAAAAMAAAAEABYAAAAAAAMAAAAFABYAAAAAAAMAAAAGABYAAAAAAAMAAAAHABYAAAAAAAMAAAAIABYAAAAAAAMAAAAJABYAAAAAAAMAAAAKABYAAAAAAAMAAAALABYAAAAAAAMAAAAMABYAAAAAAAMAAAANABYAAAAAAAMAAAAOABYAAAAAAAMAAAAPABYAAAAAAAMAAAAQABYAAAAAAAMAAAARABYAAAAAAAMAAAASABYAAAAAAAMAAAATABYAAAAAAAMAAAAUABYAAAAAAAMAAAAVABYAAAAAAAMAAAAWABYAAAAAAAMAAAAXABYAAAAAAAMAAAAYABYAAAAAAAMAAAAZABYAAAAAAAMAAAAaABYAAAAAAAMAAAAbABYAAAAAAAMAAAAcABYAAAAAAAMAAAAdABYAAAAAAAMAAAAeABYAAAAAAAMAAAAfABYAAAAAAAMAAAAgABYAAAAAAAMAAAAhABYAAAAAAAMAAAAiABYAAAAAAAMAAAAjABYAAAAAAAMAAAAAABcAAAAAAAMAAAABABcAAAAAAAMAAAACABcAAAAAAAMAAAADABcAAAAAAAMAAAAEABcAAAAAAAMAAAAFABcAAAAAAAMAAAAGABcAAAAAAAMAAAAHABcAAAAAAAMAAAAIABcAAAAAAAMAAAAJABcAAAAAAAMAAAAKABcAAAAAAAMAAAALABcAAAAAAAMAAAAMABcAAAAAAAMAAAANABcAAAAAAAMAAAAOABcAAAAAAAMAAAAPABcAAAAAAAMAAAAQABcAAAAAAAMAAAARABcAAAAAAAMAAAASABcAAAAAAAMAAAATABcAAAAAAAMAAAAUABcAAAAAAAMAAAAVABcAAAAAAAMAAAAWABcAAAAAAAMAAAAXABcAAAAAAAMAAAAYABcAAAAAAAMAAAAZABcAAAAAAAMAAAAaABcAAAAAAAMAAAAbABcAAAAAAAMAAAAcABcAAAAAAAMAAAAdABcAAAAAAAMAAAAeABcAAAAAAAMAAAAfABcAAAAAAAMAAAAgABcAAAAAAAMAAAAhABcAAAAAAAMAAAAiABcAAAAAAAMAAAAjABcAAAAAAAMAAAA=")
-tile_set = ExtResource("2_volsg")
+tile_set = ExtResource("2_tma3w")
 
-[node name="Decor" type="TileMapLayer" parent="." unique_id=1670439005]
-tile_set = ExtResource("2_volsg")
+[node name="Decor" type="TileMapLayer" parent="." unique_id=2093244420]
+tile_set = ExtResource("2_tma3w")
 
-[node name="Obstacles" type="TileMapLayer" parent="." unique_id=841027003]
-tile_set = ExtResource("2_volsg")
+[node name="Obstacles" type="TileMapLayer" parent="." unique_id=1875917964]
+tile_set = ExtResource("2_tma3w")
 
-[node name="HeroHouse" parent="." unique_id=1868314356 instance=ExtResource("3_tma3w")]
+[node name="HeroHouse" parent="." unique_id=593221600 instance=ExtResource("3_qf4ig")]
 position = Vector2(280, 200)
 
-[node name="Woodpile" parent="." unique_id=1583423714 instance=ExtResource("4_qf4ig")]
+[node name="Woodpile" parent="." unique_id=504518015 instance=ExtResource("4_m0hjm")]
 position = Vector2(360, 200)
 
-[node name="ChoppingLog" parent="." unique_id=1614908125 instance=ExtResource("5_m0hjm")]
+[node name="ChoppingLog" parent="." unique_id=2007822755 instance=ExtResource("5_2u6hf")]
 position = Vector2(360, 232)
 
-[node name="TreeRound" parent="." unique_id=1122341388 instance=ExtResource("6_2u6hf")]
+[node name="TreeRound" parent="." unique_id=1182706618 instance=ExtResource("6_ur2ni")]
 position = Vector2(24, 40)
 
-[node name="@Node2D@2" parent="." unique_id=892464832 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@2" parent="." unique_id=1020463336 instance=ExtResource("6_ur2ni")]
 position = Vector2(24, 376)
 
-[node name="@Node2D@3" parent="." unique_id=1539700303 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@3" parent="." unique_id=2036953120 instance=ExtResource("6_ur2ni")]
 position = Vector2(72, 40)
 
-[node name="@Node2D@4" parent="." unique_id=1974231429 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@4" parent="." unique_id=1776995270 instance=ExtResource("6_ur2ni")]
 position = Vector2(72, 376)
 
-[node name="TreeOak" parent="." unique_id=56563204 instance=ExtResource("7_ur2ni")]
+[node name="TreeOak" parent="." unique_id=2071938099 instance=ExtResource("7_66dyq")]
 position = Vector2(120, 40)
 
-[node name="@Node2D@5" parent="." unique_id=1498999882 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@5" parent="." unique_id=763065822 instance=ExtResource("6_ur2ni")]
 position = Vector2(120, 376)
 
-[node name="@Node2D@6" parent="." unique_id=1147101735 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@6" parent="." unique_id=1701857842 instance=ExtResource("7_66dyq")]
 position = Vector2(168, 40)
 
-[node name="@Node2D@7" parent="." unique_id=552146795 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@7" parent="." unique_id=515381709 instance=ExtResource("6_ur2ni")]
 position = Vector2(168, 360)
 
-[node name="@Node2D@8" parent="." unique_id=1063127614 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@8" parent="." unique_id=1384401529 instance=ExtResource("7_66dyq")]
 position = Vector2(216, 24)
 
-[node name="@Node2D@9" parent="." unique_id=1705233637 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@9" parent="." unique_id=9192717 instance=ExtResource("7_66dyq")]
 position = Vector2(216, 360)
 
-[node name="@Node2D@10" parent="." unique_id=1024900357 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@10" parent="." unique_id=844298064 instance=ExtResource("6_ur2ni")]
 position = Vector2(264, 40)
 
-[node name="@Node2D@11" parent="." unique_id=1680010873 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@11" parent="." unique_id=919249533 instance=ExtResource("7_66dyq")]
 position = Vector2(264, 376)
 
-[node name="@Node2D@12" parent="." unique_id=1547164694 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@12" parent="." unique_id=1025307501 instance=ExtResource("6_ur2ni")]
 position = Vector2(312, 40)
 
-[node name="@Node2D@13" parent="." unique_id=914543328 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@13" parent="." unique_id=613377154 instance=ExtResource("7_66dyq")]
 position = Vector2(312, 376)
 
-[node name="@Node2D@14" parent="." unique_id=1027490911 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@14" parent="." unique_id=451736819 instance=ExtResource("7_66dyq")]
 position = Vector2(360, 40)
 
-[node name="@Node2D@15" parent="." unique_id=1854916467 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@15" parent="." unique_id=1684215126 instance=ExtResource("6_ur2ni")]
 position = Vector2(360, 376)
 
-[node name="@Node2D@16" parent="." unique_id=1244555055 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@16" parent="." unique_id=1541875910 instance=ExtResource("6_ur2ni")]
 position = Vector2(408, 376)
 
-[node name="@Node2D@17" parent="." unique_id=803241348 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@17" parent="." unique_id=598874912 instance=ExtResource("7_66dyq")]
 position = Vector2(456, 360)
 
-[node name="@Node2D@18" parent="." unique_id=1487003383 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@18" parent="." unique_id=1165495180 instance=ExtResource("6_ur2ni")]
 position = Vector2(504, 24)
 
-[node name="@Node2D@19" parent="." unique_id=1997981870 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@19" parent="." unique_id=1100410132 instance=ExtResource("6_ur2ni")]
 position = Vector2(504, 376)
 
-[node name="@Node2D@20" parent="." unique_id=1106851820 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@20" parent="." unique_id=1086256429 instance=ExtResource("7_66dyq")]
 position = Vector2(552, 40)
 
-[node name="@Node2D@21" parent="." unique_id=2080637571 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@21" parent="." unique_id=1051382754 instance=ExtResource("7_66dyq")]
 position = Vector2(552, 360)
 
-[node name="@Node2D@22" parent="." unique_id=2017036552 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@22" parent="." unique_id=909477237 instance=ExtResource("6_ur2ni")]
 position = Vector2(40, 104)
 
-[node name="@Node2D@23" parent="." unique_id=625443635 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@23" parent="." unique_id=1884073649 instance=ExtResource("6_ur2ni")]
 position = Vector2(552, 104)
 
-[node name="@Node2D@24" parent="." unique_id=1511267045 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@24" parent="." unique_id=2115810004 instance=ExtResource("6_ur2ni")]
 position = Vector2(536, 152)
 
-[node name="@Node2D@25" parent="." unique_id=314057473 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@25" parent="." unique_id=1594281649 instance=ExtResource("6_ur2ni")]
 position = Vector2(552, 200)
 
-[node name="@Node2D@26" parent="." unique_id=195738241 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@26" parent="." unique_id=1770428441 instance=ExtResource("6_ur2ni")]
 position = Vector2(24, 248)
 
-[node name="@Node2D@27" parent="." unique_id=1247242529 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@27" parent="." unique_id=934636875 instance=ExtResource("6_ur2ni")]
 position = Vector2(40, 296)
 
-[node name="@Node2D@28" parent="." unique_id=1576729687 instance=ExtResource("7_ur2ni")]
+[node name="@Node2D@28" parent="." unique_id=426830425 instance=ExtResource("7_66dyq")]
 position = Vector2(40, 344)
 
-[node name="TreeYoung" parent="." unique_id=111099741 instance=ExtResource("8_66dyq")]
+[node name="TreeYoung" parent="." unique_id=1505649177 instance=ExtResource("8_i6tii")]
 position = Vector2(104, 120)
 
-[node name="@Node2D@29" parent="." unique_id=1661938342 instance=ExtResource("6_2u6hf")]
+[node name="@Node2D@29" parent="." unique_id=2105043910 instance=ExtResource("6_ur2ni")]
 position = Vector2(152, 104)
 
-[node name="Rock" parent="." unique_id=88407496 instance=ExtResource("9_i6tii")]
-position = Vector2(504, 72)
+[node name="BushRound" parent="." unique_id=1893143859 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 8)
 
-[node name="@Node2D@30" parent="." unique_id=284303348 instance=ExtResource("9_i6tii")]
-position = Vector2(504, 328)
+[node name="@Node2D@30" parent="." unique_id=371480196 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 8)
 
-[node name="FlowersWhite" parent="." unique_id=1566626624 instance=ExtResource("10_6vjml")]
+[node name="@Node2D@31" parent="." unique_id=1260122374 instance=ExtResource("9_6vjml")]
+position = Vector2(40, 8)
+
+[node name="@Node2D@32" parent="." unique_id=854395262 instance=ExtResource("9_6vjml")]
+position = Vector2(56, 8)
+
+[node name="@Node2D@33" parent="." unique_id=817126770 instance=ExtResource("9_6vjml")]
+position = Vector2(72, 8)
+
+[node name="@Node2D@34" parent="." unique_id=887511268 instance=ExtResource("9_6vjml")]
+position = Vector2(88, 8)
+
+[node name="@Node2D@35" parent="." unique_id=1463081620 instance=ExtResource("9_6vjml")]
+position = Vector2(104, 8)
+
+[node name="@Node2D@36" parent="." unique_id=1943124538 instance=ExtResource("9_6vjml")]
+position = Vector2(120, 8)
+
+[node name="@Node2D@37" parent="." unique_id=1531400933 instance=ExtResource("9_6vjml")]
+position = Vector2(136, 8)
+
+[node name="@Node2D@38" parent="." unique_id=1939146306 instance=ExtResource("9_6vjml")]
+position = Vector2(152, 8)
+
+[node name="@Node2D@39" parent="." unique_id=2389299 instance=ExtResource("9_6vjml")]
+position = Vector2(168, 8)
+
+[node name="@Node2D@40" parent="." unique_id=1181979282 instance=ExtResource("9_6vjml")]
+position = Vector2(184, 8)
+
+[node name="@Node2D@41" parent="." unique_id=1671316846 instance=ExtResource("9_6vjml")]
+position = Vector2(248, 8)
+
+[node name="@Node2D@42" parent="." unique_id=2036455591 instance=ExtResource("9_6vjml")]
+position = Vector2(264, 8)
+
+[node name="@Node2D@43" parent="." unique_id=370356950 instance=ExtResource("9_6vjml")]
+position = Vector2(280, 8)
+
+[node name="@Node2D@44" parent="." unique_id=1926431187 instance=ExtResource("9_6vjml")]
+position = Vector2(296, 8)
+
+[node name="@Node2D@45" parent="." unique_id=1238971433 instance=ExtResource("9_6vjml")]
+position = Vector2(312, 8)
+
+[node name="@Node2D@46" parent="." unique_id=367803898 instance=ExtResource("9_6vjml")]
+position = Vector2(328, 8)
+
+[node name="@Node2D@47" parent="." unique_id=1793593446 instance=ExtResource("9_6vjml")]
 position = Vector2(344, 8)
 
-[node name="GrassTuft" parent="." unique_id=2096052458 instance=ExtResource("11_2wlyf")]
-position = Vector2(232, 40)
+[node name="@Node2D@48" parent="." unique_id=609777997 instance=ExtResource("9_6vjml")]
+position = Vector2(360, 8)
 
-[node name="@Node2D@31" parent="." unique_id=703319518 instance=ExtResource("11_2wlyf")]
-position = Vector2(56, 56)
+[node name="@Node2D@49" parent="." unique_id=3278427 instance=ExtResource("9_6vjml")]
+position = Vector2(376, 8)
 
-[node name="FlowersYellow" parent="." unique_id=111230089 instance=ExtResource("12_8r5nt")]
-position = Vector2(152, 56)
+[node name="@Node2D@50" parent="." unique_id=1021797612 instance=ExtResource("9_6vjml")]
+position = Vector2(456, 8)
 
-[node name="@Node2D@32" parent="." unique_id=558711919 instance=ExtResource("11_2wlyf")]
-position = Vector2(184, 104)
+[node name="@Node2D@51" parent="." unique_id=773672980 instance=ExtResource("9_6vjml")]
+position = Vector2(472, 8)
 
-[node name="@Node2D@33" parent="." unique_id=357616369 instance=ExtResource("11_2wlyf")]
-position = Vector2(488, 120)
+[node name="@Node2D@52" parent="." unique_id=1474783675 instance=ExtResource("9_6vjml")]
+position = Vector2(536, 8)
 
-[node name="@Node2D@34" parent="." unique_id=345812657 instance=ExtResource("12_8r5nt")]
-position = Vector2(168, 152)
+[node name="@Node2D@53" parent="." unique_id=90746113 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 8)
 
-[node name="@Node2D@35" parent="." unique_id=1435377382 instance=ExtResource("12_8r5nt")]
-position = Vector2(136, 200)
+[node name="@Node2D@54" parent="." unique_id=1226613699 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 8)
 
-[node name="@Node2D@36" parent="." unique_id=1677946690 instance=ExtResource("11_2wlyf")]
+[node name="@Node2D@55" parent="." unique_id=862062175 instance=ExtResource("9_6vjml")]
+position = Vector2(456, 24)
+
+[node name="@Node2D@56" parent="." unique_id=1987198751 instance=ExtResource("9_6vjml")]
+position = Vector2(472, 24)
+
+[node name="@Node2D@57" parent="." unique_id=1169908171 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 56)
+
+[node name="@Node2D@58" parent="." unique_id=2024317039 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 56)
+
+[node name="@Node2D@59" parent="." unique_id=1675038576 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 56)
+
+[node name="@Node2D@60" parent="." unique_id=1538216354 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 56)
+
+[node name="@Node2D@61" parent="." unique_id=1697857913 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 72)
+
+[node name="@Node2D@62" parent="." unique_id=280849642 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 72)
+
+[node name="@Node2D@63" parent="." unique_id=1208107113 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 72)
+
+[node name="@Node2D@64" parent="." unique_id=1516880586 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 72)
+
+[node name="@Node2D@65" parent="." unique_id=347067186 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 88)
+
+[node name="@Node2D@66" parent="." unique_id=247652587 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 104)
+
+[node name="@Node2D@67" parent="." unique_id=1413723630 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 120)
+
+[node name="@Node2D@68" parent="." unique_id=1820271428 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 120)
+
+[node name="@Node2D@69" parent="." unique_id=1409239718 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 120)
+
+[node name="@Node2D@70" parent="." unique_id=691140195 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 120)
+
+[node name="@Node2D@71" parent="." unique_id=1129968858 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 136)
+
+[node name="@Node2D@72" parent="." unique_id=487650352 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 152)
+
+[node name="@Node2D@73" parent="." unique_id=2074748157 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 168)
+
+[node name="@Node2D@74" parent="." unique_id=163463483 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 168)
+
+[node name="@Node2D@75" parent="." unique_id=1327948643 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 200)
+
+[node name="@Node2D@76" parent="." unique_id=287103945 instance=ExtResource("9_6vjml")]
 position = Vector2(8, 216)
 
-[node name="@Node2D@37" parent="." unique_id=226241746 instance=ExtResource("10_6vjml")]
-position = Vector2(504, 296)
+[node name="@Node2D@77" parent="." unique_id=1205504962 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 216)
 
-[node name="@Node2D@38" parent="." unique_id=1791733210 instance=ExtResource("11_2wlyf")]
-position = Vector2(536, 296)
+[node name="@Node2D@78" parent="." unique_id=545405096 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 216)
 
-[node name="@Node2D@39" parent="." unique_id=869769227 instance=ExtResource("11_2wlyf")]
-position = Vector2(280, 328)
+[node name="@Node2D@79" parent="." unique_id=490802202 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 216)
 
-[node name="@Node2D@40" parent="." unique_id=1258419333 instance=ExtResource("12_8r5nt")]
-position = Vector2(376, 328)
+[node name="@Node2D@80" parent="." unique_id=1483076856 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 232)
 
-[node name="@Node2D@41" parent="." unique_id=2106108395 instance=ExtResource("11_2wlyf")]
-position = Vector2(424, 328)
+[node name="@Node2D@81" parent="." unique_id=888326455 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 264)
 
-[node name="@Node2D@42" parent="." unique_id=1021362426 instance=ExtResource("11_2wlyf")]
+[node name="@Node2D@82" parent="." unique_id=1746050983 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 264)
+
+[node name="@Node2D@83" parent="." unique_id=1654244502 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 280)
+
+[node name="@Node2D@84" parent="." unique_id=304578219 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 296)
+
+[node name="@Node2D@85" parent="." unique_id=277418293 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 312)
+
+[node name="@Node2D@86" parent="." unique_id=1400837732 instance=ExtResource("9_6vjml")]
+position = Vector2(24, 312)
+
+[node name="@Node2D@87" parent="." unique_id=1736821213 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 312)
+
+[node name="@Node2D@88" parent="." unique_id=1017191459 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 312)
+
+[node name="@Node2D@89" parent="." unique_id=1094463993 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 328)
+
+[node name="@Node2D@90" parent="." unique_id=1645978398 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 328)
+
+[node name="@Node2D@91" parent="." unique_id=2099758670 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 328)
+
+[node name="@Node2D@92" parent="." unique_id=1576349802 instance=ExtResource("9_6vjml")]
+position = Vector2(8, 344)
+
+[node name="@Node2D@93" parent="." unique_id=1880108718 instance=ExtResource("9_6vjml")]
+position = Vector2(152, 376)
+
+[node name="@Node2D@94" parent="." unique_id=187969274 instance=ExtResource("9_6vjml")]
+position = Vector2(168, 376)
+
+[node name="@Node2D@95" parent="." unique_id=910336368 instance=ExtResource("9_6vjml")]
+position = Vector2(184, 376)
+
+[node name="@Node2D@96" parent="." unique_id=303471720 instance=ExtResource("9_6vjml")]
+position = Vector2(200, 376)
+
+[node name="@Node2D@97" parent="." unique_id=1770312746 instance=ExtResource("9_6vjml")]
+position = Vector2(216, 376)
+
+[node name="@Node2D@98" parent="." unique_id=787343551 instance=ExtResource("9_6vjml")]
 position = Vector2(232, 376)
 
-[node name="ExitForest" type="Node2D" parent="." unique_id=349959039]
-position = Vector2(408, 8)
-script = ExtResource("13_hfifl")
+[node name="@Node2D@99" parent="." unique_id=1053671393 instance=ExtResource("9_6vjml")]
+position = Vector2(440, 376)
+
+[node name="@Node2D@100" parent="." unique_id=1160962019 instance=ExtResource("9_6vjml")]
+position = Vector2(456, 376)
+
+[node name="@Node2D@101" parent="." unique_id=832089919 instance=ExtResource("9_6vjml")]
+position = Vector2(472, 376)
+
+[node name="@Node2D@102" parent="." unique_id=164826272 instance=ExtResource("9_6vjml")]
+position = Vector2(536, 376)
+
+[node name="@Node2D@103" parent="." unique_id=1057946008 instance=ExtResource("9_6vjml")]
+position = Vector2(552, 376)
+
+[node name="@Node2D@104" parent="." unique_id=1590582750 instance=ExtResource("9_6vjml")]
+position = Vector2(568, 376)
+
+[node name="Rock" parent="." unique_id=1249539501 instance=ExtResource("10_2wlyf")]
+position = Vector2(504, 72)
+
+[node name="@Node2D@105" parent="." unique_id=1167329428 instance=ExtResource("10_2wlyf")]
+position = Vector2(504, 328)
+
+[node name="FlowersWhite" parent="." unique_id=105588139 instance=ExtResource("11_8r5nt")]
+position = Vector2(376, 56)
+
+[node name="GrassTuft" parent="." unique_id=410484826 instance=ExtResource("12_hfifl")]
+position = Vector2(104, 72)
+
+[node name="@Node2D@106" parent="." unique_id=197667460 instance=ExtResource("12_hfifl")]
+position = Vector2(536, 72)
+
+[node name="FlowersYellow" parent="." unique_id=1260728861 instance=ExtResource("13_snm2k")]
+position = Vector2(472, 88)
+
+[node name="@Node2D@107" parent="." unique_id=17154541 instance=ExtResource("12_hfifl")]
+position = Vector2(120, 152)
+
+[node name="@Node2D@108" parent="." unique_id=2033920070 instance=ExtResource("12_hfifl")]
+position = Vector2(504, 184)
+
+[node name="@Node2D@109" parent="." unique_id=1291475396 instance=ExtResource("13_snm2k")]
+position = Vector2(472, 296)
+
+[node name="@Node2D@110" parent="." unique_id=549654402 instance=ExtResource("13_snm2k")]
+position = Vector2(88, 328)
+
+[node name="@Node2D@111" parent="." unique_id=489407077 instance=ExtResource("12_hfifl")]
+position = Vector2(184, 328)
+
+[node name="@Node2D@112" parent="." unique_id=1471037267 instance=ExtResource("11_8r5nt")]
+position = Vector2(328, 344)
+
+[node name="@Node2D@113" parent="." unique_id=680767218 instance=ExtResource("12_hfifl")]
+position = Vector2(360, 344)
+
+[node name="ExitForest" type="Node2D" parent="." unique_id=644313275]
+position = Vector2(392, 8)
+script = ExtResource("14_42rhp")
 target_map = "res://scenes/world/forest_1.tscn"
 spawn_cell = Vector2i(21, 22)
 spawn_facing = Vector2i(0, -1)
-area = Rect2i(0, 0, 3, 1)
-locked_dialogue = ExtResource("14_snm2k")
+area = Rect2i(0, 0, 4, 1)
+locked_dialogue = ExtResource("15_jxxfb")
 open_flag = "quest_firewood"
 
-[node name="ExitRocks" type="Node2D" parent="." unique_id=664480520]
-position = Vector2(8, 152)
-script = ExtResource("13_hfifl")
-area = Rect2i(0, 0, 1, 3)
-locked_dialogue = ExtResource("15_42rhp")
+[node name="ExitRocks" type="Node2D" parent="." unique_id=1448074568]
+position = Vector2(8, 136)
+script = ExtResource("14_42rhp")
+area = Rect2i(0, 0, 1, 4)
+locked_dialogue = ExtResource("16_7x7j8")
 
-[node name="ExitVillage" type="Node2D" parent="." unique_id=117106166]
-position = Vector2(568, 264)
-script = ExtResource("13_hfifl")
-area = Rect2i(0, 0, 1, 3)
-locked_dialogue = ExtResource("15_42rhp")
+[node name="ExitVillage" type="Node2D" parent="." unique_id=1861844529]
+position = Vector2(568, 248)
+script = ExtResource("14_42rhp")
+area = Rect2i(0, 0, 1, 4)
+locked_dialogue = ExtResource("16_7x7j8")
 
-[node name="ExitDoor" type="Node2D" parent="." unique_id=2130861431]
+[node name="ExitDoor" type="Node2D" parent="." unique_id=1437293032]
 position = Vector2(280, 200)
-script = ExtResource("13_hfifl")
+script = ExtResource("14_42rhp")
 target_map = "res://scenes/world/house_ground.tscn"
 spawn_cell = Vector2i(6, 10)
 spawn_facing = Vector2i(0, -1)
 
-[node name="Hero" parent="." unique_id=1690906386 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("16_jxxfb")]
+[node name="Hero" parent="." unique_id=629772142 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("17_qrfjf")]
 position = Vector2(280, 216)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")

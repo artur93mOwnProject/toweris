@@ -1,7 +1,7 @@
 extends SceneTree
 ## Zapisuje całą mapę jako jeden obraz PNG (do przeglądu z projektantem), bez kamery bohatera.
 ## Z --collisions rysuje na wierzchu mapę kolizji (CollisionOverlay): czerwone = zablokowane,
-## niebieskie = przejścia. Powiększenie --scale=2 (piksele bez wygładzania).
+## niebieskie = przejścia, żółte = dziury w brzegu (wypisuje je też w konsoli). Powiększenie --scale=2 (piksele bez wygładzania).
 ##
 ## Uruchomienie (z oknem, bo obraz wymaga renderowania):
 ##   godot --path . --script res://tools/render_map.gd -- <scena.tscn> <wynik.png> [--collisions] [--scale=2]
