@@ -39,7 +39,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Podgląd ekranu przed domem | **gotowe:** wybrana makieta A z domem z B (`art/concepts/style/`) | — | `create_image_pro_flash` | 27 |
-| Teren: trawa ↔ ścieżka | Ninja Adventure | zestaw kafelków 16 px z przejściami | `create_topdown_tileset` | 15 |
+| Teren: trawa ↔ ścieżka | **wygenerowane** (`art/pixellab/tiles_grass_path/`), jeszcze nie w grze; trawa powtarzalna, urozmaicą ją obiekty | podłączyć w Godocie razem z resztą kroku 2 | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
 | Drzewa, krzaki, kwiaty, kamienie | Ninja Adventure | 3–4 drzewa, krzaki, kępy kwiatów i trawy | `create_map_object` | ok. 10 |
 | Dom bohatera z zewnątrz | Ninja Adventure, parterowy | dom **piętrowy**, pasujący do wnętrza | `create_map_object` | 1–3 |
