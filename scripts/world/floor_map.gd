@@ -4,6 +4,7 @@ extends Node2D
 ## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
 ## przegrana przenosi bohatera na start mapy z pełnym HP.
 ## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
+## Drzwi (Door) na kratce przejścia otwierają się przed wyjściem i zamykają za bohaterem, który z nich wyszedł.
 ## Klawisz akcji przed postacią albo obiektem (Interactable) zaczyna rozmowę dobraną do flag fabularnych.
 ## Obiekt pilnowany przez potwora (Interactable.guard) zamiast rozmowy zaczyna walkę ze strażnikiem.
 ## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
@@ -56,6 +57,9 @@ func _ready() -> void:
 			_hero.place_at(Game.spawn_cell)
 			_hero.face(Game.spawn_facing)
 			Game.spawn_cell = Game.NO_SPAWN
+			var door := _door_at(_hero.cell - _hero.facing)  # bohater właśnie wyszedł z tych drzwi
+			if door:
+				_close_door_behind(door)
 		_hero_start = _hero.cell
 
 
@@ -67,6 +71,10 @@ func _on_hero_stepped(cell: Vector2i) -> void:
 	var ambush := _due_ambush()
 	if ambush and not await _spring(ambush):
 		return
+	var door := _door_at(cell)
+	if door:
+		get_tree().paused = true  # bohater nie wycofa się, gdy drzwi się otwierają
+		await door.open()
 	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
 
 
@@ -146,6 +154,21 @@ func _interactable_at(cell: Vector2i) -> Interactable:
 	for target: Interactable in get_tree().get_nodes_in_group("interactables"):
 		if target.blocks(cell):
 			return target
+	return null
+
+
+## Bohater właśnie wyszedł z tych drzwi: stoją otwarte, aż ekran się rozjaśni, potem się zamykają.
+func _close_door_behind(door: Door) -> void:
+	door.set_open(true)
+	while Game.changing_map:
+		await get_tree().process_frame
+	await door.close_behind()
+
+
+func _door_at(cell: Vector2i) -> Door:
+	for door: Door in get_tree().get_nodes_in_group("doors"):
+		if door.cell() == cell:
+			return door
 	return null
 
 

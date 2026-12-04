@@ -1,24 +1,32 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_interactable"]
 [ext_resource type="Resource" path="res://data/talks/chopping_log.tres" id="2_talk"]
-[ext_resource type="Texture2D" path="res://assets/objects/chopping_log.png" id="3_log"]
-[ext_resource type="Texture2D" path="res://assets/items/axe.png" id="4_axe"]
+[ext_resource type="Texture2D" path="res://assets/objects/home/stump.png" id="3_stump"]
+[ext_resource type="Texture2D" path="res://assets/objects/home/stump_axe.png" id="4_stump_axe"]
 [ext_resource type="Script" path="res://scripts/world/flag_visibility.gd" id="5_flag_visibility"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="6_shadow"]
 
 [node name="ChoppingLog" type="Node2D"]
 script = ExtResource("1_interactable")
 talk = ExtResource("2_talk")
 
-[node name="Log" type="Sprite2D" parent="."]
-texture = ExtResource("3_log")
-centered = false
-offset = Vector2(-8, -16)
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 3)
+script = ExtResource("6_shadow")
+size = Vector2i(26, 6)
 
-[node name="Axe" type="Sprite2D" parent="."]
-texture = ExtResource("4_axe")
+[node name="StumpAxe" type="Sprite2D" parent="."]
+texture = ExtResource("4_stump_axe")
 centered = false
-offset = Vector2(-4, -14)
-flip_v = true
+offset = Vector2(-22, -27)
 script = ExtResource("5_flag_visibility")
 flag = "axe_taken"
+
+[node name="Stump" type="Sprite2D" parent="."]
+texture = ExtResource("3_stump")
+centered = false
+offset = Vector2(-22, -27)
+script = ExtResource("5_flag_visibility")
+flag = "axe_taken"
+visible_when_set = true

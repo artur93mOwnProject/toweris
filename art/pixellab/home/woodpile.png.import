@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caq586vk0usl4"
-path="res://.godot/imported/chopping_log.png-3cec21840b9dc319a8275e493c0e60ca.ctex"
+uid="uid://dcyp80c0icqw7"
+path="res://.godot/imported/woodpile.png-a1366d09c5fb82e7f150427e354f5394.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/chopping_log.png"
-dest_files=["res://.godot/imported/chopping_log.png-3cec21840b9dc319a8275e493c0e60ca.ctex"]
+source_file="res://art/pixellab/home/woodpile.png"
+dest_files=["res://.godot/imported/woodpile.png-a1366d09c5fb82e7f150427e354f5394.ctex"]
 
 [params]
 

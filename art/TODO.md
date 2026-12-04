@@ -39,11 +39,11 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Podgląd ekranu przed domem | **gotowe:** wybrana makieta A z domem z B (`art/concepts/style/`) | — | `create_image_pro_flash` | 27 |
-| Teren: trawa ↔ ścieżka | **wygenerowane** (`art/pixellab/tiles_grass_path/`), jeszcze nie w grze; trawa powtarzalna, urozmaicą ją obiekty | podłączyć w Godocie razem z resztą kroku 2 | `create_topdown_tileset` (pro) | 15 |
+| Teren: trawa ↔ ścieżka | **w grze:** `assets/tiles/grass_path.png` + `data/tiles/grass_path_wang.tres` (kafelki Wang na mapie przed domem) | — | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
-| Drzewa, krzaki, kwiaty, kamienie | **gotowe** (`assets/objects/nature/`, kolory z palety), jeszcze nie na mapach; cienie w kodzie (`DropShadow`) | ustawić na mapie razem z domem | `create_map_object` | 10 |
-| Dom bohatera z zewnątrz | **gotowe:** dom A w skali bohatera (drzwi ok. 37 px), wersja z otwartymi drzwiami (`assets/objects/home/house*.png`), jeszcze nie na mapie | zamiana na otwarte drzwi przy wejściu i wyjściu (kod) | `create_map_object` + `inpaint_image_pro_flash` | 15 |
-| Pieniek z siekierą, stos drewna | **gotowe:** `stump`, `stump_axe` (ta sama grafika z wbitą siekierą), `woodpile`; jeszcze nie na mapie | po wzięciu siekiery: `stump_axe` → `stump` (kod) | `create_map_object` + `inpaint_image_pro_flash` | 7 |
+| Drzewa, krzaki, kwiaty, kamienie | **w grze:** mapa przed domem (sceny `scenes/world/objects/nature/`, cienie `DropShadow`); las nadal z Ninja Adventure | las (krok 4) | `create_map_object` | 10 |
+| Dom bohatera z zewnątrz | **gotowe:** dom A w skali bohatera (drzwi ok. 37 px), wersja z otwartymi drzwiami (`assets/objects/home/house*.png`); **w grze**, drzwi otwierają się przy wejściu i zamykają za bohaterem (`Door`) | — | `create_map_object` + `inpaint_image_pro_flash` | 15 |
+| Pieniek z siekierą, stos drewna | **gotowe:** `stump`, `stump_axe` (ta sama grafika z wbitą siekierą), `woodpile`; **w grze**, po wzięciu siekiery `stump_axe` → `stump` | — | `create_map_object` + `inpaint_image_pro_flash` | 7 |
 | Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
 | Cząsteczki, kołysanie trawy, poświata | brak | w kodzie (shadery, GPUParticles2D), bez generowania | — | 0 |
 

@@ -35,7 +35,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 ## Grafika prologu (kolejność i koszty: `art/TODO.md`)
 - [ ] Decyzje o stylu: rozmiary, paleta, kontur [?]
 - [ ] Nowy wygląd bohatera (grafiki koncepcyjne → PixelLab, animacje chodu i walki)
-- [ ] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki)
+- [ ] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki); teren, drzewa, dom z drzwiami i pieniek już w grze, zostały światło i cząsteczki
 - [ ] Wnętrze domu i mama
 - [ ] Las, slime'y i King Slime
 - [ ] Tło walki i efekty ciosów
