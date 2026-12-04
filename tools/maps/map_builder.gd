@@ -139,7 +139,7 @@ func scatter_decor(chance: float) -> void:
 
 
 ## Stawia obiekt (scena z MapObject, także Interactable: postać albo obiekt do obejrzenia) na kratce i rezerwuje jego kratki.
-func add_object(scene_path: String, cell: Vector2i) -> void:
+func add_object(scene_path: String, cell: Vector2i) -> MapObject:
 	var obj: MapObject = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	root.add_child(obj)
 	obj.owner = root
@@ -148,6 +148,20 @@ func add_object(scene_path: String, cell: Vector2i) -> void:
 	for c in obj.covered_cells():
 		_blocked[c] = true
 		_reserved[c] = true
+	return obj
+
+
+## Stawia potwora (scena z Monster) na kratce; chodzi po warstwach tej mapy.
+## Typ Node2D, nie Monster: skrypt narzędzia kompiluje się bez autoloadów (Game), od których zależy Monster.
+func add_monster(scene_path: String, node_name: String, cell: Vector2i) -> Node2D:
+	var monster: Node2D = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	monster.name = node_name
+	root.add_child(monster)
+	monster.owner = root
+	monster.position = Grid.to_position(cell)
+	monster.set("ground", ground)
+	monster.set("obstacles", obstacles)
+	return monster
 
 
 ## Dodaje przejście na inną mapę na kratkach `area` (współrzędne mapy).

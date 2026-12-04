@@ -76,12 +76,12 @@ func place_nature(scene_name: String, cell: Vector2i, margin := 0) -> bool:
 	return true
 
 
-func add_object(scene_path: String, cell: Vector2i) -> void:
-	super(scene_path, cell)
-	var obj := root.get_child(root.get_child_count() - 1) as MapObject
+func add_object(scene_path: String, cell: Vector2i) -> MapObject:
+	var obj := super(scene_path, cell)
 	for c in obj.covered_cells():
 		if obj.blocks(c):
 			_solid[c] = true
+	return obj
 
 
 ## Kratki przejścia na krawędzi `side`: kratki brzegu, na których jest choć kawałek ścieżki

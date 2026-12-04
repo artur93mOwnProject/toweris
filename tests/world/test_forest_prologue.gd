@@ -1,5 +1,5 @@
 extends TestCase
-## Test fabuły prologu na mapie lasu (forest_1.tscn, ustawia ją tools/maps/setup_forest_prologue.gd):
+## Test fabuły prologu na mapie lasu (forest_1.tscn, buduje ją tools/maps/build_forest.gd):
 ## strażnicy przy kłodach, zasadzka King Slime przy wyjściu z lasu po zebraniu drewna, brak wejścia do drzewa.
 
 const FOREST := preload("res://scenes/world/forest_1.tscn")

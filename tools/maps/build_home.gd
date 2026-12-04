@@ -20,7 +20,7 @@ const CHOPPING_LOG := Vector2i(22, 14)  # przed stosem drewna; wbita siekiera (s
 const HERO_START := Vector2i(17, 13)  # przed drzwiami domu (zwykle bohater przychodzi z pokoju)
 
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
-const FOREST_ARRIVAL := Vector2i(21, 22)  # dół ścieżki w lesie
+const FOREST_ARRIVAL := Vector2i(21, 24)  # dół ścieżki w lesie (build_forest.gd wypisuje tę kratkę)
 const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
 const LOCKED_SEE_MOM := "res://data/dialogues/locked_see_mom.tres"
 const QUEST_FIREWOOD := "quest_firewood"  # mama zleciła drewno: las się otwiera

@@ -41,7 +41,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Podgląd ekranu przed domem | **gotowe:** wybrana makieta A z domem z B (`art/concepts/style/`) | — | `create_image_pro_flash` | 27 |
 | Teren: trawa ↔ ścieżka | **w grze:** `assets/tiles/grass_path.png` + `data/tiles/grass_path_wang.tres` (kafelki Wang na mapie przed domem) | — | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
-| Drzewa, krzaki, kwiaty, kamienie | **w grze:** mapa przed domem (sceny `scenes/world/objects/nature/`, cienie `DropShadow`); las nadal z Ninja Adventure | las (krok 4) | `create_map_object` | 10 |
+| Drzewa, krzaki, kwiaty, kamienie | **w grze:** mapa przed domem i las (sceny `scenes/world/objects/nature/`, cienie `DropShadow`) | — | `create_map_object` | 10 |
 | Dom bohatera z zewnątrz | **gotowe:** dom A w skali bohatera (drzwi ok. 37 px), wersja z otwartymi drzwiami (`assets/objects/home/house*.png`); **w grze**, drzwi otwierają się przy wejściu i zamykają za bohaterem (`Door`) | — | `create_map_object` + `inpaint_image_pro_flash` | 15 |
 | Pieniek z siekierą, stos drewna | **gotowe:** `stump`, `stump_axe` (ta sama grafika z wbitą siekierą), `woodpile`; **w grze**, po wzięciu siekiery `stump_axe` → `stump` | — | `create_map_object` + `inpaint_image_pro_flash` | 7 |
 | Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
@@ -57,7 +57,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 ## 4. Las
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Teren lasu | Ninja Adventure | gęstszy las na bazie kafelków z kroku 2, polany | (kafelki z kroku 2) | 0 |
+| Teren lasu | **w grze:** kafelki i obiekty z kroku 2, polany przy kłodach, szczelny brzeg (`tools/maps/build_forest.gd`) | — | (kafelki z kroku 2) | 0 |
 | Zwalona kłoda | kafelek Ninja Adventure | kłoda i jej porąbany stan | `create_map_object` | 2 |
 | Slime | PixelLab, jedna klatka | sprawdzić skalę przy nowym bohaterze; podskok w miejscu i kierunki | `animate_character` | ok. 8 |
 | King Slime | PixelLab, jedna klatka | boss 64 px: oddech, wyskok z zasadzki, wersja „w pancerzu” (połysk) | `animate_character` / `create_character_state` | ok. 12 |
