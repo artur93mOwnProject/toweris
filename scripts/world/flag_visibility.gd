@@ -9,7 +9,11 @@ extends CanvasItem
 
 func _ready() -> void:
 	_update()
-	Game.flag_set.connect(func(_flag: String) -> void: _update())
+	Game.flag_set.connect(_on_flag_set)  # połączenia z metodami znikają same, gdy węzeł zniknie
+
+
+func _on_flag_set(_flag: String) -> void:
+	_update()
 
 
 func _update() -> void:

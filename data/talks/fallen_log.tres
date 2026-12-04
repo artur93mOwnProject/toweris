@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/log_chop.tres" id="3_chop"]
+[ext_resource type="Resource" path="res://data/dialogues/log_need_axe.tres" id="4_need_axe"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="5_axe"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="6_firewood"]
+
+[sub_resource type="Resource" id="Rule_chop"]
+script = ExtResource("2_rule")
+requires_equipped = ExtResource("5_axe")
+dialogue = ExtResource("3_chop")
+gives_item = ExtResource("6_firewood")
+marks_done = true
+
+[sub_resource type="Resource" id="Rule_need_axe"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("4_need_axe")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_chop"), SubResource("Rule_need_axe")])

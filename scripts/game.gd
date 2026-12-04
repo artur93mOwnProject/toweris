@@ -6,6 +6,8 @@ signal flag_set(flag: String)
 
 const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
+## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
+const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres")]
 
 var party: Array[Battler] = []
 var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN = miejsce ze sceny)
@@ -36,6 +38,27 @@ func has_flag(flag: String) -> bool:
 func set_flag(flag: String) -> void:
 	flags[flag] = true
 	flag_set.emit(flag)
+
+
+## Zadania z widocznym licznikiem (przyjęte, jeszcze nie zebrane).
+func active_quests() -> Array[CollectQuest]:
+	return QUESTS.filter(func(quest: CollectQuest) -> bool: return quest.is_active(has_flag))
+
+
+## Kończy przyjęte zadania, które mają już dość przedmiotów (ustawia ich flagę) i je zwraca,
+## żeby mapa mogła pokazać kwestię na zakończenie.
+func complete_quests() -> Array[CollectQuest]:
+	var completed: Array[CollectQuest] = []
+	for quest in active_quests():
+		if quest.is_complete(inventory):
+			set_flag(quest.done_flag)
+			completed.append(quest)
+	return completed
+
+
+## Czy ktoś z drużyny ma założony ten przedmiot.
+func is_equipped(item: Item) -> bool:
+	return party.any(func(member: Battler) -> bool: return member.equipment.weapon == item)
 
 
 func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN) -> void:

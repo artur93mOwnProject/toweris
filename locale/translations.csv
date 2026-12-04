@@ -40,3 +40,14 @@ EQUIP_REMOVE,Remove,Zdejmij
 EQUIP_PREVIEW,ATK %d–%d  »  %d–%d,Atak %d–%d  »  %d–%d
 EQUIP_EMPTY,No weapons in the bag.,Brak broni w plecaku.
 EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
+ITEM_FIREWOOD,Firewood,Drewno
+ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.
+QUEST_FIREWOOD_COUNTER,Firewood %d/%d,Drewno %d/%d
+LOG_NEED_AXE,A fallen log. I'll need the axe to chop it.,"Zwalony kloc. Potrzebuję siekiery, żeby go porąbać."
+LOG_CHOP_1,Chop! Chop!,Rach! Ciach!
+LOG_CHOP_2,You got Firewood!,Zdobyto: Drewno!
+FIREWOOD_DONE,That's enough firewood. Time to head home!,Tyle drewna wystarczy. Czas wracać do domu!
+TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monsters act.","Walka jest turowa: najpierw wybierasz komendę, potem ruszają się potwory."
+TUTORIAL_BATTLE_2,Press Enter to Attack. An equipped weapon makes your hits stronger!,"Naciśnij Enter, żeby zaatakować. Założona broń wzmacnia ciosy!"
+TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
+TUTORIAL_BATTLE_4,"If you lose, you wake up at the start of the map with full HP.",Po porażce budzisz się na początku mapy z pełnym HP.

@@ -92,6 +92,9 @@
 - Pieniek z siekierą stoi przed domem obok stosu drewna; to stara siekiera taty; po podniesieniu podpowiedź, żeby założyć ją w ekwipunku [?] (propozycja AI).
 - Ekwipunek: Esc na mapie otwiera ekran ekwipunku (na razie tylko broń) z podglądem ataku; siekiera daje +2 do ataku [?] (propozycja AI).
 - Po intro bohater stoi przy łóżku (nie leży, bo nie ma jeszcze takiej grafiki); drzwi domu są otwarte, zamknięte zostają tylko wyjścia na skałki i do wioski [?] (propozycja AI).
+- Las prologu: 3 zwalone kłody w różnych miejscach lasu; rąbie się je tylko z założoną siekierą (bez niej bohater mówi, że potrzebuje siekiery), każda daje 1 drewno i znika [?] (propozycja AI).
+- Licznik „Firewood 0/3” w rogu ekranu, gdy zadanie trwa; po trzecim drewnie bohater mówi, że wystarczy i czas wracać [?] (propozycja AI).
+- Pierwsza walka: przed nią podpowiedź (walka turowa, wybór komendy Enterem), po wygranej podpowiedź o doświadczeniu; pokazuje się tylko raz [?] (propozycja AI).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

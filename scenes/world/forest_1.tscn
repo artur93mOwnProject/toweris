@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/monsters/king_slime.tscn" id="5_king"]
 [ext_resource type="PackedScene" path="res://scenes/world/tree_exit.tscn" id="6_tree"]
 [ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="7_exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/fallen_log.tscn" id="8_nt5ro"]
 
 [node name="Forest1" type="Node2D" unique_id=1865819021]
 y_sort_enabled = true
@@ -54,24 +55,36 @@ position = Vector2(200, 232)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")
 
-[node name="TreeExit" parent="." instance=ExtResource("6_tree")]
+[node name="TreeExit" parent="." unique_id=1735916262 instance=ExtResource("6_tree")]
 position = Vector2(344, 72)
 
-[node name="KingSlime" parent="." node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("5_king")]
+[node name="KingSlime" parent="." unique_id=377687369 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("5_king")]
 position = Vector2(344, 88)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")
 
-[node name="ExitTree" type="Node2D" parent="."]
+[node name="ExitTree" type="Node2D" parent="." unique_id=670623099]
 position = Vector2(344, 72)
 script = ExtResource("7_exit")
 target_map = "res://scenes/world/forest_2.tscn"
 spawn_cell = Vector2i(21, 22)
 spawn_facing = Vector2i(0, -1)
 
-[node name="ExitHome" type="Node2D" parent="."]
+[node name="ExitHome" type="Node2D" parent="." unique_id=1460684375]
 position = Vector2(328, 376)
 script = ExtResource("7_exit")
 target_map = "res://scenes/world/home.tscn"
 spawn_cell = Vector2i(26, 1)
 area = Rect2i(0, 0, 3, 1)
+
+[node name="FallenLog1" parent="." unique_id=1585552271 instance=ExtResource("8_nt5ro")]
+position = Vector2(120, 152)
+done_flag = "forest_log_1_chopped"
+
+[node name="FallenLog2" parent="." unique_id=777924695 instance=ExtResource("8_nt5ro")]
+position = Vector2(472, 120)
+done_flag = "forest_log_2_chopped"
+
+[node name="FallenLog3" parent="." unique_id=1084041891 instance=ExtResource("8_nt5ro")]
+position = Vector2(152, 312)
+done_flag = "forest_log_3_chopped"

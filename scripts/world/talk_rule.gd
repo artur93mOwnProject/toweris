@@ -1,22 +1,24 @@
 class_name TalkRule
 extends Resource
-## Jedna możliwa rozmowa z postacią albo obiektem: dialog pokazywany, gdy flagi fabularne pasują do warunków.
-## Po rozmowie może ustawić flagę (np. „zadanie przyjęte”), żeby następnym razem było co innego,
-## i dać przedmiot do plecaka (np. siekierę z pieńka).
+## Jedna możliwa rozmowa z postacią albo obiektem: dialog pokazywany, gdy stan gry pasuje do warunków
+## (flagi fabularne, założony przedmiot). Po rozmowie może ustawić flagę (np. „zadanie przyjęte”),
+## dać przedmiot do plecaka (np. siekierę z pieńka) i „zakończyć” obiekt (np. porąbany kloc znika).
 
 @export var requires_flags: Array[String] = []  ## wszystkie muszą być ustawione
 @export var missing_flags: Array[String] = []  ## żadna nie może być ustawiona
+@export var requires_equipped: Item  ## musi być założony (np. siekiera do rąbania); puste = bez warunku
 @export var dialogue: Dialogue
 @export var sets_flag := ""  ## ustawiana po rozmowie; pusta = nic
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
+@export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
 
 
-## Czy rozmowa pasuje; `has_flag` to funkcja (flaga: String) -> bool, np. Game.has_flag.
-func applies(has_flag: Callable) -> bool:
+## Czy rozmowa pasuje do stanu gry.
+func applies(context: TalkContext) -> bool:
 	for flag in requires_flags:
-		if not has_flag.call(flag):
+		if not context.has_flag(flag):
 			return false
 	for flag in missing_flags:
-		if has_flag.call(flag):
+		if context.has_flag(flag):
 			return false
-	return true
+	return requires_equipped == null or context.is_equipped(requires_equipped)

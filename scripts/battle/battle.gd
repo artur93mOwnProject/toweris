@@ -4,6 +4,7 @@ extends CanvasLayer
 ## Potwory po lewej, drużyna (do 4 bohaterów) w jednej kolumnie po prawej.
 ## Tura: każdy żywy bohater wybiera komendę, potem atakują potwory.
 ## Użycie: add_child(battle); battle.start(party, enemies); var won: bool = await battle.finished
+## Pierwsza walka w grze może dostać podpowiedzi (dialogi): przed pierwszą komendą i po zwycięstwie.
 
 signal finished(won: bool)
 
@@ -32,6 +33,8 @@ var _command_panel: Panel
 var _message_panel: Panel
 var _message: Label
 var _waiting_command := false
+var _intro_hint: Dialogue
+var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
 
 signal _command_chosen(index: int)
@@ -41,10 +44,13 @@ func _ready() -> void:
 	_rng.randomize()
 
 
-func start(party: Array[Battler], enemies: Array[Battler]) -> void:
+## `intro_hint` i `victory_hint` (opcjonalne): podpowiedzi samouczka w pierwszej walce.
+func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue = null, victory_hint: Dialogue = null) -> void:
 	assert(party.size() <= MAX_PARTY, "Drużyna może mieć najwyżej %d bohaterów" % MAX_PARTY)
 	_party = party
 	_enemies = enemies
+	_intro_hint = intro_hint
+	_victory_hint = victory_hint
 	_build_field()
 	_build_windows()
 	_refresh()
@@ -63,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _run() -> void:
 	var names := ", ".join(_enemies.map(func(e: Battler) -> String: return e.display_name()))
 	await _say(tr("BATTLE_APPEARS") % names, 1.0)
+	await DialogueService.play(_intro_hint)  # pusty = nic
 	while true:
 		for member in _party:
 			if not member.is_alive():
@@ -113,6 +120,7 @@ func _end(won: bool) -> void:
 	await _say(tr("BATTLE_VICTORY") if won else tr("BATTLE_DEFEAT"), END_DELAY)
 	if won:
 		await _give_rewards()
+		await DialogueService.play(_victory_hint)
 	finished.emit(won)
 	queue_free()
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CollectQuest" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/collect_quest.gd" id="1_quest"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="2_firewood"]
+[ext_resource type="Resource" path="res://data/dialogues/firewood_done.tres" id="3_done"]
+
+[resource]
+script = ExtResource("1_quest")
+item = ExtResource("2_firewood")
+amount = 3
+active_flag = "quest_firewood"
+done_flag = "firewood_collected"
+counter_text = "QUEST_FIREWOOD_COUNTER"
+done_dialogue = ExtResource("3_done")

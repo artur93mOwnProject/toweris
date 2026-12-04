@@ -26,6 +26,10 @@ func has(item: Item) -> bool:
 	return items.has(item)
 
 
+func count(item: Item) -> int:
+	return items.count(item)
+
+
 ## Przedmioty, które da się założyć w danym miejscu (np. wszystkie bronie).
 func for_slot(slot: Item.Slot) -> Array[Item]:
 	return items.filter(func(item: Item) -> bool: return item.slot == slot)

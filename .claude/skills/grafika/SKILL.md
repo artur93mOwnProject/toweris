@@ -30,6 +30,7 @@ description: Tworzy grafiki do Toweris w PixelLab (postacie, potwory, przedmioty
 5. Skopiuj wersje do gry do `assets/sprites/<nazwa>/` (`south.png`, `east.png`, `north.png`, `west.png`) i podepnij je (np. podmień `placeholder.png` w scenie potwora; potwór ma jedną teksturę – na razie `south.png`, chyba że skrypt obsługuje kierunki).
 6. `/godot-check`, potem krótki `/zagraj-test` z `start:x,y` obok nowej grafiki i zrzutem ekranu dla projektanta.
 7. Zapisz id postaci/zadania z PixelLab w `art/SOURCES.md` (przyda się do animacji i wariantów).
+8. W `art/TODO.md`: grafika tymczasowa albo tania wersja → dopisz wiersz (co, plik, czego brakuje, priorytet); podmieniona → usuń jej wiersz.
 
 ## Bez MCP
 Podaj prompt i parametry w bloku tekstowym do skopiowania; projektant wrzuca pliki do `art/pixellab/<nazwa>/`, dalej jak w krokach 4–7 powyżej.

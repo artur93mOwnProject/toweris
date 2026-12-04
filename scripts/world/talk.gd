@@ -6,9 +6,9 @@ extends Resource
 @export var rules: Array[TalkRule] = []
 
 
-## Pierwsza rozmowa pasująca do flag albo null, gdy nie ma nic do powiedzenia.
-func pick(has_flag: Callable) -> TalkRule:
+## Pierwsza rozmowa pasująca do stanu gry albo null, gdy nie ma nic do powiedzenia.
+func pick(context: TalkContext) -> TalkRule:
 	for rule in rules:
-		if rule.applies(has_flag):
+		if rule.applies(context):
 			return rule
 	return null

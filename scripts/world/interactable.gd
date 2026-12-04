@@ -6,8 +6,31 @@ extends MapObject
 ## samą rozmowę prowadzi mapa (FloorMap).
 
 @export var talk: Talk
+## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
+## także przy ponownym wejściu na mapę. Pusta = obiekt zostaje na zawsze.
+@export var done_flag := ""
 
 
 func _ready() -> void:
 	super()
 	add_to_group("interactables")
+	if _is_done():
+		_remove()
+		return
+	Game.flag_set.connect(_on_flag_set)
+
+
+func _on_flag_set(_flag: String) -> void:
+	if _is_done():
+		_remove()
+
+
+func _is_done() -> bool:
+	return not done_flag.is_empty() and Game.has_flag(done_flag)
+
+
+## Znika od razu z grup (nie blokuje już ruchu ani rozmów) i z mapy na końcu klatki.
+func _remove() -> void:
+	remove_from_group("interactables")
+	remove_from_group("blockers")
+	queue_free()

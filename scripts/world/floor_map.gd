@@ -12,6 +12,9 @@ signal battle_finished(monster: Monster, won: bool)
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const HERO_STATS := preload("res://data/battlers/hero.tres")
+const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
+const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
+const BATTLE_TUTORIAL_FLAG := "battle_tutorial_seen"  # podpowiedzi tylko w pierwszej wygranej walce
 
 ## Drużyna na start gry (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
 ## Używana tylko na pierwszym piętrze; potem drużyna przechodzi dalej w Game.party.
@@ -44,6 +47,7 @@ func _ready() -> void:
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
 	if _hero:
+		add_child(QuestHud.new())
 		if Game.spawn_cell != Game.NO_SPAWN:
 			_hero.place_at(Game.spawn_cell)
 			_hero.face(Game.spawn_facing)
@@ -69,7 +73,7 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	var target := _interactable_at(cell)
 	if target == null or target.talk == null or DialogueService.is_playing or Game.changing_map:
 		return
-	var rule := target.talk.pick(Game.has_flag)
+	var rule := target.talk.pick(TalkContext.new(Game.has_flag, Game.is_equipped))
 	if rule == null:
 		return
 	_hero.release_keys()
@@ -78,6 +82,10 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		Game.inventory.add(rule.gives_item)
 	if not rule.sets_flag.is_empty():
 		Game.set_flag(rule.sets_flag)
+	if rule.marks_done and not target.done_flag.is_empty():
+		Game.set_flag(target.done_flag)
+	for quest in Game.complete_quests():
+		await DialogueService.play(quest.done_dialogue)
 
 
 func _on_menu_requested() -> void:
@@ -115,9 +123,11 @@ func _on_encounter(monster: Monster) -> void:
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	add_child(battle)
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
-	battle.start(party, enemies)
+	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
+	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var won: bool = await battle.finished
 	if won:
+		Game.set_flag(BATTLE_TUTORIAL_FLAG)
 		monster.queue_free()
 	else:
 		for member in party:
