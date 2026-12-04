@@ -1,0 +1,10 @@
+class_name Skill
+extends Resource
+## Umiejętność w walce (dane w data/skills/*.tres): kosztuje SP, mnoży obrażenia zwykłego ataku
+## i może wymagać założonej broni danego rodzaju (np. cięcie tylko bronią sieczną).
+
+@export var display_name := ""  ## klucz tłumaczenia, np. SKILL_CLEAVE
+@export var description := ""  ## klucz tłumaczenia opisu (widać go w menu walki)
+@export var sp_cost := 0
+@export var power := 1.0  ## mnożnik obrażeń zwykłego ataku
+@export var required_weapon := Item.WeaponKind.NONE  ## NONE = bez wymagań

@@ -2,13 +2,20 @@ keys,en,pl
 NAME_HERO,Hero,Bohater
 NAME_SLIME,Slime,Slime
 CMD_ATTACK,Attack,Atak
+CMD_SKILL,Skill,Umiejętności
+BATTLE_USES_SKILL,%s uses %s!,%s: %s!
+SKILL_COST,%d SP,%d SP
+SKILL_NOT_ENOUGH_SP,Not enough SP.,Za mało SP.
+SKILL_NEEDS_BLADE,Needs a blade weapon equipped (axe or sword).,Wymaga założonej broni siecznej (siekiera albo miecz).
+SKILL_CLEAVE,Cleave,Potężne cięcie
+SKILL_CLEAVE_DESC,A mighty blade strike: double damage.,Potężny cios bronią sieczną: podwójne obrażenia.
 BATTLE_APPEARS,%s appeared!,Pojawia się: %s!
 BATTLE_ATTACKS,%s attacks!,%s atakuje!
 BATTLE_VICTORY,Victory!,Zwycięstwo!
 BATTLE_DEFEAT,Defeat…,Porażka…
 BATTLE_XP_GAINED,Gained %d EXP,Zdobyto %d PD
 BATTLE_LEVEL_UP,%s reached level %d!,%s: poziom %d!
-BATTLE_PARTY_ROW,%-10s Lv.%2d   HP %3d/%d,%-10s Poz.%2d   HP %3d/%d
+BATTLE_PARTY_ROW,%-10s Lv.%2d   HP %3d/%d   SP %2d/%d,%-10s Poz.%2d   HP %3d/%d   SP %2d/%d
 NAME_KING_SLIME,King Slime,Król Slime
 EXIT_LOCKED_CHORES,Mom asked me to bring firewood from the forest first.,"Mama prosiła, żebym najpierw przyniósł drewno z lasu."
 INTRO_SLIDE_1,Within every person sleeps a seed.,W każdym człowieku śpi nasiono.
@@ -51,3 +58,8 @@ TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monste
 TUTORIAL_BATTLE_2,Press Enter to Attack. An equipped weapon makes your hits stronger!,"Naciśnij Enter, żeby zaatakować. Założona broń wzmacnia ciosy!"
 TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
 TUTORIAL_BATTLE_4,"If you lose, you wake up at the start of the map with full HP.",Po porażce budzisz się na początku mapy z pełnym HP.
+LOG_GUARDED,A slime is lurking by the log! It won't let me near it.,Przy kłodzie czai się slime! Nie da mi podejść.
+AMBUSH_KING_SLIME_1,The ground trembles...,Ziemia drży…
+AMBUSH_KING_SLIME_2,What was that?!,Co to było?!
+AMBUSH_KING_SLIME_3,A King Slime bursts out of the bushes!,Z krzaków wyskakuje King Slime!
+KING_SLIME_DEFEATED,Phew... That was close. Mom must be waiting for the firewood!,Uff… Było blisko. Mama pewnie czeka na drewno!

@@ -2,6 +2,8 @@ class_name Monster
 extends Node2D
 ## Potwór na mapie: krąży losowo po kratkach w pobliżu swojego miejsca startu.
 ## Gdy spróbuje wejść na bohatera, zgłasza spotkanie (encountered).
+## Potwór fabularny (strażnik, boss) może być ukryty i pojawiać się tylko w zasadzce (`ambush_only`, Ambush)
+## i znikać na zawsze po pokonaniu (`defeat_flag`, ustawia ją FloorMap).
 
 signal encountered(monster: Monster)
 
@@ -19,8 +21,16 @@ const BOB_HEIGHT := 2.0
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
 
+@export_group("Fabuła")
+@export var ambush_only := false  ## ukryty na mapie; pokazuje go tylko zasadzka (Ambush)
+@export var defeat_flag := ""  ## ustawiana po wygranej walce; potem potwór już nie wraca na mapę
+@export var defeat_dialogue: Dialogue  ## kwestia po wygranej walce z tym potworem (opcjonalna)
+
 var cell := Vector2i.ZERO
 var home := Vector2i.ZERO
+
+## Funkcja (flag: String) -> bool; w grze Game.has_flag, w testach można podmienić przed _ready.
+var has_flag := Callable()
 
 var _moving := false
 var _pause := 0.0
@@ -36,6 +46,35 @@ func _ready() -> void:
 	position = Grid.to_position(cell)
 	_rng.randomize()
 	_pause = _rng.randf_range(pause_min, pause_max)
+	if not has_flag.is_valid():
+		has_flag = Game.has_flag
+	if not defeat_flag.is_empty() and has_flag.call(defeat_flag):
+		vanish()
+		queue_free()
+	elif ambush_only:
+		vanish()
+
+
+## Czy potwór jest na mapie (blokuje drogę, może zacząć walkę).
+func is_present() -> bool:
+	return is_in_group("monsters")
+
+
+## Pokazuje ukrytego potwora na kratce `c` (np. wyskakuje w zasadzce); tam jest też jego nowy dom.
+func appear_at(c: Vector2i) -> void:
+	cell = c
+	home = c
+	position = Grid.to_position(c)
+	show()
+	set_process(true)
+	add_to_group("monsters")
+
+
+## Chowa potwora: nie blokuje ruchu, nie krąży i nie zaczyna walki.
+func vanish() -> void:
+	remove_from_group("monsters")
+	hide()
+	set_process(false)
 
 
 func _process(delta: float) -> void:

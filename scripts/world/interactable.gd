@@ -9,6 +9,10 @@ extends MapObject
 ## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
 ## także przy ponownym wejściu na mapę. Pusta = obiekt zostaje na zawsze.
 @export var done_flag := ""
+## Potwór pilnujący obiektu (np. slime przy kłodzie): dopóki jest na mapie, zamiast rozmowy
+## FloorMap pokazuje `guarded_dialogue` i zaczyna walkę ze strażnikiem.
+@export var guard: Monster
+@export var guarded_dialogue: Dialogue
 
 
 func _ready() -> void:
@@ -18,6 +22,13 @@ func _ready() -> void:
 		_remove()
 		return
 	Game.flag_set.connect(_on_flag_set)
+
+
+## Strażnik, jeśli jeszcze pilnuje obiektu; inaczej null.
+func active_guard() -> Monster:
+	if is_instance_valid(guard) and guard.is_present():
+		return guard
+	return null
 
 
 func _on_flag_set(_flag: String) -> void:

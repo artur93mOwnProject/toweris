@@ -23,7 +23,6 @@ Priorytet: **1** = widać ciągle (bohater, mapy), **2** = ważne sceny, **3** =
 | Stos drewna | `scenes/world/objects/woodpile.tscn` | Ninja Adventure | — | 3 |
 | Pieniek z siekierą | `assets/objects/chopping_log.png`, `assets/items/axe.png` | sklejone z Ninja Adventure | jeden obrazek, siekiera lepiej wbita | 3 |
 | Zwalona kłoda w lesie | `scenes/world/objects/fallen_log.tscn` | kafelek z TilesetNature (Ninja Adventure) | kłoda wyraźniejsza, animacja rąbania | 3 |
-| Wejście do drzewa | `assets/objects/tree_exit.png` | PixelLab | do sprawdzenia w nowym stylu | 3 |
 
 ## Interfejs
 | Co | Gdzie | Teraz | Czego brakuje | Priorytet |

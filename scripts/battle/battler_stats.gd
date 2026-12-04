@@ -6,9 +6,11 @@ extends Resource
 @export var max_hp := 10
 @export var attack_min := 1
 @export var attack_max := 2
+@export var max_sp := 0  ## punkty umiejętności (bohaterowie)
 @export var battle_texture: Texture2D  # bohaterowie patrzą w lewo (west), potwory w prawo/przód
 
 @export_group("Rozwój")
 @export var xp_reward := 0  # potwory: ile PD daje za pokonanie
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom
 @export var attack_per_level := 0  # bohaterowie: przyrost ataku (min i max) na poziom
+@export var sp_per_level := 0  # bohaterowie: przyrost max SP na poziom

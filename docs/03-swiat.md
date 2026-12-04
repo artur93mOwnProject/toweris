@@ -113,13 +113,13 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 2. **Pobudka:** cięcie, bohater budzi się w łóżku w swoim pokoju na piętrze, bo mama woła, żeby przyniósł drewno (intro to jego sen).
 3. **Rozmowa z mamą** w domu (schodami na parter: salon z kuchnią, pokój mamy, łazienka): zadanie przyniesienia drewna.
 4. **Las:** pierwsze walki ze slime'ami (samouczek), zbieranie drewna.
-5. **King Slime** atakuje; walka z bossem lasu.
+5. **King Slime** atakuje z zaskoczenia przy wyjściu z lasu; walka z bossem lasu.
 6. **Powrót do domu z drewnem**, rozmowa z mamą, koniec prologu.
 **Siekiera (projektant):** mama nie daje siekiery, tylko mówi, że jest na zewnątrz: wbita w pień do rąbania
 drewna. Bohater ją wyciąga i uczy się zakładać przedmioty (samouczek ekwipunku).
 **Intro:** kadry, teksty narratora i prompty w `art/concepts/intro/PROMPTS.md` [?].
-Propozycja AI [?]: wejście do drzewa (forest_2) znika z lasu przy wiosce,
-bo Hanataka jest daleko (las to ślepa polana z drewnem i King Slime'em).
+Wejścia do drzewa w lesie przy domu nie ma, bo Hanataka jest daleko: las to ślepa polana z drewnem;
+King Slime atakuje z zaskoczenia, gdy bohater z drewnem chce wyjść z lasu (projektant, 2026-12-04).
 
 ## Egzamin gildii (projektant, 2026-12-04)
 - Egzamin jest znany i bardzo popularny: każde dziecko chce zostać Cruxerem, tak jak u nas

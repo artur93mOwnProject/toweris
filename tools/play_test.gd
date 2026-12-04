@@ -21,10 +21,11 @@ extends SceneTree
 ##   flag:quest_firewood                 ustaw flagę fabularną (test od środka fabuły, bez przechodzenia całości)
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi
+##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
-##   map:forest_2                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
+##   map:forest_1                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
 ##   until:level                         naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
 ##                                       (np. komunikat w walce; potem shot). Liczenie klatek jest zawodne,
 ##                                       bo bez vsync klatki lecą znacznie szybciej niż 60 na sekundę.
@@ -135,8 +136,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			for m in get_nodes_in_group("monsters"):
 				print("  %s cell=%s" % [m.name, m.get("cell")])
 			for member in _scene.get("party") if _scene.get("party") != null else []:
-				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d" % [member.display_name(), member.level,
-						member.xp, member.xp_to_next_level(), member.hp, member.max_hp()])
+				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d, SP %d/%d" % [member.display_name(), member.level,
+						member.xp, member.xp_to_next_level(), member.hp, member.max_hp(), member.sp, member.max_sp()])
 		elif verb == "flag":
 			root.get_node("Game").call("set_flag", arg)
 		elif verb == "give":
@@ -149,6 +150,13 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			if party.is_empty() or not party[0].equipment.equip(item, game.get("inventory")):
 				printerr("FAIL: nie udało się założyć %s" % arg)
 				_failed = true
+		elif verb == "learn":
+			var party: Array = root.get_node("Game").get("party")
+			if party.is_empty():
+				printerr("FAIL: brak drużyny do nauki %s" % arg)
+				_failed = true
+			else:
+				party[0].learn(load("res://data/skills/%s.tres" % arg))
 		elif verb == "press":
 			_action(arg, true)
 			await _frames(2)

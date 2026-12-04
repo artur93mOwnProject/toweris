@@ -10,3 +10,4 @@ description = "ITEM_AXE_DESC"
 icon = ExtResource("2_icon")
 slot = 1
 attack_bonus = 2
+weapon_kind = 1

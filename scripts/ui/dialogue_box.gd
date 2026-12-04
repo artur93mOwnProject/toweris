@@ -1,6 +1,6 @@
 class_name DialogueBox
 extends CanvasLayer
-## Okno dialogu na dole ekranu: imię mówcy w zakładce nad oknem (narrator bez imienia),
+## Okno dialogu na dole ekranu (albo u góry, gdy na dole stoi bohater, `at_top`): imię mówcy w zakładce nad oknem (narrator bez imienia),
 ## tekst pisany jak maszyną do pisania i migająca strzałka, gdy można iść dalej.
 ## Logika przebiegu jest w DialogueRunner; to okno tylko wyświetla i przekazuje Enter.
 ## Użycie: add_child(box); box.play(dialogue); await box.finished
@@ -17,6 +17,9 @@ const ARROW_POINTS := [Vector2(0, 0), Vector2(8, 0), Vector2(4, 4)]  # trójkąt
 const ARROW_MARGIN := Vector2(16, 12)  # od prawego dolnego rogu okna
 const ARROW_BLINK_TIME := 0.4
 
+## Okno u góry ekranu zamiast na dole; ustaw przed dodaniem do drzewa.
+var at_top := false
+
 var _runner := DialogueRunner.new()
 var _text: Label
 var _name_tab: Panel
@@ -29,6 +32,11 @@ func _ready() -> void:
 	_build()
 	_runner.line_started.connect(_show_line)
 	_runner.finished.connect(_on_finished)
+
+
+## Czy okno na dole zasłoniłoby postać, której stopy są na wysokości `focus_y` ekranu (piksele).
+static func covers_bottom(focus_y: float) -> bool:
+	return focus_y > SCREEN.y - MARGIN - BOX_HEIGHT
 
 
 func play(dialogue: Dialogue) -> void:
@@ -67,7 +75,8 @@ func _on_finished() -> void:
 
 
 func _build() -> void:
-	var box_rect := Rect2(MARGIN, SCREEN.y - MARGIN - BOX_HEIGHT, SCREEN.x - MARGIN * 2.0, BOX_HEIGHT)
+	var top := MARGIN - NAME_TAB_OFFSET.y if at_top else SCREEN.y - MARGIN - BOX_HEIGHT
+	var box_rect := Rect2(MARGIN, top, SCREEN.x - MARGIN * 2.0, BOX_HEIGHT)
 	var box := UiStyle.make_panel(box_rect)
 	add_child(box)
 

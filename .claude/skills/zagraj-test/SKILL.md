@@ -25,9 +25,9 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `monsters:N` – asercja liczby potworów na mapie,
    - `log` – wypisz pozycje potworów i HP drużyny,
    - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
-   - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy,
+   - `fight` – w trwającej walce naciskaj Enter (Atak), aż walka się skończy; umiejętność w walce: `press:move_down accept accept` (Skill → pierwsza umiejętność),
    - `press:akcja` – naciśnij raz dowolną akcję, np. `press:ui_cancel` (Esc = menu ekwipunku), `press:move_down` (ruch kursora w menu),
-   - `flag:nazwa` – ustaw flagę fabularną, `give:firewood` – daj przedmiot do plecaka, `equip:axe` – daj i załóż przedmiot z `data/items/` (test od środka fabuły),
+   - `flag:nazwa` – ustaw flagę fabularną, `give:firewood` – daj przedmiot do plecaka, `equip:axe` – daj i załóż przedmiot z `data/items/`, `learn:cleave` – naucz bohatera umiejętności z `data/skills/` (test od środka fabuły; flaga ustawiona już po wejściu na mapę nie usuwa potworów ani obiektów, które sprawdzają ją przy starcie mapy, np. pokonanego strażnika),
    - `accept` przed postacią (bohater obok niej, patrzy na nią, np. `start:2,2 left:1`) = rozmowa z NPC,
    - `dialog` – naciskaj Enter, aż trwający dialog się skończy (dialog zatrzymuje świat, więc bez tego ruch nie działa),
    **Scena główna to intro** (bez bohatera; `accept` = następny kadr, komendy ruchu dają FAIL). Mapę testuj, podając ją jako 3. argument

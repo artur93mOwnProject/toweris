@@ -24,7 +24,10 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Grafika mamy (PixelLab, tania wersja statyczna; do poprawy, gdy ustalimy styl grafiki)
 - [x] Siekiera wbita w pieniek przed domem: podniesienie (plecak), ekran ekwipunku pod Esc, siekiera +2 do ataku w walce
 - [x] Las prologu: miejsca z drewnem do zebrania, licznik drewna, podpowiedzi w pierwszej walce
-- [ ] King Slime atakuje po zebraniu drewna (scenka + walka)
+- [x] Slime'y-strażnicy przy kłodach; King Slime atakuje z zaskoczenia przy wyjściu z lasu z drewnem (trzęsienie ziemi, dialog, walka); drzewo usunięte z lasu
+- [x] Walka: menu komend (Attack / Skill), punkty SP, umiejętności w danych (`data/skills/`), pierwsza umiejętność Cleave (na razie nikt jej nie uczy)
+- [ ] Pancerz King Slime'a: zwykły atak nie działa, bohater w walce uczy się mocnego cięcia, które go rozbija
+- [ ] Słabe i mocne strony (żywioły, odporności, leczenie żywiołem), nasycanie broni kwiatem/kamieniem (może po prologu)
 - [ ] Powrót z drewnem, rozmowa z mamą, koniec prologu
 - [ ] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
 - [ ] Nowy wygląd bohatera (z grafik koncepcyjnych)

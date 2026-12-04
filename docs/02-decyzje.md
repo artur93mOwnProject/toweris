@@ -95,6 +95,19 @@
 - Las prologu: 3 zwalone kłody w różnych miejscach lasu; rąbie się je tylko z założoną siekierą (bez niej bohater mówi, że potrzebuje siekiery), każda daje 1 drewno i znika [?] (propozycja AI).
 - Licznik „Firewood 0/3” w rogu ekranu, gdy zadanie trwa; po trzecim drewnie bohater mówi, że wystarczy i czas wracać [?] (propozycja AI).
 - Pierwsza walka: przed nią podpowiedź (walka turowa, wybór komendy Enterem), po wygranej podpowiedź o doświadczeniu; pokazuje się tylko raz [?] (propozycja AI).
+- Las prologu: najpierw walki, potem drewno; przy każdej kłodzie stoi slime-strażnik, którego trzeba pokonać, żeby rąbać (projektant).
+- Po zebraniu całego drewna pojawia się pierwszy mini boss, King Slime, i trzeba go pokonać (projektant).
+- Umiejętności kosztują punkty (SP/mana), nie mają odnowienia (projektant).
+- Pierwsza umiejętność (mocne cięcie bronią sieczną: siekiera, później miecz) bohater odkrywa w walce z King Slime: zwykły atak odbija się od jego pancerza, bohater mówi, że musi spróbować czegoś mocniejszego, i uczy się ciosu, który rozbija pancerz (projektant).
+- Słabe i mocne strony potworów: odporność na zwykłe ataki albo żywioły, słabość (super efektywne), leczenie żywiołem (np. żywiołak ognia leczony ogniem, woda super efektywna); broń można nasycić żywiołem kwiatem albo kamieniem (projektant).
+- Strażnicy: 3 z 5 slime'ów w lesie stoją przy kłodach; próba rąbania przy żywym strażniku kończy się kwestią „Przy kłodzie czai się slime!” i walką; pokonany strażnik nie wraca; dwa slime'y dalej krążą [?] (propozycja AI).
+- ~~Zasadzka King Slime zaraz po trzecim drewnie~~ odrzucone 2026-12-04: King Slime atakuje z zaskoczenia, gdy bohater z drewnem chce wyjść z lasu (projektant).
+- ~~Wejście do Hanataki w prologu zamknięte kwestią bohatera~~ odrzucone 2026-12-04: drzewo nie pasuje do gry, usunięte z lasu razem z mapą forest_2; las to ślepa polana (projektant).
+- Zasadzka przy wyjściu: ziemia drży, King Slime wyskakuje obok bohatera, bohater się odwraca, walka; po wygranej kwestia „mama czeka na drewno” i bohater od razu wychodzi z lasu; po przegranej King Slime znika i atakuje przy kolejnej próbie wyjścia [?] (propozycja AI).
+- Okno dialogu pojawia się u góry ekranu, gdy na dole zasłoniłoby bohatera (jak w klasycznych RPG) [?] (propozycja AI).
+- SP: bohater ma 10 SP i +2 na poziom; SP odnawia awans i porażka, po walce nie wracają (później odpoczynek w domu i mikstury) [?] (propozycja AI).
+- Pierwsza umiejętność Cleave (pl. „Potężne cięcie”): 4 SP, podwójne obrażenia, wymaga założonej broni siecznej (siekiera, miecz) [?] (propozycja AI).
+- Komenda Skill pojawia się w walce dopiero, gdy bohater zna jakąś umiejętność; nieużywalna umiejętność jest szara, u góry ekranu widać opis albo powód (za mało SP, brak broni siecznej) [?] (propozycja AI).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

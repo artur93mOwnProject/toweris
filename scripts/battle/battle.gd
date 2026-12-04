@@ -2,7 +2,7 @@ class_name Battle
 extends CanvasLayer
 ## Ekran walki turowej w stylu klasycznych FF.
 ## Potwory po lewej, drużyna (do 4 bohaterów) w jednej kolumnie po prawej.
-## Tura: każdy żywy bohater wybiera komendę, potem atakują potwory.
+## Tura: każdy żywy bohater wybiera komendę (Attack albo umiejętność za SP), potem atakują potwory.
 ## Użycie: add_child(battle); battle.start(party, enemies); var won: bool = await battle.finished
 ## Pierwsza walka w grze może dostać podpowiedzi (dialogi): przed pierwszą komendą i po zwycięstwie.
 
@@ -16,28 +16,26 @@ const PARTY_X := 384.0
 const ENEMY_X := 112.0
 const SLOT_SPACING := 40.0  # odstęp bohaterów w kolumnie (4 × 40 mieści się w polu)
 const LUNGE := 10.0  # o ile atakujący wyskakuje do przodu
+const SKILL_LUNGE := 22.0  # umiejętność: dłuższy wyskok
 const ROW_HEIGHT := 16
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
 
 const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika tła)
 const COLOR_GROUND := Color("79a447")
-const COMMANDS := ["CMD_ATTACK"]  # klucze z locale/translations.csv
+const MAX_SKILL_ROWS := 4  # tyle umiejętności mieści się w okienku listy
 
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
 var _sprites := {}  # Battler -> Sprite2D
 var _party_rows := {}  # Battler -> Label
 var _enemy_list: Label
-var _command_panel: Panel
+var _commands: BattleCommandMenu
 var _message_panel: Panel
 var _message: Label
-var _waiting_command := false
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
-
-signal _command_chosen(index: int)
 
 
 func _ready() -> void:
@@ -57,13 +55,6 @@ func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue 
 	_run()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _waiting_command and event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		_waiting_command = false
-		_command_chosen.emit(0)  # na razie jedyna komenda: Atak
-
-
 # --- Przebieg walki ---
 
 func _run() -> void:
@@ -74,8 +65,8 @@ func _run() -> void:
 		for member in _party:
 			if not member.is_alive():
 				continue
-			await _choose_command(member)
-			await _attack(member, _first_alive(_enemies))
+			var skill := await _choose_command(member)
+			await _attack(member, _first_alive(_enemies), skill)
 			if _first_alive(_enemies) == null:
 				await _end(true)
 				return
@@ -88,24 +79,30 @@ func _run() -> void:
 				return
 
 
-func _choose_command(member: Battler) -> void:
+## Gracz wybiera komendę dla `member`; zwraca umiejętność (null = zwykły atak).
+func _choose_command(member: Battler) -> Skill:
 	_refresh(member)
-	_command_panel.show()
-	_waiting_command = true
-	await _command_chosen
-	_command_panel.hide()
+	_commands.open(member)
+	var skill: Skill = await _commands.chosen
 	_refresh()
+	return skill
 
 
-func _attack(attacker: Battler, target: Battler) -> void:
+## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios).
+func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	var sprite: Sprite2D = _sprites[attacker]
 	var forward := -1.0 if _party.has(attacker) else 1.0
-	_say(tr("BATTLE_ATTACKS") % attacker.display_name())
+	if skill:
+		attacker.spend_sp(skill)
+		_refresh()
+		_say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
+	else:
+		_say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	var lunge := create_tween()
-	lunge.tween_property(sprite, "position:x", sprite.position.x + LUNGE * forward, 0.12)
+	lunge.tween_property(sprite, "position:x", sprite.position.x + (SKILL_LUNGE if skill else LUNGE) * forward, 0.12)
 	lunge.tween_property(sprite, "position:x", sprite.position.x, 0.12)
 	await lunge.finished
-	var damage := attacker.roll_attack(_rng)
+	var damage := attacker.roll_damage(skill, _rng)
 	target.take_damage(damage)
 	_popup_number(_sprites[target], damage)
 	await _flash(_sprites[target])
@@ -211,17 +208,15 @@ func _add_sprite(battler: Battler, pos: Vector2) -> void:
 func _build_windows() -> void:
 	var top := FIELD_HEIGHT + 4
 	var height := SCREEN.y - top - 4
-	var enemy_panel := _make_panel(Rect2(4, top, 148, height))
+	var enemy_panel := _make_panel(Rect2(4, top, 132, height))
 	_enemy_list = UiStyle.make_label("")
 	_enemy_list.position = Vector2(8, 4)
 	enemy_panel.add_child(_enemy_list)
 
-	_command_panel = _make_panel(Rect2(156, top, 72, height))
-	for i in COMMANDS.size():
-		var cmd := UiStyle.make_label(("> " if i == 0 else "  ") + tr(COMMANDS[i]))
-		cmd.position = Vector2(8, 4 + i * ROW_HEIGHT)
-		_command_panel.add_child(cmd)
-	_command_panel.hide()
+	_commands = BattleCommandMenu.new()
+	add_child(_commands)
+	_commands.build(Rect2(140, top, 88, height), Rect2(4, top, 224, height),
+			Rect2(8, 6, SCREEN.x - 16, 22), MAX_SKILL_ROWS)
 
 	var party_panel := _make_panel(Rect2(232, top, SCREEN.x - 236, height))
 	for i in _party.size():
@@ -248,7 +243,7 @@ func _refresh(active: Battler = null) -> void:
 	_enemy_list.text = "\n".join(lines)
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]
-		row.text = tr("BATTLE_PARTY_ROW") % [member.display_name(), member.level, member.hp, member.max_hp()]
+		row.text = tr("BATTLE_PARTY_ROW") % [member.display_name(), member.level, member.hp, member.max_hp(), member.sp, member.max_sp()]
 		var color := UiStyle.COLOR_HIGHLIGHT if member == active else (UiStyle.COLOR_TEXT if member.is_alive() else UiStyle.COLOR_DISABLED)
 		row.add_theme_color_override("font_color", color)
 

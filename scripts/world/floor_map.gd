@@ -5,6 +5,9 @@ extends Node2D
 ## przegrana przenosi bohatera na start mapy z pełnym HP.
 ## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
 ## Klawisz akcji przed postacią albo obiektem (Interactable) zaczyna rozmowę dobraną do flag fabularnych.
+## Obiekt pilnowany przez potwora (Interactable.guard) zamiast rozmowy zaczyna walkę ze strażnikiem.
+## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
+## po wygranej z zasadzki bohater wychodzi dalej, po przegranej zostaje na mapie.
 ## Esc otwiera menu ekwipunku.
 
 signal battle_started(monster: Monster)
@@ -57,9 +60,13 @@ func _ready() -> void:
 
 func _on_hero_stepped(cell: Vector2i) -> void:
 	var exit := _exit_at(cell)
-	if exit and not exit.is_locked():
-		_hero.release_keys()
-		Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
+	if exit == null or exit.is_locked():
+		return
+	_hero.release_keys()
+	var ambush := _due_ambush()
+	if ambush and not await _spring(ambush):
+		return
+	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
 
 
 func _on_hero_bumped(cell: Vector2i) -> void:
@@ -71,7 +78,15 @@ func _on_hero_bumped(cell: Vector2i) -> void:
 
 func _on_hero_interacted(cell: Vector2i) -> void:
 	var target := _interactable_at(cell)
-	if target == null or target.talk == null or DialogueService.is_playing or Game.changing_map:
+	if target == null or DialogueService.is_playing or Game.changing_map:
+		return
+	var guard := target.active_guard()
+	if guard:
+		_hero.release_keys()
+		await DialogueService.play(target.guarded_dialogue)
+		_on_encounter(guard)
+		return
+	if target.talk == null:
 		return
 	var rule := target.talk.pick(TalkContext.new(Game.has_flag, Game.is_equipped))
 	if rule == null:
@@ -86,6 +101,24 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		Game.set_flag(target.done_flag)
 	for quest in Game.complete_quests():
 		await DialogueService.play(quest.done_dialogue)
+
+
+func _due_ambush() -> Ambush:
+	for ambush: Ambush in get_tree().get_nodes_in_group("ambushes"):
+		if ambush.is_due(Game.has_flag):
+			return ambush
+	return null
+
+
+## Potwór wyskakuje, potem walka; zwraca, czy bohater wygrał.
+func _spring(ambush: Ambush) -> bool:
+	get_tree().paused = true  # bohater stoi, gdy ziemia się trzęsie
+	await ambush.spring(_hero)
+	get_tree().paused = false
+	var won := await _on_encounter(ambush.monster)
+	if not won:
+		ambush.retreat()
+	return won
 
 
 func _on_menu_requested() -> void:
@@ -114,9 +147,10 @@ func _exit_at(cell: Vector2i) -> MapExit:
 	return null
 
 
-func _on_encounter(monster: Monster) -> void:
+## Walka z potworem; zwraca, czy bohater wygrał.
+func _on_encounter(monster: Monster) -> bool:
 	if in_battle or Game.changing_map:
-		return
+		return false
 	in_battle = true
 	get_tree().paused = true
 	battle_started.emit(monster)
@@ -126,8 +160,12 @@ func _on_encounter(monster: Monster) -> void:
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
 	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var won: bool = await battle.finished
+	var after_battle: Dialogue = null
 	if won:
 		Game.set_flag(BATTLE_TUTORIAL_FLAG)
+		if not monster.defeat_flag.is_empty():
+			Game.set_flag(monster.defeat_flag)
+		after_battle = monster.defeat_dialogue
 		monster.queue_free()
 	else:
 		for member in party:
@@ -136,3 +174,5 @@ func _on_encounter(monster: Monster) -> void:
 	get_tree().paused = false
 	in_battle = false
 	battle_finished.emit(monster, won)
+	await DialogueService.play(after_battle)  # pusty = nic
+	return won

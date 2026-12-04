@@ -1,18 +1,21 @@
 class_name Battler
 extends RefCounted
-## Uczestnik walki w trakcie gry: statystyki, poziom, PD, aktualne HP i założony ekwipunek
-## (HP, poziom, PD i ekwipunek drużyny zostają między walkami).
+## Uczestnik walki w trakcie gry: statystyki, poziom, PD, aktualne HP i SP, znane umiejętności
+## i założony ekwipunek (wszystko to zostaje drużynie między walkami).
 
 var stats: BattlerStats
 var level := 1
 var xp := 0  # suma PD od początku gry
 var hp: int
+var sp: int
+var skills: Array[Skill] = []
 var equipment := Equipment.new()
 
 
 func _init(s: BattlerStats) -> void:
 	stats = s
 	hp = max_hp()
+	sp = max_sp()
 
 
 ## Łączna liczba PD potrzebna do osiągnięcia poziomu: 2 → 10, 3 → 30, 4 → 60, 5 → 100…
@@ -27,6 +30,10 @@ func display_name() -> String:
 
 func max_hp() -> int:
 	return stats.max_hp + (level - 1) * stats.hp_per_level
+
+
+func max_sp() -> int:
+	return stats.max_sp + (level - 1) * stats.sp_per_level
 
 
 func attack_min() -> int:
@@ -56,12 +63,40 @@ func roll_attack(rng: RandomNumberGenerator) -> int:
 	return rng.randi_range(attack_min(), attack_max())
 
 
+## Obrażenia zwykłego ataku (`skill` = null) albo umiejętności (atak × moc umiejętności).
+func roll_damage(skill: Skill, rng: RandomNumberGenerator) -> int:
+	var damage := roll_attack(rng)
+	return roundi(damage * skill.power) if skill else damage
+
+
+func learn(skill: Skill) -> void:
+	if not skills.has(skill):
+		skills.append(skill)
+
+
+## Czego brakuje, żeby użyć umiejętności (NONE = można użyć).
+func missing_for(skill: Skill) -> SkillCheck.Missing:
+	var kind := equipment.weapon.weapon_kind if equipment.weapon else Item.WeaponKind.NONE
+	return SkillCheck.missing(skill, sp, kind)
+
+
+func can_use(skill: Skill) -> bool:
+	return missing_for(skill) == SkillCheck.Missing.NONE
+
+
+## Płaci SP za umiejętność (wcześniej sprawdź can_use).
+func spend_sp(skill: Skill) -> void:
+	sp = maxi(sp - skill.sp_cost, 0)
+
+
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
 
 
+## Pełne HP i SP (awans, porażka, później odpoczynek).
 func heal_full() -> void:
 	hp = max_hp()
+	sp = max_sp()
 
 
 ## Dodaje PD; zwraca, o ile poziomów bohater awansował. Awans leczy do pełna.
