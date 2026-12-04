@@ -110,8 +110,8 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 1. **Intro jak w anime:** po uruchomieniu gry napisy i animacja z drzewem. Krótka opowieść o świecie:
    pośrodku rośnie Hanataka, śmiałkowie próbują wspiąć się na szczyt, droga jest trudna, nikomu się
    nie udało, wielu straciło życie, a ci, którzy się wspinają, to Cruxerzy.
-2. **Pobudka:** cięcie, bohater budzi się w łóżku, bo mama woła, żeby przyniósł drewno (intro to jego sen).
-3. **Rozmowa z mamą** w domu: zadanie przyniesienia drewna.
+2. **Pobudka:** cięcie, bohater budzi się w łóżku w swoim pokoju na piętrze, bo mama woła, żeby przyniósł drewno (intro to jego sen).
+3. **Rozmowa z mamą** w domu (schodami na parter: salon z kuchnią, pokój mamy, łazienka): zadanie przyniesienia drewna.
 4. **Las:** pierwsze walki ze slime'ami (samouczek), zbieranie drewna.
 5. **King Slime** atakuje; walka z bossem lasu.
 6. **Powrót do domu z drewnem**, rozmowa z mamą, koniec prologu.

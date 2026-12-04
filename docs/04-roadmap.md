@@ -18,7 +18,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Połączenie dom ↔ las; gra zaczyna się przed domem, narracja tylko za pierwszym razem
 - [x] Intro jak w anime: plansze z tekstem narratora, powolny najazd kamery, przenikanie, Enter = dalej, Esc = pomiń; po intro mama woła i gra przechodzi przed dom
   (łóżko dojdzie z wnętrzem domu)
-- [x] Wnętrze domu: pokój z łóżkiem i meblami; po intro bohater wstaje przy łóżku; wejście i wyjście drzwiami
+- [x] Wnętrze domu: pokój bohatera na piętrze (po intro wstaje przy łóżku), schody na parter: salon z kuchnią, pokój mamy, łazienka; drzwi przed dom
   (później: bohater leżący w łóżku, gdy będzie grafika)
 - [ ] Rozmowa z NPC klawiszem akcji; mama zleca zadanie z drewnem (flagi zadania)
 - [ ] Siekiera wbita w pień przed domem: podniesienie i zakładanie przedmiotów (samouczek ekwipunku)

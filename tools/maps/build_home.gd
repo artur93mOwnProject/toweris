@@ -18,8 +18,8 @@ const HERO_START := Vector2i(17, 13)  # przed drzwiami domu (zwykle bohater przy
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
 const FOREST_ARRIVAL := Vector2i(21, 22)  # dół ścieżki w lesie
 const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
-const ROOM_MAP := "res://scenes/world/hero_room.tscn"
-const ROOM_ARRIVAL := Vector2i(6, 8)  # w pokoju tuż za drzwiami
+const HOUSE_MAP := "res://scenes/world/house_ground.tscn"
+const HOUSE_ARRIVAL := Vector2i(6, 10)  # na parterze tuż za drzwiami
 
 ## Kręte ścieżki przez punkty kontrolne (punkty poza mapą = wyjście za krawędź).
 const PATHS := [
@@ -61,6 +61,6 @@ func _add_exits(map: MapBuilder) -> void:
 	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitRocks", map.edge_area(Vector2i.LEFT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
 	map.add_exit("ExitVillage", map.edge_area(Vector2i.RIGHT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
-	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), ROOM_MAP, ROOM_ARRIVAL, Vector2i.UP)
+	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), HOUSE_MAP, HOUSE_ARRIVAL, Vector2i.UP)
 	# Las wraca tutaj: tę kratkę wpisz w ExitHome w forest_1.tscn (spawn_cell).
 	print("Przybycie z lasu: ", MapBuilder.arrival_cell(north, Vector2i.UP), " (obszar ", north, ")")

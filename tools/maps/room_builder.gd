@@ -1,7 +1,8 @@
 class_name RoomBuilder
 extends RefCounted
 ## Buduje wnętrza (pokoje) na warstwach MapBuildera: podłoga z powtarzanego wzoru, rama ścian
-## z przerwą na drzwi i meble z kafelków (meble i ściany są w warstwie Obstacles, więc blokują ruch).
+## z przerwą na drzwi, ściany działowe między pokojami i meble z kafelków (meble i ściany są
+## w warstwie Obstacles, więc blokują ruch). Ozdoby, na które można wejść (dywan, schody), idą do Decor.
 ## Kafelki ze scenes/world/interior_tileset.tres (tools/maps/build_interior_tileset.gd).
 
 const TILESET_PATH := "res://scenes/world/interior_tileset.tres"
@@ -48,8 +49,46 @@ static func frame_tile(rect: Rect2i, c: Vector2i) -> Vector2i:
 	return Vector2i(col, row)
 
 
+## Ściana działowa od `from` do `to` (prosta pozioma albo pionowa, końce włącznie), bez kratek `openings`.
+func wall_line(from: Vector2i, to: Vector2i, frame_origin: Vector2i, openings: Array[Vector2i] = []) -> void:
+	var tile := frame_origin + (Vector2i(1, 0) if from.y == to.y else Vector2i(0, 1))
+	for c in line_cells(from, to):
+		if not openings.has(c):
+			_map.obstacles.set_cell(c, WALL, tile)
+
+
+## Kratki prostej linii poziomej albo pionowej od `from` do `to` (końce włącznie, w dowolnej kolejności).
+static func line_cells(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	if from.x != to.x and from.y != to.y:
+		push_error("Ściana musi być pozioma albo pionowa: %s -> %s" % [from, to])
+		return cells
+	var step := (to - from).sign()
+	var c := from
+	cells.append(c)
+	while c != to:
+		c += step
+		cells.append(c)
+	return cells
+
+
+## Ustawia meble z listy: każdy element to [źródło, prostokąt w atlasie, lewy górny róg na mapie].
+func furnish(items: Array) -> void:
+	for item: Array in items:
+		furniture(item[0], item[1], item[2])
+
+
+## Ozdoba, na którą można wejść (dywan, schody), w warstwie Decor.
+func decoration(source: int, atlas: Rect2i, at: Vector2i) -> void:
+	_paint(_map.decor, source, atlas, at)
+
+
 ## Mebel z kafelków: prostokąt `atlas` ze źródła `source` postawiony lewym górnym rogiem na `at`.
 func furniture(source: int, atlas: Rect2i, at: Vector2i) -> void:
+	_paint(_map.obstacles, source, atlas, at)
+
+
+func _paint(layer: TileMapLayer, source: int, atlas: Rect2i, at: Vector2i) -> void:
 	for y in atlas.size.y:
 		for x in atlas.size.x:
-			_map.obstacles.set_cell(at + Vector2i(x, y), source, atlas.position + Vector2i(x, y))
+			layer.set_cell(at + Vector2i(x, y), source, atlas.position + Vector2i(x, y))
