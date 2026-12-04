@@ -7,4 +7,4 @@
 script = ExtResource("1_screen")
 sequence = ExtResource("2_seq")
 next_map = "res://scenes/world/hero_room.tscn"
-next_spawn = Vector2i(3, 2)
+next_spawn = Vector2i(5, 6)

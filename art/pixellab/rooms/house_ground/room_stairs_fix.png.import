@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e8q0x5pwgcys"
-path="res://.godot/imported/cabinet_with_cloth.png-573cc239ea0bd17d4695d3a275a59815.ctex"
+uid="uid://cr8ysafbrganv"
+path="res://.godot/imported/room_stairs_fix.png-b70eac5613ebb48effc07b2d0a7a8ce5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rooms/hero_room/pieces/cabinet_with_cloth.png"
-dest_files=["res://.godot/imported/cabinet_with_cloth.png-573cc239ea0bd17d4695d3a275a59815.ctex"]
+source_file="res://art/pixellab/rooms/house_ground/room_stairs_fix.png"
+dest_files=["res://.godot/imported/room_stairs_fix.png-b70eac5613ebb48effc07b2d0a7a8ce5.ctex"]
 
 [params]
 

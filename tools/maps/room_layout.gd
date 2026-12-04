@@ -30,3 +30,13 @@ static func piece_footprint(cells: Rect2i) -> Rect2i:
 ## Przesunięcie grafiki mebla (lewy górny róg `top_left_px` w pikselach mapy) względem środka jego kratki.
 static func sprite_offset(top_left_px: Vector2i, cell: Vector2i) -> Vector2:
 	return Vector2(top_left_px) - Grid.to_position(cell)
+
+
+## Kratki prostokąta `area` (kratki mapy) bez kratek `keep` – np. otwór schodów bez stopnia, na który się wchodzi.
+static func cells_except(area: Rect2i, keep: Rect2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			if not keep.has_point(Vector2i(x, y)):
+				cells.append(Vector2i(x, y))
+	return cells

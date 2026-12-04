@@ -32,3 +32,10 @@ func test_sprite_offset_puts_piece_where_it_was_painted() -> void:
 	var cell := Vector2i(1, 7)
 	var offset := RoomLayout.sprite_offset(Vector2i(18, 41), cell)
 	assert_eq(Grid.to_position(cell) + offset, Vector2(18, 41))
+
+
+func test_cells_except_keeps_entry_free() -> void:
+	var cells := RoomLayout.cells_except(Rect2i(12, 3, 3, 2), Rect2i(12, 3, 1, 1))
+	assert_eq(cells.size(), 5)
+	assert_false(cells.has(Vector2i(12, 3)), "stopień, na który się wchodzi, zostaje wolny")
+	assert_true(cells.has(Vector2i(14, 4)))

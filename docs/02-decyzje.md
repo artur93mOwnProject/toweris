@@ -132,6 +132,8 @@
 
 ## 2026-12-05
 - Mama: ok. 40 lat, kasztanowe włosy w koku, długa suknia w zieleni i brązie, kremowy fartuch; wygenerowana w stylu bohatera; stoi przy palenisku na parterze [?] (propozycja AI).
+- Budynki i wnętrza trzymają logikę prawdziwego domu: zamknięte ściany bez dziur, schody jak prawdziwe i w tym samym miejscu na obu piętrach, pokoje i drzwi do siebie pasują, dobre kontury i domknięcia; zasady w skillu `/wnetrza` (projektant).
+- Schody w domu: jeden bieg przy prawej ścianie parteru w górę ku tylnej ścianie, nad nim na piętrze otwór z balustradą; wejście na górze od lewej obok tylnej ściany [?] (propozycja AI).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

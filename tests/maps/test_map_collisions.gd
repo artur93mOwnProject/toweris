@@ -2,8 +2,11 @@ extends TestCase
 ## Strażnik kolizji wszystkich map gry (scenes/world/*.tscn z bohaterem):
 ## z mapy wychodzi się tylko przejściami (brak dziur w brzegu, np. przerw między drzewami)
 ## i do każdego przejścia da się dojść ze startu. Test nie przejdzie, dopóki mapa łamie te zasady.
+## Każde wejście na mapę (przejście z innej mapy, koniec intro) stawia bohatera na wolnej kratce,
+## z której dojdzie dalej (nie w ścianie, meblu ani zamkniętym kącie).
 
 const MAPS_DIR := "res://scenes/world"
+const INTRO := preload("res://scenes/intro/intro.tscn")
 
 
 func test_every_map_border_is_sealed() -> void:
@@ -31,6 +34,31 @@ func test_hero_starts_on_walkable_cell() -> void:
 		if collision.has_hero:
 			assert_true(collision.is_walkable(collision.hero_cell), "%s: bohater startuje na zablokowanej kratce" % path.get_file())
 		map.free()
+
+
+func test_every_arrival_is_free_and_connected() -> void:
+	var arrivals: Array[Array] = []  # [mapa docelowa, kratka, skąd]
+	for path in _map_paths():
+		var map := (load(path) as PackedScene).instantiate()
+		for child in map.get_children():
+			if child is MapExit and not child.target_map.is_empty():
+				arrivals.append([child.target_map, child.spawn_cell, "%s/%s" % [path.get_file(), child.name]])
+		map.free()
+	var intro := INTRO.instantiate()
+	arrivals.append([intro.next_map, intro.next_spawn, "intro"])
+	intro.free()
+	for arrival in arrivals:
+		_assert_arrival(arrival[0], arrival[1], arrival[2])
+
+
+func _assert_arrival(target: String, cell: Vector2i, from: String) -> void:
+	var map := (load(target) as PackedScene).instantiate()
+	var collision := MapCollision.new(map)
+	var where := "%s -> %s %s" % [from, target.get_file(), cell]
+	assert_true(collision.is_walkable(cell) and not collision.is_exit(cell), "%s: kratka zajęta albo w przejściu" % where)
+	var reach := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
+	assert_true(reach.has(cell), "%s: z tej kratki nie dojdzie do reszty mapy" % where)
+	map.free()
 
 
 func _map_paths() -> PackedStringArray:

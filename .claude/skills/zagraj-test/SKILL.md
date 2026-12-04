@@ -51,7 +51,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
 5. Najlepszy zrzut wyślij projektantowi (SendUserFile) z jednym zdaniem podpisu.
 
 ## Zmiana mapy
-Przy każdej zmianie mapy użyj też `/kolizje` (mapa kolizji dla projektanta, szczelny brzeg, footprinty).
+Przy każdej zmianie mapy użyj też `/kolizje` (mapa kolizji dla projektanta, szczelny brzeg, footprinty), a przy wnętrzach i budynkach `/wnetrza`.
 
 ## Shadery
 Przy nowym albo zmienianym shaderze użyj też `/shader` (nagranie `film`, pasek klatek dla projektanta).
