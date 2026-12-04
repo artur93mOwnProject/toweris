@@ -1,0 +1,33 @@
+# Toweris: kanon
+
+Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.md`, historia decyzji: `02-decyzje.md`.
+
+## Gra
+- Jasne, turowe RPG 2D w stylu klasycznych Final Fantasy. Godot 4.7, 480×270, kafelki 16 px, postacie 32 px.
+- Gra po angielsku, tłumaczenia (polski) przez klucze.
+- 10–15 h, 5–10 poziomów drzewa. Ton: najpierw zabawnie, potem epicko, ale wesoło.
+
+## Świat
+- **Nemoto:** świat na dole, kilka kontynentów na morzu, mapa świata jak w JRPG.
+- **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata. Cel gry to dojść na szczyt.
+- Poziomy drzewa to lochy wewnątrz pnia, każdy w innym stylu i z trudnym bossem.
+- Co kilka poziomów jest mniejszy świat wyżej, po którym się lata.
+- Walki: losowe na mapie świata (z możliwością wyłączenia), widoczne potwory w lokacjach.
+
+## Fabuła
+- **Cruxerzy** to wojownicy, którzy wspinają się na Hanatakę. Potrzebna jest licencja z egzaminu Gildii Cruxerów.
+- **Bohater:** młody chłopak, imię nadaje gracz. Ojciec był Cruxerem i zostawił dziennik. Marzenie bohatera: jako pierwszy zdobyć szczyt.
+- **Prolog:** mała wioska w lesie. Mama wysyła bohatera po drewno, w lesie są slime'y (samouczek), a potem atakuje King Slime.
+- **Egzamin:** otwarty i popularny, w trzech częściach (pierwsza w stolicy). Tam poznajemy przyjaciela ze znanego klanu i głównego wroga.
+
+## Moc: bloom
+- Każdy ma wrodzony bloom. Etapy: nasiono, kiełek, pąk, rozkwit.
+- 1 punkt rozwoju za poziom postaci. Kwiat umiejętności ma 5 płatków: Ostrze, Tarcza, Żywioł, Źródło, Wiatr.
+- Przełom na wyższy etap dają rzeczy zdobyte na drzewie.
+- Gatunek bohatera wyrasta z wyborów gracza. Przy pełnym rozkwicie ujawnia się rzadki rdzeń.
+
+## Otwarte
+- Tajemnica szczytu i co się stało z ojcem.
+- Rzadki rdzeń bohatera.
+- Przyjaciel (imię, klan) i główny wróg.
+- Nazwy wioski i stolicy.
