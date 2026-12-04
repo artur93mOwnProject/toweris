@@ -21,7 +21,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Wnętrze domu: pokój bohatera na piętrze (po intro wstaje przy łóżku), schody na parter: salon z kuchnią, pokój mamy, łazienka; drzwi przed dom
   (później: bohater leżący w łóżku, gdy będzie grafika)
 - [x] Rozmowa z NPC klawiszem akcji; mama przy piecu zleca zadanie z drewnem (flaga `quest_firewood`); las otwiera się dopiero po rozmowie
-- [ ] Grafika mamy (PixelLab, w stylu bohatera; teraz tymczasowa z Ninja Adventure)
+- [x] Grafika mamy (PixelLab, tania wersja statyczna; do poprawy, gdy ustalimy styl grafiki)
 - [ ] Siekiera wbita w pień przed domem: podniesienie i zakładanie przedmiotów (samouczek ekwipunku)
 - [ ] Las prologu: miejsca z drewnem do zebrania, licznik drewna, podpowiedzi w pierwszej walce
 - [ ] King Slime atakuje po zebraniu drewna (scenka + walka)
