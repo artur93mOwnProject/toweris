@@ -18,7 +18,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 - **Rozmiary:** kafelki 16 px, ekran 480×270 bez zmian; postacie ok. **39 px** wzrostu na płótnie 48 px, w skali nowego bohatera (projektant 2026-12-04); boss większy (64–96 px) [?].
 - **Bohater:** ok. 14 lat, kasztanowe włosy, zielono-brązowy strój, czerwony szal ojca (projektant);
   po przeskoku czasowym druga, starsza wersja z tymi samymi znakami (szal, kolory).
-- **Paleta:** 50 kolorów: 48 z makiety A i domu z B plus 2 jasne zielenie na liście (`art/concepts/style/palette.png`, `.hex`); przemalowanie: `tools/art/remap_to_palette.py`;
+- **Paleta:** 54 kolory: 48 z makiety A i domu z B plus 2 jasne zielenie na liście, kremowy tynk i 2 kolory szyb domu (`art/concepts/style/palette.png`, `.hex`); przemalowanie: `tools/art/remap_to_palette.py`;
   brakuje niebieskich (woda, niebo) i odcieni skóry, dopiszemy je przy wodzie i postaciach [?].
   Do kafelków i obiektów podajemy makietę A jako obraz stylu (`style_image_url`) [?].
 - **Wzorzec stylu:** nowy bohater jest wzorcem dla PixelLab (referencja stylu przy każdej kolejnej postaci) [?].
@@ -42,8 +42,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Teren: trawa ↔ ścieżka | **wygenerowane** (`art/pixellab/tiles_grass_path/`), jeszcze nie w grze; trawa powtarzalna, urozmaicą ją obiekty | podłączyć w Godocie razem z resztą kroku 2 | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
 | Drzewa, krzaki, kwiaty, kamienie | **gotowe** (`assets/objects/nature/`, kolory z palety), jeszcze nie na mapach; cienie w kodzie (`DropShadow`) | ustawić na mapie razem z domem | `create_map_object` | 10 |
-| Dom bohatera z zewnątrz | 2 wersje (`assets/objects/home/house_a`, `house_b`), za małe przy bohaterze 39 px | wybrać wersję i zrobić ją większą (ok. 144×176) | `create_map_object` | 2 + 1 |
-| Pieniek z siekierą, stos drewna | **gotowe** (`assets/objects/home/stump`, `woodpile`); siekiera dalej osobnym obrazkiem (znika po wzięciu) | nowa ikona siekiery w kroku 6 | `create_map_object` | 2 |
+| Dom bohatera z zewnątrz | **gotowe:** dom A w skali bohatera (drzwi ok. 37 px), wersja z otwartymi drzwiami (`assets/objects/home/house*.png`), jeszcze nie na mapie | zamiana na otwarte drzwi przy wejściu i wyjściu (kod) | `create_map_object` + `inpaint_image_pro_flash` | 15 |
+| Pieniek z siekierą, stos drewna | **gotowe:** `stump`, `stump_axe` (ta sama grafika z wbitą siekierą), `woodpile`; jeszcze nie na mapie | po wzięciu siekiery: `stump_axe` → `stump` (kod) | `create_map_object` + `inpaint_image_pro_flash` | 7 |
 | Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
 | Cząsteczki, kołysanie trawy, poświata | brak | w kodzie (shadery, GPUParticles2D), bez generowania | — | 0 |
 
