@@ -53,6 +53,9 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
 ## Zmiana mapy
 Przy każdej zmianie mapy użyj też `/kolizje` (mapa kolizji dla projektanta, szczelny brzeg, footprinty).
 
+## Shadery
+Przy nowym albo zmienianym shaderze użyj też `/shader` (nagranie `film`, pasek klatek dla projektanta).
+
 ## Raport
 - Scenariusz, wynik (OK/FAIL), co widać na zrzutach – krótko po polsku.
 - Jeśli coś jest nie tak: najpierw sprawdź, czy to błąd gry, czy samego testu (np. za mało kroków, bohater wszedł w drzewo zgodnie z mapą).
