@@ -19,6 +19,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `up:N` `down:N` `left:N` `right:N` – trzymaj kierunek do N kroków (zatrzyma się, jeśli bohater utknie),
    - `wait:K` – K klatek,
    - `shot:nazwa` – zrzut ekranu,
+   - `overview:nazwa` – zrzut całej mapy naraz (dobry do pokazania projektantowi nowej mapy),
    - `cell:x,y` – asercja pozycji bohatera (FAIL, jeśli stoi gdzie indziej),
    - `still` – potwory przestają krążyć (używaj, gdy test ma być powtarzalny),
    - `monsters:N` – asercja liczby potworów na mapie,

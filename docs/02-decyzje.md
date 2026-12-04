@@ -64,6 +64,8 @@
 - Testy na własnym lekkim runnerze (`tools/run_tests.gd`) zamiast dodatku GUT/gdUnit4: zero zależności, wystarczy na logikę gry [?] (propozycja AI).
 - Dialogi: dane w `data/dialogues/*.tres`, okno na dole ekranu z imieniem mówcy w zakładce, narrator bez imienia, tekst pisany jak maszyną; Enter dokańcza tekst albo idzie dalej; dialog zatrzymuje świat [?] (propozycja AI).
 - Tekst narracji na początku lasu (INTRO_1–5) [?] (propozycja AI, do poprawy przez projektanta).
+- Układ Erabary: wioska wzdłuż strumienia z kręta drogą i rynkiem zamiast kwadratowego placu; dom bohatera osobno w lasku (projektant).
+- Okolica wioski to kilka osobnych map: dom bohatera (start gry; wyjścia do lasu, wioski, na skałki), wioska (wyjścia nad staw i w świat), skałki, staw (projektant).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

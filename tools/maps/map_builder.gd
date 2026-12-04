@@ -1,0 +1,155 @@
+class_name MapBuilder
+extends RefCounted
+## Wspólne narzędzie do budowania map z kafelków Ninja Adventure (używane przez tools/maps/build_*.gd).
+## Warstwy: Ground (trawa, ścieżki), Decor (kwiatki, bez kolizji), Obstacles (drzewa, blokują ruch).
+## Losowość z ustalonym ziarnem: ta sama mapa przy każdym uruchomieniu.
+
+const TILESET_PATH := "res://scenes/world/forest_tileset.tres"
+const HERO_SCENE := "res://scenes/hero/hero.tscn"
+const MAP_SCRIPT := "res://scripts/world/floor_map.gd"
+const TILE_SIZE := 16
+
+const FLOOR := 0  # źródło TilesetFloor.png
+const NATURE := 1  # źródło TilesetNature.png
+
+const GRASS := Vector2i(0, 12)
+const GRASS_VARIANTS := [Vector2i(1, 12), Vector2i(2, 12), Vector2i(3, 12), Vector2i(4, 12), Vector2i(2, 11), Vector2i(3, 11)]
+const GRASS_VARIANT_CHANCE := 0.15
+const TREES := [Vector2i(0, 0), Vector2i(2, 0), Vector2i(16, 0)]  # lewe górne rogi drzew 2×2
+const DECOR := [Vector2i(0, 11), Vector2i(1, 11), Vector2i(2, 11), Vector2i(3, 11),
+	Vector2i(0, 10), Vector2i(1, 10), Vector2i(2, 10), Vector2i(3, 10), Vector2i(6, 10)]
+
+var size: Vector2i
+var root: Node2D
+var ground: TileMapLayer
+var decor: TileMapLayer
+var obstacles: TileMapLayer
+var rng := RandomNumberGenerator.new()
+
+var _path := {}  # komórki ścieżki
+var _blocked := {}  # komórki zajęte (drzewa, zarezerwowane miejsca)
+var _reserved := {}  # miejsca zarezerwowane (np. pod dom): drzewa trzymają od nich odstęp
+
+
+func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
+	size = map_size
+	rng.seed = seed_value
+	var tileset: TileSet = load(TILESET_PATH)
+	root = Node2D.new()
+	root.name = map_name
+	root.set_script(load(MAP_SCRIPT))
+	root.y_sort_enabled = true  # bohater, potwory i obiekty zasłaniają się wg pozycji Y
+	ground = _layer("Ground", tileset)
+	decor = _layer("Decor", tileset)
+	obstacles = _layer("Obstacles", tileset)
+
+
+func fill_grass() -> void:
+	for y in size.y:
+		for x in size.x:
+			var variant := rng.randf() < GRASS_VARIANT_CHANCE
+			var tile: Vector2i = GRASS_VARIANTS[rng.randi() % GRASS_VARIANTS.size()] if variant else GRASS
+			ground.set_cell(Vector2i(x, y), FLOOR, tile)
+
+
+## Dodaje krętą ścieżkę przez punkty kontrolne (punkt poza mapą = ścieżka wychodzi za krawędź).
+func add_path(points: Array[Vector2i], width := 3.0) -> void:
+	var bounds := Rect2i(Vector2i.ZERO, size)
+	for cell: Vector2i in PathShape.cells_along(points, width):
+		if bounds.has_point(cell):
+			_path[cell] = true
+
+
+## Maluje wszystkie dodane ścieżki: najpierw wygładza kształt, potem dobiera krawędzie i narożniki.
+func paint_paths() -> void:
+	TerrainAutotile.smooth(_path, Rect2i(Vector2i.ZERO, size))
+	for cell: Vector2i in _path:
+		ground.set_cell(cell, FLOOR, TerrainAutotile.tile_for(cell, _path))
+
+
+## Rezerwuje miejsce (np. pod dom), żeby nie wyrosły tam drzewa ani kwiatki.
+func reserve(rect: Rect2i) -> void:
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			_blocked[Vector2i(x, y)] = true
+			_reserved[Vector2i(x, y)] = true
+
+
+func is_free(cell: Vector2i) -> bool:
+	return not _blocked.has(cell) and not _path.has(cell)
+
+
+## Drzewo 2×2 z lewym górnym rogiem w `at`, jeśli wszystkie 4 kratki są wolne.
+func tree(at: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+		if not is_free(at + d):
+			return false
+	var origin: Vector2i = TREES[rng.randi() % TREES.size()]
+	for d: Vector2i in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+		obstacles.set_cell(at + d, NATURE, origin + d)
+		_blocked[at + d] = true
+	return true
+
+
+## Ramka z drzew wokół mapy (tam, gdzie wychodzą ścieżki, zostaje przerwa).
+func tree_border(thickness := 2) -> void:
+	for y in range(0, size.y, 2):
+		for x in range(0, size.x, 2):
+			var on_border := x < thickness or y < thickness or x >= size.x - thickness or y >= size.y - thickness
+			if on_border:
+				tree(Vector2i(x, y))
+
+
+## Losowe drzewa w obszarze, nie bliżej niż `margin` kratek od ścieżek i zarezerwowanych miejsc
+## (drzewa mogą stać tuż obok siebie, tworząc kępy).
+func scatter_trees(area: Rect2i, chance: float, margin := 1) -> void:
+	for y in range(area.position.y, area.end.y, 2):
+		for x in range(area.position.x, area.end.x, 2):
+			if rng.randf() < chance and _clear_around(Rect2i(x, y, 2, 2), margin):
+				tree(Vector2i(x, y))
+
+
+func scatter_decor(chance: float) -> void:
+	for y in size.y:
+		for x in size.x:
+			var c := Vector2i(x, y)
+			if is_free(c) and rng.randf() < chance:
+				decor.set_cell(c, NATURE, DECOR[rng.randi() % DECOR.size()])
+
+
+func add_hero(cell: Vector2i) -> void:
+	var hero: Node2D = (load(HERO_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	root.add_child(hero)
+	hero.owner = root
+	hero.position = Vector2(cell * TILE_SIZE) + Vector2.ONE * TILE_SIZE / 2.0
+	hero.set("ground", ground)
+	hero.set("obstacles", obstacles)
+
+
+func save(scene_path: String) -> void:
+	var packed := PackedScene.new()
+	var err := packed.pack(root)
+	assert(err == OK, "Nie spakowano sceny")
+	err = ResourceSaver.save(packed, scene_path)
+	assert(err == OK, "Nie zapisano sceny")
+	print("Zapisano ", scene_path)
+	root.free()
+
+
+func _clear_around(rect: Rect2i, margin: int) -> bool:
+	var grown := rect.grow(margin)
+	for y in range(grown.position.y, grown.end.y):
+		for x in range(grown.position.x, grown.end.x):
+			var c := Vector2i(x, y)
+			if _path.has(c) or _reserved.has(c):
+				return false
+	return true
+
+
+func _layer(layer_name: String, tileset: TileSet) -> TileMapLayer:
+	var layer := TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = tileset
+	root.add_child(layer)
+	layer.owner = root
+	return layer

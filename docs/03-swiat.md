@@ -89,6 +89,20 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Mieszkańcy:** mama i kilku zwykłych mieszkańców, w tym starzec ze sklepu. Nikogo więcej ważnego.
 - **Mama** martwi się o syna, ale rozumie, że każdy marzy o zostaniu Cruxerem.
 - **King Slime** to boss lasu przy wiosce. W prologu atakuje bohatera.
+- **Układ (projektant, 2026-12-04):** wioska wzdłuż strumienia płynącego od strony Hanataki, kręta droga
+  zamiast placu, mały rynek ze studnią i sklepem starca na zakręcie, mostek, domy rozrzucone nierówno.
+  Dom bohatera stoi osobno, w lasku. Szkic: `art/concepts/erabara/` (plan_01 to pierwsza wersja z placem, odrzucona).
+- **Okolica podzielona na osobne mapy** (projektant), połączone wyjściami:
+  ```
+            Las (slime'y, King Slime)
+                     ▲
+  Skałki  ◄  Dom bohatera i okolica  ►  Wioska Erabara  ►  Staw
+                                              ▼
+                                           w świat
+  ```
+  1. **Dom bohatera i okolica** (pierwszy ekran gry): wyjścia do lasu, do wioski i na skałki.
+  2. **Wioska:** rynek, sklep, domy mieszkańców; wyjścia: do domu bohatera, nad staw, w świat.
+  3. **Skałki:** trening wspinaczki. 4. **Staw:** z pomostem.
 - **Nazwa wioski: Erabara** (od jap. *erabareta*, „wybrany”: wioska wybrańca) (projektant).
 
 ## Egzamin gildii (projektant, 2026-12-04)

@@ -11,6 +11,7 @@ extends SceneTree
 ##   start:14,16                         przenieś bohatera od razu na kratkę (test od miejsca, które sprawdzamy)
 ##   wait:30                            odczekaj 30 klatek
 ##   shot:nazwa                          zrzut ekranu do <katalog>/nazwa.png
+##   overview:nazwa                      zrzut całej mapy naraz (kamera oddalona), potem kamera wraca do bohatera
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
 ##   still                               potwory przestają krążyć (test jest powtarzalny)
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
@@ -179,6 +180,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var path := out_dir.path_join(arg + ".png")
 			root.get_texture().get_image().save_png(path)
 			print("SHOT %s" % path)
+		elif verb == "overview":
+			await _overview(out_dir.path_join(arg + ".png"))
 		elif verb == "cell":
 			var xy := arg.split(",")
 			var expected := Vector2i(int(xy[0]), int(xy[1]))
@@ -191,6 +194,32 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 
 	print("END cell=%s facing=%s -> %s" % [_hero.cell, _hero.facing, "FAIL" if _failed else "OK"])
 	quit(1 if _failed else 0)
+
+
+## Zrzut całej mapy: tymczasowa kamera na środku warstwy Ground, przybliżenie dopasowane do ekranu.
+func _overview(path: String) -> void:
+	var ground := _scene.get_node_or_null("Ground") as TileMapLayer
+	if ground == null:
+		printerr("FAIL: overview bez warstwy Ground")
+		_failed = true
+		return
+	var used := ground.get_used_rect()
+	var rect := Rect2(Vector2(used.position) * 16.0, Vector2(used.size) * 16.0)
+	var view := Vector2(root.get_visible_rect().size)
+	var cam := Camera2D.new()
+	cam.position = rect.get_center()
+	var z := minf(view.x / rect.size.x, view.y / rect.size.y)
+	cam.zoom = Vector2(z, z)
+	_scene.add_child(cam)
+	cam.make_current()
+	await _frames(3)
+	RenderingServer.force_draw(false)
+	root.get_texture().get_image().save_png(path)
+	print("SHOT %s" % path)
+	cam.queue_free()
+	var hero_cam := _hero.get_node_or_null("Camera") as Camera2D
+	if hero_cam:
+		hero_cam.make_current()
 
 
 ## Podpina test pod scenę piętra (na starcie i po zmianie piętra).
