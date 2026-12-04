@@ -6,7 +6,6 @@ extends Node2D
 signal stepped(cell: Vector2i)
 signal encountered(monster: Monster)  # bohater wszedł na potwora
 
-const TILE_SIZE := 16
 const ACTIONS := {
 	"move_up": Vector2i.UP,
 	"move_down": Vector2i.DOWN,
@@ -38,8 +37,8 @@ var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na
 
 func _ready() -> void:
 	add_to_group("hero")
-	cell =Vector2i((position / TILE_SIZE).floor())
-	position = _cell_to_position(cell)
+	cell = Grid.to_cell(position)
+	position = Grid.to_position(cell)
 	_set_facing(facing)
 	_fit_camera_to_map()
 
@@ -62,18 +61,11 @@ func _process(_delta: float) -> void:
 ## Przenosi bohatera od razu na kratkę (wejście na mapę, teleport, testy).
 func place_at(c: Vector2i) -> void:
 	cell = c
-	position = _cell_to_position(c)
+	position = Grid.to_position(c)
 
 
 func can_enter(target: Vector2i) -> bool:
-	if ground == null or ground.get_cell_source_id(target) == -1:
-		return false
-	if obstacles and obstacles.get_cell_source_id(target) != -1:
-		return false
-	for blocker in get_tree().get_nodes_in_group("blockers"):
-		if blocker.blocks(target):
-			return false
-	return true
+	return Grid.is_walkable(get_tree(), ground, obstacles, target)
 
 
 func _try_step() -> void:
@@ -106,7 +98,7 @@ func _step(dir: Vector2i) -> void:
 	_moving = true
 	cell += dir
 	var tween := create_tween().set_parallel()
-	tween.tween_property(self, "position", _cell_to_position(cell), step_time)
+	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
 	var bob := create_tween()
 	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y - BOB_HEIGHT, step_time / 2)
 	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y, step_time / 2)
@@ -121,15 +113,11 @@ func _set_facing(dir: Vector2i) -> void:
 	_sprite.texture = TEXTURES[dir]
 
 
-func _cell_to_position(c: Vector2i) -> Vector2:
-	return Vector2(c * TILE_SIZE) + Vector2.ONE * TILE_SIZE / 2.0
-
-
 func _fit_camera_to_map() -> void:
 	if ground == null:
 		return
 	var rect := ground.get_used_rect()
-	_camera.limit_left = rect.position.x * TILE_SIZE
-	_camera.limit_top = rect.position.y * TILE_SIZE
-	_camera.limit_right = rect.end.x * TILE_SIZE
-	_camera.limit_bottom = rect.end.y * TILE_SIZE
+	_camera.limit_left = rect.position.x * Grid.TILE_SIZE
+	_camera.limit_top = rect.position.y * Grid.TILE_SIZE
+	_camera.limit_right = rect.end.x * Grid.TILE_SIZE
+	_camera.limit_bottom = rect.end.y * Grid.TILE_SIZE

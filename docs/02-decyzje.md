@@ -66,6 +66,8 @@
 - Tekst narracji na początku lasu (INTRO_1–5) [?] (propozycja AI, do poprawy przez projektanta).
 - Układ Erabary: wioska wzdłuż strumienia z kręta drogą i rynkiem zamiast kwadratowego placu; dom bohatera osobno w lasku (projektant).
 - Okolica wioski to kilka osobnych map: dom bohatera (start gry; wyjścia do lasu, wioski, na skałki), wioska (wyjścia nad staw i w świat), skałki, staw (projektant).
+- Dom bohatera: chatka ze strzechą z kafelków Ninja Adventure (TilesetHouse), stos drewna przy ścianie; płotek później [?] (propozycja AI).
+- Do domu bohatera będzie można wejść (wnętrze w osobnym kroku) (projektant).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

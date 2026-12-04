@@ -13,7 +13,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 ## Etap 1: prolog (wioska i las)
 - [x] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)
 - [x] Mapa „dom bohatera i okolica”: teren (trawa, kręte ścieżki, drzewa dookoła)
-- [ ] Dom bohatera i obiekty (płotek, stos drewna), które blokują ruch
+- [x] Dom bohatera i stos drewna, które blokują ruch (płotek później)
 - [ ] Wspólne wyjścia z map (przejście na inną mapę w podanym miejscu) zamiast osobnego wyjścia pięter
 - [ ] Połączenie dom ↔ las; gra zaczyna się przed domem
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem

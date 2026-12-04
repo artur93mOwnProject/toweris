@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/map_object.gd" id="1_obj"]
+[ext_resource type="Texture2D" path="res://assets/tiles/TilesetHouse.png" id="2_house"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_logs"]
+atlas = ExtResource("2_house")
+region = Rect2(496, 272, 16, 32)
+
+[node name="Woodpile" type="Node2D"]
+script = ExtResource("1_obj")
+footprint = Rect2i(0, -1, 1, 2)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_logs")
+centered = false
+offset = Vector2(-8, -24)

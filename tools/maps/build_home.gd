@@ -1,13 +1,17 @@
 extends SceneTree
 ## Buduje mapę „dom bohatera i okolica” (pierwszy ekran gry): polana w lasku,
 ## miejsce pod dom i trzy ścieżki do wyjść: do lasu (północ), na skałki (zachód), do wioski (wschód).
-## Dom, płotek i przejścia na inne mapy dochodzą w kolejnych krokach.
+## Przejścia na inne mapy i wejście do domu dochodzą w kolejnych krokach.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_home.gd [-- --force]
 
 const SCENE_PATH := "res://scenes/world/home.tscn"
 const SIZE := Vector2i(36, 24)
-const HOUSE_LOT := Rect2i(14, 7, 8, 6)  # miejsce pod dom z podwórkiem (krok 2)
+const HOUSE_LOT := Rect2i(14, 5, 9, 8)  # działka domu z podwórkiem: bez drzew i kwiatków
+const HOUSE_SCENE := "res://scenes/world/objects/hero_house.tscn"
+const HOUSE_DOOR := Vector2i(17, 12)
+const WOODPILE_SCENE := "res://scenes/world/objects/woodpile.tscn"
+const WOODPILE := Vector2i(20, 12)  # przy prawej ścianie domu (2 kratki w górę)
 const HERO_START := Vector2i(17, 13)  # przed drzwiami domu
 
 ## Kręte ścieżki przez punkty kontrolne (punkty poza mapą = wyjście za krawędź).
@@ -34,6 +38,8 @@ func _initialize() -> void:
 		map.add_path(typed, PATH_WIDTH)
 	map.paint_paths()
 	map.reserve(HOUSE_LOT)
+	map.add_object(HOUSE_SCENE, HOUSE_DOOR)
+	map.add_object(WOODPILE_SCENE, WOODPILE)
 	map.tree_border()
 	map.scatter_trees(Rect2i(2, 2, SIZE.x - 4, SIZE.y - 4), TREE_CHANCE, 1)
 	map.scatter_decor(DECOR_CHANCE)

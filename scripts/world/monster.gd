@@ -5,7 +5,6 @@ extends Node2D
 
 signal encountered(monster: Monster)
 
-const TILE_SIZE := 16
 const DIRS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const SPRITE_OFFSET_Y := -8.0
 const BOB_HEIGHT := 2.0
@@ -32,9 +31,9 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	add_to_group("monsters")
-	cell = Vector2i((position / TILE_SIZE).floor())
+	cell = Grid.to_cell(position)
 	home = cell
-	position = _cell_to_position(cell)
+	position = Grid.to_position(cell)
 	_rng.randomize()
 	_pause = _rng.randf_range(pause_min, pause_max)
 
@@ -58,23 +57,15 @@ func _process(delta: float) -> void:
 func _can_enter(target: Vector2i) -> bool:
 	if (target - home).length() > wander_radius:
 		return false
-	if ground == null or ground.get_cell_source_id(target) == -1:
-		return false
-	if obstacles and obstacles.get_cell_source_id(target) != -1:
-		return false
 	for other: Monster in get_tree().get_nodes_in_group("monsters"):
 		if other != self and other.occupies(target):
 			return false
-	for blocker in get_tree().get_nodes_in_group("blockers"):
-		if blocker.blocks(target):
-			return false
-	return true
+	return Grid.is_walkable(get_tree(), ground, obstacles, target)
 
 
 ## Czy potwór zajmuje kratkę `c` (duży potwór zajmuje kilka kratek).
 func occupies(c: Vector2i) -> bool:
-	var half := (footprint.x - 1) / 2
-	return c.x >= cell.x - half and c.x <= cell.x + half and c.y <= cell.y and c.y > cell.y - footprint.y
+	return Grid.covers(cell, Grid.centered_footprint(footprint), c)
 
 
 func _step(target: Vector2i) -> void:
@@ -83,13 +74,9 @@ func _step(target: Vector2i) -> void:
 		_sprite.flip_h = target.x < cell.x
 	cell = target  # rezerwuje kratkę od razu, żeby nikt inny na nią nie wszedł
 	var tween := create_tween()
-	tween.tween_property(self, "position", _cell_to_position(cell), step_time)
+	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
 	var bob := create_tween()
 	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y - BOB_HEIGHT, step_time / 2)
 	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y, step_time / 2)
 	await tween.finished
 	_moving = false
-
-
-func _cell_to_position(c: Vector2i) -> Vector2:
-	return Vector2(c * TILE_SIZE) + Vector2.ONE * TILE_SIZE / 2.0

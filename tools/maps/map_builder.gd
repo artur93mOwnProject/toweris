@@ -7,7 +7,6 @@ extends RefCounted
 const TILESET_PATH := "res://scenes/world/forest_tileset.tres"
 const HERO_SCENE := "res://scenes/hero/hero.tscn"
 const MAP_SCRIPT := "res://scripts/world/floor_map.gd"
-const TILE_SIZE := 16
 
 const FLOOR := 0  # źródło TilesetFloor.png
 const NATURE := 1  # źródło TilesetNature.png
@@ -117,11 +116,23 @@ func scatter_decor(chance: float) -> void:
 				decor.set_cell(c, NATURE, DECOR[rng.randi() % DECOR.size()])
 
 
+## Stawia obiekt (scena z MapObject) na kratce i rezerwuje jego kratki.
+func add_object(scene_path: String, cell: Vector2i) -> void:
+	var obj: MapObject = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	root.add_child(obj)
+	obj.owner = root
+	obj.position = Grid.to_position(cell)
+	obj.cell = cell
+	for c in obj.covered_cells():
+		_blocked[c] = true
+		_reserved[c] = true
+
+
 func add_hero(cell: Vector2i) -> void:
 	var hero: Node2D = (load(HERO_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	root.add_child(hero)
 	hero.owner = root
-	hero.position = Vector2(cell * TILE_SIZE) + Vector2.ONE * TILE_SIZE / 2.0
+	hero.position = Grid.to_position(cell)
 	hero.set("ground", ground)
 	hero.set("obstacles", obstacles)
 
