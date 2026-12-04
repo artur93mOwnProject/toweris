@@ -20,3 +20,17 @@ Role: użytkownik jest **głównym projektantem**. AI proponuje opcje, pisze kod
 
 ## Stack
 Godot 4.7 (GDScript). Rozdzielczość 480×270, skalowanie całkowite, filtr nearest.
+
+## Jakość kodu (piszemy jak profesjonaliści)
+- **Jedna odpowiedzialność na plik/klasę** (SOLID). Lepiej więcej małych plików niż jeden duży. Logika gry
+  (reguły, obliczenia, stan) w klasach `RefCounted`/`Resource` bez węzłów, żeby dało się ją testować;
+  węzły i sceny tylko wyświetlają i przekazują wejście.
+- **DRY:** powtarzający się kod (np. budowa okienek UI, kolory) trafia do wspólnej klasy (`scripts/ui/ui_style.gd`).
+- **Dane w zasobach** (`.tres` w `data/`), nie w kodzie: statystyki, dialogi, przedmioty.
+- **Luźne powiązania:** sygnały zamiast sięgania w głąb cudzych węzłów; autoloady tylko do stanu i usług
+  globalnych (`Game`, `DialogueService`).
+- **Typy statyczne** wszędzie (`var x: int`, `-> void`), `class_name` dla klas używanych w innych plikach,
+  stałe zamiast magicznych liczb, nazwy po angielsku, komentarze `##` po polsku.
+- **Testy:** każda nowa logika ma testy jednostkowe w `tests/` (skill `/testy`); widok sprawdza `/zagraj-test`.
+  Przed oddaniem pracy: `/godot-check` (uruchamia też testy) i przegląd zmian (`/code-review`, `/simplify`).
+- Gdy przy okazji widzę bałagan w starym kodzie, naprawiam go w małym kroku albo zgłaszam projektantowi.

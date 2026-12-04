@@ -10,3 +10,8 @@ BATTLE_XP_GAINED,Gained %d EXP,Zdobyto %d PD
 BATTLE_LEVEL_UP,%s reached level %d!,%s: poziom %d!
 BATTLE_PARTY_ROW,%-10s Lv.%2d   HP %3d/%d,%-10s Poz.%2d   HP %3d/%d
 NAME_KING_SLIME,King Slime,Król Slime
+INTRO_1,"Far beyond the forest rises Hanataka, a tree so vast that it can be seen from every corner of Nemoto.","Daleko za lasem wznosi się Hanataka, drzewo tak ogromne, że widać je z każdego zakątka Nemoto."
+INTRO_2,No one has ever reached its top.,Nikt jeszcze nie dotarł na jej szczyt.
+INTRO_3,"Only Cruxers may climb it: warriors licensed by the Guild, each with a bloom of their own.","Wspinać się na nią mogą tylko Cruxerzy: wojownicy z licencją Gildii, każdy z własnym bloomem."
+INTRO_4,The boy's father was one of them.,Ojciec chłopca był jednym z nich.
+INTRO_5,One day I'll be a Cruxer too… and the first to reach the summit!,Kiedyś też zostanę Cruxerem… i jako pierwszy stanę na szczycie!

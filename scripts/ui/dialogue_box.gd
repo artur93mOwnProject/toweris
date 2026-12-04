@@ -1,0 +1,94 @@
+class_name DialogueBox
+extends CanvasLayer
+## Okno dialogu na dole ekranu: imię mówcy w zakładce nad oknem (narrator bez imienia),
+## tekst pisany jak maszyną do pisania i migająca strzałka, gdy można iść dalej.
+## Logika przebiegu jest w DialogueRunner; to okno tylko wyświetla i przekazuje Enter.
+## Użycie: add_child(box); box.play(dialogue); await box.finished
+
+signal finished
+
+const SCREEN := Vector2(480, 270)
+const MARGIN := 8.0
+const BOX_HEIGHT := 64.0
+const PADDING := Vector2(10, 6)
+const NAME_TAB_SIZE := Vector2(96, 18)
+const NAME_TAB_OFFSET := Vector2(8, -14)  # zakładka z imieniem nachodzi na górną ramkę okna
+const ARROW_POINTS := [Vector2(0, 0), Vector2(8, 0), Vector2(4, 4)]  # trójkąt w dół (czcionka nie ma ▼)
+const ARROW_MARGIN := Vector2(16, 12)  # od prawego dolnego rogu okna
+const ARROW_BLINK_TIME := 0.4
+
+var _runner := DialogueRunner.new()
+var _text: Label
+var _name_tab: Panel
+var _name: Label
+var _arrow: Polygon2D
+var _blink := 0.0
+
+
+func _ready() -> void:
+	_build()
+	_runner.line_started.connect(_show_line)
+	_runner.finished.connect(_on_finished)
+
+
+func play(dialogue: Dialogue) -> void:
+	_runner.start(dialogue)
+
+
+func _process(delta: float) -> void:
+	if not _runner.is_running():
+		return
+	_runner.update(delta)
+	_text.visible_characters = _runner.typewriter.visible_characters()
+	_blink = fmod(_blink + delta, ARROW_BLINK_TIME * 2.0)
+	_arrow.visible = _runner.typewriter.is_done() and _blink < ARROW_BLINK_TIME
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _runner.is_running() and event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_runner.confirm()
+
+
+func _show_line(line: DialogueLine) -> void:
+	_name_tab.visible = not line.is_narration()
+	_name.text = line.speaker_name()
+	_text.text = line.message()
+	_text.visible_characters = 0
+	_text.add_theme_color_override("font_color",
+			UiStyle.COLOR_NARRATION if line.is_narration() else UiStyle.COLOR_TEXT)
+	_arrow.hide()
+	_blink = 0.0
+
+
+func _on_finished() -> void:
+	finished.emit()
+	queue_free()
+
+
+func _build() -> void:
+	var box_rect := Rect2(MARGIN, SCREEN.y - MARGIN - BOX_HEIGHT, SCREEN.x - MARGIN * 2.0, BOX_HEIGHT)
+	var box := UiStyle.make_panel(box_rect)
+	add_child(box)
+
+	_text = UiStyle.make_label("")
+	_text.position = PADDING
+	_text.size = box_rect.size - PADDING * 2.0
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_text)
+
+	_arrow = Polygon2D.new()
+	_arrow.polygon = PackedVector2Array(ARROW_POINTS)
+	_arrow.color = UiStyle.COLOR_HIGHLIGHT
+	_arrow.position = box_rect.size - ARROW_MARGIN
+	_arrow.hide()
+	box.add_child(_arrow)
+
+	_name_tab = UiStyle.make_panel(Rect2(box_rect.position + NAME_TAB_OFFSET, NAME_TAB_SIZE))
+	add_child(_name_tab)
+	_name = UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
+	_name.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_name_tab.add_child(_name)
+	_name_tab.hide()

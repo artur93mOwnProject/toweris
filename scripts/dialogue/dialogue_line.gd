@@ -1,0 +1,21 @@
+class_name DialogueLine
+extends Resource
+## Jedna kwestia dialogu. Teksty to klucze z locale/translations.csv.
+## Pusty mówca = narrator (bez okienka z imieniem).
+
+@export var speaker := ""  ## klucz imienia mówcy, np. NAME_HERO; pusty = narrator
+@export_multiline var text := ""  ## klucz treści kwestii
+
+
+func is_narration() -> bool:
+	return speaker.is_empty()
+
+
+## Imię mówcy w bieżącym języku.
+func speaker_name() -> String:
+	return "" if is_narration() else TranslationServer.translate(speaker)
+
+
+## Treść kwestii w bieżącym języku.
+func message() -> String:
+	return TranslationServer.translate(text)

@@ -9,6 +9,7 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 Game="*res://scripts/game.gd"
+DialogueService="*res://scripts/dialogue/dialogue_service.gd"
 
 [display]
 window/size/viewport_width=480

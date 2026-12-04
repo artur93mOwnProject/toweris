@@ -16,17 +16,11 @@ const ENEMY_X := 112.0
 const SLOT_SPACING := 40.0  # odstęp bohaterów w kolumnie (4 × 40 mieści się w polu)
 const LUNGE := 10.0  # o ile atakujący wyskakuje do przodu
 const ROW_HEIGHT := 16
-const FONT_SIZE := 10
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
 
 const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika tła)
 const COLOR_GROUND := Color("79a447")
-const COLOR_WINDOW := Color("1d2f8a")
-const COLOR_BORDER := Color("e8ecff")
-const COLOR_TEXT := Color.WHITE
-const COLOR_ACTIVE := Color("ffe066")
-const COLOR_KO := Color("9aa0b5")
 const COMMANDS := ["CMD_ATTACK"]  # klucze z locale/translations.csv
 
 var _party: Array[Battler] = []
@@ -153,15 +147,15 @@ func _knock_out(battler: Battler) -> void:
 	var sprite: Sprite2D = _sprites[battler]
 	var tween := create_tween()
 	if _party.has(battler):
-		tween.tween_property(sprite, "modulate", COLOR_KO, 0.3)
+		tween.tween_property(sprite, "modulate", UiStyle.COLOR_DISABLED, 0.3)
 	else:
 		tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
 	await tween.finished
 
 
 func _popup_number(sprite: Sprite2D, value: int) -> void:
-	var label := _make_label(str(value), COLOR_TEXT)
-	label.add_theme_color_override("font_outline_color", Color("101830"))
+	var label := UiStyle.make_label(str(value))
+	label.add_theme_color_override("font_outline_color", UiStyle.COLOR_OUTLINE)
 	label.add_theme_constant_override("outline_size", 4)
 	label.position = sprite.position + Vector2(-6, -36)
 	add_child(label)
@@ -185,7 +179,7 @@ func _say(text: String, hold := 0.0) -> void:
 func _build_field() -> void:
 	_add_rect(Rect2(0, 0, SCREEN.x, HORIZON_Y), COLOR_BACK)
 	_add_rect(Rect2(0, HORIZON_Y, SCREEN.x, FIELD_HEIGHT - HORIZON_Y), COLOR_GROUND)
-	_add_rect(Rect2(0, FIELD_HEIGHT, SCREEN.x, SCREEN.y - FIELD_HEIGHT), Color("101830"))
+	_add_rect(Rect2(0, FIELD_HEIGHT, SCREEN.x, SCREEN.y - FIELD_HEIGHT), UiStyle.COLOR_OUTLINE)
 	for i in _enemies.size():
 		_add_sprite(_enemies[i], Vector2(ENEMY_X, _slot_y(i, _enemies.size())))
 	for i in _party.size():
@@ -211,26 +205,26 @@ func _build_windows() -> void:
 	var top := FIELD_HEIGHT + 4
 	var height := SCREEN.y - top - 4
 	var enemy_panel := _make_panel(Rect2(4, top, 148, height))
-	_enemy_list = _make_label("", COLOR_TEXT)
+	_enemy_list = UiStyle.make_label("")
 	_enemy_list.position = Vector2(8, 4)
 	enemy_panel.add_child(_enemy_list)
 
 	_command_panel = _make_panel(Rect2(156, top, 72, height))
 	for i in COMMANDS.size():
-		var cmd := _make_label(("> " if i == 0 else "  ") + tr(COMMANDS[i]), COLOR_TEXT)
+		var cmd := UiStyle.make_label(("> " if i == 0 else "  ") + tr(COMMANDS[i]))
 		cmd.position = Vector2(8, 4 + i * ROW_HEIGHT)
 		_command_panel.add_child(cmd)
 	_command_panel.hide()
 
 	var party_panel := _make_panel(Rect2(232, top, SCREEN.x - 236, height))
 	for i in _party.size():
-		var row := _make_label("", COLOR_TEXT)
+		var row := UiStyle.make_label("")
 		row.position = Vector2(8, 4 + i * ROW_HEIGHT)
 		party_panel.add_child(row)
 		_party_rows[_party[i]] = row
 
 	_message_panel = _make_panel(Rect2(SCREEN.x / 2 - 110, 6, 220, 22))
-	_message = _make_label("", COLOR_TEXT)
+	_message = UiStyle.make_label("")
 	_message.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -248,30 +242,14 @@ func _refresh(active: Battler = null) -> void:
 	for member: Battler in _party_rows:
 		var row: Label = _party_rows[member]
 		row.text = tr("BATTLE_PARTY_ROW") % [member.display_name(), member.level, member.hp, member.max_hp()]
-		var color := COLOR_ACTIVE if member == active else (COLOR_TEXT if member.is_alive() else COLOR_KO)
+		var color := UiStyle.COLOR_HIGHLIGHT if member == active else (UiStyle.COLOR_TEXT if member.is_alive() else UiStyle.COLOR_DISABLED)
 		row.add_theme_color_override("font_color", color)
 
 
 func _make_panel(rect: Rect2) -> Panel:
-	var style := StyleBoxFlat.new()
-	style.bg_color = COLOR_WINDOW
-	style.border_color = COLOR_BORDER
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", style)
-	panel.position = rect.position
-	panel.size = rect.size
+	var panel := UiStyle.make_panel(rect)
 	add_child(panel)
 	return panel
-
-
-func _make_label(text: String, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", FONT_SIZE)
-	label.add_theme_color_override("font_color", color)
-	return label
 
 
 func _add_rect(rect: Rect2, color: Color) -> void:

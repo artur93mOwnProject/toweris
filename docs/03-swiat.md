@@ -89,9 +89,7 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Mieszkańcy:** mama i kilku zwykłych mieszkańców, w tym starzec ze sklepu. Nikogo więcej ważnego.
 - **Mama** martwi się o syna, ale rozumie, że każdy marzy o zostaniu Cruxerem.
 - **King Slime** to boss lasu przy wiosce. W prologu atakuje bohatera.
-- **Nazwa wioski:** gra słów „wioska wybrańca” w innym, lekko zmienionym języku [?] (propozycje AI):
-  Erabi (jap. *erabi*, „wybór”), Erabara (od jap. *erabareta*, „wybrany”),
-  Eklea (od gr. *eklektos*, „wybrany”).
+- **Nazwa wioski: Erabara** (od jap. *erabareta*, „wybrany”: wioska wybrańca) (projektant).
 
 ## Egzamin gildii (projektant, 2026-12-04)
 - Egzamin jest znany i bardzo popularny: każde dziecko chce zostać Cruxerem, tak jak u nas
@@ -166,4 +164,4 @@ Kategorie w kole z % opanowania, wspólne podstawy władania i test z doniczką:
 - Ile kontynentów na dole i co jest na każdym.
 - Pojazdy: statek na dole, latanie w świecie w koronie.
 - ~~Rola obecnej mapy lasu i King Slime'a~~: las przy wiosce i jego boss w prologu.
-- Nazwa wioski, nazwa stolicy, części 2 i 3 egzaminu.
+- Nazwa stolicy, części 2 i 3 egzaminu.

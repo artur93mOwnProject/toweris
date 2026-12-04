@@ -58,10 +58,15 @@
 - King Slime to boss lasu przy wiosce i atakuje bohatera w prologu (projektant).
 - Egzamin otwarty dla każdego po osiągnięciu wymaganego wieku, bardzo popularny; trzy części, pierwsza w stolicy (pomiar siły, walki, połowa odpada); na egzaminie poznajemy przyjaciela i głównego wroga (projektant).
 - Droga z wioski do stolicy dość długa, żeby zdobyć doświadczenie, ale nie za długa (projektant).
+- Wioska bohatera nazywa się **Erabara** (od jap. *erabareta*, „wybrany”) (projektant).
 - Porządek w dokumentach: krótki kanon `docs/00-canon.md` i roadmapa `docs/04-roadmap.md` (projektant).
+- Piszemy profesjonalnie: SOLID, DRY, małe pliki, logika oddzielona od widoku, testy jednostkowe; zasady w CLAUDE.md, skill `/testy` (projektant).
+- Testy na własnym lekkim runnerze (`tools/run_tests.gd`) zamiast dodatku GUT/gdUnit4: zero zależności, wystarczy na logikę gry [?] (propozycja AI).
+- Dialogi: dane w `data/dialogues/*.tres`, okno na dole ekranu z imieniem mówcy w zakładce, narrator bez imienia, tekst pisany jak maszyną; Enter dokańcza tekst albo idzie dalej; dialog zatrzymuje świat [?] (propozycja AI).
+- Tekst narracji na początku lasu (INTRO_1–5) [?] (propozycja AI, do poprawy przez projektanta).
 
 ## Otwarte pytania
-- Nazwa wioski (propozycje: Erabi, Erabara, Eklea) i stolicy; części 2 i 3 egzaminu.
+- Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).
 - Tajemnica szczytu Hanataki i co się stało z ojcem? („los świata” zbyt oklepany)
 - Imię i klan przyjaciela.

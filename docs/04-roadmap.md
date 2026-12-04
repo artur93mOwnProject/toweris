@@ -8,9 +8,10 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Doświadczenie i poziomy
 - [x] King Slime i wyjście do drzewa (do przerobienia na prolog)
 - [x] Teksty po angielsku przez klucze tłumaczeń
+- [x] Testy jednostkowe (`/testy`) i zasady jakości kodu (CLAUDE.md)
 
 ## Etap 1: prolog (wioska i las)
-- [ ] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)
+- [x] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)
 - [ ] Mapa wioski: dom bohatera, kilka domów, sklep, skałki, woda
 - [ ] Wchodzenie do budynków (osobne mapy wnętrz)
 - [ ] Mama i mieszkańcy (NPC z dialogami)

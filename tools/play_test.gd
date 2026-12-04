@@ -17,6 +17,8 @@ extends SceneTree
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
 ##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy
+##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
+##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
 ##   floor:forest_2                      czekaj, aż gra przejdzie na piętro (scena, której ścieżka zawiera tekst)
 ##   until:level                         naciskaj Enter, aż na ekranie pojawi się widoczny napis z tym tekstem
 ##                                       (np. komunikat w walce; potem shot). Liczenie klatek jest zawodne,
@@ -142,6 +144,19 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
+		elif verb == "dialog":
+			var service := root.get_node_or_null("DialogueService")
+			if service == null or not service.get("is_playing"):
+				printerr("FAIL: dialog bez trwającego dialogu")
+				_failed = true
+			var dialog_presses := 0
+			while service and service.get("is_playing"):
+				_action("ui_accept", true)
+				await _frames(2)
+				_action("ui_accept", false)
+				dialog_presses += 1
+				await _frames(10)
+			print("DIALOG koniec po %d naciśnięciach Enter" % dialog_presses)
 		elif verb == "until":
 			var found := false
 			for i in 5000:  # bezpiecznik testu (60 s) i tak przerwie

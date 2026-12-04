@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="4_uh88i"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/king_slime.tscn" id="5_king"]
 [ext_resource type="PackedScene" path="res://scenes/world/tree_exit.tscn" id="6_tree"]
+[ext_resource type="Script" path="res://scripts/world/scene_intro.gd" id="7_intro"]
+[ext_resource type="Resource" path="res://data/dialogues/forest_intro.tres" id="8_intro_dialogue"]
 
 [node name="Forest1" type="Node2D" unique_id=1865819021]
 y_sort_enabled = true
@@ -62,3 +64,7 @@ spawn_cell = Vector2i(21, 22)
 position = Vector2(344, 88)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")
+
+[node name="Intro" type="Node" parent="."]
+script = ExtResource("7_intro")
+dialogue = ExtResource("8_intro_dialogue")
