@@ -18,7 +18,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Połączenie dom ↔ las; gra zaczyna się przed domem, narracja tylko za pierwszym razem
 - [x] Intro jak w anime: plansze z tekstem narratora, powolny najazd kamery, przenikanie, Enter = dalej, Esc = pomiń; po intro mama woła i gra przechodzi przed dom
   (łóżko dojdzie z wnętrzem domu)
-- [ ] Wnętrze domu: pokój z łóżkiem; bohater budzi się, mama woła (wejście i wyjście drzwiami)
+- [x] Wnętrze domu: pokój z łóżkiem i meblami; po intro bohater wstaje przy łóżku; wejście i wyjście drzwiami
+  (później: bohater leżący w łóżku, gdy będzie grafika)
 - [ ] Rozmowa z NPC klawiszem akcji; mama zleca zadanie z drewnem (flagi zadania)
 - [ ] Siekiera wbita w pień przed domem: podniesienie i zakładanie przedmiotów (samouczek ekwipunku)
 - [ ] Las prologu: miejsca z drewnem do zebrania, licznik drewna, podpowiedzi w pierwszej walce
@@ -33,6 +34,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Mama i mieszkańcy wioski (NPC z dialogami)
 - [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
 - [ ] Przedmioty w walce (komenda Item)
+- [ ] Próbka nowoczesnego pixel artu na mapie domu: światło, pora dnia, cząsteczki, kołysząca się trawa, poświata
 
 ## Etap 2: droga do stolicy
 - [ ] Mapa świata (pierwszy region) z losowymi walkami i opcją ich wyłączenia

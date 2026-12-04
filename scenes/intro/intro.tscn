@@ -6,5 +6,5 @@
 [node name="Intro" type="Node2D"]
 script = ExtResource("1_screen")
 sequence = ExtResource("2_seq")
-next_map = "res://scenes/world/home.tscn"
-next_spawn = Vector2i(17, 13)
+next_map = "res://scenes/world/hero_room.tscn"
+next_spawn = Vector2i(3, 2)

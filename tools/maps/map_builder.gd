@@ -32,10 +32,10 @@ var _blocked := {}  # komórki zajęte (drzewa, zarezerwowane miejsca)
 var _reserved := {}  # miejsca zarezerwowane (np. pod dom): drzewa trzymają od nich odstęp
 
 
-func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
+func _init(map_name: String, map_size: Vector2i, seed_value := 1, tileset_path := TILESET_PATH) -> void:
 	size = map_size
 	rng.seed = seed_value
-	var tileset: TileSet = load(TILESET_PATH)
+	var tileset: TileSet = load(tileset_path)
 	root = Node2D.new()
 	root.name = map_name
 	root.set_script(load(MAP_SCRIPT))

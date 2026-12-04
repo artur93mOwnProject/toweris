@@ -5,11 +5,12 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 ## Gra
 - Jasne, turowe RPG 2D w stylu klasycznych Final Fantasy. Godot 4.7, 480×270, kafelki 16 px, postacie 32 px.
 - Gra po angielsku, tłumaczenia (polski) przez klucze.
+- Grafika: ładny, nowoczesny pixel art w grze; intro malowane jak w anime, logo TOWERIS w kolorach płatków kwiatu.
 - 10–15 h, 5–10 poziomów drzewa. Ton: najpierw zabawnie, potem epicko, ale wesoło.
 
 ## Świat
 - **Nemoto:** świat na dole, kilka kontynentów na morzu, mapa świata jak w JRPG.
-- **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata; pionowe jak wieża, z wielkim kwiatem na szczycie. Cel gry to dojść na szczyt.
+- **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata; pionowe jak wieża, z wielkim kwiatem na szczycie, który zawsze kryją chmury. Cel gry to dojść na szczyt.
 - Poziomy drzewa to lochy wewnątrz pnia, każdy w innym stylu i z trudnym bossem.
 - Co kilka poziomów jest mniejszy świat wyżej, po którym się lata.
 - Walki: losowe na mapie świata (z możliwością wyłączenia), widoczne potwory w lokacjach.

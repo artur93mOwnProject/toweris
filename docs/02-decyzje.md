@@ -77,6 +77,13 @@
 - Grafiki intro: malowane ilustracje w stylu anime generowane przez projektanta (projektant); motywy: nasiono w człowieku, kwiat rozkwitający na 5 płatków, drzewo, wspinający się, groby (projektant); scenariusz kadrów [?] (propozycja AI).
 - Hanataka jest pionowa jak wieża (nie rozłożysta), z wielkim kwiatem na szczycie; w intro śmiałkowie wchodzą przez ogromne drzwi u podstawy pnia (projektant).
 - Intro: 7 kadrów po 6–8 s, teksty narratora po angielsku (klucze INTRO_SLIDE_1–6), ostatni kadr z napisem TOWERIS; Enter = następny kadr, Esc = pomiń całe intro [?] (propozycja AI).
+- Szczyt Hanataki jest zawsze ukryty w chmurach, widać tylko poświatę kwiatu; kadr 3 v3 to wzór wyglądu drzewa (projektant).
+- Logo: sam napis TOWERIS, jasny, w kolorach jak płatki kwiatu (biel, róż, złoto), bez drzewa i kwiatu w literach (projektant); w grze z przezroczystym tłem i miękkim cieniem [?] (propozycja AI).
+- Intro zostaje malowane i płynne (rysowane w rozdzielczości okna); gra (mapy, postacie, walka) zostaje w pixel arcie, ale ma to być ładny, nowoczesny pixel art „na miarę 2026” (projektant).
+- Malowane ilustracje także w ważnych scenach fabuły (np. pokonanie King Slime, koniec prologu) [?] (propozycja AI).
+- Nowoczesny pixel art jak w Octopath Traveler / Sea of Stars: dynamiczne światło i mapy normalnych, pora dnia, cząsteczki, ruch trawy i wody, poświata, bogatsze animacje, z czasem własne kafelki; najpierw próbka stylu na mapie domu, gdy prolog będzie grywalny (propozycja AI, zatwierdzona 2026-12-04).
+- Pokój bohatera: jedno pomieszczenie z kafelków wnętrz Ninja Adventure (brązowe ściany, żółta kamienna podłoga), łóżko, komoda, regał, stół ze stołkiem, roślina, beczka; drzwi na dole prowadzą przed dom [?] (propozycja AI).
+- Po intro bohater stoi przy łóżku (nie leży, bo nie ma jeszcze takiej grafiki); drzwi domu są otwarte, zamknięte zostają tylko wyjścia na skałki i do wioski [?] (propozycja AI).
 
 ## Otwarte pytania
 - Nazwa stolicy; części 2 i 3 egzaminu.

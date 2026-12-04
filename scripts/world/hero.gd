@@ -129,8 +129,10 @@ func _set_facing(dir: Vector2i) -> void:
 func _fit_camera_to_map() -> void:
 	if ground == null:
 		return
-	var rect := ground.get_used_rect()
-	_camera.limit_left = rect.position.x * Grid.TILE_SIZE
-	_camera.limit_top = rect.position.y * Grid.TILE_SIZE
-	_camera.limit_right = rect.end.x * Grid.TILE_SIZE
-	_camera.limit_bottom = rect.end.y * Grid.TILE_SIZE
+	var used := ground.get_used_rect()
+	var map := Rect2i(used.position * Grid.TILE_SIZE, used.size * Grid.TILE_SIZE)
+	var rect := CameraLimits.fit(map, get_viewport_rect().size)
+	_camera.limit_left = rect.position.x
+	_camera.limit_top = rect.position.y
+	_camera.limit_right = rect.end.x
+	_camera.limit_bottom = rect.end.y
