@@ -42,8 +42,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Teren: trawa ↔ ścieżka | **wygenerowane** (`art/pixellab/tiles_grass_path/`), jeszcze nie w grze; trawa powtarzalna, urozmaicą ją obiekty | podłączyć w Godocie razem z resztą kroku 2 | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
 | Drzewa, krzaki, kwiaty, kamienie | **gotowe** (`assets/objects/nature/`, kolory z palety), jeszcze nie na mapach; cienie w kodzie (`DropShadow`) | ustawić na mapie razem z domem | `create_map_object` | 10 |
-| Dom bohatera z zewnątrz | Ninja Adventure, parterowy | dom **piętrowy**, pasujący do wnętrza | `create_map_object` | 1–3 |
-| Pieniek z siekierą, stos drewna | sklejone z Ninja Adventure | jeden obrazek pieńka z wbitą siekierą, stos drewna | `create_map_object` | 2 |
+| Dom bohatera z zewnątrz | 2 wersje (`assets/objects/home/house_a`, `house_b`), za małe przy bohaterze 39 px | wybrać wersję i zrobić ją większą (ok. 144×176) | `create_map_object` | 2 + 1 |
+| Pieniek z siekierą, stos drewna | **gotowe** (`assets/objects/home/stump`, `woodpile`); siekiera dalej osobnym obrazkiem (znika po wzięciu) | nowa ikona siekiery w kroku 6 | `create_map_object` | 2 |
 | Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
 | Cząsteczki, kołysanie trawy, poświata | brak | w kodzie (shadery, GPUParticles2D), bez generowania | — | 0 |
 
