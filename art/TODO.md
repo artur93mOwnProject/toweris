@@ -15,8 +15,10 @@ zatwierdza osobno (skill `/grafika`: prompt, parametry, koszt, potem „tak”).
 
 ## 0. Decyzje przed generowaniem [?]
 Do ustalenia raz, na początku, bo od nich zależy cała reszta:
-- **Rozmiary:** kafelki 16 px, postacie ok. 32 px wzrostu (płótno PixelLab 48 px), boss 64 px, ekran 480×270
-  bez zmian [?].
+- **Rozmiary:** kafelki 16 px, postacie ok. 32 px wzrostu, ekran 480×270 bez zmian (projektant);
+  płótno PixelLab 48 px, boss 64 px [?].
+- **Bohater:** ok. 14 lat, kasztanowe włosy, zielono-brązowy strój, czerwony szal ojca (projektant);
+  po przeskoku czasowym druga, starsza wersja z tymi samymi znakami (szal, kolory).
 - **Paleta:** jedna wspólna paleta (ok. 32–48 kolorów) wyciągnięta z próbki stylu (krok 2); wszystkie
   kolejne grafiki do niej dopasowujemy [?].
 - **Wzorzec stylu:** nowy bohater jest wzorcem dla PixelLab (referencja stylu przy każdej kolejnej postaci) [?].
@@ -26,7 +28,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 ## 1. Bohater (wzorzec stylu) — najpierw
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Grafika koncepcyjna bohatera | brak | projektant generuje kilka wersji (malowane, jak intro), wybieramy jedną | poza PixelLab (jak kadry intro) | 0 |
+| Grafika koncepcyjna bohatera | brak | projektant generuje kilka wersji wg `art/concepts/hero/PROMPTS.md`, wybieramy jedną | poza PixelLab (jak kadry intro) | 0 |
 | Bohater na mapie | PixelLab, 4 kierunki, z mieczem i tarczą | nowy wygląd z koncepcji, **bez broni** (broń z ekwipunku), 4 kierunki | `create_character` | 2 |
 | Animacje bohatera | brak (podskok w kodzie) | chód i oddech (4 kierunki) | `animate_character` | ok. 8 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |

@@ -115,8 +115,13 @@
 - Koniec prologu: bohater oddaje mamie 3 drewna i opowiada o King Slime'ie; mama mówi, że jest synem swojego ojca, który wracał do domu tak samo „lepki i uśmiechnięty”; bohater zapowiada, że zostanie Cruxerem i wejdzie na szczyt Hanataki; mama: „Najpierw śniadanie” [?] (propozycja AI).
 - Po rozmowie plansza na czarnym tle: logo TOWERIS, „End of Prologue”, Enter = dalej; potem gra trwa w domu, a mama ma nową kwestię (zmyj śluz, śniadanie prawie gotowe) [?] (propozycja AI).
 - Ekwipunek można zmieniać w walce: komenda Equip (projektant); zmiana broni zużywa turę bohatera, wyjście bez zmiany wraca do komend [?] (propozycja AI).
+- Bohater: ok. 14 lat, energiczny, trochę łobuziak; później w fabule przeskok czasowy o 2–3 lata treningu, po którym jest starszy (druga wersja wyglądu) (projektant).
+- Znak rozpoznawczy bohatera: długi, wyblakły szal ojca-Cruxera (projektant).
+- Kolory bohatera: kasztanowe, rozczochrane włosy, strój w zieleniach i brązach, szal w ciepłej czerwieni; to podstawa palety gry (projektant).
+- Postacie na mapie ok. 32 px wzrostu, kafelki 16 px, ekran 480×270 bez zmian (projektant).
 
 ## Otwarte pytania
+- Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).
 - Tajemnica szczytu Hanataki i co się stało z ojcem? („los świata” zbyt oklepany)
