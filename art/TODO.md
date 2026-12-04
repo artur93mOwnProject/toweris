@@ -18,7 +18,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 - **Rozmiary:** kafelki 16 px, ekran 480×270 bez zmian; postacie ok. **39 px** wzrostu na płótnie 48 px, w skali nowego bohatera (projektant 2026-12-04); boss większy (64–96 px) [?].
 - **Bohater:** ok. 14 lat, kasztanowe włosy, zielono-brązowy strój, czerwony szal ojca (projektant);
   po przeskoku czasowym druga, starsza wersja z tymi samymi znakami (szal, kolory).
-- **Paleta:** 48 kolorów wyciągniętych z makiety A i domu z B (`art/concepts/style/palette_48.png`, `.hex`);
+- **Paleta:** 50 kolorów: 48 z makiety A i domu z B plus 2 jasne zielenie na liście (`art/concepts/style/palette.png`, `.hex`); przemalowanie: `tools/art/remap_to_palette.py`;
   brakuje niebieskich (woda, niebo) i odcieni skóry, dopiszemy je przy wodzie i postaciach [?].
   Do kafelków i obiektów podajemy makietę A jako obraz stylu (`style_image_url`) [?].
 - **Wzorzec stylu:** nowy bohater jest wzorcem dla PixelLab (referencja stylu przy każdej kolejnej postaci) [?].
@@ -41,7 +41,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Podgląd ekranu przed domem | **gotowe:** wybrana makieta A z domem z B (`art/concepts/style/`) | — | `create_image_pro_flash` | 27 |
 | Teren: trawa ↔ ścieżka | **wygenerowane** (`art/pixellab/tiles_grass_path/`), jeszcze nie w grze; trawa powtarzalna, urozmaicą ją obiekty | podłączyć w Godocie razem z resztą kroku 2 | `create_topdown_tileset` (pro) | 15 |
 | Teren: trawa ↔ woda, trawa ↔ skałki | Ninja Adventure | jak wyżej (woda i skałki są też przy wiosce) | `create_topdown_tileset` | 30 |
-| Drzewa, krzaki, kwiaty, kamienie | **wygenerowane** 9 obiektów (`art/pixellab/nature/`), jeszcze nie w grze | do decyzji: okrągły krzak do poprawki, wspólne kolory drzew, cienie w kodzie | `create_map_object` | 9 |
+| Drzewa, krzaki, kwiaty, kamienie | **gotowe** (`assets/objects/nature/`, kolory z palety), jeszcze nie na mapach; cienie w kodzie (`DropShadow`) | ustawić na mapie razem z domem | `create_map_object` | 10 |
 | Dom bohatera z zewnątrz | Ninja Adventure, parterowy | dom **piętrowy**, pasujący do wnętrza | `create_map_object` | 1–3 |
 | Pieniek z siekierą, stos drewna | sklejone z Ninja Adventure | jeden obrazek pieńka z wbitą siekierą, stos drewna | `create_map_object` | 2 |
 | Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |

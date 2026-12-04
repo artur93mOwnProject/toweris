@@ -3,10 +3,16 @@
 [ext_resource type="Script" path="res://scripts/world/monster.gd" id="1_monster"]
 [ext_resource type="Texture2D" path="res://assets/sprites/slime/south.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/battlers/slime.tres" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="9_shadow"]
 
 [node name="Slime" type="Node2D"]
 script = ExtResource("1_monster")
 stats = ExtResource("3_stats")
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 6)
+script = ExtResource("9_shadow")
+size = Vector2i(18, 5)
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")

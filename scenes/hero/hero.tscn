@@ -1,12 +1,18 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/hero.gd" id="1_hero"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/south.png" id="2_south"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/hero_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="9_shadow"]
 
 [node name="Hero" type="Node2D"]
 script = ExtResource("1_hero")
 frames = ExtResource("3_frames")
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 6)
+script = ExtResource("9_shadow")
+size = Vector2i(22, 6)
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_south")
