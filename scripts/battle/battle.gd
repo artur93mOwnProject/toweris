@@ -17,7 +17,8 @@ const FIELD_HEIGHT := 190.0  # pole walki nad okienkami
 const HORIZON_Y := 96.0
 const PARTY_X := 384.0
 const ENEMY_X := 112.0
-const SLOT_SPACING := 40.0  # odstęp bohaterów w kolumnie (4 × 40 mieści się w polu)
+const SLOT_SPACING := 36.0  # odstęp bohaterów w kolumnie (4 × 36 wokół SLOT_CENTER_Y mieści się w polu)
+const SLOT_CENTER_Y := 136.0  # stopy środkowej postaci; nisko, żeby postać ok. 39 px nie wchodziła pod dialog u góry
 const LUNGE := 10.0  # o ile atakujący wyskakuje do przodu
 const SKILL_LUNGE := 22.0  # umiejętność: dłuższy wyskok
 const ROW_HEIGHT := 16
@@ -250,8 +251,7 @@ func _build_field() -> void:
 
 ## Kolumna wyśrodkowana w pionie: 1 bohater w środku, 4 bohaterów co SLOT_SPACING.
 func _slot_y(index: int, count: int) -> float:
-	var center := FIELD_HEIGHT / 2.0 + 20.0
-	return center + (index - (count - 1) / 2.0) * SLOT_SPACING
+	return SLOT_CENTER_Y + (index - (count - 1) / 2.0) * SLOT_SPACING
 
 
 func _add_sprite(battler: Battler, pos: Vector2) -> void:

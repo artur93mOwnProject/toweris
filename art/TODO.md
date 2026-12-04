@@ -15,8 +15,7 @@ zatwierdza osobno (skill `/grafika`: prompt, parametry, koszt, potem „tak”).
 
 ## 0. Decyzje przed generowaniem [?]
 Do ustalenia raz, na początku, bo od nich zależy cała reszta:
-- **Rozmiary:** kafelki 16 px, postacie ok. 32 px wzrostu, ekran 480×270 bez zmian (projektant);
-  płótno PixelLab 48 px, boss 64 px [?].
+- **Rozmiary:** kafelki 16 px, ekran 480×270 bez zmian; postacie ok. **39 px** wzrostu na płótnie 48 px, w skali nowego bohatera (projektant 2026-12-04); boss większy (64–96 px) [?].
 - **Bohater:** ok. 14 lat, kasztanowe włosy, zielono-brązowy strój, czerwony szal ojca (projektant);
   po przeskoku czasowym druga, starsza wersja z tymi samymi znakami (szal, kolory).
 - **Paleta:** jedna wspólna paleta (ok. 32–48 kolorów) wyciągnięta z próbki stylu (krok 2); wszystkie
@@ -29,7 +28,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
-| Bohater na mapie | PixelLab, 4 kierunki, z mieczem i tarczą | nowy wygląd z koncepcji, **bez broni** (broń z ekwipunku), 4 kierunki | `create_character` | 2 |
+| Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px | — | `create_character` (pro) | 10 |
 | Animacje bohatera | brak (podskok w kodzie) | chód i oddech (4 kierunki) | `animate_character` | ok. 8 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
@@ -52,14 +51,14 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 |---|---|---|---|---|
 | Ściany i podłogi | Ninja Adventure; ściany cienkie | ściany z wysokością, drewniana podłoga, kafelki łazienki | `create_tiles_pro` / `create_room` | 20–40 |
 | Meble | Ninja Adventure | łóżko, komoda, regał, stół, stołki, piec, kuchnia, balia, roślina, beczka, większe schody | `create_map_object` | ok. 15 |
-| Mama | PixelLab tryb standard, tylko przód | wygląd w stylu bohatera, 4 kierunki (odwraca się do rozmówcy), oddech | `create_character` + `animate_character` | ok. 6 |
+| Mama | PixelLab tryb standard, mniejsza od nowego bohatera | wygląd i skala bohatera (`style_character_id`), kierunki, oddech | `create_character` (pro) + `animate_character` | ok. 14 |
 
 ## 4. Las
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Teren lasu | Ninja Adventure | gęstszy las na bazie kafelków z kroku 2, polany | (kafelki z kroku 2) | 0 |
 | Zwalona kłoda | kafelek Ninja Adventure | kłoda i jej porąbany stan | `create_map_object` | 2 |
-| Slime | PixelLab, jedna klatka | podskok w miejscu i kierunki | `animate_character` | ok. 8 |
+| Slime | PixelLab, jedna klatka | sprawdzić skalę przy nowym bohaterze; podskok w miejscu i kierunki | `animate_character` | ok. 8 |
 | King Slime | PixelLab, jedna klatka | boss 64 px: oddech, wyskok z zasadzki, wersja „w pancerzu” (połysk) | `animate_character` / `create_character_state` | ok. 12 |
 
 ## 5. Walka

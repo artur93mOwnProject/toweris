@@ -8,6 +8,6 @@ script = ExtResource("1_hero")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_south")
-offset = Vector2(0, -8)
+offset = Vector2(0, -12)
 
 [node name="Camera" type="Camera2D" parent="."]

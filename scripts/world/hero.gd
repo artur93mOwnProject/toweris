@@ -21,7 +21,7 @@ const TEXTURES := {
 	Vector2i.LEFT: preload("res://assets/sprites/hero/west.png"),
 	Vector2i.RIGHT: preload("res://assets/sprites/hero/east.png"),
 }
-const SPRITE_OFFSET_Y := -8.0  # stopy bohatera na dole kratki
+const SPRITE_OFFSET_Y := -12.0  # stopy bohatera na dole kratki (płótno 48 px, postać ok. 39 px)
 const BOB_HEIGHT := 2.0  # podskok w trakcie kroku (brak animacji chodu)
 
 @export var step_time := 0.16

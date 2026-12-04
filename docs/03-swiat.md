@@ -65,6 +65,8 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
   - **Karta Cruxera:** dokument z informacjami o Cruxerze. Propozycja [?]: w grze to ekran statusu
     (imię, poziom, etap bloomu, najwyżej zdobyte piętro) z **pieczęciami** za pokonanych bossów pięter,
     do zbierania jak odznaki.
+    **Bestiariusz (projektant):** na Karcie zapisują się widziane stwory i bossowie, z ich słabościami
+    i odpornościami (np. pancerz na zwykłe ataki, żywioły).
 - **Szale Cruxerów (propozycja AI, zatwierdzona 2026-12-04):** tradycja, nie dokument gildii. Po egzaminie
   szal zawiązuje młodemu Cruxerowi mistrz albo rodzina. Gdy Cruxer zginie na drzewie, towarzysze
   przywiązują jego szal do broni przy grobie (kadr 5 intro). Bohater nosi szal ojca, choć jeszcze na niego

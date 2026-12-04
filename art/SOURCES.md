@@ -3,7 +3,7 @@
 | Plik | Źródło | Licencja |
 |---|---|---|
 | `assets/tiles/Tileset*.png` | Ninja Adventure Asset Pack (Pixel-boy, AAA) | CC0 |
-| `assets/sprites/hero/*` | PixelLab, postać „Toweris Hero” (id `f0e5f6f4-ddd4-4281-8b3e-b4b1e7c1db2e`) | wygenerowane |
+| `assets/sprites/hero/*` | PixelLab Pro z grafiką koncepcyjną `art/concepts/hero/hero_A1.jpeg`, postać „Toweris Hero A” (id `c1d7907a-5c61-4c85-8385-4a6b610bc618`), 8 kierunków (w grze 4), płótno 48×48, postać ok. 39 px (surowe: `art/pixellab/hero_a/`) | wygenerowane |
 | `assets/sprites/king_slime/south.png` | PixelLab Pro Flash, obraz „king slime boss” (image id `2e22b181-a028-5458-b783-17d4a2d0dd56`, job `47323056-ffa7-4bf1-90d6-fa9ed28bd9ea`), styl wg „Toweris Hero”; w grze przesunięty o 14 px w dół płótna (surowy: `art/pixellab/king_slime/south.png`) | wygenerowane |
 | `assets/sprites/slime/south.png` | PixelLab Pro Flash, obraz „green slime” (image id `b0c28f9a-4ee0-5bbc-bed0-fb8196a68784`, job `1800bd10-a766-4eac-be6c-3f49eb39263e`), styl wg „Toweris Hero”; w grze przesunięty o 6 px w dół płótna (surowy: `art/pixellab/slime/south.png`) | wygenerowane |
 | `assets/sprites/mom/*` | PixelLab, postać „Toweris Mom” (id `36a9b9e9-738d-45c0-b03c-c997c46009a1`), tryb standard, 4 kierunki, 48×48 (surowe: `art/pixellab/mom/`) | wygenerowane |

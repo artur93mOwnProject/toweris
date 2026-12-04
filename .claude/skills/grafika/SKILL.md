@@ -7,16 +7,16 @@ description: Tworzy grafiki do Toweris w PixelLab (postacie, potwory, przedmioty
 
 ## Styl gry (trzymaj się go w każdym prompcie)
 - Jasne, pogodne, kolorowe pixel art w duchu klasycznych Final Fantasy (SNES), widok z góry (top-down, lekko z ukosa jak Ninja Adventure).
-- Postacie i potwory: **32 px**, kafelki/przedmioty: **16 px** (pasują do Ninja Adventure).
+- Postacie: płótno **48 px**, postać ok. **39 px** wzrostu (skala bohatera „Toweris Hero A”, projektant 2026-12-04); kafelki/przedmioty: **16 px**.
 - Czarny lub bardzo ciemny kontur, proste cieniowanie (2–3 tony), bez antyaliasingu, przezroczyste tło.
 - Klimat zależy od piętra Studni: niżej chłodniejsze, przygaszone światło z góry; wyżej cieplej i jaśniej.
-- Przyjazne, trochę zabawne proporcje (chibi, duża głowa) – zgodnie z bohaterem w `assets/sprites/hero/` (podgląd: `art/pixellab/hero/preview_on_grass.png`). Przed pisaniem promptu obejrzyj ten podgląd.
-- Wzorzec stylu w PixelLab: postać „Toweris Hero” (id w `art/SOURCES.md`). Jeśli narzędzie pozwala podać referencję/obraz stylu, podawaj ją.
+- Proporcje lekko chibi, ale smuklejsze, w duchu Octopath / Sea of Stars – zgodnie z bohaterem w `assets/sprites/hero/` (podgląd: `art/pixellab/hero_a/preview_sheet.png`). Przed pisaniem promptu obejrzyj ten podgląd.
+- Wzorzec stylu w PixelLab: postać „Toweris Hero A” (id w `art/SOURCES.md`). Postacie w trybie `pro` z `style_character_id` tego bohatera; jeśli narzędzie pozwala podać referencję/obraz stylu, podawaj ją.
 
 ## Kroki
 1. Ustal z projektantem: co to jest, na którym piętrze występuje, rola (NPC, potwór, boss, przedmiot, kafelek), czy potrzebne kierunki (4 lub 8) i animacje.
 2. Napisz prompt **po angielsku** (PixelLab lepiej rozumie angielski) plus parametry:
-   - rozmiar (32×32 / 16×16 / boss np. 64×64),
+   - rozmiar (postać 48×48 / kafelek 16×16 / boss np. 64×64 lub większy),
    - kierunki (south, east, north, west [+ ukosy]),
    - widok: `low top-down`, kontur: `single color black outline`, cieniowanie: `basic shading`, detal: `medium detail`.
 3. Pod promptem krótko po polsku: co ma wyjść i na co zwrócić uwagę. Oznacz `[?]`.
