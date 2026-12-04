@@ -16,6 +16,7 @@ const BORDER_TREE_SCENES := ["tree_oak", "tree_round", "tree_round"]  # na brzeg
 const SHRUB_SCENES := ["bush_round", "bush_wide", "rock"]
 const DECORATION_SCENES := ["flowers_white", "flowers_yellow", "grass_tuft", "grass_tuft"]
 const BORDER_STEP := 3  # co ile kratek drzewo na brzegu mapy
+const BORDER_DEPTH := 3  # pas brzegu z lasem (drzewa brzegu stoją w rzędach 1–2, footprint sięga do krawędzi)
 const SEAL_SCENE := "bush_round"  # krzak 1×1 zatyka dziury między drzewami na brzegu
 const SCATTER_STEP := 3  # siatka losowania drzew w środku mapy
 
@@ -54,6 +55,13 @@ func paint_ground() -> void:
 func is_free(cell: Vector2i) -> bool:
 	return Rect2i(Vector2i.ZERO, size).has_point(cell) and not _blocked.has(cell) \
 			and WangTiles.mask_at(cell, _path) == 0
+
+
+## Rezerwuje miejsce (polana, podwórko), ale nigdy na pasie brzegu: tam zawsze rośnie las,
+## żeby blokada na brzegu była widoczna (drzewa, krzaki), a nie pustą trawą.
+func reserve(rect: Rect2i) -> void:
+	var inner := Rect2i(Vector2i.ONE * BORDER_DEPTH, size - Vector2i.ONE * BORDER_DEPTH * 2)
+	super(rect.intersection(inner))
 
 
 ## Stawia obiekt natury, jeśli jego footprint (z zapasem `margin` kratek) jest wolny.

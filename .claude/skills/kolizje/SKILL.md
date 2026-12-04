@@ -12,6 +12,9 @@ description: Pilnuje kolizji na mapach Toweris – footprinty obiektów dopasowa
    (ściany, pień), nie dach ani koronę drzewa. Za budynek i za drzewa da się wejść; postać chowa się za nimi
    dzięki sortowaniu po Y.
 3. **Do każdego przejścia da się dojść** ze startu bohatera, a start stoi na wolnej kratce.
+4. **Każda blokada jest widoczna.** Zablokowana kratka ma na sobie coś, co widać (drzewo, krzak, ściana); żadnych
+   niewidzialnych ścian na pustej trawie. Polany i podwórka nie wchodzą na pas brzegu (`WangMapBuilder.reserve`
+   przycina je do środka mapy), a ścieżka bez wyjścia kończy się kilka kratek przed brzegiem, żeby zmieścił się las.
 
 ## Co pilnuje automatycznie
 - Test `tests/maps/test_map_collisions.gd` (w `/godot-check` i `/testy`) sprawdza zasady 1 i 3 dla **każdej**
@@ -29,7 +32,8 @@ description: Pilnuje kolizji na mapach Toweris – footprinty obiektów dopasowa
    godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions --scale=2
    ```
    Czerwone = zablokowane, niebieskie = przejścia, żółte = dziury w brzegu. Konsola wypisuje `Dziury w brzegu` i `Przejścia bez dojścia`.
-4. Obejrzyj mapę kolizji: czy czerwone nie wystaje poza grafikę, czy da się obejść budynki, czy nie ma żółtych kratek.
+4. Obejrzyj mapę kolizji: czy czerwone nie wystaje poza grafikę, czy da się obejść budynki, czy nie ma żółtych kratek
+   i czy pod każdą czerwoną kratką coś widać (zasada 4; tego test nie sprawdzi, tylko oko).
 5. Uruchom testy (`/godot-check`) i krótki `/zagraj-test` przy zmienionym miejscu (np. obejście domu, dojście do wyjścia).
 6. **Zawsze** wyślij projektantowi oba obrazy (mapa i mapa kolizji) z jednym zdaniem podpisu.
 

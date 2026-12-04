@@ -31,7 +31,7 @@ const KING_CELL := Vector2i(21, 20)
 
 ## Ścieżki przez punkty kontrolne w wierzchołkach siatki (punkt poza mapą = wyjście za krawędź).
 const PATHS := [
-	[Vector2i(21, 28), Vector2i(21, 21), Vector2i(19, 15), Vector2i(22, 9), Vector2i(20, 4)],  # główna, z dołu w głąb lasu
+	[Vector2i(21, 28), Vector2i(21, 21), Vector2i(19, 15), Vector2i(22, 9), Vector2i(20, 6)],  # główna, z dołu w głąb lasu (kończy się na polanie, nad nią las)
 	[Vector2i(19, 14), Vector2i(14, 11), Vector2i(10, 10)],  # na polanę z kłodą 1 (zachód)
 	[Vector2i(21, 10), Vector2i(26, 8), Vector2i(28, 8)],  # na polanę z kłodą 2 (wschód)
 	[Vector2i(21, 20), Vector2i(15, 20), Vector2i(10, 19)],  # na polanę z kłodą 3 (południowy zachód)
@@ -46,7 +46,7 @@ const WANDER_CELLS: Array[Vector2i] = [Vector2i(20, 16), Vector2i(31, 17)]
 ## Polany bez drzew: wokół kłód, na końcu ścieżki i przy slime krążącym na wschodzie (drugi krąży po ścieżce).
 const CLEARINGS: Array[Rect2i] = [
 	Rect2i(4, 7, 7, 5), Rect2i(26, 5, 7, 5), Rect2i(6, 17, 7, 5),
-	Rect2i(17, 1, 7, 5), Rect2i(28, 15, 7, 6),
+	Rect2i(17, 5, 7, 4), Rect2i(28, 15, 7, 6),
 ]
 const TREE_CHANCE := 0.95
 const SHRUB_CHANCE := 0.05

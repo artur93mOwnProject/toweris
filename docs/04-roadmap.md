@@ -37,7 +37,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Nowy wygląd bohatera (grafiki koncepcyjne → PixelLab, animacje chodu i walki)
 - [ ] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki); teren, drzewa, dom z drzwiami i pieniek już w grze, zostały światło i cząsteczki
 - [ ] Wnętrze domu i mama
-- [ ] Las, slime'y i King Slime (teren lasu w nowym stylu gotowy; zostały kłoda, animacje slime'ów i King Slime'a)
+- [ ] Las, slime'y i King Slime (teren lasu i kłody w nowym stylu gotowe; zostały animacje slime'ów i King Slime'a)
 - [ ] Tło walki i efekty ciosów
 - [ ] Interfejs: ramki okien, czcionka pixelowa, ikony
 
