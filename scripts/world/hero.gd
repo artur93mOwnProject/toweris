@@ -15,16 +15,17 @@ const ACTIONS := {
 	"move_left": Vector2i.LEFT,
 	"move_right": Vector2i.RIGHT,
 }
-const TEXTURES := {
-	Vector2i.UP: preload("res://assets/sprites/hero/north.png"),
-	Vector2i.DOWN: preload("res://assets/sprites/hero/south.png"),
-	Vector2i.LEFT: preload("res://assets/sprites/hero/west.png"),
-	Vector2i.RIGHT: preload("res://assets/sprites/hero/east.png"),
+const DIRECTION_NAMES := {
+	Vector2i.UP: "north",
+	Vector2i.DOWN: "south",
+	Vector2i.LEFT: "west",
+	Vector2i.RIGHT: "east",
 }
-const SPRITE_OFFSET_Y := -12.0  # stopy bohatera na dole kratki (płótno 48 px, postać ok. 39 px)
-const BOB_HEIGHT := 2.0  # podskok w trakcie kroku (brak animacji chodu)
+const IDLE := "idle_"  ## animacje w `frames`: idle_south, walk_south, ...
+const WALK := "walk_"
 
 @export var step_time := 0.16
+@export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
 
@@ -32,6 +33,7 @@ var cell := Vector2i.ZERO
 var facing := Vector2i.DOWN
 
 var _moving := false
+var _walk: WalkCycle
 var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na początku
 
 @onready var _sprite: Sprite2D = $Sprite
@@ -40,6 +42,7 @@ var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na
 
 func _ready() -> void:
 	add_to_group("hero")
+	_walk = WalkCycle.new(frames.get_frame_count(WALK + DIRECTION_NAMES[Vector2i.DOWN]))
 	cell = Grid.to_cell(position)
 	position = Grid.to_position(cell)
 	_set_facing(facing)
@@ -122,18 +125,30 @@ func _step(dir: Vector2i) -> void:
 	cell += dir
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
-	var bob := create_tween()
-	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y - BOB_HEIGHT, step_time / 2)
-	bob.tween_property(_sprite, "offset:y", SPRITE_OFFSET_Y, step_time / 2)
+	tween.tween_method(_show_walk_frame, 0.0, 1.0, step_time)
 	await tween.finished
 	_moving = false
+	_walk.next_step()
 	stepped.emit(cell)
 	_try_step()  # trzymany klawisz: idź dalej bez przerwy na klatkę
+	if not _moving:
+		_stand()
+
+
+func _show_walk_frame(progress: float) -> void:
+	_sprite.texture = frames.get_frame_texture(WALK + DIRECTION_NAMES[facing], _walk.frame_at(progress))
+
+
+## Bohater stoi: postawa w kierunku patrzenia, chód zacznie się od pierwszej klatki.
+func _stand() -> void:
+	_walk.reset()
+	_sprite.texture = frames.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
 
 
 func _set_facing(dir: Vector2i) -> void:
 	facing = dir
-	_sprite.texture = TEXTURES[dir]
+	if not _moving:
+		_stand()
 
 
 func _fit_camera_to_map() -> void:

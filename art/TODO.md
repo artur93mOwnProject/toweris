@@ -29,7 +29,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 |---|---|---|---|---|
 | Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
 | Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px | — | `create_character` (pro) | 10 |
-| Animacje bohatera | brak (podskok w kodzie) | chód i oddech (4 kierunki) | `animate_character` | ok. 8 |
+| Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); brak oddechu | oddech w miejscu (4 kierunki) | `animate_character` | ok. 4 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 
