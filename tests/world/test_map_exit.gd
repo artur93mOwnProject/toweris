@@ -33,6 +33,17 @@ func test_exit_with_locked_dialogue_is_locked_even_with_target() -> void:
 	assert_true(exit.blocks(Vector2i(21, 23)))
 
 
+func test_exit_with_open_flag_is_locked_until_flag_is_set() -> void:
+	var flags := {}
+	exit.has_flag = func(flag: String) -> bool: return flags.has(flag)
+	exit.target_map = "res://scenes/world/forest_1.tscn"
+	exit.locked_dialogue = Dialogue.new()
+	exit.open_flag = "quest"
+	assert_true(exit.is_locked())
+	flags["quest"] = true
+	assert_false(exit.is_locked(), "po ustawieniu flagi przejście się otwiera")
+
+
 func test_exit_does_not_block_outside_area() -> void:
 	assert_false(exit.blocks(Vector2i(23, 23)))
 	assert_false(exit.contains(Vector2i(21, 22)))

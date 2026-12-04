@@ -6,6 +6,7 @@ extends Node2D
 signal stepped(cell: Vector2i)
 signal encountered(monster: Monster)  # bohater wszedł na potwora
 signal bumped(cell: Vector2i)  # bohater próbował wejść na zablokowaną kratkę
+signal interacted(cell: Vector2i)  # klawisz akcji (Enter): kratka, na którą bohater patrzy
 
 const ACTIONS := {
 	"move_up": Vector2i.UP,
@@ -45,6 +46,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept") and not _moving:
+		get_viewport().set_input_as_handled()
+		interacted.emit(cell + facing)
+		return
 	for action: String in ACTIONS:
 		var dir: Vector2i = ACTIONS[action]
 		if event.is_action_pressed(action):

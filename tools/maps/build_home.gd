@@ -1,7 +1,8 @@
 extends SceneTree
 ## Buduje mapę „dom bohatera i okolica” (pierwszy ekran gry): polana w lasku,
 ## miejsce pod dom i trzy ścieżki do wyjść: do lasu (północ), na skałki (zachód), do wioski (wschód).
-## Przejścia: do lasu i drzwi domu otwarte; na skałki i do wioski zamknięte (najpierw drewno dla mamy).
+## Przejścia: drzwi domu otwarte; do lasu dopiero po rozmowie z mamą (flaga quest_firewood);
+## na skałki i do wioski zamknięte (najpierw drewno dla mamy).
 ## Narracja jest w intro (scenes/intro/intro.tscn), które przenosi bohatera tutaj.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_home.gd [-- --force]
@@ -18,6 +19,8 @@ const HERO_START := Vector2i(17, 13)  # przed drzwiami domu (zwykle bohater przy
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
 const FOREST_ARRIVAL := Vector2i(21, 22)  # dół ścieżki w lesie
 const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
+const LOCKED_SEE_MOM := "res://data/dialogues/locked_see_mom.tres"
+const QUEST_FIREWOOD := "quest_firewood"  # mama zleciła drewno: las się otwiera
 const HOUSE_MAP := "res://scenes/world/house_ground.tscn"
 const HOUSE_ARRIVAL := Vector2i(6, 10)  # na parterze tuż za drzwiami
 
@@ -58,7 +61,7 @@ func _initialize() -> void:
 
 func _add_exits(map: MapBuilder) -> void:
 	var north := map.edge_area(Vector2i.UP)
-	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP)
+	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP, LOCKED_SEE_MOM, QUEST_FIREWOOD)
 	map.add_exit("ExitRocks", map.edge_area(Vector2i.LEFT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
 	map.add_exit("ExitVillage", map.edge_area(Vector2i.RIGHT), "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
 	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), HOUSE_MAP, HOUSE_ARRIVAL, Vector2i.UP)

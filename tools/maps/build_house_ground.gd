@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje mapę „parter domu”: salon z kuchnią, pokój mamy, łazienka, schody na piętro
-## (pokój bohatera) i drzwi wyjściowe przed dom.
+## (pokój bohatera) i drzwi wyjściowe przed dom. Mama stoi przy piecu i zleca zadanie z drewnem.
 ##
 ##   +-----------------+------+
 ##   | kuchnia   schody| mama |
@@ -29,6 +29,8 @@ const FLOOR_PATTERN := Rect2i(0, 12, 4, 4)  # żółte kamienie z deskami
 const BATH_FLOOR_PATTERN := Rect2i(11, 0, 3, 4)  # jasne płyty
 const WALL_FRAME := Vector2i(0, 6)  # brązowa rama ścian
 const STAIRS_UP_TILE := Rect2i(8, 12, 1, 1)
+const MOM_SCENE := "res://scenes/world/npcs/mom.tscn"
+const MOM := Vector2i(1, 2)  # przy piecu w kuchni
 
 const FURNITURE := [
 	# kuchnia przy górnej ścianie
@@ -74,6 +76,7 @@ func _initialize() -> void:
 	room.furnish(FURNITURE)
 	for item: Array in DECORATIONS:
 		room.decoration(item[0], item[1], item[2])
+	map.add_object(MOM_SCENE, MOM)
 	map.add_exit("ExitFrontDoor", Rect2i(FRONT_DOOR, Vector2i.ONE), HOME_MAP, HOME_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitStairs", Rect2i(STAIRS_UP, Vector2i.ONE), ROOM_MAP, ROOM_ARRIVAL, Vector2i.LEFT)
 	map.add_hero(FRONT_DOOR + Vector2i.UP)

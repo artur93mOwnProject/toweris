@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcTalk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/npc_talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/mom_firewood.tres" id="3_firewood"]
+[ext_resource type="Resource" path="res://data/dialogues/mom_firewood_reminder.tres" id="4_reminder"]
+
+[sub_resource type="Resource" id="Rule_firewood"]
+script = ExtResource("2_rule")
+missing_flags = Array[String](["quest_firewood"])
+dialogue = ExtResource("3_firewood")
+sets_flag = "quest_firewood"
+
+[sub_resource type="Resource" id="Rule_reminder"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["quest_firewood"])
+dialogue = ExtResource("4_reminder")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_reminder")])

@@ -19,3 +19,9 @@ INTRO_SLIDE_5,The way is hard. No one has ever made it. Many never returned.,Dro
 INTRO_SLIDE_6,Those who climb anyway are called… Cruxers.,"Tych, którzy mimo to się wspinają, nazywamy… Cruxerami."
 NAME_MOM,Mom,Mama
 WAKE_UP_1,"Wake up, sleepyhead! I need firewood!","Wstawaj, śpiochu! Potrzebuję drewna!"
+MOM_FIREWOOD_1,Finally up? The stove is almost out.,Nareszcie wstałeś? W piecu prawie wygasło.
+MOM_FIREWOOD_2,I can't cook breakfast without firewood. Could you bring some from the forest?,Bez drewna nie ugotuję śniadania. Przyniesiesz trochę z lasu?
+MOM_FIREWOOD_3,"The axe is outside, stuck in the chopping log. And be careful, slimes were seen near the trees.","Siekiera jest na dworze, wbita w pieniek. I uważaj, przy drzewach widziano slime'y."
+HERO_FIREWOOD_4,"Leave it to me, Mom!","Zostaw to mnie, mamo!"
+MOM_FIREWOOD_REMINDER,"The axe is in the chopping log outside. Firewood from the forest, please!","Siekiera jest w pieńku na dworze. Drewno z lasu, proszę!"
+EXIT_LOCKED_SEE_MOM,I should see Mom in the kitchen first.,Najpierw zajrzę do mamy w kuchni.

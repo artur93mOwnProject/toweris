@@ -138,7 +138,7 @@ func scatter_decor(chance: float) -> void:
 				decor.set_cell(c, NATURE, DECOR[rng.randi() % DECOR.size()])
 
 
-## Stawia obiekt (scena z MapObject) na kratce i rezerwuje jego kratki.
+## Stawia obiekt (scena z MapObject, także postać Npc) na kratce i rezerwuje jego kratki.
 func add_object(scene_path: String, cell: Vector2i) -> void:
 	var obj: MapObject = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	root.add_child(obj)
@@ -151,9 +151,10 @@ func add_object(scene_path: String, cell: Vector2i) -> void:
 
 
 ## Dodaje przejście na inną mapę na kratkach `area` (współrzędne mapy).
-## `locked_dialogue_path` niepuste = przejście zamknięte, bohater mówi, dlaczego.
+## `locked_dialogue_path` niepuste = przejście zamknięte, bohater mówi, dlaczego;
+## z `open_flag` zamknięte tylko do czasu ustawienia tej flagi fabularnej.
 func add_exit(exit_name: String, area: Rect2i, target_map: String, spawn: Vector2i,
-		facing := Vector2i.DOWN, locked_dialogue_path := "") -> void:
+		facing := Vector2i.DOWN, locked_dialogue_path := "", open_flag := "") -> void:
 	var exit := Node2D.new()
 	exit.name = exit_name
 	exit.set_script(load(EXIT_SCRIPT))
@@ -162,6 +163,7 @@ func add_exit(exit_name: String, area: Rect2i, target_map: String, spawn: Vector
 	exit.set("target_map", target_map)
 	exit.set("spawn_cell", spawn)
 	exit.set("spawn_facing", facing)
+	exit.set("open_flag", open_flag)
 	if not locked_dialogue_path.is_empty():
 		exit.set("locked_dialogue", load(locked_dialogue_path))
 	root.add_child(exit)
