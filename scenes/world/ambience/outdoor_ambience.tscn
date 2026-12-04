@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/outdoor_ambience.gd" id="1_ambience"]
+[ext_resource type="Shader" path="res://shaders/cloud_shadows.gdshader" id="2_clouds"]
+[ext_resource type="Shader" path="res://shaders/sun_glow.gdshader" id="3_glow"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_clouds"]
+frequency = 0.012
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_clouds"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_clouds")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clouds"]
+shader = ExtResource("2_clouds")
+shader_parameter/noise = SubResource("NoiseTexture2D_clouds")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
+shader = ExtResource("3_glow")
+
+[sub_resource type="Gradient" id="Gradient_pollen"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 0.96, 0.72, 0, 1, 0.96, 0.72, 0.9, 1, 0.96, 0.72, 0.9, 1, 0.96, 0.72, 0)
+
+[node name="OutdoorAmbience" type="Node2D"]
+script = ExtResource("1_ambience")
+
+[node name="DaylightTint" type="CanvasModulate" parent="."]
+color = Color(1, 0.97, 0.9, 1)
+
+[node name="Pollen" type="CPUParticles2D" parent="."]
+z_index = 99
+amount = 40
+lifetime = 7.0
+preprocess = 7.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(240, 135)
+direction = Vector2(1, -0.4)
+spread = 40.0
+gravity = Vector2(0, -1.5)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color_ramp = SubResource("Gradient_pollen")
+
+[node name="CloudShadows" type="ColorRect" parent="."]
+z_index = 100
+material = SubResource("ShaderMaterial_clouds")
+mouse_filter = 2
+
+[node name="SunGlow" type="ColorRect" parent="."]
+z_index = 101
+material = SubResource("ShaderMaterial_glow")
+mouse_filter = 2

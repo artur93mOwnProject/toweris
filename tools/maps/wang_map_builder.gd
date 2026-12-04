@@ -11,6 +11,7 @@ const WANG_TILES := preload("res://data/tiles/grass_path_wang.tres")
 const WANG_SOURCE := 0
 
 const NATURE_DIR := "res://scenes/world/objects/nature/"
+const AMBIENCE_SCENE := "res://scenes/world/ambience/outdoor_ambience.tscn"
 const TREE_SCENES := ["tree_oak", "tree_round", "tree_young"]
 const BORDER_TREE_SCENES := ["tree_oak", "tree_round", "tree_round"]  # na brzegu więcej dużych koron
 const SHRUB_SCENES := ["bush_round", "bush_wide", "rock"]
@@ -55,6 +56,13 @@ func paint_ground() -> void:
 func is_free(cell: Vector2i) -> bool:
 	return Rect2i(Vector2i.ZERO, size).has_point(cell) and not _blocked.has(cell) \
 			and WangTiles.mask_at(cell, _path) == 0
+
+
+## Klimat pleneru: światło dnia, cienie chmur, poświata słońca, pyłki (OutdoorAmbience).
+func add_ambience() -> void:
+	var ambience: Node = (load(AMBIENCE_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	root.add_child(ambience)
+	ambience.owner = root
 
 
 ## Rezerwuje miejsce (polana, podwórko), ale nigdy na pasie brzegu: tam zawsze rośnie las,

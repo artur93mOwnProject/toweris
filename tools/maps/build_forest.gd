@@ -79,6 +79,7 @@ func _initialize() -> void:
 	for i in WANDER_CELLS.size():
 		map.add_monster(SLIME_SCENE, "SlimeWander%d" % (i + 1), WANDER_CELLS[i])
 	_add_king_slime(map)
+	map.add_ambience()
 	map.add_hero(arrival)
 	print("Przybycie z domu: ", arrival, " (wpisz jako FOREST_ARRIVAL w build_home.gd)")
 	map.save(SCENE_PATH)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://data/materials/sway_tree.tres" id="9_sway"]
 [ext_resource type="Script" path="res://scripts/world/map_object.gd" id="1_obj"]
 [ext_resource type="Texture2D" path="res://assets/objects/nature/tree_young.png" id="2_tex"]
 [ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="3_shadow"]
@@ -14,6 +15,7 @@ script = ExtResource("3_shadow")
 size = Vector2i(26, 7)
 
 [node name="Sprite" type="Sprite2D" parent="."]
+material = ExtResource("9_sway")
 texture = ExtResource("2_tex")
 centered = false
 offset = Vector2(-24, -52)

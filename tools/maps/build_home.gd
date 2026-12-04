@@ -65,6 +65,7 @@ func _initialize() -> void:
 	map.scatter_decorations(DECORATION_CHANCE)
 	var edge_exits := _add_exits(map)
 	map.report_leaks(HERO_START, edge_exits)
+	map.add_ambience()
 	map.add_hero(HERO_START)
 	map.save(SCENE_PATH)
 	quit()

@@ -44,8 +44,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Drzewa, krzaki, kwiaty, kamienie | **w grze:** mapa przed domem i las (sceny `scenes/world/objects/nature/`, cienie `DropShadow`) | — | `create_map_object` | 10 |
 | Dom bohatera z zewnątrz | **gotowe:** dom A w skali bohatera (drzwi ok. 37 px), wersja z otwartymi drzwiami (`assets/objects/home/house*.png`); **w grze**, drzwi otwierają się przy wejściu i zamykają za bohaterem (`Door`) | — | `create_map_object` + `inpaint_image_pro_flash` | 15 |
 | Pieniek z siekierą, stos drewna | **gotowe:** `stump`, `stump_axe` (ta sama grafika z wbitą siekierą), `woodpile`; **w grze**, po wzięciu siekiery `stump_axe` → `stump` | — | `create_map_object` + `inpaint_image_pro_flash` | 7 |
-| Światło i pora dnia | brak | mapy normalnych do kafelków i obiektów + światła w Godocie (kod) | `create_normal_map` (0,1 szt.) | ok. 3 |
-| Cząsteczki, kołysanie trawy, poświata | brak | w kodzie (shadery, GPUParticles2D), bez generowania | — | 0 |
+| Światło i pora dnia | **w grze:** ciepłe światło dnia, poświata słońca, cienie chmur (`OutdoorAmbience`) | później: pora dnia i światła z mapami normalnych | `create_normal_map` (0,1 szt.) | ok. 3 |
+| Cząsteczki, kołysanie trawy, poświata | **w grze:** pyłki w powietrzu, kołysanie drzew, krzaków, trawy i kwiatów (`shaders/wind_sway.gdshader`) | — | — | 0 |
 
 ## 3. Dom w środku (pokój bohatera, salon z kuchnią, pokój mamy, łazienka)
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
