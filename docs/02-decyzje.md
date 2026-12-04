@@ -114,9 +114,9 @@
 - W walce okno dialogu jest zawsze u góry, nad okienkami walki [?] (propozycja AI).
 - Koniec prologu: bohater oddaje mamie 3 drewna i opowiada o King Slime'ie; mama mówi, że jest synem swojego ojca, który wracał do domu tak samo „lepki i uśmiechnięty”; bohater zapowiada, że zostanie Cruxerem i wejdzie na szczyt Hanataki; mama: „Najpierw śniadanie” [?] (propozycja AI).
 - Po rozmowie plansza na czarnym tle: logo TOWERIS, „End of Prologue”, Enter = dalej; potem gra trwa w domu, a mama ma nową kwestię (zmyj śluz, śniadanie prawie gotowe) [?] (propozycja AI).
+- Ekwipunek można zmieniać w walce: komenda Equip (projektant); zmiana broni zużywa turę bohatera, wyjście bez zmiany wraca do komend [?] (propozycja AI).
 
 ## Otwarte pytania
-- Zmiana ekwipunku w trakcie walki: komenda Equip, która zużywa turę bohatera [?] (propozycja AI); przy okazji rozwiązuje walkę z King Slime'em bez założonej siekiery.
 - Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).
 - Tajemnica szczytu Hanataki i co się stało z ojcem? („los świata” zbyt oklepany)

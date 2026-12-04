@@ -1,15 +1,17 @@
 class_name BattleCommandMenu
 extends Control
-## Menu komend w walce: Attack, a gdy postać zna umiejętności, także Skill z listą umiejętności,
-## kosztem SP i opisem u góry ekranu. Strzałki = wybór, Enter = zatwierdź, Esc = wróć do komend.
-## Wynik: sygnał `chosen` z umiejętnością (null = zwykły atak). Zasady użycia są w Battler/SkillCheck.
+## Menu komend w walce: Attack, Skill (gdy postać zna umiejętności: lista z kosztem SP i opisem
+## u góry ekranu) i Equip (zmiana broni; obsługuje ją Battle). Strzałki = wybór, Enter = zatwierdź,
+## Esc = wróć do komend. Wynik: sygnał `chosen` z kluczem komendy (CMD_*) i umiejętnością (tylko Skill).
+## Zasady użycia umiejętności są w Battler/SkillCheck.
 
-signal chosen(skill: Skill)
+signal chosen(command: String, skill: Skill)
 
 enum Mode { CLOSED, COMMANDS, SKILLS }
 
 const CMD_ATTACK := "CMD_ATTACK"  ## klucze z locale/translations.csv
 const CMD_SKILL := "CMD_SKILL"
+const CMD_EQUIP := "CMD_EQUIP"
 const MISSING_TEXT := {
 	SkillCheck.Missing.SP: "SKILL_NOT_ENOUGH_SP",
 	SkillCheck.Missing.WEAPON: "SKILL_NEEDS_BLADE",
@@ -33,18 +35,20 @@ var _info_panel: Panel
 var _info: Label
 
 
-## Komendy dostępne dla postaci (klucze tłumaczeń).
-static func commands_for(member: Battler) -> Array[String]:
+## Komendy dostępne dla postaci (klucze tłumaczeń); `can_equip` = walka ma dostęp do plecaka.
+static func commands_for(member: Battler, can_equip: bool) -> Array[String]:
 	var commands: Array[String] = [CMD_ATTACK]
 	if not member.skills.is_empty():
 		commands.append(CMD_SKILL)
+	if can_equip:
+		commands.append(CMD_EQUIP)
 	return commands
 
 
 ## Buduje okienka: komendy w `command_rect`, lista umiejętności w `skill_rect`, opis w `info_rect`.
 func build(command_rect: Rect2, skill_rect: Rect2, info_rect: Rect2, max_skills: int) -> void:
 	_command_panel = _panel(command_rect)
-	for i in 2:
+	for i in 3:  # Attack, Skill, Equip
 		_command_rows.append(_row(_command_panel, i))
 	_skill_panel = _panel(skill_rect)
 	for i in max_skills:
@@ -62,11 +66,11 @@ func build(command_rect: Rect2, skill_rect: Rect2, info_rect: Rect2, max_skills:
 	_set_mode(Mode.CLOSED)
 
 
-## Pokazuje komendy dla `member`; wynik przychodzi sygnałem `chosen`.
-func open(member: Battler) -> void:
+## Pokazuje komendy dla `member` z kursorem na `command` (pusta = pierwsza); wynik: sygnał `chosen`.
+func open(member: Battler, can_equip: bool, command := "") -> void:
 	_member = member
-	_commands = commands_for(member)
-	_set_mode(Mode.COMMANDS)
+	_commands = commands_for(member, can_equip)
+	_set_mode(Mode.COMMANDS, _commands.find(command))
 
 
 ## Czy menu czeka na wybór komendy (np. dla automatycznego testu gry).
@@ -99,19 +103,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _confirm() -> void:
 	if _mode == Mode.COMMANDS:
-		if _commands[_cursor.index] == CMD_SKILL:
+		var command := _commands[_cursor.index]
+		if command == CMD_SKILL:
 			_set_mode(Mode.SKILLS)
 		else:
-			_finish(null)
+			_finish(command, null)
 	elif _mode == Mode.SKILLS:
 		var skill := _member.skills[_cursor.index]
 		if _member.can_use(skill):
-			_finish(skill)
+			_finish(CMD_SKILL, skill)
 
 
-func _finish(skill: Skill) -> void:
+func _finish(command: String, skill: Skill) -> void:
 	_set_mode(Mode.CLOSED)
-	chosen.emit(skill)
+	chosen.emit(command, skill)
 
 
 func _set_mode(mode: Mode, index := 0) -> void:

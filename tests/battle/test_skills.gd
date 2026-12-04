@@ -74,9 +74,16 @@ func test_skill_multiplies_damage() -> void:
 
 
 func test_skill_command_only_when_hero_knows_skills() -> void:
-	assert_eq(BattleCommandMenu.commands_for(hero), ["CMD_ATTACK"] as Array[String])
+	assert_eq(BattleCommandMenu.commands_for(hero, false), ["CMD_ATTACK"] as Array[String])
 	hero.learn(CLEAVE)
-	assert_eq(BattleCommandMenu.commands_for(hero), ["CMD_ATTACK", "CMD_SKILL"] as Array[String])
+	assert_eq(BattleCommandMenu.commands_for(hero, false), ["CMD_ATTACK", "CMD_SKILL"] as Array[String])
+
+
+func test_equip_command_when_battle_has_inventory() -> void:
+	assert_eq(BattleCommandMenu.commands_for(hero, true), ["CMD_ATTACK", "CMD_EQUIP"] as Array[String])
+	hero.learn(CLEAVE)
+	assert_eq(BattleCommandMenu.commands_for(hero, true), ["CMD_ATTACK", "CMD_SKILL", "CMD_EQUIP"] as Array[String],
+			"Skill zostaje na drugim miejscu")
 
 
 func test_skill_data_is_complete() -> void:
@@ -85,6 +92,6 @@ func test_skill_data_is_complete() -> void:
 	assert_eq(CLEAVE.required_weapon, Item.WeaponKind.BLADE)
 	assert_eq(AXE.weapon_kind, Item.WeaponKind.BLADE, "siekiera to broń sieczna")
 	assert_true(HERO.max_sp >= CLEAVE.sp_cost, "bohater ma SP na cięcie")
-	for key in ["CMD_SKILL", "SKILL_COST", "SKILL_NOT_ENOUGH_SP", "SKILL_NEEDS_BLADE", "BATTLE_USES_SKILL",
+	for key in ["CMD_SKILL", "CMD_EQUIP", "BATTLE_EQUIPS", "SKILL_COST", "SKILL_NOT_ENOUGH_SP", "SKILL_NEEDS_BLADE", "BATTLE_USES_SKILL",
 			CLEAVE.display_name, CLEAVE.description]:
 		assert_translated(key)

@@ -164,6 +164,7 @@ func _on_encounter(monster: Monster) -> bool:
 	get_tree().paused = true
 	battle_started.emit(monster)
 	var battle: Battle = BATTLE_SCENE.instantiate()
+	battle.inventory = Game.inventory
 	add_child(battle)
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)

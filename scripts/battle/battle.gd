@@ -2,7 +2,8 @@ class_name Battle
 extends CanvasLayer
 ## Ekran walki turowej w stylu klasycznych FF.
 ## Potwory po lewej, drużyna (do 4 bohaterów) w jednej kolumnie po prawej.
-## Tura: każdy żywy bohater wybiera komendę (Attack albo umiejętność za SP), potem atakują potwory.
+## Tura: każdy żywy bohater wybiera komendę (Attack, umiejętność za SP albo Equip), potem atakują potwory.
+## Equip otwiera ekran ekwipunku; zmiana broni zużywa turę, wyjście bez zmiany wraca do komend.
 ## Potwór z pancerzem (Guard) odbija zwykłe ataki; cios rozbijający pancerz go rozbija, a pancerz
 ## po kilku rundach odrasta. Pierwsze odbicie może nauczyć bohatera takiego ciosu (BattlerStats.guard_lesson).
 ## Użycie: add_child(battle); battle.start(party, enemies); var won: bool = await battle.finished
@@ -36,6 +37,8 @@ var _enemy_list: Label
 var _commands: BattleCommandMenu
 var _message_panel: Panel
 var _message: Label
+## Plecak drużyny (bronie do zmiany w walce); ustaw przed start(). null = bez komendy Equip.
+var inventory: Inventory
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
@@ -70,8 +73,11 @@ func _run() -> void:
 		for member in _party:
 			if not member.is_alive():
 				continue
-			var skill := await _choose_command(member)
-			await _attack(member, _first_alive(_enemies), skill)
+			var choice := await _choose_command(member)
+			if choice[0] == BattleCommandMenu.CMD_EQUIP:
+				await _say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
+			else:
+				await _attack(member, _first_alive(_enemies), choice[1])
 			if _first_alive(_enemies) == null:
 				await _end(true)
 				return
@@ -84,13 +90,29 @@ func _run() -> void:
 				return
 
 
-## Gracz wybiera komendę dla `member`; zwraca umiejętność (null = zwykły atak).
-func _choose_command(member: Battler) -> Skill:
-	_refresh(member)
-	_commands.open(member)
-	var skill: Skill = await _commands.chosen
-	_refresh()
-	return skill
+## Gracz wybiera komendę dla `member`; zwraca [klucz komendy, umiejętność albo null].
+## Equip wraca tu tylko wtedy, gdy bronią naprawdę zamieniono (inaczej menu komend otwiera się znowu).
+func _choose_command(member: Battler) -> Array:
+	var cursor_on := ""
+	while true:
+		_refresh(member)
+		_commands.open(member, inventory != null, cursor_on)
+		var choice: Array = await _commands.chosen
+		if choice[0] != BattleCommandMenu.CMD_EQUIP or await _change_equipment(member):
+			_refresh()
+			return choice
+		cursor_on = BattleCommandMenu.CMD_EQUIP
+	return []
+
+
+## Ekran ekwipunku nad walką; zwraca, czy broń się zmieniła.
+func _change_equipment(member: Battler) -> bool:
+	var before := member.equipment.weapon
+	var menu := EquipmentMenu.new()
+	add_child(menu)
+	menu.open(member, inventory)
+	await menu.closed
+	return member.equipment.weapon != before
 
 
 ## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios).

@@ -27,6 +27,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Slime'y-strażnicy przy kłodach; King Slime atakuje z zaskoczenia przy wyjściu z lasu z drewnem (trzęsienie ziemi, dialog, walka); drzewo usunięte z lasu
 - [x] Walka: menu komend (Attack / Skill), punkty SP, umiejętności w danych (`data/skills/`), pierwsza umiejętność Cleave (na razie nikt jej nie uczy)
 - [x] Pancerz King Slime'a: zwykły atak nie działa, bohater w walce uczy się mocnego cięcia (Cleave), które go rozbija; pancerz odrasta po 3 rundach
+- [x] Komenda Equip w walce: zmiana broni kosztuje turę
 - [ ] Słabe i mocne strony (żywioły, odporności, leczenie żywiołem), nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
 - [ ] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)

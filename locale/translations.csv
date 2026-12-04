@@ -3,6 +3,8 @@ NAME_HERO,Hero,Bohater
 NAME_SLIME,Slime,Slime
 CMD_ATTACK,Attack,Atak
 CMD_SKILL,Skill,Umiejętności
+CMD_EQUIP,Equip,Ekwipunek
+BATTLE_EQUIPS,%s changes weapons!,%s zmienia broń!
 BATTLE_USES_SKILL,%s uses %s!,%s: %s!
 SKILL_COST,%d SP,%d SP
 SKILL_NOT_ENOUGH_SP,Not enough SP.,Za mało SP.
