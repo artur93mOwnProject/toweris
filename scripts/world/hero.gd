@@ -96,14 +96,16 @@ func _try_step() -> void:
 	var dir := _current_direction()
 	if dir == Vector2i.ZERO:
 		return
-	_set_facing(dir)
+	facing = dir  # bez _stand(): w trakcie marszu cykl chodu leci dalej (nogi na zmianę)
 	var monster := _monster_at(cell + dir)
 	if monster:
+		_stand()
 		release_keys()  # po walce bohater nie rusza sam dalej
 		encountered.emit(monster)
 	elif can_enter(cell + dir):
 		_step(dir)
 	else:
+		_stand()
 		bumped.emit(cell + dir)
 
 
