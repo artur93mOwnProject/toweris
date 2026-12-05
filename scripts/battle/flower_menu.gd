@@ -125,10 +125,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _mode == Mode.CLOSED:
 		return
 	var cursor: MenuCursor = {Mode.COMMANDS: _command_cursor, Mode.PETALS: _petal_cursor}.get(_mode, _action_cursor)
-	if _pressed(event, ["move_up", "ui_up", "move_left", "ui_left"]):
-		_step(cursor, -1)
-	elif _pressed(event, ["move_down", "ui_down", "move_right", "ui_right"]):
-		_step(cursor, 1)
+	var step := MenuCursor.step_from(event)
+	if step != 0:
+		_step(cursor, step)
 	elif event.is_action_pressed("ui_accept"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel"):
@@ -308,7 +307,3 @@ func _texture(parent: Control, texture: Texture2D) -> TextureRect:
 	rect.size = texture.get_size()
 	parent.add_child(rect)
 	return rect
-
-
-static func _pressed(event: InputEvent, actions: Array[String]) -> bool:
-	return actions.any(func(a: String) -> bool: return event.is_action_pressed(a))

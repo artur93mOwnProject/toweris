@@ -28,7 +28,8 @@ extends SceneTree
 ##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
-##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może
+##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może;
+##                                       przy kilku potworach kolejny Enter potwierdza cel (pierwszy od lewej)
 ##   flee                                w trwającej walce wybieraj Ucieczkę, aż walka się skończy (ucieczka
 ##                                       jest losowa, więc próbuje do skutku)
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
@@ -183,6 +184,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var presses := 0
 			while _scene.get("in_battle"):
 				# Potwór w pancerzu: Umiejętności → płatek → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
+				# Przy wyborze celu kwiat nie czeka na komendę, więc ten sam Enter potwierdza wskazany cel.
 				if _should_use_skill(root):
 					for step: String in ["move_right", "ui_accept", "ui_accept", "ui_accept"]:
 						await _tap(step, 4)

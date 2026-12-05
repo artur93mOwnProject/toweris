@@ -1,9 +1,9 @@
 class_name BattleHud
 extends Node
 ## Wszystko, co walka pokazuje na ekranie (bez reguł): karty drużyny w prawym dolnym rogu (PartyCard),
-## znaczniki nad potworami (BattlerTag), kolejka tur u góry (TurnOrderBar), kwiat komend (FlowerMenu)
-## i komunikaty (MessageBox). Battle mówi, co pokazać; HUD sam nie zmienia stanu walki.
-## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), say(), close().
+## znaczniki nad potworami (BattlerTag), kolejka tur u góry (TurnOrderBar), kwiat komend (FlowerMenu),
+## wybór celu (TargetSelect) i komunikaty (MessageBox). Battle mówi, co pokazać; HUD sam nie zmienia stanu walki.
+## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), pick_target(), say(), close().
 
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
@@ -12,6 +12,7 @@ const CARD_GAP := 2.0  ## odstęp między kartami jedna nad drugą
 var _tags := {}  # Battler (potwór) -> BattlerTag
 var _cards := {}  # Battler (bohater) -> PartyCard
 var _menu: FlowerMenu
+var _target_select: TargetSelect
 var _order_bar: TurnOrderBar
 var _message: MessageBox
 
@@ -34,6 +35,8 @@ func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -
 	add_child(_order_bar)
 	_menu = FlowerMenu.new()
 	add_child(_menu)
+	_target_select = TargetSelect.new()
+	add_child(_target_select)
 	_message = MessageBox.new()
 	add_child(_message)
 
@@ -57,6 +60,21 @@ func choose(member: Battler, can_equip: bool, can_flee: bool, cursor_on := "") -
 	refresh(member)
 	_menu.open(member, can_equip, can_flee, cursor_on)
 	return await _menu.chosen
+
+
+## Cel ciosu spośród stojących `enemies`, wybierany od lewej do prawej na ekranie; null = gracz wrócił do kwiatu.
+## Przy jednym stojącym potworze nie pyta.
+func pick_target(enemies: Array[Battler]) -> Battler:
+	var order: Array[Battler] = enemies.duplicate()
+	order.sort_custom(func(a: Battler, b: Battler) -> bool: return _tags[a].actor.feet().x < _tags[b].actor.feet().x)
+	var picker := TargetPicker.new(order)
+	if not picker.needs_choice():
+		return picker.current()
+	_message.show_text(tr("BATTLE_PICK_TARGET"))
+	_target_select.open(picker, _tags)
+	var target: Battler = await _target_select.picked
+	_message.hide()
+	return target
 
 
 ## Komunikat u góry; z `hold` > 0 czeka tyle sekund i go chowa.

@@ -94,28 +94,36 @@ func _run() -> void:
 				return
 
 
-## Tura bohatera: wybór w kwiecie i jego wykonanie; zwraca, czy drużyna uciekła.
+## Tura bohatera: wybór w kwiecie (przy ciosie także celu) i jego wykonanie; zwraca, czy drużyna uciekła.
+## Esc przy wyborze celu wraca do kwiatu na tę samą komendę.
 func _hero_turn(member: Battler) -> bool:
 	member.defending = false  # obrona trwa do następnej własnej tury
-	var choice := await _choose_command(member)
-	match choice[0]:
-		FlowerMenu.CMD_EQUIP:
-			await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
-		FlowerMenu.CMD_DEFEND:
-			member.defend()
-			_refresh()
-			await _hud.say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
-		FlowerMenu.CMD_FLEE:
-			return await _try_flee()
-		_:
-			await _attack(member, BattleRules.hero_target(_enemies), choice[1])
+	var cursor_on := ""
+	while true:
+		var choice := await _choose_command(member, cursor_on)
+		match choice[0]:
+			FlowerMenu.CMD_EQUIP:
+				await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
+			FlowerMenu.CMD_DEFEND:
+				member.defend()
+				_refresh()
+				await _hud.say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
+			FlowerMenu.CMD_FLEE:
+				return await _try_flee()
+			_:
+				var target := await _hud.pick_target(_enemies)
+				if target == null:
+					cursor_on = choice[0]
+					continue
+				await _attack(member, target, choice[1])
+		return false
 	return false
 
 
-## Gracz wybiera działanie dla `member` w kwiecie; zwraca [klucz komendy, umiejętność albo null].
-## Przedmioty wracają tu tylko wtedy, gdy broń naprawdę zmieniono (inaczej kwiat otwiera się znowu).
-func _choose_command(member: Battler) -> Array:
-	var cursor_on := ""
+## Gracz wybiera działanie dla `member` w kwiecie (wybór startuje na komendzie `cursor_on`); zwraca
+## [klucz komendy, umiejętność albo null]. Przedmioty wracają tu tylko wtedy, gdy broń naprawdę
+## zmieniono (inaczej kwiat otwiera się znowu).
+func _choose_command(member: Battler, cursor_on := "") -> Array:
 	while true:
 		var choice := await _hud.choose(member, inventory != null, _can_flee, cursor_on)
 		if choice[0] != FlowerMenu.CMD_EQUIP or await _change_equipment(member):

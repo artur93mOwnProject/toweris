@@ -39,15 +39,8 @@ func test_lost_when_whole_party_is_down() -> void:
 	assert_eq(BattleRules.outcome(party, enemies), BattleRules.Outcome.LOST)
 
 
-func test_hero_strikes_first_standing_enemy() -> void:
-	var slime := _battler(5)
-	var enemies: Array[Battler] = [_down(), slime, _battler(5)]
-	assert_eq(BattleRules.hero_target(enemies), slime)
-
-
 func test_no_target_when_everyone_is_down() -> void:
 	var enemies: Array[Battler] = [_down()]
-	assert_eq(BattleRules.hero_target(enemies), null)
 	assert_eq(BattleRules.enemy_target(enemies, _rng(1)), null)
 
 

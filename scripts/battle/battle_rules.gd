@@ -1,8 +1,8 @@
 class_name BattleRules
 extends RefCounted
-## Reguły walki bez sceny (do testów): kiedy walka się kończy, kogo kto atakuje, ile PD za zwycięstwo i kto
-## je dostaje. Battle tylko o nie pyta i pokazuje wynik; kolejność ruchów w rundzie jest w TurnOrder,
-## ucieczka w FleeRule, obrażenia w Battler, pancerz w Guard.
+## Reguły walki bez sceny (do testów): kiedy walka się kończy, kogo atakuje potwór (cel bohatera wybiera
+## gracz w TargetPicker), ile PD za zwycięstwo i kto je dostaje. Battle tylko o nie pyta i pokazuje wynik;
+## kolejność ruchów w rundzie jest w TurnOrder, ucieczka w FleeRule, obrażenia w Battler, pancerz w Guard.
 
 enum Outcome { ONGOING, WON, LOST }
 
@@ -14,12 +14,6 @@ static func outcome(party: Array[Battler], enemies: Array[Battler]) -> Outcome:
 	if standing(party).is_empty():
 		return Outcome.LOST
 	return Outcome.ONGOING
-
-
-## Cel ciosu bohatera: pierwszy stojący potwór (później wybór celu w kwiecie). null = nikt nie stoi.
-static func hero_target(enemies: Array[Battler]) -> Battler:
-	var alive := standing(enemies)
-	return alive[0] if not alive.is_empty() else null
 
 
 ## Cel ciosu potwora: losowy stojący bohater. null = nikt nie stoi.

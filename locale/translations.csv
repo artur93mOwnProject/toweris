@@ -20,6 +20,7 @@ LESSON_CLEAVE_3,"New skill: Cleave! Choose Skill in battle. It costs SP and brea
 SKILL_CLEAVE_DESC,A mighty blade strike: double damage and breaks armour.,"Potężny cios bronią sieczną: podwójne obrażenia, rozbija pancerz."
 BATTLE_APPEARS,%s appeared!,Pojawia się: %s!
 BATTLE_ATTACKS,%s attacks!,%s atakuje!
+BATTLE_PICK_TARGET,Choose a target,Wybierz cel
 BATTLE_VICTORY,Victory!,Zwycięstwo!
 BATTLE_DEFEAT,Defeat…,Porażka…
 BATTLE_XP_GAINED,Gained %d EXP,Zdobyto %d PD
