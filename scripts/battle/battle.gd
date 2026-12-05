@@ -118,36 +118,37 @@ func _run() -> void:
 	await DialogueService.play(_intro_hint)  # pusty = nic
 	while true:
 		await _regrow_guards()
-		for member in _party:
-			if not member.is_alive():
-				continue
-			member.defending = false  # obrona trwa do następnej własnej tury
-			_show_turn(member)
-			var choice := await _choose_command(member)
-			match choice[0]:
-				FlowerMenu.CMD_EQUIP:
-					await _say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
-				FlowerMenu.CMD_DEFEND:
-					member.defend()
-					_refresh()
-					await _say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
-				FlowerMenu.CMD_FLEE:
-					if await _try_flee():
-						await _end(Result.FLED)
-						return
-				_:
-					await _attack(member, _first_alive(_enemies), choice[1])
-			if _first_alive(_enemies) == null:
-				await _end(Result.WON)
+		for battler in TurnOrder.round(_party, _enemies):
+			if not battler.is_alive():
+				continue  # padł wcześniej w tej rundzie
+			_show_turn(battler)
+			if not _party.has(battler):
+				await _attack(battler, BattleRules.enemy_target(_party, _rng))
+			elif await _hero_turn(battler):
+				await _end(Result.FLED)
 				return
-		for enemy in _enemies:
-			if not enemy.is_alive():
-				continue
-			_show_turn(enemy)
-			await _attack(enemy, _random_alive(_party))
-			if _first_alive(_party) == null:
-				await _end(Result.LOST)
+			var outcome := BattleRules.outcome(_party, _enemies)
+			if outcome != BattleRules.Outcome.ONGOING:
+				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
 				return
+
+
+## Tura bohatera: wybór w kwiecie i jego wykonanie; zwraca, czy drużyna uciekła.
+func _hero_turn(member: Battler) -> bool:
+	member.defending = false  # obrona trwa do następnej własnej tury
+	var choice := await _choose_command(member)
+	match choice[0]:
+		FlowerMenu.CMD_EQUIP:
+			await _say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
+		FlowerMenu.CMD_DEFEND:
+			member.defend()
+			_refresh()
+			await _say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
+		FlowerMenu.CMD_FLEE:
+			return await _try_flee()
+		_:
+			await _attack(member, BattleRules.hero_target(_enemies), choice[1])
+	return false
 
 
 ## Gracz wybiera działanie dla `member` w kwiecie; zwraca [klucz komendy, umiejętność albo null].
@@ -262,17 +263,13 @@ func _end(result: Result) -> void:
 	queue_free()
 
 
-## PD dostają tylko bohaterowie, którzy dotrwali do końca walki (jak w FF).
+## PD za wygraną dla tych, którzy dotrwali (BattleRules); awanse z komunikatem.
 func _give_rewards() -> void:
-	var xp := 0
-	for e in _enemies:
-		xp += e.stats.xp_reward
+	var xp := BattleRules.xp_reward(_enemies)
 	if xp <= 0:
 		return
 	await _say(tr("BATTLE_XP_GAINED") % xp, MESSAGE_TIME)
-	for member in _party:
-		if not member.is_alive():
-			continue
+	for member in BattleRules.rewarded(_party):
 		if member.gain_xp(xp) > 0:
 			_refresh()
 			await _say(tr("BATTLE_LEVEL_UP") % [member.display_name(), member.level], MESSAGE_TIME)
@@ -513,15 +510,3 @@ func _show_turn(current: Battler) -> void:
 		heads[b] = _actors[b].head()
 	_order_bar.show_round(TurnOrder.round(_party, _enemies), heads, current)
 	_refresh(current if _party.has(current) else null)
-
-
-func _first_alive(list: Array[Battler]) -> Battler:
-	for b in list:
-		if b.is_alive():
-			return b
-	return null
-
-
-func _random_alive(list: Array[Battler]) -> Battler:
-	var alive := list.filter(func(b: Battler) -> bool: return b.is_alive())
-	return alive[_rng.randi() % alive.size()]
