@@ -54,7 +54,9 @@ func _ready() -> void:
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
 	if _hero:
-		add_child(QuestHud.new())
+		var hud := QuestHud.new()
+		hud.name = "QuestHud"
+		add_child(hud)
 		_hero_start = _hero.cell
 		if Game.spawn_cell != Game.NO_SPAWN:
 			_place_arriving_hero()
@@ -146,6 +148,7 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 func _show_chapter_end(title_key: String) -> void:
 	get_tree().paused = true
 	var card := ChapterCard.new()
+	card.name = "ChapterCard"
 	add_child(card)
 	await card.play(title_key)
 	get_tree().paused = false
@@ -175,6 +178,7 @@ func _on_menu_requested() -> void:
 	_hero.release_keys()
 	get_tree().paused = true
 	var menu := EquipmentMenu.new()
+	menu.name = "EquipmentMenu"
 	add_child(menu)
 	menu.open(Game.party[0], Game.inventory)
 	await menu.closed

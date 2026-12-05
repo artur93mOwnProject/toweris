@@ -77,475 +77,475 @@ defeat_flag = "forest_guard_3_defeated"
 [node name="TreeRound" parent="." unique_id=1657101381 instance=ExtResource("6_abjmv")]
 position = Vector2(24, 40)
 
-[node name="@Node2D@2" parent="." unique_id=1978644447 instance=ExtResource("6_abjmv")]
+[node name="TreeRound2" parent="." unique_id=1978644447 instance=ExtResource("6_abjmv")]
 position = Vector2(24, 408)
 
-[node name="@Node2D@3" parent="." unique_id=509124033 instance=ExtResource("6_abjmv")]
+[node name="TreeRound3" parent="." unique_id=509124033 instance=ExtResource("6_abjmv")]
 position = Vector2(72, 24)
 
-[node name="@Node2D@4" parent="." unique_id=889948640 instance=ExtResource("6_abjmv")]
+[node name="TreeRound4" parent="." unique_id=889948640 instance=ExtResource("6_abjmv")]
 position = Vector2(72, 408)
 
 [node name="TreeOak" parent="." unique_id=764036834 instance=ExtResource("7_41avh")]
 position = Vector2(120, 40)
 
-[node name="@Node2D@5" parent="." unique_id=1249444264 instance=ExtResource("6_abjmv")]
+[node name="TreeRound5" parent="." unique_id=1249444264 instance=ExtResource("6_abjmv")]
 position = Vector2(120, 408)
 
-[node name="@Node2D@6" parent="." unique_id=1643329045 instance=ExtResource("6_abjmv")]
+[node name="TreeRound6" parent="." unique_id=1643329045 instance=ExtResource("6_abjmv")]
 position = Vector2(168, 40)
 
-[node name="@Node2D@7" parent="." unique_id=1519150229 instance=ExtResource("6_abjmv")]
+[node name="TreeRound7" parent="." unique_id=1519150229 instance=ExtResource("6_abjmv")]
 position = Vector2(168, 392)
 
-[node name="@Node2D@8" parent="." unique_id=1071778899 instance=ExtResource("6_abjmv")]
+[node name="TreeRound8" parent="." unique_id=1071778899 instance=ExtResource("6_abjmv")]
 position = Vector2(216, 24)
 
-[node name="@Node2D@9" parent="." unique_id=1451750147 instance=ExtResource("6_abjmv")]
+[node name="TreeRound9" parent="." unique_id=1451750147 instance=ExtResource("6_abjmv")]
 position = Vector2(216, 392)
 
-[node name="@Node2D@10" parent="." unique_id=434320396 instance=ExtResource("6_abjmv")]
+[node name="TreeRound10" parent="." unique_id=434320396 instance=ExtResource("6_abjmv")]
 position = Vector2(264, 24)
 
-[node name="@Node2D@11" parent="." unique_id=1808736761 instance=ExtResource("7_41avh")]
+[node name="TreeOak2" parent="." unique_id=1808736761 instance=ExtResource("7_41avh")]
 position = Vector2(264, 392)
 
-[node name="@Node2D@12" parent="." unique_id=314495783 instance=ExtResource("6_abjmv")]
+[node name="TreeRound11" parent="." unique_id=314495783 instance=ExtResource("6_abjmv")]
 position = Vector2(312, 40)
 
-[node name="@Node2D@13" parent="." unique_id=1396938609 instance=ExtResource("7_41avh")]
+[node name="TreeOak3" parent="." unique_id=1396938609 instance=ExtResource("7_41avh")]
 position = Vector2(360, 40)
 
-[node name="@Node2D@14" parent="." unique_id=641671172 instance=ExtResource("6_abjmv")]
+[node name="TreeRound12" parent="." unique_id=641671172 instance=ExtResource("6_abjmv")]
 position = Vector2(408, 24)
 
-[node name="@Node2D@15" parent="." unique_id=1330846986 instance=ExtResource("6_abjmv")]
+[node name="TreeRound13" parent="." unique_id=1330846986 instance=ExtResource("6_abjmv")]
 position = Vector2(408, 392)
 
-[node name="@Node2D@16" parent="." unique_id=1740002856 instance=ExtResource("7_41avh")]
+[node name="TreeOak4" parent="." unique_id=1740002856 instance=ExtResource("7_41avh")]
 position = Vector2(456, 40)
 
-[node name="@Node2D@17" parent="." unique_id=855927762 instance=ExtResource("6_abjmv")]
+[node name="TreeRound14" parent="." unique_id=855927762 instance=ExtResource("6_abjmv")]
 position = Vector2(456, 392)
 
-[node name="@Node2D@18" parent="." unique_id=489129457 instance=ExtResource("6_abjmv")]
+[node name="TreeRound15" parent="." unique_id=489129457 instance=ExtResource("6_abjmv")]
 position = Vector2(504, 40)
 
-[node name="@Node2D@19" parent="." unique_id=1742093032 instance=ExtResource("6_abjmv")]
+[node name="TreeRound16" parent="." unique_id=1742093032 instance=ExtResource("6_abjmv")]
 position = Vector2(504, 408)
 
-[node name="@Node2D@20" parent="." unique_id=171294196 instance=ExtResource("6_abjmv")]
+[node name="TreeRound17" parent="." unique_id=171294196 instance=ExtResource("6_abjmv")]
 position = Vector2(552, 40)
 
-[node name="@Node2D@21" parent="." unique_id=1369054719 instance=ExtResource("6_abjmv")]
+[node name="TreeRound18" parent="." unique_id=1369054719 instance=ExtResource("6_abjmv")]
 position = Vector2(552, 408)
 
-[node name="@Node2D@22" parent="." unique_id=611092564 instance=ExtResource("7_41avh")]
+[node name="TreeOak5" parent="." unique_id=611092564 instance=ExtResource("7_41avh")]
 position = Vector2(600, 24)
 
-[node name="@Node2D@23" parent="." unique_id=917193733 instance=ExtResource("6_abjmv")]
+[node name="TreeRound19" parent="." unique_id=917193733 instance=ExtResource("6_abjmv")]
 position = Vector2(600, 392)
 
-[node name="@Node2D@24" parent="." unique_id=1354905681 instance=ExtResource("6_abjmv")]
+[node name="TreeRound20" parent="." unique_id=1354905681 instance=ExtResource("6_abjmv")]
 position = Vector2(600, 56)
 
-[node name="@Node2D@25" parent="." unique_id=156333270 instance=ExtResource("7_41avh")]
+[node name="TreeOak6" parent="." unique_id=156333270 instance=ExtResource("7_41avh")]
 position = Vector2(40, 104)
 
-[node name="@Node2D@26" parent="." unique_id=1291351180 instance=ExtResource("6_abjmv")]
+[node name="TreeRound21" parent="." unique_id=1291351180 instance=ExtResource("6_abjmv")]
 position = Vector2(616, 104)
 
-[node name="@Node2D@27" parent="." unique_id=202897948 instance=ExtResource("6_abjmv")]
+[node name="TreeRound22" parent="." unique_id=202897948 instance=ExtResource("6_abjmv")]
 position = Vector2(40, 152)
 
-[node name="@Node2D@28" parent="." unique_id=370777071 instance=ExtResource("6_abjmv")]
+[node name="TreeRound23" parent="." unique_id=370777071 instance=ExtResource("6_abjmv")]
 position = Vector2(600, 152)
 
-[node name="@Node2D@29" parent="." unique_id=1375269894 instance=ExtResource("7_41avh")]
+[node name="TreeOak7" parent="." unique_id=1375269894 instance=ExtResource("7_41avh")]
 position = Vector2(24, 200)
 
-[node name="@Node2D@30" parent="." unique_id=1865061941 instance=ExtResource("6_abjmv")]
+[node name="TreeRound24" parent="." unique_id=1865061941 instance=ExtResource("6_abjmv")]
 position = Vector2(616, 200)
 
-[node name="@Node2D@31" parent="." unique_id=247251312 instance=ExtResource("6_abjmv")]
+[node name="TreeRound25" parent="." unique_id=247251312 instance=ExtResource("6_abjmv")]
 position = Vector2(40, 248)
 
-[node name="@Node2D@32" parent="." unique_id=91562084 instance=ExtResource("6_abjmv")]
+[node name="TreeRound26" parent="." unique_id=91562084 instance=ExtResource("6_abjmv")]
 position = Vector2(600, 248)
 
-[node name="@Node2D@33" parent="." unique_id=50873226 instance=ExtResource("7_41avh")]
+[node name="TreeOak8" parent="." unique_id=50873226 instance=ExtResource("7_41avh")]
 position = Vector2(24, 296)
 
-[node name="@Node2D@34" parent="." unique_id=1989421084 instance=ExtResource("6_abjmv")]
+[node name="TreeRound27" parent="." unique_id=1989421084 instance=ExtResource("6_abjmv")]
 position = Vector2(616, 296)
 
-[node name="@Node2D@35" parent="." unique_id=568130712 instance=ExtResource("7_41avh")]
+[node name="TreeOak9" parent="." unique_id=568130712 instance=ExtResource("7_41avh")]
 position = Vector2(24, 344)
 
-[node name="@Node2D@36" parent="." unique_id=1095183840 instance=ExtResource("6_abjmv")]
+[node name="TreeRound28" parent="." unique_id=1095183840 instance=ExtResource("6_abjmv")]
 position = Vector2(600, 344)
 
 [node name="TreeYoung" parent="." unique_id=2116133776 instance=ExtResource("8_6dg0r")]
 position = Vector2(88, 56)
 
-[node name="@Node2D@37" parent="." unique_id=981189967 instance=ExtResource("7_41avh")]
+[node name="TreeOak10" parent="." unique_id=981189967 instance=ExtResource("7_41avh")]
 position = Vector2(248, 56)
 
-[node name="@Node2D@38" parent="." unique_id=644687763 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung2" parent="." unique_id=644687763 instance=ExtResource("8_6dg0r")]
 position = Vector2(88, 104)
 
-[node name="@Node2D@39" parent="." unique_id=65374818 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung3" parent="." unique_id=65374818 instance=ExtResource("8_6dg0r")]
 position = Vector2(152, 104)
 
-[node name="@Node2D@40" parent="." unique_id=1524232132 instance=ExtResource("6_abjmv")]
+[node name="TreeRound29" parent="." unique_id=1524232132 instance=ExtResource("6_abjmv")]
 position = Vector2(184, 88)
 
-[node name="@Node2D@41" parent="." unique_id=1550492142 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung4" parent="." unique_id=1550492142 instance=ExtResource("8_6dg0r")]
 position = Vector2(248, 88)
 
-[node name="@Node2D@42" parent="." unique_id=49861279 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung5" parent="." unique_id=49861279 instance=ExtResource("8_6dg0r")]
 position = Vector2(392, 88)
 
-[node name="@Node2D@43" parent="." unique_id=1656335629 instance=ExtResource("6_abjmv")]
+[node name="TreeRound30" parent="." unique_id=1656335629 instance=ExtResource("6_abjmv")]
 position = Vector2(568, 104)
 
-[node name="@Node2D@44" parent="." unique_id=176794504 instance=ExtResource("6_abjmv")]
+[node name="TreeRound31" parent="." unique_id=176794504 instance=ExtResource("6_abjmv")]
 position = Vector2(440, 184)
 
-[node name="@Node2D@45" parent="." unique_id=319469691 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung6" parent="." unique_id=319469691 instance=ExtResource("8_6dg0r")]
 position = Vector2(488, 200)
 
-[node name="@Node2D@46" parent="." unique_id=1257414054 instance=ExtResource("7_41avh")]
+[node name="TreeOak11" parent="." unique_id=1257414054 instance=ExtResource("7_41avh")]
 position = Vector2(536, 200)
 
-[node name="@Node2D@47" parent="." unique_id=379667580 instance=ExtResource("7_41avh")]
+[node name="TreeOak12" parent="." unique_id=379667580 instance=ExtResource("7_41avh")]
 position = Vector2(88, 248)
 
-[node name="@Node2D@48" parent="." unique_id=1870277525 instance=ExtResource("7_41avh")]
+[node name="TreeOak13" parent="." unique_id=1870277525 instance=ExtResource("7_41avh")]
 position = Vector2(152, 232)
 
-[node name="@Node2D@49" parent="." unique_id=1429057022 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung7" parent="." unique_id=1429057022 instance=ExtResource("8_6dg0r")]
 position = Vector2(184, 232)
 
-[node name="@Node2D@50" parent="." unique_id=1333765917 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung8" parent="." unique_id=1333765917 instance=ExtResource("8_6dg0r")]
 position = Vector2(376, 232)
 
-[node name="@Node2D@51" parent="." unique_id=247676123 instance=ExtResource("7_41avh")]
+[node name="TreeOak14" parent="." unique_id=247676123 instance=ExtResource("7_41avh")]
 position = Vector2(424, 248)
 
-[node name="@Node2D@52" parent="." unique_id=155563664 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung9" parent="." unique_id=155563664 instance=ExtResource("8_6dg0r")]
 position = Vector2(472, 232)
 
-[node name="@Node2D@53" parent="." unique_id=2091283542 instance=ExtResource("7_41avh")]
+[node name="TreeOak15" parent="." unique_id=2091283542 instance=ExtResource("7_41avh")]
 position = Vector2(248, 280)
 
-[node name="@Node2D@54" parent="." unique_id=684085270 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung10" parent="." unique_id=684085270 instance=ExtResource("8_6dg0r")]
 position = Vector2(88, 344)
 
-[node name="@Node2D@55" parent="." unique_id=866932860 instance=ExtResource("7_41avh")]
+[node name="TreeOak16" parent="." unique_id=866932860 instance=ExtResource("7_41avh")]
 position = Vector2(392, 344)
 
-[node name="@Node2D@56" parent="." unique_id=990176738 instance=ExtResource("6_abjmv")]
+[node name="TreeRound32" parent="." unique_id=990176738 instance=ExtResource("6_abjmv")]
 position = Vector2(88, 376)
 
-[node name="@Node2D@57" parent="." unique_id=1233665779 instance=ExtResource("8_6dg0r")]
+[node name="TreeYoung11" parent="." unique_id=1233665779 instance=ExtResource("8_6dg0r")]
 position = Vector2(488, 376)
 
 [node name="BushRound" parent="." unique_id=488919349 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 8)
 
-[node name="@Node2D@58" parent="." unique_id=1014948623 instance=ExtResource("9_j8a51")]
+[node name="BushRound2" parent="." unique_id=1014948623 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 8)
 
-[node name="@Node2D@59" parent="." unique_id=406901425 instance=ExtResource("9_j8a51")]
+[node name="BushRound3" parent="." unique_id=406901425 instance=ExtResource("9_j8a51")]
 position = Vector2(40, 8)
 
-[node name="@Node2D@60" parent="." unique_id=1072684725 instance=ExtResource("9_j8a51")]
+[node name="BushRound4" parent="." unique_id=1072684725 instance=ExtResource("9_j8a51")]
 position = Vector2(104, 8)
 
-[node name="@Node2D@61" parent="." unique_id=1450858055 instance=ExtResource("9_j8a51")]
+[node name="BushRound5" parent="." unique_id=1450858055 instance=ExtResource("9_j8a51")]
 position = Vector2(120, 8)
 
-[node name="@Node2D@62" parent="." unique_id=190592918 instance=ExtResource("9_j8a51")]
+[node name="BushRound6" parent="." unique_id=190592918 instance=ExtResource("9_j8a51")]
 position = Vector2(136, 8)
 
-[node name="@Node2D@63" parent="." unique_id=1056186237 instance=ExtResource("9_j8a51")]
+[node name="BushRound7" parent="." unique_id=1056186237 instance=ExtResource("9_j8a51")]
 position = Vector2(152, 8)
 
-[node name="@Node2D@64" parent="." unique_id=1450974080 instance=ExtResource("9_j8a51")]
+[node name="BushRound8" parent="." unique_id=1450974080 instance=ExtResource("9_j8a51")]
 position = Vector2(168, 8)
 
-[node name="@Node2D@65" parent="." unique_id=185752270 instance=ExtResource("9_j8a51")]
+[node name="BushRound9" parent="." unique_id=185752270 instance=ExtResource("9_j8a51")]
 position = Vector2(184, 8)
 
-[node name="@Node2D@66" parent="." unique_id=1448415195 instance=ExtResource("9_j8a51")]
+[node name="BushRound10" parent="." unique_id=1448415195 instance=ExtResource("9_j8a51")]
 position = Vector2(296, 8)
 
-[node name="@Node2D@67" parent="." unique_id=615478941 instance=ExtResource("9_j8a51")]
+[node name="BushRound11" parent="." unique_id=615478941 instance=ExtResource("9_j8a51")]
 position = Vector2(312, 8)
 
-[node name="@Node2D@68" parent="." unique_id=1716763840 instance=ExtResource("9_j8a51")]
+[node name="BushRound12" parent="." unique_id=1716763840 instance=ExtResource("9_j8a51")]
 position = Vector2(328, 8)
 
-[node name="@Node2D@69" parent="." unique_id=844291986 instance=ExtResource("9_j8a51")]
+[node name="BushRound13" parent="." unique_id=844291986 instance=ExtResource("9_j8a51")]
 position = Vector2(344, 8)
 
-[node name="@Node2D@70" parent="." unique_id=1741487007 instance=ExtResource("9_j8a51")]
+[node name="BushRound14" parent="." unique_id=1741487007 instance=ExtResource("9_j8a51")]
 position = Vector2(360, 8)
 
-[node name="@Node2D@71" parent="." unique_id=1272483384 instance=ExtResource("9_j8a51")]
+[node name="BushRound15" parent="." unique_id=1272483384 instance=ExtResource("9_j8a51")]
 position = Vector2(376, 8)
 
-[node name="@Node2D@72" parent="." unique_id=839091307 instance=ExtResource("9_j8a51")]
+[node name="BushRound16" parent="." unique_id=839091307 instance=ExtResource("9_j8a51")]
 position = Vector2(440, 8)
 
-[node name="@Node2D@73" parent="." unique_id=839436779 instance=ExtResource("9_j8a51")]
+[node name="BushRound17" parent="." unique_id=839436779 instance=ExtResource("9_j8a51")]
 position = Vector2(456, 8)
 
-[node name="@Node2D@74" parent="." unique_id=1446221076 instance=ExtResource("9_j8a51")]
+[node name="BushRound18" parent="." unique_id=1446221076 instance=ExtResource("9_j8a51")]
 position = Vector2(472, 8)
 
-[node name="@Node2D@75" parent="." unique_id=2118891655 instance=ExtResource("9_j8a51")]
+[node name="BushRound19" parent="." unique_id=2118891655 instance=ExtResource("9_j8a51")]
 position = Vector2(488, 8)
 
-[node name="@Node2D@76" parent="." unique_id=1528210811 instance=ExtResource("9_j8a51")]
+[node name="BushRound20" parent="." unique_id=1528210811 instance=ExtResource("9_j8a51")]
 position = Vector2(504, 8)
 
-[node name="@Node2D@77" parent="." unique_id=1351568088 instance=ExtResource("9_j8a51")]
+[node name="BushRound21" parent="." unique_id=1351568088 instance=ExtResource("9_j8a51")]
 position = Vector2(520, 8)
 
-[node name="@Node2D@78" parent="." unique_id=1864926646 instance=ExtResource("9_j8a51")]
+[node name="BushRound22" parent="." unique_id=1864926646 instance=ExtResource("9_j8a51")]
 position = Vector2(536, 8)
 
-[node name="@Node2D@79" parent="." unique_id=138715938 instance=ExtResource("9_j8a51")]
+[node name="BushRound23" parent="." unique_id=138715938 instance=ExtResource("9_j8a51")]
 position = Vector2(552, 8)
 
-[node name="@Node2D@80" parent="." unique_id=254950623 instance=ExtResource("9_j8a51")]
+[node name="BushRound24" parent="." unique_id=254950623 instance=ExtResource("9_j8a51")]
 position = Vector2(568, 8)
 
-[node name="@Node2D@81" parent="." unique_id=1846474536 instance=ExtResource("9_j8a51")]
+[node name="BushRound25" parent="." unique_id=1846474536 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 8)
 
-[node name="@Node2D@82" parent="." unique_id=10594377 instance=ExtResource("9_j8a51")]
+[node name="BushRound26" parent="." unique_id=10594377 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 24)
 
-[node name="@Node2D@83" parent="." unique_id=784079816 instance=ExtResource("9_j8a51")]
+[node name="BushRound27" parent="." unique_id=784079816 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 40)
 
-[node name="@Node2D@84" parent="." unique_id=1435818442 instance=ExtResource("9_j8a51")]
+[node name="BushRound28" parent="." unique_id=1435818442 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 56)
 
-[node name="@Node2D@85" parent="." unique_id=1134709960 instance=ExtResource("9_j8a51")]
+[node name="BushRound29" parent="." unique_id=1134709960 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 56)
 
-[node name="@Node2D@86" parent="." unique_id=1846327182 instance=ExtResource("9_j8a51")]
+[node name="BushRound30" parent="." unique_id=1846327182 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 56)
 
-[node name="@Node2D@87" parent="." unique_id=797575848 instance=ExtResource("9_j8a51")]
+[node name="BushRound31" parent="." unique_id=797575848 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 72)
 
-[node name="@Node2D@88" parent="." unique_id=647705830 instance=ExtResource("9_j8a51")]
+[node name="BushRound32" parent="." unique_id=647705830 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 72)
 
-[node name="@Node2D@89" parent="." unique_id=281845808 instance=ExtResource("9_j8a51")]
+[node name="BushRound33" parent="." unique_id=281845808 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 72)
 
-[node name="@Node2D@90" parent="." unique_id=1627443292 instance=ExtResource("9_j8a51")]
+[node name="BushRound34" parent="." unique_id=1627443292 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 72)
 
-[node name="@Node2D@91" parent="." unique_id=1160499009 instance=ExtResource("9_j8a51")]
+[node name="BushRound35" parent="." unique_id=1160499009 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 88)
 
-[node name="@Node2D@92" parent="." unique_id=551720001 instance=ExtResource("9_j8a51")]
+[node name="BushRound36" parent="." unique_id=551720001 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 104)
 
-[node name="@Node2D@93" parent="." unique_id=67029475 instance=ExtResource("9_j8a51")]
+[node name="BushRound37" parent="." unique_id=67029475 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 120)
 
-[node name="@Node2D@94" parent="." unique_id=902074640 instance=ExtResource("9_j8a51")]
+[node name="BushRound38" parent="." unique_id=902074640 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 120)
 
-[node name="@Node2D@95" parent="." unique_id=422596421 instance=ExtResource("9_j8a51")]
+[node name="BushRound39" parent="." unique_id=422596421 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 120)
 
-[node name="@Node2D@96" parent="." unique_id=1510163240 instance=ExtResource("9_j8a51")]
+[node name="BushRound40" parent="." unique_id=1510163240 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 120)
 
-[node name="@Node2D@97" parent="." unique_id=1549525528 instance=ExtResource("9_j8a51")]
+[node name="BushRound41" parent="." unique_id=1549525528 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 136)
 
-[node name="@Node2D@98" parent="." unique_id=1952145337 instance=ExtResource("9_j8a51")]
+[node name="BushRound42" parent="." unique_id=1952145337 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 136)
 
-[node name="@Node2D@99" parent="." unique_id=1937474342 instance=ExtResource("9_j8a51")]
+[node name="BushRound43" parent="." unique_id=1937474342 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 152)
 
-[node name="@Node2D@100" parent="." unique_id=1265835952 instance=ExtResource("9_j8a51")]
+[node name="BushRound44" parent="." unique_id=1265835952 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 152)
 
-[node name="@Node2D@101" parent="." unique_id=177926404 instance=ExtResource("9_j8a51")]
+[node name="BushRound45" parent="." unique_id=177926404 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 168)
 
-[node name="@Node2D@102" parent="." unique_id=819084978 instance=ExtResource("9_j8a51")]
+[node name="BushRound46" parent="." unique_id=819084978 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 168)
 
-[node name="@Node2D@103" parent="." unique_id=1222500885 instance=ExtResource("9_j8a51")]
+[node name="BushRound47" parent="." unique_id=1222500885 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 168)
 
-[node name="@Node2D@104" parent="." unique_id=1245553853 instance=ExtResource("9_j8a51")]
+[node name="BushRound48" parent="." unique_id=1245553853 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 168)
 
-[node name="@Node2D@105" parent="." unique_id=1890817169 instance=ExtResource("9_j8a51")]
+[node name="BushRound49" parent="." unique_id=1890817169 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 216)
 
-[node name="@Node2D@106" parent="." unique_id=1060141517 instance=ExtResource("9_j8a51")]
+[node name="BushRound50" parent="." unique_id=1060141517 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 216)
 
-[node name="@Node2D@107" parent="." unique_id=898097743 instance=ExtResource("9_j8a51")]
+[node name="BushRound51" parent="." unique_id=898097743 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 216)
 
-[node name="@Node2D@108" parent="." unique_id=1850189179 instance=ExtResource("9_j8a51")]
+[node name="BushRound52" parent="." unique_id=1850189179 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 216)
 
-[node name="@Node2D@109" parent="." unique_id=1178518877 instance=ExtResource("9_j8a51")]
+[node name="BushRound53" parent="." unique_id=1178518877 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 232)
 
-[node name="@Node2D@110" parent="." unique_id=1709608250 instance=ExtResource("9_j8a51")]
+[node name="BushRound54" parent="." unique_id=1709608250 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 232)
 
-[node name="@Node2D@111" parent="." unique_id=706346848 instance=ExtResource("9_j8a51")]
+[node name="BushRound55" parent="." unique_id=706346848 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 248)
 
-[node name="@Node2D@112" parent="." unique_id=704015485 instance=ExtResource("9_j8a51")]
+[node name="BushRound56" parent="." unique_id=704015485 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 248)
 
-[node name="@Node2D@113" parent="." unique_id=565046170 instance=ExtResource("9_j8a51")]
+[node name="BushRound57" parent="." unique_id=565046170 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 264)
 
-[node name="@Node2D@114" parent="." unique_id=1376751113 instance=ExtResource("9_j8a51")]
+[node name="BushRound58" parent="." unique_id=1376751113 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 264)
 
-[node name="@Node2D@115" parent="." unique_id=425596448 instance=ExtResource("9_j8a51")]
+[node name="BushRound59" parent="." unique_id=425596448 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 264)
 
-[node name="@Node2D@116" parent="." unique_id=1378698413 instance=ExtResource("9_j8a51")]
+[node name="BushRound60" parent="." unique_id=1378698413 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 264)
 
-[node name="@Node2D@117" parent="." unique_id=872347591 instance=ExtResource("9_j8a51")]
+[node name="BushRound61" parent="." unique_id=872347591 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 312)
 
-[node name="@Node2D@118" parent="." unique_id=1888626234 instance=ExtResource("9_j8a51")]
+[node name="BushRound62" parent="." unique_id=1888626234 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 312)
 
-[node name="@Node2D@119" parent="." unique_id=2098517794 instance=ExtResource("9_j8a51")]
+[node name="BushRound63" parent="." unique_id=2098517794 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 312)
 
-[node name="@Node2D@120" parent="." unique_id=1127445610 instance=ExtResource("9_j8a51")]
+[node name="BushRound64" parent="." unique_id=1127445610 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 312)
 
-[node name="@Node2D@121" parent="." unique_id=1204931653 instance=ExtResource("9_j8a51")]
+[node name="BushRound65" parent="." unique_id=1204931653 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 328)
 
-[node name="@Node2D@122" parent="." unique_id=600074789 instance=ExtResource("9_j8a51")]
+[node name="BushRound66" parent="." unique_id=600074789 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 344)
 
-[node name="@Node2D@123" parent="." unique_id=1319845451 instance=ExtResource("9_j8a51")]
+[node name="BushRound67" parent="." unique_id=1319845451 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 360)
 
-[node name="@Node2D@124" parent="." unique_id=106637720 instance=ExtResource("9_j8a51")]
+[node name="BushRound68" parent="." unique_id=106637720 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 360)
 
-[node name="@Node2D@125" parent="." unique_id=108269045 instance=ExtResource("9_j8a51")]
+[node name="BushRound69" parent="." unique_id=108269045 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 360)
 
-[node name="@Node2D@126" parent="." unique_id=77719901 instance=ExtResource("9_j8a51")]
+[node name="BushRound70" parent="." unique_id=77719901 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 360)
 
-[node name="@Node2D@127" parent="." unique_id=185717941 instance=ExtResource("9_j8a51")]
+[node name="BushRound71" parent="." unique_id=185717941 instance=ExtResource("9_j8a51")]
 position = Vector2(8, 376)
 
-[node name="@Node2D@128" parent="." unique_id=504154169 instance=ExtResource("9_j8a51")]
+[node name="BushRound72" parent="." unique_id=504154169 instance=ExtResource("9_j8a51")]
 position = Vector2(24, 376)
 
-[node name="@Node2D@129" parent="." unique_id=987882263 instance=ExtResource("9_j8a51")]
+[node name="BushRound73" parent="." unique_id=987882263 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 376)
 
-[node name="@Node2D@130" parent="." unique_id=1583616086 instance=ExtResource("9_j8a51")]
+[node name="BushRound74" parent="." unique_id=1583616086 instance=ExtResource("9_j8a51")]
 position = Vector2(296, 392)
 
-[node name="@Node2D@131" parent="." unique_id=412125776 instance=ExtResource("9_j8a51")]
+[node name="BushRound75" parent="." unique_id=412125776 instance=ExtResource("9_j8a51")]
 position = Vector2(376, 392)
 
-[node name="@Node2D@132" parent="." unique_id=1679385072 instance=ExtResource("9_j8a51")]
+[node name="BushRound76" parent="." unique_id=1679385072 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 392)
 
-[node name="@Node2D@133" parent="." unique_id=553668578 instance=ExtResource("9_j8a51")]
+[node name="BushRound77" parent="." unique_id=553668578 instance=ExtResource("9_j8a51")]
 position = Vector2(152, 408)
 
-[node name="@Node2D@134" parent="." unique_id=1983083536 instance=ExtResource("9_j8a51")]
+[node name="BushRound78" parent="." unique_id=1983083536 instance=ExtResource("9_j8a51")]
 position = Vector2(168, 408)
 
-[node name="@Node2D@135" parent="." unique_id=113346573 instance=ExtResource("9_j8a51")]
+[node name="BushRound79" parent="." unique_id=113346573 instance=ExtResource("9_j8a51")]
 position = Vector2(184, 408)
 
-[node name="@Node2D@136" parent="." unique_id=1751295144 instance=ExtResource("9_j8a51")]
+[node name="BushRound80" parent="." unique_id=1751295144 instance=ExtResource("9_j8a51")]
 position = Vector2(200, 408)
 
-[node name="@Node2D@137" parent="." unique_id=547521586 instance=ExtResource("9_j8a51")]
+[node name="BushRound81" parent="." unique_id=547521586 instance=ExtResource("9_j8a51")]
 position = Vector2(216, 408)
 
-[node name="@Node2D@138" parent="." unique_id=1103542192 instance=ExtResource("9_j8a51")]
+[node name="BushRound82" parent="." unique_id=1103542192 instance=ExtResource("9_j8a51")]
 position = Vector2(232, 408)
 
-[node name="@Node2D@139" parent="." unique_id=766881405 instance=ExtResource("9_j8a51")]
+[node name="BushRound83" parent="." unique_id=766881405 instance=ExtResource("9_j8a51")]
 position = Vector2(248, 408)
 
-[node name="@Node2D@140" parent="." unique_id=279067155 instance=ExtResource("9_j8a51")]
+[node name="BushRound84" parent="." unique_id=279067155 instance=ExtResource("9_j8a51")]
 position = Vector2(264, 408)
 
-[node name="@Node2D@141" parent="." unique_id=355325146 instance=ExtResource("9_j8a51")]
+[node name="BushRound85" parent="." unique_id=355325146 instance=ExtResource("9_j8a51")]
 position = Vector2(280, 408)
 
-[node name="@Node2D@142" parent="." unique_id=299568507 instance=ExtResource("9_j8a51")]
+[node name="BushRound86" parent="." unique_id=299568507 instance=ExtResource("9_j8a51")]
 position = Vector2(296, 408)
 
-[node name="@Node2D@143" parent="." unique_id=708378911 instance=ExtResource("9_j8a51")]
+[node name="BushRound87" parent="." unique_id=708378911 instance=ExtResource("9_j8a51")]
 position = Vector2(376, 408)
 
-[node name="@Node2D@144" parent="." unique_id=1884750693 instance=ExtResource("9_j8a51")]
+[node name="BushRound88" parent="." unique_id=1884750693 instance=ExtResource("9_j8a51")]
 position = Vector2(392, 408)
 
-[node name="@Node2D@145" parent="." unique_id=272885759 instance=ExtResource("9_j8a51")]
+[node name="BushRound89" parent="." unique_id=272885759 instance=ExtResource("9_j8a51")]
 position = Vector2(408, 408)
 
-[node name="@Node2D@146" parent="." unique_id=633340756 instance=ExtResource("9_j8a51")]
+[node name="BushRound90" parent="." unique_id=633340756 instance=ExtResource("9_j8a51")]
 position = Vector2(424, 408)
 
-[node name="@Node2D@147" parent="." unique_id=413042482 instance=ExtResource("9_j8a51")]
+[node name="BushRound91" parent="." unique_id=413042482 instance=ExtResource("9_j8a51")]
 position = Vector2(440, 408)
 
-[node name="@Node2D@148" parent="." unique_id=1714284806 instance=ExtResource("9_j8a51")]
+[node name="BushRound92" parent="." unique_id=1714284806 instance=ExtResource("9_j8a51")]
 position = Vector2(456, 408)
 
-[node name="@Node2D@149" parent="." unique_id=917909048 instance=ExtResource("9_j8a51")]
+[node name="BushRound93" parent="." unique_id=917909048 instance=ExtResource("9_j8a51")]
 position = Vector2(472, 408)
 
-[node name="@Node2D@150" parent="." unique_id=1650394784 instance=ExtResource("9_j8a51")]
+[node name="BushRound94" parent="." unique_id=1650394784 instance=ExtResource("9_j8a51")]
 position = Vector2(584, 408)
 
-[node name="@Node2D@151" parent="." unique_id=942042019 instance=ExtResource("9_j8a51")]
+[node name="BushRound95" parent="." unique_id=942042019 instance=ExtResource("9_j8a51")]
 position = Vector2(600, 408)
 
-[node name="@Node2D@152" parent="." unique_id=708855736 instance=ExtResource("9_j8a51")]
+[node name="BushRound96" parent="." unique_id=708855736 instance=ExtResource("9_j8a51")]
 position = Vector2(616, 408)
 
-[node name="@Node2D@153" parent="." unique_id=1028724023 instance=ExtResource("9_j8a51")]
+[node name="BushRound97" parent="." unique_id=1028724023 instance=ExtResource("9_j8a51")]
 position = Vector2(632, 408)
 
 [node name="Rock" parent="." unique_id=916746130 instance=ExtResource("10_kp25l")]
 position = Vector2(120, 88)
 
-[node name="@Node2D@154" parent="." unique_id=689164346 instance=ExtResource("10_kp25l")]
+[node name="Rock2" parent="." unique_id=689164346 instance=ExtResource("10_kp25l")]
 position = Vector2(232, 120)
 
 [node name="FlowersWhite" parent="." unique_id=1449592869 instance=ExtResource("11_fn3pt")]
@@ -557,61 +557,61 @@ position = Vector2(216, 56)
 [node name="FlowersYellow" parent="." unique_id=1147868296 instance=ExtResource("13_6wqra")]
 position = Vector2(296, 56)
 
-[node name="@Node2D@155" parent="." unique_id=1327621582 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft2" parent="." unique_id=1327621582 instance=ExtResource("12_wkxta")]
 position = Vector2(360, 56)
 
-[node name="@Node2D@156" parent="." unique_id=842668599 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft3" parent="." unique_id=842668599 instance=ExtResource("12_wkxta")]
 position = Vector2(440, 56)
 
-[node name="@Node2D@157" parent="." unique_id=158267581 instance=ExtResource("13_6wqra")]
+[node name="FlowersYellow2" parent="." unique_id=158267581 instance=ExtResource("13_6wqra")]
 position = Vector2(56, 120)
 
-[node name="@Node2D@158" parent="." unique_id=1945893013 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite2" parent="." unique_id=1945893013 instance=ExtResource("11_fn3pt")]
 position = Vector2(552, 120)
 
-[node name="@Node2D@159" parent="." unique_id=216379090 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft4" parent="." unique_id=216379090 instance=ExtResource("12_wkxta")]
 position = Vector2(584, 120)
 
-[node name="@Node2D@160" parent="." unique_id=1064828080 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite3" parent="." unique_id=1064828080 instance=ExtResource("11_fn3pt")]
 position = Vector2(552, 168)
 
-[node name="@Node2D@161" parent="." unique_id=539819752 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft5" parent="." unique_id=539819752 instance=ExtResource("12_wkxta")]
 position = Vector2(472, 184)
 
-[node name="@Node2D@162" parent="." unique_id=281050085 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite4" parent="." unique_id=281050085 instance=ExtResource("11_fn3pt")]
 position = Vector2(408, 200)
 
-[node name="@Node2D@163" parent="." unique_id=638951967 instance=ExtResource("13_6wqra")]
+[node name="FlowersYellow3" parent="." unique_id=638951967 instance=ExtResource("13_6wqra")]
 position = Vector2(88, 216)
 
-[node name="@Node2D@164" parent="." unique_id=2136961385 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite5" parent="." unique_id=2136961385 instance=ExtResource("11_fn3pt")]
 position = Vector2(200, 216)
 
-[node name="@Node2D@165" parent="." unique_id=620925530 instance=ExtResource("13_6wqra")]
+[node name="FlowersYellow4" parent="." unique_id=620925530 instance=ExtResource("13_6wqra")]
 position = Vector2(344, 232)
 
-[node name="@Node2D@166" parent="." unique_id=1612897964 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite6" parent="." unique_id=1612897964 instance=ExtResource("11_fn3pt")]
 position = Vector2(552, 232)
 
-[node name="@Node2D@167" parent="." unique_id=1529444404 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft6" parent="." unique_id=1529444404 instance=ExtResource("12_wkxta")]
 position = Vector2(152, 248)
 
-[node name="@Node2D@168" parent="." unique_id=250842669 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite7" parent="." unique_id=250842669 instance=ExtResource("11_fn3pt")]
 position = Vector2(264, 248)
 
-[node name="@Node2D@169" parent="." unique_id=1451473856 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft7" parent="." unique_id=1451473856 instance=ExtResource("12_wkxta")]
 position = Vector2(216, 264)
 
-[node name="@Node2D@170" parent="." unique_id=400424225 instance=ExtResource("13_6wqra")]
+[node name="FlowersYellow5" parent="." unique_id=400424225 instance=ExtResource("13_6wqra")]
 position = Vector2(424, 264)
 
-[node name="@Node2D@171" parent="." unique_id=1590793103 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite8" parent="." unique_id=1590793103 instance=ExtResource("11_fn3pt")]
 position = Vector2(88, 296)
 
-[node name="@Node2D@172" parent="." unique_id=1854350013 instance=ExtResource("11_fn3pt")]
+[node name="FlowersWhite9" parent="." unique_id=1854350013 instance=ExtResource("11_fn3pt")]
 position = Vector2(376, 296)
 
-[node name="@Node2D@173" parent="." unique_id=82550159 instance=ExtResource("12_wkxta")]
+[node name="GrassTuft8" parent="." unique_id=82550159 instance=ExtResource("12_wkxta")]
 position = Vector2(248, 360)
 
 [node name="ExitHome" type="Node2D" parent="." unique_id=577665854]

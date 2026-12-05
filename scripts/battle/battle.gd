@@ -80,6 +80,7 @@ func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_
 	_can_flee = can_flee
 	_camera = get_viewport().get_camera_2d()
 	_backdrop = BattleBackdrop.new()
+	_backdrop.name = "BattleBackdrop"  # węzły na mapie zawsze z nazwą (zob. tests/maps/test_scene_names.gd)
 	_backdrop.z_index = BACKDROP_Z
 	_backdrop.modulate.a = 0.0
 	_backdrop.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie, tło walki nie

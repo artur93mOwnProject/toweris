@@ -143,7 +143,10 @@ func scatter_decor(chance: float) -> void:
 ## Stawia obiekt (scena z MapObject, także Interactable: postać albo obiekt do obejrzenia) na kratce i rezerwuje jego kratki.
 func add_object(scene_path: String, cell: Vector2i) -> MapObject:
 	var obj: MapObject = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	root.add_child(obj)
+	# Czytelna nazwa (TreeRound, TreeRound2...): automatyczne „@Node2D@N” zapisane w mapie mogą się zderzyć
+	# z nazwą węzła dodanego w grze bez nazwy (Godot ich nie sprawdza) i zepsuć drzewo sceny.
+	obj.name = scene_path.get_file().get_basename().to_pascal_case()
+	root.add_child(obj, true)
 	obj.owner = root
 	obj.position = Grid.to_position(cell)
 	obj.cell = cell
