@@ -49,3 +49,21 @@ static func make_label(text: String, color := COLOR_TEXT) -> Label:
 static func add_outline(label: Label, size := OUTLINE_SIZE) -> void:
 	label.add_theme_color_override("font_outline_color", COLOR_OUTLINE)
 	label.add_theme_constant_override("outline_size", size)
+
+
+## Kolor pozycji w menu: wybrana złota, zwykła biała, niedostępna szara.
+static func paint_choice(label: Label, active: bool, usable := true) -> void:
+	var color := COLOR_HIGHLIGHT if active else COLOR_TEXT
+	label.add_theme_color_override("font_color", color if usable else COLOR_DISABLED)
+
+
+## Pasek (HP, SP) w prostokącie `rect` wnętrza: ciemna ramka 1 px dookoła, puste tło, wypełnienie `part` (0–1).
+static func draw_bar(item: CanvasItem, rect: Rect2, part: float, fill: Color, empty: Color) -> void:
+	item.draw_rect(rect.grow(1), COLOR_OUTLINE)
+	item.draw_rect(rect, empty)
+	item.draw_rect(Rect2(rect.position, Vector2(bar_fill(rect.size.x, part), rect.size.y)), fill)
+
+
+## Ile pikseli paska o szerokości `width` wypełnić dla części `part` (przycięte do 0–1, całe piksele).
+static func bar_fill(width: float, part: float) -> int:
+	return roundi(width * clampf(part, 0.0, 1.0))

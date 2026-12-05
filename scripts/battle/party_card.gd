@@ -11,7 +11,6 @@ const HP_Y := 21
 const SP_Y := 33
 const VALUE_X := 98
 const LOW_HP := 0.3  ## poniżej tej części HP pasek robi się czerwony
-const COLOR_FRAME := Color("101830")
 const COLOR_EMPTY := Color("3a2030")
 const COLOR_HP := Color("6cd05a")
 const COLOR_HP_LOW := Color("e8504a")
@@ -49,7 +48,7 @@ func _ready() -> void:
 
 func refresh(current: bool) -> void:
 	_name.text = _battler.display_name()
-	_name.add_theme_color_override("font_color", UiStyle.COLOR_HIGHLIGHT if current else UiStyle.COLOR_TEXT)
+	UiStyle.paint_choice(_name, current)
 	_hp.text = "%d/%d" % [_battler.hp, _battler.max_hp()]
 	_sp.text = "%d/%d" % [_battler.sp, _battler.max_sp()]
 	_defend.visible = _battler.defending and _battler.is_alive()
@@ -65,9 +64,7 @@ func _draw() -> void:
 
 
 func _bar(y: int, part: float, color: Color) -> void:
-	draw_rect(Rect2(BAR_X - 1, y - 1, BAR_WIDTH + 2, BAR_HEIGHT + 2), COLOR_FRAME)
-	draw_rect(Rect2(BAR_X, y, BAR_WIDTH, BAR_HEIGHT), COLOR_EMPTY)
-	draw_rect(Rect2(BAR_X, y, roundi(BAR_WIDTH * clampf(part, 0.0, 1.0)), BAR_HEIGHT), color)
+	UiStyle.draw_bar(self, Rect2(BAR_X, y, BAR_WIDTH, BAR_HEIGHT), part, color, COLOR_EMPTY)
 
 
 func _label(at: Vector2) -> Label:

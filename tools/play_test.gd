@@ -173,15 +173,9 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			else:
 				party[0].learn(load("res://data/skills/%s.tres" % arg))
 		elif verb == "press":
-			_action(arg, true)
-			await _frames(2)
-			_action(arg, false)
-			await _frames(2)
+			await _tap(arg, 2)
 		elif verb == "accept":
-			_action("ui_accept", true)
-			await _frames(2)
-			_action("ui_accept", false)
-			await _frames(2)
+			await _tap("ui_accept", 2)
 		elif verb == "fight":
 			if not _scene.get("in_battle"):
 				printerr("FAIL: fight bez trwającej walki")
@@ -191,14 +185,9 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				# Potwór w pancerzu: Umiejętności → płatek → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
 				if _should_use_skill(root):
 					for step: String in ["move_right", "ui_accept", "ui_accept", "ui_accept"]:
-						_action(step, true)
-						await _frames(2)
-						_action(step, false)
-						await _frames(4)
+						await _tap(step, 4)
 				else:
-					_action("ui_accept", true)
-					await _frames(2)
-					_action("ui_accept", false)
+					await _tap("ui_accept")
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
@@ -210,9 +199,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			while _scene.get("in_battle"):
 				# Kwiat pokazuje nazwę wybranego płatka; dopóki to nie Ucieczka, kręć w lewo (Ucieczka jest obok Ataku).
 				var step := "ui_accept" if _visible_text(root, FLEE_LABEL) else "move_left"
-				_action(step, true)
-				await _frames(2)
-				_action(step, false)
+				await _tap(step)
 				tries += int(step == "ui_accept")
 				await _frames(10)
 			print("FLEE koniec po %d próbach" % tries)
@@ -223,9 +210,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var dialog_presses := 0
 			while service and service.get("is_playing"):
-				_action("ui_accept", true)
-				await _frames(2)
-				_action("ui_accept", false)
+				await _tap("ui_accept")
 				dialog_presses += 1
 				await _frames(10)
 			print("DIALOG koniec po %d naciśnięciach Enter" % dialog_presses)
@@ -236,9 +221,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 					found = true
 					break
 				if verb == "until" and i % 12 == 0:
-					_action("ui_accept", true)
-					await _frames(2)
-					_action("ui_accept", false)
+					await _tap("ui_accept")
 				await process_frame
 			_failed = _failed or not found
 			print("%s %s: napis '%s'%s" % ["OK" if found else "FAIL", verb, arg, "" if found else " nie pojawił się"])
@@ -353,6 +336,14 @@ func _action(action: String, pressed: bool) -> void:
 	event.action = action
 	event.pressed = pressed
 	Input.parse_input_event(event)
+
+
+## Naciśnięcie klawisza: wciśnij, przytrzymaj 2 klatki, puść, potem odczekaj `after` klatek.
+func _tap(action: String, after := 0) -> void:
+	_action(action, true)
+	await _frames(2)
+	_action(action, false)
+	await _frames(after)
 
 
 func _frames(n: int) -> void:

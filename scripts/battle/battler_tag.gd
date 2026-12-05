@@ -7,7 +7,6 @@ const BAR_WIDTH := 36
 const BAR_HEIGHT := 3
 const NAME_RISE := 22  ## nazwa tyle pikseli nad czubkiem postaci, pasek pod nią
 const BAR_RISE := 8
-const COLOR_FRAME := Color("101830")
 const COLOR_EMPTY := Color("4a1c26")
 const COLOR_HP := Color("e8504a")
 const INTENT_ICONS := {
@@ -59,11 +58,8 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	var left := -BAR_WIDTH / 2
-	var part := clampf(float(_battler.hp) / _battler.max_hp(), 0.0, 1.0)
-	draw_rect(Rect2(left - 1, -1, BAR_WIDTH + 2, BAR_HEIGHT + 2), COLOR_FRAME)
-	draw_rect(Rect2(left, 0, BAR_WIDTH, BAR_HEIGHT), COLOR_EMPTY)
-	draw_rect(Rect2(left, 0, roundi(BAR_WIDTH * part), BAR_HEIGHT), COLOR_HP)
+	var part := float(_battler.hp) / _battler.max_hp()
+	UiStyle.draw_bar(self, Rect2(-BAR_WIDTH / 2, 0, BAR_WIDTH, BAR_HEIGHT), part, COLOR_HP, COLOR_EMPTY)
 
 
 func _icon() -> Sprite2D:

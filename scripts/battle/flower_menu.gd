@@ -264,9 +264,9 @@ func _refresh_actions() -> void:
 		var skill := _actions[i]
 		var usable := _member.can_use(skill)
 		_rows[i].text = (CURSOR if i == _action_cursor.index else NO_CURSOR) + tr(skill.display_name)
-		_paint(_rows[i], i == _action_cursor.index, usable)
+		UiStyle.paint_choice(_rows[i], i == _action_cursor.index, usable)
 		_costs[i].text = tr("SKILL_COST") % skill.sp_cost
-		_paint(_costs[i], false, usable)
+		UiStyle.paint_choice(_costs[i], false, usable)
 	var current := _actions[_action_cursor.index]
 	var missing := _member.missing_for(current)
 	_show_info(tr(MISSING_TEXT[missing]) if MISSING_TEXT.has(missing) else tr(current.description))
@@ -286,11 +286,6 @@ func _command_open(command: BattleCommand.Kind) -> bool:
 
 func _show_info(text: String) -> void:
 	_info.show_text(text)
-
-
-func _paint(label: Label, active: bool, usable: bool) -> void:
-	var color := UiStyle.COLOR_HIGHLIGHT if active else UiStyle.COLOR_TEXT
-	label.add_theme_color_override("font_color", color if usable else UiStyle.COLOR_DISABLED)
 
 
 func _row(index: int, align: HorizontalAlignment) -> Label:

@@ -87,7 +87,7 @@ func _refresh() -> void:
 	_stats.text = tr("EQUIP_STATS") % [_battler.display_name(), _battler.level, attack.x, attack.y]
 	var weapon := _battler.equipment.weapon
 	_weapon_row.text = "%s%s %s" % [CURSOR if _mode == Mode.SLOTS else NO_CURSOR, tr("EQUIP_WEAPON"), _item_name(weapon)]
-	_weapon_row.add_theme_color_override("font_color", UiStyle.COLOR_HIGHLIGHT if _mode == Mode.SLOTS else UiStyle.COLOR_TEXT)
+	UiStyle.paint_choice(_weapon_row, _mode == Mode.SLOTS)
 	_list_panel.visible = _mode == Mode.CHOOSE
 	for i in _list_rows.size():
 		var row := _list_rows[i]
@@ -95,7 +95,7 @@ func _refresh() -> void:
 		if row.visible:
 			var active := i == _cursor.index
 			row.text = (CURSOR if active else NO_CURSOR) + (_item_name(_choices[i]) if _choices[i] else tr("EQUIP_REMOVE"))
-			row.add_theme_color_override("font_color", UiStyle.COLOR_HIGHLIGHT if active else UiStyle.COLOR_TEXT)
+			UiStyle.paint_choice(row, active)
 	_info.text = _info_text()
 
 
