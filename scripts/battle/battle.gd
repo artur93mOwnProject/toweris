@@ -31,7 +31,6 @@ const MESSAGE_TIME := 1.2
 const MESSAGE_RECT := Rect2(100, 30, 280, 22)
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
-const BODY_HEIGHT := 40.0  ## wysokość postaci nad stopami (arena zajmuje pas od stóp w górę)
 
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  # potwór w całym pancerzu jest chłodniejszy, „lśniący”
 const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  # i przebiega po nim połysk
@@ -52,8 +51,7 @@ var _home_z := {}  # Battler -> z_index węzła przed walką
 var _tags := {}  # Battler (potwór) -> BattlerTag
 var _cards := {}  # Battler (bohater) -> PartyCard
 var _hidden: Array[Node2D] = []  # inne potwory schowane na czas walki
-var _cover := ArenaCover.new()  # drzewa i obiekty, które zasłaniałyby arenę, są w walce półprzezroczyste
-var _world: Node2D
+var _cover := ArenaCover.new()  # drzewa i obiekty z pola walki znikają na czas walki
 var _menu: FlowerMenu
 var _order_bar: TurnOrderBar
 var _message_panel: Panel
@@ -79,7 +77,6 @@ func _ready() -> void:
 ## `can_flee` = false przy zasadzce i bossie.
 func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_stand: Callable, can_flee := true) -> void:
 	_can_stand = can_stand
-	_world = world
 	_heroes = heroes
 	_monsters = monsters
 	_can_flee = can_flee
@@ -284,35 +281,42 @@ func _give_rewards() -> void:
 
 # --- Arena na mapie ---
 
-## Mapa przygasa, inne potwory znikają, walczący wybiegają na arenę, kamera staje na jej środku.
+## Mapa przygasa, inne potwory i obiekty z pola walki znikają, walczący wybiegają na arenę, kamera staje
+## na jej środku.
 func _enter_arena() -> void:
 	var view := get_viewport().get_visible_rect().size
-	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _map_rect(), view, _can_stand)
-	_backdrop.show_at(_arena.center, view, (_arena.hero_spot + _arena.monster_spot) / 2.0)
+	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _map_rect(), view,
+			_can_stand, _party.size(), _enemies.size())
+	_backdrop.show_at(_arena.center, view, (_arena.hero_spots[0] + _arena.monster_spots[0]) / 2.0)
 	_hide_bystanders()
-	_fade_cover()
+	_clear_field()
 	_hold_camera()
 	_move_camera(_arena.center)
-	_move(_actors[_enemies[0]], _arena.monster_spot, RUN_SPEED)
-	await _move(_actors[_party[0]], _arena.hero_spot, RUN_SPEED)
+	var runs: Array[Array] = []  # [BattleActor, punkt]
+	for i in _party.size():
+		runs.append([_actors[_party[i]], _arena.hero_spots[i]])
+	for i in _enemies.size():
+		runs.append([_actors[_enemies[i]], _arena.monster_spots[i]])
+	await _move_all(runs)
 	for b: Battler in _actors:
 		_face_opponents(b)
 
 
-## Po walce: wszyscy wracają na swoje kratki, kamera do bohatera, mapa się rozjaśnia.
+## Po walce: wszyscy wracają na swoje kratki, kamera do bohatera, mapa się rozjaśnia, obiekty wracają.
 func _leave_arena() -> void:
 	_menu.hide()
 	_backdrop.hide_away()
 	_move_camera(_homes[_party[0]])
-	var returning: Array[Battler] = []
+	var uncover := create_tween().set_parallel()
+	uncover.tween_interval(BattleBackdrop.FADE_TIME)
+	_cover.uncover(uncover)
+	var runs: Array[Array] = []
 	for b: Battler in _actors:
 		if b.is_alive() or _party.has(b):
-			returning.append(b)
-	for b in returning:
-		if b != returning.back():
-			_move(_actors[b], _homes[b], RUN_SPEED)
-	await _move(_actors[returning.back()], _homes[returning.back()], RUN_SPEED)
-	await get_tree().create_timer(BattleBackdrop.FADE_TIME).timeout  # reszta dobiega w tym samym tempie
+			runs.append([_actors[b], _homes[b]])
+	await _move_all(runs)
+	if uncover.is_running():
+		await uncover.finished
 	for b: Battler in _actors:
 		var actor: BattleActor = _actors[b]
 		actor.node.global_position = _homes[b]
@@ -325,9 +329,21 @@ func _leave_arena() -> void:
 	_release_camera()
 	for node in _hidden:
 		node.show()
-	_cover.restore()
+	_cover.put_back()
 	_backdrop.queue_free()
 	_fx_root.queue_free()
+
+
+## Wszyscy biegną naraz (`runs`: pary [BattleActor, punkt]); czeka, aż dobiegnie ostatni.
+func _move_all(runs: Array[Array]) -> void:
+	var slowest := runs[0]
+	for run in runs:
+		if (run[0] as BattleActor).feet().distance_to(run[1]) > (slowest[0] as BattleActor).feet().distance_to(slowest[1]):
+			slowest = run
+	for run in runs:
+		if run != slowest:
+			_move(run[0], run[1], RUN_SPEED)
+	await _move(slowest[0], slowest[1], RUN_SPEED)
 
 
 ## Inne potwory na mapie znikają na czas walki.
@@ -338,17 +354,14 @@ func _hide_bystanders() -> void:
 			_hidden.append(node)
 
 
-## Drzewa i obiekty mapy nachodzące na pas areny (od stóp walczących w górę) stają się półprzezroczyste.
-func _fade_cover() -> void:
-	var width := _arena.monster_spot.x - _arena.hero_spot.x
-	var stage := Rect2(_arena.hero_spot - Vector2(Grid.TILE_SIZE, BODY_HEIGHT), Vector2(width + Grid.TILE_SIZE * 2, BODY_HEIGHT + Grid.TILE_SIZE))
+## Drzewa, kamienie i kłody (obiekty i kafelki warstwy przeszkód), które nachodzą na pole walki, znikają.
+func _clear_field() -> void:
 	var layers: Array[TileMapLayer] = []
-	for child in _world.get_children():
-		if child is TileMapLayer and (child as TileMapLayer).collision_enabled and child.name != "Ground":
-			layers.append(child)
+	if _heroes[0].obstacles:
+		layers.append(_heroes[0].obstacles)
 	var tween := create_tween().set_parallel()
-	tween.tween_interval(0.0)
-	_cover.cover(get_tree(), layers, stage, tween)
+	tween.tween_interval(BattleBackdrop.FADE_TIME)
+	_cover.cover(get_tree(), layers, _arena.field(), tween)
 
 
 ## Bieg postaci do punktu `to` (globalnie): bohater biegnie z animacją chodu, potwór podskakuje.

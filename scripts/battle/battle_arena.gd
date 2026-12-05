@@ -1,73 +1,65 @@
 class_name BattleArena
 extends RefCounted
-## Rozstawienie walki na mapie: kamera staje w pobliżu spotkania (nie wychodzi poza mapę), bohater
-## podbiega na lewą stronę ekranu (ok. 1/3 szerokości), potwór na prawą (ok. 2/3). Obaj stoją na środkach
-## wolnych kratek (nie na drzewie): arena przesuwa się o kilka kratek, aż znajdzie miejsce. Najpierw szuka
-## czystej areny (wolna droga między walczącymi i dwa rzędy pod nią, bo z nich rosną korony drzew, które by
-## zasłoniły walkę), potem samej wolnej drogi (doskok nie przez drzewa), na końcu wolnych kratek pod stopami. Stopy stoją trochę nad środkiem ekranu, bo dół zajmuje kwiat i karta drużyny.
+## Rozstawienie walki na mapie: kamera staje w pobliżu spotkania (nie wychodzi poza mapę), drużyna stoi po
+## lewej stronie ekranu (pierwszy bohater ok. 1/3 szerokości), potwory po prawej (pierwszy ok. 2/3), reszta
+## w lekkim skosie za nimi (FORMATION). Wszyscy stoją na środkach kratek, po których da się chodzić (nie w
+## wodzie ani w ścianie): arena przesuwa się o kilka kratek, aż każdy ma takie miejsce. Drzewa i obiekty
+## w polu walki (field) znikają na czas walki (ArenaCover), więc arena nie musi ich omijać.
 
-const SPREAD := 80.0  ## odległość każdej postaci od środka areny (1/3 ekranu 480 px na stronę = 80)
-const STAGE_RISE := 4.0  ## linia stóp tyle pikseli nad środkiem ekranu
+const SPREAD := 80.0  ## odległość pierwszych walczących od środka areny (1/3 ekranu 480 px na stronę = 80)
+const STAGE_RISE := 4.0  ## linia stóp tyle pikseli nad środkiem ekranu (dół zajmuje kwiat i karta drużyny)
 const SEARCH := 6  ## jak daleko (w kratkach) arena może się przesunąć od miejsca spotkania
-const CLEAR_ROWS_BELOW := 2  ## czysta arena: tyle rzędów pod linią stóp bez drzew (korony sięgają w górę)
+const BODY_HEIGHT := 40.0  ## postać sięga tyle pikseli nad stopy (pole walki obejmuje całe sylwetki)
+## Szyk strony walki w kratkach, od pierwszego: x w głąb własnej strony, y w dół ekranu.
+const FORMATION: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, -2), Vector2i(1, 2), Vector2i(2, 0)]
 
 var center: Vector2  ## środek kamery
-var hero_spot: Vector2  ## stopy bohatera (środek kratki)
-var monster_spot: Vector2  ## stopy potwora (środek kratki)
+var hero_spots: Array[Vector2] = []  ## stopy bohaterów (środki kratek), kolejno jak w drużynie
+var monster_spots: Array[Vector2] = []  ## stopy potworów
 
 
-## `map`: prostokąt mapy w pikselach, `view`: rozmiar ekranu, `is_free`: (cell: Vector2i) -> bool,
-## czy na kratce można stanąć (pusty = wszędzie można).
-static func layout(hero_pos: Vector2, monster_pos: Vector2, map: Rect2, view: Vector2, is_free := Callable()) -> BattleArena:
+## `heroes`/`monsters`: ilu walczy po każdej stronie (najwyżej FORMATION.size()), `map`: prostokąt mapy
+## w pikselach, `view`: rozmiar ekranu, `can_stand`: (cell: Vector2i) -> bool (pusty = wszędzie można).
+static func layout(hero_pos: Vector2, monster_pos: Vector2, map: Rect2, view: Vector2, can_stand := Callable(),
+		heroes := 1, monsters := 1) -> BattleArena:
 	var base := (hero_pos + monster_pos) / 2.0
-	var candidates: Array[BattleArena] = []
+	var first: BattleArena = null
 	for offset in _offsets():
-		candidates.append(_at(base + Vector2(offset * Grid.TILE_SIZE), map, view))
-	if not is_free.is_valid():
-		return candidates[0]
-	for rows_below in [CLEAR_ROWS_BELOW, 0]:
-		for arena in candidates:
-			if arena._band_free(is_free, rows_below):
-				return arena
-	for arena in candidates:
-		if arena._feet_free(is_free):
+		var arena := _at(base + Vector2(offset * Grid.TILE_SIZE), map, view, heroes, monsters)
+		if first == null:
+			first = arena
+		if not can_stand.is_valid() or arena._all_stand(can_stand):
 			return arena
-	return candidates[0]
+	return first
 
 
-## Kratki, które walczący zajmują i przez które biegną (od bohatera do potwora).
-func path_cells() -> Array[Vector2i]:
-	var result: Array[Vector2i] = []
-	var from := Grid.to_cell(hero_spot)
-	var to := Grid.to_cell(monster_spot)
-	for x in range(from.x, to.x + 1):
-		result.append(Vector2i(x, from.y))
-	return result
+## Pole walki: prostokąt obejmujący wszystkie sylwetki i drogę doskoku między stronami (piksele mapy).
+func field() -> Rect2:
+	var rect := Rect2(hero_spots[0], Vector2.ZERO)
+	for spot in hero_spots + monster_spots:
+		rect = rect.expand(spot)
+	return rect.grow_individual(Grid.TILE_SIZE, BODY_HEIGHT, Grid.TILE_SIZE, Grid.TILE_SIZE)
 
 
-func _feet_free(is_free: Callable) -> bool:
-	return is_free.call(Grid.to_cell(hero_spot)) and is_free.call(Grid.to_cell(monster_spot))
-
-
-## Wolna droga między walczącymi i `rows_below` rzędów pod nią.
-func _band_free(is_free: Callable, rows_below: int) -> bool:
-	for row in rows_below + 1:
-		if not path_cells().all(func(c: Vector2i) -> bool: return is_free.call(c + Vector2i(0, row))):
-			return false
-	return true
+func _all_stand(can_stand: Callable) -> bool:
+	return (hero_spots + monster_spots).all(func(spot: Vector2) -> bool: return can_stand.call(Grid.to_cell(spot)))
 
 
 ## Arena z linią stóp w okolicy punktu `point`; stopy na środkach kratek.
-static func _at(point: Vector2, map: Rect2, view: Vector2) -> BattleArena:
+static func _at(point: Vector2, map: Rect2, view: Vector2, heroes: int, monsters: int) -> BattleArena:
 	var arena := BattleArena.new()
 	arena.center = _clamp_to_map(point, map, view).round()
 	var stage := arena.center + Vector2.UP * STAGE_RISE
-	arena.hero_spot = Grid.to_position(Grid.to_cell(stage + Vector2.LEFT * SPREAD))
-	arena.monster_spot = Grid.to_position(Grid.to_cell(stage + Vector2.RIGHT * SPREAD))
+	var hero_cell := Grid.to_cell(stage + Vector2.LEFT * SPREAD)
+	var monster_cell := Grid.to_cell(stage + Vector2.RIGHT * SPREAD)
+	for i in heroes:
+		arena.hero_spots.append(Grid.to_position(hero_cell + Vector2i(-FORMATION[i].x, FORMATION[i].y)))
+	for i in monsters:
+		arena.monster_spots.append(Grid.to_position(monster_cell + FORMATION[i]))
 	return arena
 
 
-## Przesunięcia areny w kratkach, od najbliższych (najpierw w pionie, bo poziomo kamera mało się rusza).
+## Przesunięcia areny w kratkach, od najbliższych (przy równej odległości najpierw w pionie).
 static func _offsets() -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
 	for y in range(-SEARCH, SEARCH + 1):

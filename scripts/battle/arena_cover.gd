@@ -1,24 +1,22 @@
 class_name ArenaCover
 extends RefCounted
-## Na czas walki drzewa i obiekty mapy, których grafika nachodzi na pas areny (np. korona drzewa rosnącego
-## tuż pod nią), stają się półprzezroczyste, żeby nikt nie wyglądał, jakby stał na drzewie. Obiekty
-## (MapObject) dostają przezroczystość, a kafelki z warstw przeszkód przechodzą na czas walki do
-## półprzezroczystej kopii warstwy; restore() oddaje wszystko na miejsce (kolizje w walce i tak stoją).
-
-const ALPHA := 0.3
+## Na czas walki pole walki (BattleArena.field) jest czyste: drzewa, kamienie i kłody, których grafika na nie
+## nachodzi, płynnie znikają, a po walce wracają. Obiekty (MapObject) dostają przezroczystość, a kafelki
+## z warstw przeszkód przechodzą na czas walki do osobnej kopii warstwy, która znika; uncover() je pokazuje,
+## put_back() oddaje kafelki na miejsce (kolizje w walce i tak stoją, bo świat jest w pauzie).
 
 var _objects: Array[Node2D] = []
 var _ghosts := {}  # TileMapLayer (warstwa mapy) -> TileMapLayer (półprzezroczysta kopia)
 var _moved := {}  # TileMapLayer -> Array[Vector2i] kratki przeniesione do kopii
 
 
-## Zasłaniające `stage` (prostokąt w pikselach mapy) obiekty z grupy blockers i kafelki z warstw `layers`
-## znikają do ALPHA w `tween` (równoległym).
+## Obiekty z grupy blockers i kafelki z warstw `layers` nachodzące na `stage` (prostokąt w pikselach mapy)
+## znikają w `tween` (równoległym).
 func cover(tree: SceneTree, layers: Array[TileMapLayer], stage: Rect2, tween: Tween) -> void:
 	for node in tree.get_nodes_in_group("blockers"):
 		var sprite := (node as Node).get_node_or_null("Sprite") as Sprite2D
 		if node is MapObject and sprite and (sprite.get_global_transform() * sprite.get_rect()).intersects(stage):
-			tween.tween_property(node, "modulate:a", ALPHA, BattleBackdrop.FADE_TIME)
+			tween.tween_property(node, "modulate:a", 0.0, BattleBackdrop.FADE_TIME)
 			_objects.append(node)
 	for layer in layers:
 		var cells := _covering_cells(layer, stage)
@@ -33,10 +31,20 @@ func cover(tree: SceneTree, layers: Array[TileMapLayer], stage: Rect2, tween: Tw
 			layer.erase_cell(cell)
 		_ghosts[layer] = ghost
 		_moved[layer] = cells
-		tween.tween_property(ghost, "modulate:a", ALPHA, BattleBackdrop.FADE_TIME)
+		tween.tween_property(ghost, "modulate:a", 0.0, BattleBackdrop.FADE_TIME)
 
 
-func restore() -> void:
+## Schowane obiekty i kafelki znowu się pojawiają w `tween` (równoległym).
+func uncover(tween: Tween) -> void:
+	for node in _objects:
+		if is_instance_valid(node):
+			tween.tween_property(node, "modulate:a", 1.0, BattleBackdrop.FADE_TIME)
+	for ghost: TileMapLayer in _ghosts.values():
+		tween.tween_property(ghost, "modulate:a", 1.0, BattleBackdrop.FADE_TIME)
+
+
+## Kafelki wracają z kopii do swoich warstw (po uncover()).
+func put_back() -> void:
 	for node in _objects:
 		if is_instance_valid(node):
 			node.modulate.a = 1.0
