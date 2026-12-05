@@ -28,7 +28,6 @@ const BACKDROP_Z := 80
 const FX_Z := 100  ## efekty, liczby i znaczniki nad wszystkim
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
-const MESSAGE_RECT := Rect2(100, 30, 280, 22)
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
 
@@ -54,8 +53,7 @@ var _hidden: Array[Node2D] = []  # inne potwory schowane na czas walki
 var _cover := ArenaCover.new()  # drzewa i obiekty z pola walki znikają na czas walki
 var _menu: FlowerMenu
 var _order_bar: TurnOrderBar
-var _message_panel: Panel
-var _message: Label
+var _message: MessageBox
 var _fx_root: Node2D
 var _backdrop: BattleBackdrop
 var _camera: Camera2D
@@ -205,7 +203,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 		await _strike(attacker, target, skill, toward)
 	await _move(actor, spot, DASH_SPEED)
 	_face_opponents(attacker)
-	_message_panel.hide()
+	_message.hide()
 
 
 func _strike(attacker: Battler, target: Battler, skill: Skill, toward: Vector2) -> void:
@@ -253,7 +251,7 @@ func _end(result: Result) -> void:
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
-	_message_panel.hide()
+	_message.hide()
 	for card: PartyCard in _cards.values():
 		card.hide()
 	for tag: BattlerTag in _tags.values():
@@ -449,11 +447,10 @@ func _knock_out(battler: Battler) -> void:
 
 
 func _say(text: String, hold := 0.0) -> void:
-	_message.text = text
-	_message_panel.show()
+	_message.show_text(text)
 	if hold > 0.0:
 		await get_tree().create_timer(hold).timeout
-		_message_panel.hide()
+		_message.hide()
 
 
 # --- Budowa ---
@@ -482,14 +479,8 @@ func _build() -> void:
 	add_child(_order_bar)
 	_menu = FlowerMenu.new()
 	add_child(_menu)
-	_message_panel = UiStyle.make_panel(MESSAGE_RECT)
-	add_child(_message_panel)
-	_message = UiStyle.make_label("")
-	_message.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_message_panel.add_child(_message)
-	_message_panel.hide()
+	_message = MessageBox.new()
+	add_child(_message)
 	_refresh()
 
 

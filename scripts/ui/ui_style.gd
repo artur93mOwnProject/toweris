@@ -18,15 +18,20 @@ const COLOR_NARRATION := Color("d8e2ff")  # tekst narratora
 const COLOR_OUTLINE := Color("101830")  # obrys liczb, ciemne tło pod okienkami
 
 
-## Okienko z ramką w podanym prostokącie (jeszcze bez rodzica).
-static func make_panel(rect: Rect2) -> Panel:
+## Tło okienka: kolor okna z jasną ramką.
+static func window_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = COLOR_WINDOW
 	style.border_color = COLOR_BORDER
 	style.set_border_width_all(BORDER_WIDTH)
 	style.set_corner_radius_all(CORNER_RADIUS)
+	return style
+
+
+## Okienko z ramką w podanym prostokącie (jeszcze bez rodzica).
+static func make_panel(rect: Rect2) -> Panel:
 	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", window_style())
 	panel.position = rect.position
 	panel.size = rect.size
 	return panel

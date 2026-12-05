@@ -11,7 +11,8 @@ const RECOIL_TIME := 0.06
 const SHAKE_STEP := 0.04  ## sekundy na jedno przesunięcie kamery
 const DISSOLVE_TIME := 0.5
 const NUMBER_HOLD := 0.35  ## liczba stoi po podskokach, zanim zniknie
-const NUMBER_GAP := Vector2(-6, -12)  ## liczba nad czubkiem postaci (lewy górny róg napisu)
+const NUMBER_WIDTH := 32.0  ## napis liczby wyśrodkowany w tej szerokości
+const NUMBER_LIFT := 8.0  ## środek liczby tyle pikseli nad środkiem postaci: liczba stoi na ciele, pod znacznikiem
 const COLOR_BLOCKED := Color("b8c0d8")  ## 0 przy odbiciu od pancerza
 const COLOR_SKILL := Color("ffe066")  ## obrażenia z umiejętności
 
@@ -37,11 +38,15 @@ func shake(strength: int) -> void:
 	await tween.finished
 
 
-## Liczba nad postacią: podskakuje (HitMotion.number_height), stoi chwilę i znika.
+## Liczba na postaci: podskakuje (HitMotion.number_height), stoi chwilę i znika. Wyskakuje ze środka grafiki,
+## a nie znad głowy, bo nad głową potwora stoi znacznik (BattlerTag) z nazwą i paskiem HP.
 func number(target: BattleActor, value: int, color: Color) -> void:
 	var label := UiStyle.make_label(str(value), color)
 	UiStyle.add_outline(label)
-	var base := (target.top() + NUMBER_GAP).round()
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size.x = NUMBER_WIDTH
+	var height := label.get_minimum_size().y
+	var base := (target.center() - Vector2(NUMBER_WIDTH / 2.0, NUMBER_LIFT + height / 2.0)).round()
 	label.position = base
 	fx_root.add_child(label)
 	var tween := create_tween()

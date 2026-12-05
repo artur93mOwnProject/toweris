@@ -30,7 +30,7 @@ func center() -> Vector2:
 	return visual.global_position + _offset()
 
 
-## Czubek grafiki (nad nim liczba obrażeń i ikona zamiaru).
+## Czubek grafiki (nad nim znacznik potwora z ikoną zamiaru).
 func top() -> Vector2:
 	return center() - Vector2(0, texture().get_height() / 2.0)
 

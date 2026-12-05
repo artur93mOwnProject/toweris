@@ -56,7 +56,6 @@ const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
 const CURSOR := "> "
 const NO_CURSOR := "  "
-const INFO_RECT := Rect2(100, 30, 280, 22)
 
 var _member: Battler
 var _can_equip := false
@@ -77,8 +76,7 @@ var _name: Label
 var _list_panel: Panel
 var _rows: Array[Label] = []
 var _costs: Array[Label] = []
-var _info_panel: Panel
-var _info: Label
+var _info: MessageBox
 
 
 func _ready() -> void:
@@ -97,13 +95,8 @@ func _ready() -> void:
 	_petal_cursor.count = Petal.ORDER.size()
 	_list_panel = UiStyle.make_panel(Rect2(0, 0, LIST_WIDTH, ROW_HEIGHT + PADDING.y * 2))
 	add_child(_list_panel)
-	_info_panel = UiStyle.make_panel(INFO_RECT)
-	add_child(_info_panel)
-	_info = UiStyle.make_label("")
-	_info.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_info_panel.add_child(_info)
+	_info = MessageBox.new()
+	add_child(_info)
 	_set_mode(Mode.CLOSED)
 
 
@@ -204,7 +197,7 @@ func _set_mode(mode: Mode) -> void:
 func _refresh() -> void:
 	_flower.visible = _mode != Mode.CLOSED
 	_list_panel.visible = _mode == Mode.ACTIONS
-	_info_panel.visible = false
+	_info.hide()
 	if _mode == Mode.CLOSED:
 		return
 	_layout_flower()
@@ -292,8 +285,7 @@ func _command_open(command: BattleCommand.Kind) -> bool:
 
 
 func _show_info(text: String) -> void:
-	_info.text = text
-	_info_panel.visible = true
+	_info.show_text(text)
 
 
 func _paint(label: Label, active: bool, usable: bool) -> void:
