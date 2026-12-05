@@ -54,14 +54,31 @@ func _ready() -> void:
 			child.encountered.connect(_on_encounter)
 	if _hero:
 		add_child(QuestHud.new())
-		if Game.spawn_cell != Game.NO_SPAWN:
-			_hero.place_at(Game.spawn_cell)
-			_hero.face(Game.spawn_facing)
-			Game.spawn_cell = Game.NO_SPAWN
-			var door := _door_at(_hero.cell - _hero.facing)  # bohater właśnie wyszedł z tych drzwi
-			if door:
-				_close_door_behind(door)
 		_hero_start = _hero.cell
+		if Game.spawn_cell != Game.NO_SPAWN:
+			_place_arriving_hero()
+
+
+## Stawia bohatera, który przyszedł z innej mapy: na kratce przybycia albo na schodach, z których zejdzie.
+func _place_arriving_hero() -> void:
+	var spawn := Game.spawn_cell
+	var walk := Game.spawn_walk
+	var lift := Game.spawn_lift
+	Game.spawn_cell = Game.NO_SPAWN
+	Game.spawn_walk = []
+	Game.spawn_lift = []
+	_hero_start = spawn
+	if walk.is_empty():
+		_hero.place_at(spawn)
+		_hero.face(Game.spawn_facing)
+		var door := _door_at(_hero.cell - _hero.facing)  # bohater właśnie wyszedł z tych drzwi
+		if door:
+			_close_door_behind(door)
+		return
+	_hero.place_at(StairWalk.start_for(spawn, walk), lift[0] if not lift.is_empty() else 0)
+	_hero.modulate = StairWalk.HIDDEN
+	await _hero.walk(walk, false, lift)
+	_hero.face(Game.spawn_facing)
 
 
 func _on_hero_stepped(cell: Vector2i) -> void:
@@ -78,7 +95,9 @@ func _on_hero_stepped(cell: Vector2i) -> void:
 	if door:
 		get_tree().paused = true  # bohater nie wycofa się, gdy drzwi stoją otwarte
 		await door.open()
-	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing)
+	if not exit.walk_in.is_empty():
+		await _hero.walk(exit.walk_in, true, exit.walk_in_lift)  # schody: bohater wchodzi po stopniach i znika
+	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing, exit.arrival_walk, exit.arrival_lift)
 
 
 ## Bohater rusza na kratkę drzwi, przez które da się wyjść: drzwi otwierają się, zanim do nich dojdzie.

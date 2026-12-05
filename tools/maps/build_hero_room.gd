@@ -1,9 +1,8 @@
 extends SceneTree
 ## Buduje mapę „pokój bohatera” na piętrze domu z pokoju namalowanego w PixelLab
-## (assets/rooms/hero_room/, rozpakowany przez tools/art/extract_room.py z poprawionego obrazu room_stairs_fix.png;
-## surowe: art/pixellab/rooms/hero_room/). Tu bohater budzi się po intro.
-## Schody na parter (scenes/world/house_ground.tscn) są w tym samym miejscu domu co bieg na parterze (/wnetrza):
-## przy prawej ścianie otwór w podłodze z balustradą; górny stopień przy tylnej ścianie, wchodzi się z lewej.
+## (assets/rooms/hero_room/; tło = art/pixellab/rooms/hero_room/room_stairs_h.png z otworem schodów,
+## meble rozpakowane przez tools/art/extract_room.py). Tu bohater budzi się po intro.
+## Schody na parter: otwór nad biegiem z parteru wzdłuż tylnej ściany (HouseStairs, /wnetrza).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_hero_room.gd [-- --force]
 
@@ -13,9 +12,6 @@ const TILESET_PATH := "res://scenes/world/hero_room_tileset.tres"
 
 ## Podłoga w pikselach obrazu (z get_room: „walkable”); dolna ściana jest zamknięta.
 const WALKABLE_PX: Array[Rect2i] = [Rect2i(16, 48, 224, 192)]
-const STAIRWELL := Rect2i(12, 3, 3, 6)  # otwór schodów z ramą i balustradą (kratki mapy)
-const STAIRS_TOP := Rect2i(12, 3, 1, 1)  # górny stopień od strony pokoju: wejście = zejście na parter
-const STAIRS_LANDING := Vector2i(11, 3)  # tu bohater staje po wejściu z parteru (obok górnego stopnia)
 const BEDSIDE := Vector2i(5, 6)  # obok łóżka: tu bohater wstaje
 
 ## Kratki blokowane przez meble (kratki mapy); grafika stoi na lewej dolnej kratce.
@@ -28,7 +24,6 @@ const FOOTPRINTS := {
 }
 
 const GROUND_MAP := "res://scenes/world/house_ground.tscn"
-const GROUND_ARRIVAL := Vector2i(13, 8)  # na parterze przy dolnym stopniu (build_house_ground.gd: STAIRS_FOOT)
 
 
 func _initialize() -> void:
@@ -39,10 +34,12 @@ func _initialize() -> void:
 	PaintedRoomBuilder.save_tileset(ROOM_DIR, TILESET_PATH)
 	var map := MapBuilder.new("HeroRoom", PaintedRoomBuilder.map_size(ROOM_DIR), 1, TILESET_PATH)
 	var room := PaintedRoomBuilder.new(map, ROOM_DIR)
-	room.paint(WALKABLE_PX, RoomLayout.cells_except(STAIRWELL, STAIRS_TOP))
+	room.paint(WALKABLE_PX, RoomLayout.cells_except(HouseStairs.UPPER_WELL, HouseStairs.UPPER_ENTRY))
 	room.add_pieces(FOOTPRINTS)
-	map.add_exit("ExitStairs", STAIRS_TOP, GROUND_MAP, GROUND_ARRIVAL, Vector2i.DOWN)
+	var top := HouseStairs.UPPER_ENTRY.position
+	map.add_stairs("ExitStairs", HouseStairs.UPPER_ENTRY, GROUND_MAP, HouseStairs.GROUND_FOOT, Vector2i.LEFT,
+		HouseStairs.DOWN, HouseStairs.ARRIVE_GROUND, HouseStairs.upper_lifts(top, HouseStairs.DOWN),
+		HouseStairs.ground_lifts(StairWalk.start_for(HouseStairs.GROUND_FOOT, HouseStairs.ARRIVE_GROUND), HouseStairs.ARRIVE_GROUND))
 	map.add_hero(BEDSIDE)
-	print("Przybycie z parteru: ", STAIRS_LANDING, " (wpisz jako ROOM_ARRIVAL w build_house_ground.gd)")
 	map.save(SCENE_PATH)
 	quit()

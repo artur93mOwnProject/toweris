@@ -12,6 +12,8 @@ const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres")]
 var party: Array[Battler] = []
 var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN = miejsce ze sceny)
 var spawn_facing := Vector2i.DOWN
+var spawn_walk: Array[Vector2i] = []  # kroki bohatera po schodach na nowej mapie (MapExit.arrival_walk)
+var spawn_lift: Array[int] = []  # wysokość bohatera na tych krokach (MapExit.arrival_lift)
 var changing_map := false
 var flags := {}  # flagi fabularne, np. "quest_firewood" (co już się wydarzyło)
 var inventory := Inventory.new()  # plecak drużyny
@@ -61,7 +63,8 @@ func is_equipped(item: Item) -> bool:
 	return party.any(func(member: Battler) -> bool: return member.equipment.weapon == item)
 
 
-func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN) -> void:
+func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, walk: Array[Vector2i] = [],
+		lift: Array[int] = []) -> void:
 	if changing_map:
 		return
 	changing_map = true
@@ -69,6 +72,8 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN) ->
 	await _fade_to(1.0)
 	spawn_cell = spawn
 	spawn_facing = facing
+	spawn_walk = walk
+	spawn_lift = lift
 	get_tree().change_scene_to_file(scene_path)
 	await get_tree().scene_changed
 	get_tree().paused = false

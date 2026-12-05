@@ -9,6 +9,8 @@ const HERO_SCENE := "res://scenes/hero/hero.tscn"
 const MAP_SCRIPT := "res://scripts/world/floor_map.gd"
 const EXIT_SCRIPT := "res://scripts/world/map_exit.gd"
 const INTRO_SCRIPT := "res://scripts/world/scene_intro.gd"
+const STAIR_HINT_SCRIPT := "res://scripts/world/stair_hint.gd"
+const STAIR_ARROW := "res://assets/ui/stair_arrow.png"
 
 const FLOOR := 0  # źródło TilesetFloor.png
 const NATURE := 1  # źródło TilesetNature.png
@@ -168,7 +170,7 @@ func add_monster(scene_path: String, node_name: String, cell: Vector2i) -> Node2
 ## `locked_dialogue_path` niepuste = przejście zamknięte, bohater mówi, dlaczego;
 ## z `open_flag` zamknięte tylko do czasu ustawienia tej flagi fabularnej.
 func add_exit(exit_name: String, area: Rect2i, target_map: String, spawn: Vector2i,
-		facing := Vector2i.DOWN, locked_dialogue_path := "", open_flag := "") -> void:
+		facing := Vector2i.DOWN, locked_dialogue_path := "", open_flag := "") -> Node2D:
 	var exit := Node2D.new()
 	exit.name = exit_name
 	exit.set_script(load(EXIT_SCRIPT))
@@ -182,6 +184,27 @@ func add_exit(exit_name: String, area: Rect2i, target_map: String, spawn: Vector
 		exit.set("locked_dialogue", load(locked_dialogue_path))
 	root.add_child(exit)
 	exit.owner = root
+	return exit
+
+
+## Schody na inną mapę: przejście z krokami po stopniach (MapExit.walk_in, arrival_walk, StairWalk).
+## `walk_in_lift` i `arrival_lift`: wysokości bohatera na trasach (StairWalk.lifts), żeby szedł po stopniach.
+func add_stairs(exit_name: String, area: Rect2i, target_map: String, spawn: Vector2i, facing: Vector2i,
+		walk_in: Array[Vector2i], arrival_walk: Array[Vector2i],
+		walk_in_lift: Array[int] = [], arrival_lift: Array[int] = []) -> void:
+	var exit := add_exit(exit_name, area, target_map, spawn, facing)
+	exit.set("walk_in", walk_in)
+	exit.set("arrival_walk", arrival_walk)
+	exit.set("walk_in_lift", walk_in_lift)
+	exit.set("arrival_lift", arrival_lift)
+	var hint := Sprite2D.new()  # strzałka: tu wejść, w tę stronę iść
+	hint.name = "Hint"
+	hint.set_script(load(STAIR_HINT_SCRIPT))
+	hint.texture = load(STAIR_ARROW)
+	hint.position = Vector2(area.size - Vector2i.ONE) * Grid.TILE_SIZE / 2.0  # środek obszaru przejścia
+	hint.set("direction", walk_in[0])
+	exit.add_child(hint)
+	hint.owner = root
 
 
 ## Dialog na wejście na mapę; z `once_flag` tylko za pierwszym razem w grze.

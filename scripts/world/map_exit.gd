@@ -12,6 +12,15 @@ extends Node2D
 @export var area := Rect2i(0, 0, 1, 1)  ## kratki przejścia względem kratki węzła
 @export var locked_dialogue: Dialogue  ## powód zamknięcia; bez `open_flag` = zamknięte na stałe
 @export var open_flag := ""  ## niepusta = zamknięte, dopóki ta flaga fabularna nie jest ustawiona
+@export_group("Schody")
+## Kroki po stopniach po wejściu na przejście (bohater znika w głębi schodów), np. [RIGHT, DOWN, DOWN].
+@export var walk_in: Array[Vector2i] = []
+## Kroki na mapie docelowej z drugiego końca schodów do `spawn_cell` (bohater wyłania się ze schodów).
+@export var arrival_walk: Array[Vector2i] = []
+## Wysokość bohatera nad podłogą (px) na starcie i po każdym kroku `walk_in` (StairWalk.lifts); pusta = płasko.
+@export var walk_in_lift: Array[int] = []
+## To samo dla `arrival_walk` na mapie docelowej.
+@export var arrival_lift: Array[int] = []
 
 var cell := Vector2i.ZERO
 ## Sprawdzanie flag fabularnych (flaga: String) -> bool; w grze Game.has_flag, w testach podmiana.

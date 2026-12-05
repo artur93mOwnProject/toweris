@@ -73,10 +73,10 @@ func _process(_delta: float) -> void:
 		_try_step()
 
 
-## Przenosi bohatera od razu na kratkę (wejście na mapę, teleport, testy).
-func place_at(c: Vector2i) -> void:
+## Przenosi bohatera od razu na kratkę (wejście na mapę, teleport, testy); `lift` = piksele nad podłogą (schody).
+func place_at(c: Vector2i, lift := 0) -> void:
 	cell = c
-	position = Grid.to_position(c)
+	position = Grid.to_position(c) + Vector2.UP * lift
 
 
 ## Ustawia kierunek patrzenia (np. po przejściu na nową mapę).
@@ -123,20 +123,43 @@ func _current_direction() -> Vector2i:
 	return _held[0] if not _held.is_empty() else Vector2i.ZERO
 
 
+## Scenka na schodach: bohater idzie trasą `dirs` (pojedyncze kroki, bez kolizji i przejść) i przy wejściu
+## (`entering`) ciemnieje i znika w głębi schodów, a przy przybyciu wyłania się z nich (StairWalk).
+## `lifts`: wysokość nad podłogą na starcie i po każdym kroku (wchodzenie po stopniach); pusta = płasko.
+func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void:
+	_moving = true
+	release_keys()
+	for i in dirs.size():
+		facing = dirs[i]
+		cell += dirs[i]
+		var tween := _move_tween(lifts[i + 1] if i + 1 < lifts.size() else 0)
+		tween.tween_property(self, "modulate", StairWalk.tint(i + 1, dirs.size(), entering), step_time)
+		await tween.finished
+		_walk.next_step()
+	_moving = false
+	_stand()
+
+
 func _step(dir: Vector2i) -> void:
 	_moving = true
 	cell += dir
 	step_started.emit(cell)
-	var tween := create_tween().set_parallel()
-	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
-	tween.tween_method(_show_walk_frame, 0.0, 1.0, step_time)
-	await tween.finished
+	await _move_tween().finished
 	_moving = false
 	_walk.next_step()
 	stepped.emit(cell)
 	_try_step()  # trzymany klawisz: idź dalej bez przerwy na klatkę
 	if not _moving:
 		_stand()
+
+
+## Krok na bieżącą kratkę `cell` (`lift` pikseli nad podłogą): przesunięcie i klatki chodu
+## (równolegle można dodać inne zmiany).
+func _move_tween(lift := 0) -> Tween:
+	var tween := create_tween().set_parallel()
+	tween.tween_property(self, "position", Grid.to_position(cell) + Vector2.UP * lift, step_time)
+	tween.tween_method(_show_walk_frame, 0.0, 1.0, step_time)
+	return tween
 
 
 func _show_walk_frame(progress: float) -> void:

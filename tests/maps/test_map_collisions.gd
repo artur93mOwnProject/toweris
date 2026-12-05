@@ -51,6 +51,22 @@ func test_every_arrival_is_free_and_connected() -> void:
 		_assert_arrival(arrival[0], arrival[1], arrival[2])
 
 
+## Schody: trasy to pojedyncze kroki, wejście startuje z kratki przejścia, przybycie zaczyna się na mapie docelowej.
+func test_stair_walks_are_single_steps_inside_maps() -> void:
+	for path in _map_paths():
+		var map := (load(path) as PackedScene).instantiate()
+		for child in map.get_children():
+			if child is MapExit and not (child.walk_in.is_empty() and child.arrival_walk.is_empty()):
+				var where := "%s/%s" % [path.get_file(), child.name]
+				assert_true(StairWalk.is_valid(child.walk_in) and StairWalk.is_valid(child.arrival_walk), "%s: same pojedyncze kroki" % where)
+				assert_false(child.walk_in.is_empty() or child.arrival_walk.is_empty(), "%s: schody mają obie trasy" % where)
+				var target := (load(child.target_map) as PackedScene).instantiate()
+				var bounds := MapCollision.new(target).bounds
+				assert_true(bounds.has_point(StairWalk.start_for(child.spawn_cell, child.arrival_walk)), "%s: przybycie zaczyna się na mapie" % where)
+				target.free()
+		map.free()
+
+
 func _assert_arrival(target: String, cell: Vector2i, from: String) -> void:
 	var map := (load(target) as PackedScene).instantiate()
 	var collision := MapCollision.new(map)
