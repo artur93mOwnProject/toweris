@@ -1,25 +1,44 @@
 class_name UiStyle
 extends RefCounted
 ## Wspólny wygląd okienek gry (walka, dialogi, później menu i sklep): kolory, czcionka, panele.
-## Tymczasowo prosty styl pierwszych Final Fantasy; zmiana tutaj zmienia wszystkie okienka.
+## Styl „Zielnik”: kremowy papier w ramce z łodyżki; duże okna mają pąki w rogach (grafika 9-slice),
+## małe tylko cienką zieloną ramkę. Tekst na papierze ciemnobrązowy (COLOR_INK…), napisy na mapie
+## i obrazach białe z ciemnym obrysem (COLOR_TEXT…). Zmiana tutaj zmienia wszystkie okienka.
 
 const FONT_SIZE := 10
 const TITLE_FONT_SIZE := 40
 const OUTLINE_SIZE := 4
 const BORDER_WIDTH := 2
-const CORNER_RADIUS := 3
+const CORNER_RADIUS := 2
+const FRAME := preload("res://assets/ui/window/frame.png")
+const FRAME_SLICE := 24  ## 9-slice ramki: rogi z pąkami (piksele tekstury)
+const FRAME_OVERHANG := 11  ## łodyżka i pąki wystają tyle pikseli poza prostokąt okna (papier = prostokąt)
 
-const COLOR_WINDOW := Color("1d2f8a")
-const COLOR_BORDER := Color("e8ecff")
-const COLOR_TEXT := Color.WHITE
+const COLOR_WINDOW := Color("f1e3bf")  # papier
+const COLOR_BORDER := Color("164c2d")  # łodyżka
+const COLOR_INK := Color("3d2b1f")  # tekst na papierze
+const COLOR_INK_HIGHLIGHT := Color("b8361e")  # aktywny wybór na papierze, imię mówcy
+const COLOR_INK_DISABLED := Color("a89478")
+const COLOR_INK_NARRATION := Color("6e5b49")
+const COLOR_TEXT := Color.WHITE  # napisy na mapie i obrazach (z obrysem)
 const COLOR_HIGHLIGHT := Color("ffe066")  # aktywny wybór, imię mówcy
 const COLOR_DISABLED := Color("9aa0b5")  # np. bohater bez przytomności
 const COLOR_NARRATION := Color("d8e2ff")  # tekst narratora
 const COLOR_OUTLINE := Color("101830")  # obrys liczb, ciemne tło pod okienkami
 
 
-## Tło okienka: kolor okna z jasną ramką.
-static func window_style() -> StyleBoxFlat:
+## Tło okienka: papier z cienką ramką z łodyżki, a z `framed` pełna ramka z pąkami w rogach (dla dużych
+## okien: dialog, ekwipunek; wystaje FRAME_OVERHANG pikseli poza okno, więc okno potrzebuje miejsca dookoła).
+static func window_style(framed := false) -> StyleBox:
+	if framed:
+		var frame := StyleBoxTexture.new()
+		frame.texture = FRAME
+		frame.set_texture_margin_all(FRAME_SLICE)
+		frame.set_expand_margin_all(FRAME_OVERHANG)
+		frame.set_content_margin_all(0)
+		frame.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		frame.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		return frame
 	var style := StyleBoxFlat.new()
 	style.bg_color = COLOR_WINDOW
 	style.border_color = COLOR_BORDER
@@ -28,16 +47,17 @@ static func window_style() -> StyleBoxFlat:
 	return style
 
 
-## Okienko z ramką w podanym prostokącie (jeszcze bez rodzica).
-static func make_panel(rect: Rect2) -> Panel:
+## Okienko w podanym prostokącie (jeszcze bez rodzica); `framed` jak w window_style().
+static func make_panel(rect: Rect2, framed := false) -> Panel:
 	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", window_style())
+	panel.add_theme_stylebox_override("panel", window_style(framed))
 	panel.position = rect.position
 	panel.size = rect.size
 	return panel
 
 
-static func make_label(text: String, color := COLOR_TEXT) -> Label:
+## Napis w okienku (domyślnie ciemny tekst na papierze; napisy na mapie podają COLOR_TEXT i obrys).
+static func make_label(text: String, color := COLOR_INK) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override("font_size", FONT_SIZE)
@@ -51,10 +71,10 @@ static func add_outline(label: Label, size := OUTLINE_SIZE) -> void:
 	label.add_theme_constant_override("outline_size", size)
 
 
-## Kolor pozycji w menu: wybrana złota, zwykła biała, niedostępna szara.
+## Kolor pozycji w menu na papierze: wybrana czerwona jak pąk, zwykła ciemna, niedostępna wyblakła.
 static func paint_choice(label: Label, active: bool, usable := true) -> void:
-	var color := COLOR_HIGHLIGHT if active else COLOR_TEXT
-	label.add_theme_color_override("font_color", color if usable else COLOR_DISABLED)
+	var color := COLOR_INK_HIGHLIGHT if active else COLOR_INK
+	label.add_theme_color_override("font_color", color if usable else COLOR_INK_DISABLED)
 
 
 ## Pasek (HP, SP) w prostokącie `rect` wnętrza: ciemna ramka 1 px dookoła, puste tło, wypełnienie `part` (0–1).

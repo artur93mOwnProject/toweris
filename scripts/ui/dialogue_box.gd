@@ -8,7 +8,7 @@ extends CanvasLayer
 signal finished
 
 const SCREEN := Vector2(480, 270)
-const MARGIN := 8.0
+const MARGIN := 8.0 + UiStyle.FRAME_OVERHANG  ## ramka z pąkami wystaje poza okno
 const BOX_HEIGHT := 64.0
 const PADDING := Vector2(10, 6)
 const NAME_TAB_SIZE := Vector2(96, 18)
@@ -64,7 +64,7 @@ func _show_line(line: DialogueLine) -> void:
 	_text.text = line.message()
 	_text.visible_characters = 0
 	_text.add_theme_color_override("font_color",
-			UiStyle.COLOR_NARRATION if line.is_narration() else UiStyle.COLOR_TEXT)
+			UiStyle.COLOR_INK_NARRATION if line.is_narration() else UiStyle.COLOR_INK)
 	_arrow.hide()
 	_blink = 0.0
 
@@ -77,7 +77,7 @@ func _on_finished() -> void:
 func _build() -> void:
 	var top := MARGIN - NAME_TAB_OFFSET.y if at_top else SCREEN.y - MARGIN - BOX_HEIGHT
 	var box_rect := Rect2(MARGIN, top, SCREEN.x - MARGIN * 2.0, BOX_HEIGHT)
-	var box := UiStyle.make_panel(box_rect)
+	var box := UiStyle.make_panel(box_rect, true)
 	add_child(box)
 
 	_text = UiStyle.make_label("")
@@ -88,14 +88,14 @@ func _build() -> void:
 
 	_arrow = Polygon2D.new()
 	_arrow.polygon = PackedVector2Array(ARROW_POINTS)
-	_arrow.color = UiStyle.COLOR_HIGHLIGHT
+	_arrow.color = UiStyle.COLOR_INK_HIGHLIGHT
 	_arrow.position = box_rect.size - ARROW_MARGIN
 	_arrow.hide()
 	box.add_child(_arrow)
 
 	_name_tab = UiStyle.make_panel(Rect2(box_rect.position + NAME_TAB_OFFSET, NAME_TAB_SIZE))
 	add_child(_name_tab)
-	_name = UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
+	_name = UiStyle.make_label("", UiStyle.COLOR_INK_HIGHLIGHT)
 	_name.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

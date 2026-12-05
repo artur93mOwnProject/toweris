@@ -118,9 +118,9 @@ func _item_name(item: Item) -> String:
 
 
 func _build() -> void:
-	var main := UiStyle.make_panel(PANEL)
+	var main := UiStyle.make_panel(PANEL, true)
 	add_child(main)
-	var title := UiStyle.make_label(tr("EQUIP_TITLE"), UiStyle.COLOR_HIGHLIGHT)
+	var title := UiStyle.make_label(tr("EQUIP_TITLE"), UiStyle.COLOR_INK_HIGHLIGHT)
 	title.position = PADDING
 	main.add_child(title)
 	_stats = UiStyle.make_label("")
@@ -129,7 +129,7 @@ func _build() -> void:
 	_weapon_row = UiStyle.make_label("")
 	_weapon_row.position = PADDING + Vector2(0, LINE_HEIGHT * 3.5)
 	main.add_child(_weapon_row)
-	_hint = UiStyle.make_label(tr("EQUIP_HINT"), UiStyle.COLOR_DISABLED)
+	_hint = UiStyle.make_label(tr("EQUIP_HINT"), UiStyle.COLOR_INK_DISABLED)
 	_hint.position = Vector2(PANEL.size.x - 150, PADDING.y)
 	main.add_child(_hint)
 
@@ -144,7 +144,7 @@ func _build() -> void:
 
 	var info_panel := UiStyle.make_panel(INFO_PANEL)
 	add_child(info_panel)
-	_info = UiStyle.make_label("", UiStyle.COLOR_NARRATION)
+	_info = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
 	_info.position = PADDING
 	_info.size = INFO_PANEL.size - PADDING * 2
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

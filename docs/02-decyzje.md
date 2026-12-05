@@ -144,6 +144,7 @@
 - Kwiat walki obraca się: wybrany płatek jest zawsze na górze, pod złotym pierścieniem (projektant).
 - Wybór celu w walce: po Ataku albo umiejętności strzałki przesuwają cel po stojących potworach od lewej do prawej (w kółko), Enter potwierdza, Esc wraca do kwiatu; wskazany potwór ma żółtą nazwę i kołyszącą się strzałkę; przy jednym stojącym potworze wybór jest pomijany (propozycja AI, zatwierdzona 2026-12-05).
 - Nad potworem zwykle tylko ikony zamiaru i pancerza; nazwa i pasek HP wszystkich stojących potworów pojawiają się przy wyborze celu, a pasek trafionego potwora na ok. 1 s po ciosie (propozycja AI, zatwierdzona 2026-12-05).
+- Kierunek interfejsu „Zielnik”: okna jak kremowy papier zielnika w ramce z ciemnozielonej łodyżki z listkami i pąkami w rogach, aktywny wybór to rozwinięty pąk; płatki kwiatu walki różne dla każdej komendy (kształt i kolor), wybrany rozwija się ze złotą żyłką (propozycja AI, zatwierdzona 2026-12-05).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

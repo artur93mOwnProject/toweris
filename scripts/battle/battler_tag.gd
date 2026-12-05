@@ -33,7 +33,7 @@ var _flash_left := 0.0
 func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_battler = battler
 	actor = map_actor
-	_name = UiStyle.make_label(battler.display_name())
+	_name = UiStyle.make_label(battler.display_name(), UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_name)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name.size.x = 120
@@ -42,7 +42,7 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_intent = _icon()
 	_guard = _icon()
 	_guard.texture = GUARD_ICON
-	_guard_turns = UiStyle.make_label("")
+	_guard_turns = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_guard_turns)
 	add_child(_guard_turns)
 	refresh()

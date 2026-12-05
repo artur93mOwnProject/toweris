@@ -71,7 +71,8 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 ## 6. Interfejs
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Ramki okienek | prosty styl pierwszych FF w kodzie (`ui_style.gd`) | ramka okna, zakładka z imieniem, kursor | `create_ui_asset` | ok. 10 |
+| Ramki okienek | **w grze:** styl „Zielnik” (`ui_style.gd`): duże okna w ramce z pąkami (`assets/ui/window/frame.png`, 20 gen. wydane), małe papier z cienką zieloną ramką w kodzie | zakładka z imieniem jako liść, kursor-pąk (zamknięty/otwarty), wskaźnik „dalej” | `create_image_pro` wg `art/concepts/ui/herbarium.jpeg` | ok. 10 |
+| Płatki kwiatu walki | jeden powielony płatek (`assets/ui/flower/`) | 5 różnych płatków wg koncepcji „Zielnik” (kształt i kolor na komendę) + wersja wybrana ze złotą żyłką, środek kwiatu | `create_image_pro` | ok. 10–20 |
 | Czcionka | domyślna czcionka Godota | czcionka pixelowa z polskimi znakami | `create_font` | 15 |
 | Ikony przedmiotów | siekiera z Ninja Adventure, drewno bez ikony | ikony 16 px: siekiera, drewno (później mikstura, kamień) | `create_image_pixen` | 2 |
 | Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |

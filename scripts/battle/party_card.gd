@@ -31,8 +31,7 @@ static func create(battler: Battler) -> PartyCard:
 
 
 func _ready() -> void:
-	var style := UiStyle.make_panel(Rect2()).get_theme_stylebox("panel")
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", UiStyle.window_style())
 	size = SIZE
 	_name = _label(Vector2(8, 3))
 	_hp = _label(Vector2(VALUE_X, HP_Y - 7))

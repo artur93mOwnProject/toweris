@@ -86,7 +86,7 @@ func _ready() -> void:
 		_petals.append(_texture(_flower, PETAL))
 		_icons.append(_texture(_flower, COMMAND_ICONS[BattleCommand.ORDER[i]]))
 	_ring = _texture(_flower, SELECT)
-	_name = UiStyle.make_label("")
+	_name = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_name)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name.size.x = 160
