@@ -17,6 +17,7 @@ Role: użytkownik jest **głównym projektantem**. AI proponuje opcje, pisze kod
 - `art/SOURCES.md` rejestr pochodzenia grafik, `art/TODO.md` plan grafiki: co generujemy na nowo i w jakiej kolejności (nowa grafika tymczasowa = nowy wiersz)
 - Nazwy plików po angielsku. Gra jest po angielsku: teksty w grze tylko przez klucze z `locale/translations.csv` (`tr("KLUCZ")`, nazwy postaci w `.tres` też jako klucze); kolumna `en` główna, `pl` i kolejne języki to tłumaczenia. Nowy tekst = nowy wiersz w CSV (en + pl).
 - Komentarze w kodzie i dokumenty projektowe po polsku.
+- Start od środka fabuły (tylko wersja deweloperska): `godot --path . -- --boss` wczytuje `data/dev_starts/boss.tres` (mapa, flagi, przedmioty, PD). Nowy punkt startu = nowy plik `.tres` w tym katalogu.
 
 ## Stack
 Godot 4.7 (GDScript). Rozdzielczość 480×270, skalowanie całkowite, filtr nearest.

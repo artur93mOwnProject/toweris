@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="2_firewood"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="3_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="4_item"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/forest_1.tscn"
+spawn = Vector2i(21, 24)
+facing = Vector2i(0, 1)
+flags = Array[String](["prologue_done", "quest_firewood", "axe_taken", "firewood_collected", "battle_tutorial_seen"])
+items = Array[ExtResource("4_item")]([ExtResource("2_firewood"), ExtResource("2_firewood"), ExtResource("2_firewood")])
+equip = Array[ExtResource("4_item")]([ExtResource("3_axe")])
+xp = 10

@@ -31,6 +31,10 @@ func _ready() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(_fade)
+	if OS.is_debug_build():
+		var start := DevStart.from_args(OS.get_cmdline_user_args())
+		if start:
+			_dev_start.call_deferred(start)
 
 
 func has_flag(flag: String) -> bool:
@@ -79,6 +83,13 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 	get_tree().paused = false
 	await _fade_to(0.0)
 	changing_map = false
+
+
+## Start od środka fabuły (`-- --boss`, tylko wersja deweloperska): flagi i plecak, mapa, potem bohater.
+func _dev_start(start: DevStart) -> void:
+	start.apply_story(set_flag, inventory)
+	await change_map(start.map, start.spawn, start.facing)
+	start.apply_party(party, inventory)
 
 
 func _fade_to(alpha: float) -> void:
