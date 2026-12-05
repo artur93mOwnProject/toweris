@@ -1,0 +1,91 @@
+class_name BattleHud
+extends Node
+## Wszystko, co walka pokazuje na ekranie (bez reguł): karty drużyny w prawym dolnym rogu (PartyCard),
+## znaczniki nad potworami (BattlerTag), kolejka tur u góry (TurnOrderBar), kwiat komend (FlowerMenu)
+## i komunikaty (MessageBox). Battle mówi, co pokazać; HUD sam nie zmienia stanu walki.
+## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), say(), close().
+
+const ORDER_TOP := 6.0
+const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
+const CARD_GAP := 2.0  ## odstęp między kartami jedna nad drugą
+
+var _tags := {}  # Battler (potwór) -> BattlerTag
+var _cards := {}  # Battler (bohater) -> PartyCard
+var _menu: FlowerMenu
+var _order_bar: TurnOrderBar
+var _message: MessageBox
+
+
+## Tworzy karty drużyny, znaczniki potworów (na warstwie efektów sceny), kolejkę tur, kwiat i okno komunikatów.
+func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -> void:
+	for enemy in enemies:
+		var tag := BattlerTag.new()
+		stage.fx_root.add_child(tag)
+		tag.setup(enemy, stage.actor(enemy))
+		_tags[enemy] = tag
+	var view := get_viewport().get_visible_rect().size
+	for i in party.size():
+		var card := PartyCard.create(party[i])
+		card.position = card_position(view, i)
+		add_child(card)
+		_cards[party[i]] = card
+	_order_bar = TurnOrderBar.new()
+	_order_bar.position.y = ORDER_TOP
+	add_child(_order_bar)
+	_menu = FlowerMenu.new()
+	add_child(_menu)
+	_message = MessageBox.new()
+	add_child(_message)
+
+
+## Odświeża karty drużyny (`current` wybiera teraz komendę) i znaczniki potworów.
+func refresh(current: Battler = null) -> void:
+	for b: Battler in _cards:
+		_cards[b].refresh(b == current)
+	for b: Battler in _tags:
+		_tags[b].refresh()
+
+
+## Kolejka tur rundy (`order`, głowy z `heads`) z zaznaczonym `current`; karta bohatera, którego tura.
+func show_turn(order: Array[Battler], heads: Dictionary, current: Battler) -> void:
+	_order_bar.show_round(order, heads, current)
+	refresh(current if _cards.has(current) else null)
+
+
+## Kwiat komend dla `member`; zwraca [klucz komendy, umiejętność albo null]. `cursor_on`: płatek na start.
+func choose(member: Battler, can_equip: bool, can_flee: bool, cursor_on := "") -> Array:
+	refresh(member)
+	_menu.open(member, can_equip, can_flee, cursor_on)
+	return await _menu.chosen
+
+
+## Komunikat u góry; z `hold` > 0 czeka tyle sekund i go chowa.
+func say(text: String, hold := 0.0) -> void:
+	_message.show_text(text)
+	if hold > 0.0:
+		await get_tree().create_timer(hold).timeout
+		_message.hide()
+
+
+func hide_message() -> void:
+	_message.hide()
+
+
+func hide_order() -> void:
+	_order_bar.hide()
+
+
+## Koniec walki: znika wszystko (znaczniki na mapie znikną razem z warstwą efektów).
+func close() -> void:
+	_message.hide()
+	_order_bar.hide()
+	_menu.hide()
+	for card: PartyCard in _cards.values():
+		card.hide()
+	for tag: BattlerTag in _tags.values():
+		tag.hide()
+
+
+## Miejsce karty bohatera nr `index`: pierwsza w prawym dolnym rogu, kolejne nad nią.
+static func card_position(view: Vector2, index: int) -> Vector2:
+	return view - CARD_MARGIN - PartyCard.SIZE - Vector2(0, index * (PartyCard.SIZE.y + CARD_GAP))

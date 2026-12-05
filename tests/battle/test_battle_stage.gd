@@ -36,3 +36,12 @@ func test_waits_for_longest_run() -> void:
 	assert_eq(BattleStage.longest(distances), 1)
 	var same: Array[float] = [50.0, 50.0]
 	assert_eq(BattleStage.longest(same), 0, "przy remisie pierwszy")
+
+
+func test_monster_with_full_guard_looks_cooler() -> void:
+	var king := _battler(20)
+	assert_eq(BattleStage.guard_tint(king), Color.WHITE, "bez pancerza zwykły kolor")
+	king.guard = Guard.new(2)
+	assert_eq(BattleStage.guard_tint(king), BattleStage.GUARD_TINT, "cały pancerz: chłodny odcień")
+	king.guard.shatter()
+	assert_eq(BattleStage.guard_tint(king), Color.WHITE, "rozbity pancerz: zwykły kolor")

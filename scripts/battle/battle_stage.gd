@@ -12,6 +12,8 @@ const HOP_TIME := 0.2
 const ACTOR_Z := 90  ## walczący nad przyciemnieniem mapy
 const BACKDROP_Z := 80
 const FX_Z := 100  ## efekty, liczby i znaczniki nad wszystkim
+const GUARD_TINT := Color(0.72, 0.85, 1.0)  ## potwór w całym pancerzu jest chłodniejszy, „lśniący”
+const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  ## i przebiega po nim połysk
 
 var camera: CameraDirector  ## w walce kamera stoi nad areną zamiast iść za bohaterem
 var fx_root: Node2D  ## warstwa efektów na mapie, nad walczącymi
@@ -143,7 +145,21 @@ func face_opponents(battler: Battler) -> void:
 		(a.visual as AnimatedSprite2D).flip_h = true  # potwory domyślnie patrzą w prawo
 
 
+## Żywe potwory wyglądają zgodnie ze swoim pancerzem: cały pancerz = chłodny odcień i połysk.
+func show_guards() -> void:
+	for e in _enemies:
+		if e.is_alive():
+			var visual := actor(e).visual
+			visual.modulate = guard_tint(e)
+			visual.material = GUARD_SHEEN if e.has_guard_up() else null
+
+
 # --- Obliczenia (bez węzłów) ---
+
+## Kolor postaci na polu walki: potwór w całym pancerzu ma chłodny odcień, reszta swój.
+static func guard_tint(battler: Battler) -> Color:
+	return GUARD_TINT if battler.has_guard_up() else Color.WHITE
+
 
 ## Czy walczący wraca na swoją kratkę: bohaterowie zawsze (też nieprzytomni), potwory tylko żywe.
 static func returns_home(battler: Battler, party: Array[Battler]) -> bool:

@@ -1,0 +1,20 @@
+extends TestCase
+## Testy układu ekranu walki: karty drużyny w prawym dolnym rogu, kolejne jedna nad drugą.
+
+const VIEW := Vector2(480, 270)
+
+
+func test_first_card_sits_in_bottom_right_corner() -> void:
+	var at := BattleHud.card_position(VIEW, 0)
+	assert_eq(at + PartyCard.SIZE, VIEW - BattleHud.CARD_MARGIN, "prawy dolny róg karty przy marginesie")
+
+
+func test_next_cards_stack_upward_with_a_gap() -> void:
+	var first := BattleHud.card_position(VIEW, 0)
+	var second := BattleHud.card_position(VIEW, 1)
+	assert_eq(second.x, first.x, "w jednej kolumnie")
+	assert_eq(first.y - second.y, PartyCard.SIZE.y + BattleHud.CARD_GAP, "nad poprzednią, z odstępem")
+
+
+func test_full_party_fits_on_screen() -> void:
+	assert_true(BattleHud.card_position(VIEW, Battle.MAX_PARTY - 1).y >= 0.0, "cała drużyna mieści się na ekranie")
