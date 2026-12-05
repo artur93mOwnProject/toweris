@@ -18,6 +18,7 @@ const MAX_PARTY := 4
 const DASH_SPEED := 520.0  ## doskok do celu przy ataku
 const DASH_GAP := 22.0  ## atakujący staje tyle pikseli przed celem
 const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
+const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
 
@@ -156,30 +157,29 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	await _stage.run_to(attacker, victim.feet() - toward * DASH_GAP, DASH_SPEED)
-	if target.guard and target.guard.blocks(skill):
+	var hit := BattleRules.strike(attacker, target, skill, _rng)
+	if hit.blocked:
 		await _blocked(attacker, target, toward)
 	else:
-		await _strike(attacker, target, skill, toward)
+		await _strike(attacker, target, hit, skill != null, toward)
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
 	_hud.hide_message()
 
 
-func _strike(attacker: Battler, target: Battler, skill: Skill, toward: Vector2) -> void:
+## Cios trafił (`hit` z BattleRules.strike): liczba, błysk i odrzut, przy umiejętności (`strong`) wstrząs.
+func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool, toward: Vector2) -> void:
 	var victim := _stage.actor(target)
-	if target.guard and target.guard.breaks(skill):
-		target.guard.shatter()
+	if hit.broke_guard:
 		_hud.say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
-	var taken := target.take_damage(attacker.roll_damage(skill, _rng))
-	var strong := skill != null
 	if strong:
 		_effects.shake(SKILL_SHAKE)
-	_effects.number(victim, taken, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
+	_effects.number(victim, hit.damage, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
 	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong)
 	_refresh()
 	if not target.is_alive():
 		await _knock_out(target)
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(AFTER_HIT).timeout
 
 
 ## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.
@@ -187,8 +187,8 @@ func _blocked(attacker: Battler, target: Battler, toward: Vector2) -> void:
 	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
 	await _effects.hit(_stage.actor(target), toward, &"spark", false)
 	await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
-	var lesson := target.stats.guard_lesson
-	if lesson and _party.has(attacker) and not attacker.knows_guard_breaker():
+	var lesson := BattleRules.guard_lesson(attacker, target, _party)
+	if lesson:
 		await DialogueService.play(target.stats.guard_lesson_dialogue)
 		attacker.learn(lesson)
 		await _hud.say(tr("BATTLE_LEARNED") % [attacker.display_name(), tr(lesson.display_name)], MESSAGE_TIME)

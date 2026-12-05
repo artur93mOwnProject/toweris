@@ -9,6 +9,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] King Slime i wyjście do drzewa (do przerobienia na prolog)
 - [x] Teksty po angielsku przez klucze tłumaczeń
 - [x] Testy jednostkowe (`/testy`) i zasady jakości kodu (CLAUDE.md)
+- [x] Porządek w kodzie walki: reguły (`BattleRules`, wynik ciosu `StrikeResult`), scena na mapie (`BattleStage`), ekran (`BattleHud`), kamera scenek (`CameraDirector`, też w zasadzce); `Battle` tylko prowadzi rundy i ciosy
+- [x] Start od środka fabuły w wersji deweloperskiej (`-- --boss`, `data/dev_starts/`)
 
 ## Etap 1: prolog (dom, las, King Slime)
 - [x] Okno dialogu i narratora (rozmowy z NPC, myśli bohatera)

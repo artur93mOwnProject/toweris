@@ -2,7 +2,7 @@ class_name BattleRules
 extends RefCounted
 ## Reguły walki bez sceny (do testów): kiedy walka się kończy, kogo kto atakuje, ile PD za zwycięstwo i kto
 ## je dostaje. Battle tylko o nie pyta i pokazuje wynik; kolejność ruchów w rundzie jest w TurnOrder,
-## ucieczka w FleeRule, obrażenia w Battler.
+## ucieczka w FleeRule, obrażenia w Battler, pancerz w Guard.
 
 enum Outcome { ONGOING, WON, LOST }
 
@@ -26,6 +26,29 @@ static func hero_target(enemies: Array[Battler]) -> Battler:
 static func enemy_target(party: Array[Battler], rng: RandomNumberGenerator) -> Battler:
 	var alive := standing(party)
 	return alive[rng.randi() % alive.size()] if not alive.is_empty() else null
+
+
+## Cios `attacker` w `target` (`skill` = null to zwykły atak): pancerz go odbija albo cios go rozbija,
+## potem obrażenia (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
+static func strike(attacker: Battler, target: Battler, skill: Skill, rng: RandomNumberGenerator) -> StrikeResult:
+	var result := StrikeResult.new()
+	if target.guard and target.guard.blocks(skill):
+		result.blocked = true
+		return result
+	if target.guard and target.guard.breaks(skill):
+		target.guard.shatter()
+		result.broke_guard = true
+	result.damage = target.take_damage(attacker.roll_damage(skill, rng))
+	return result
+
+
+## Czego bohater uczy się, gdy jego cios odbił się od pancerza `target` (null = niczego): ciosu
+## rozbijającego pancerz, jeśli potwór ma taką lekcję, a bohater jeszcze takiego ciosu nie zna.
+static func guard_lesson(attacker: Battler, target: Battler, party: Array[Battler]) -> Skill:
+	var lesson := target.stats.guard_lesson
+	if lesson and party.has(attacker) and not attacker.knows_guard_breaker():
+		return lesson
+	return null
 
 
 ## PD za wygraną: suma nagród wszystkich potworów z walki.

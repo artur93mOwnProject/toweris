@@ -1,0 +1,7 @@
+class_name StrikeResult
+extends RefCounted
+## Co wyszło z jednego ciosu (BattleRules.strike); Battle pokazuje to na ekranie.
+
+var blocked := false  ## cios odbił się od pancerza: 0 obrażeń
+var broke_guard := false  ## cios rozbił pancerz
+var damage := 0  ## obrażenia, które naprawdę weszły (po obronie)
