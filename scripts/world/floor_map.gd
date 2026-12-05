@@ -220,6 +220,9 @@ func _on_encounter(monster: Monster) -> bool:
 	battle.inventory = Game.inventory
 	add_child(battle)
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
+	var heroes: Array[Hero] = [_hero]
+	var monsters: Array[Monster] = [monster]
+	battle.stage_on(self, heroes, monsters, _can_stand_in_battle.bind(monster))
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
 	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var won: bool = await battle.finished
@@ -239,3 +242,13 @@ func _on_encounter(monster: Monster) -> bool:
 	battle_finished.emit(monster, won)
 	await DialogueService.play(after_battle)  # pusty = nic
 	return won
+
+
+## Czy postać może odskoczyć na kratkę `c` na początku walki: wolna podłoga bez innego potwora.
+func _can_stand_in_battle(c: Vector2i, fighting: Monster) -> bool:
+	if not _hero.can_enter(c):
+		return false
+	for m: Monster in get_tree().get_nodes_in_group("monsters"):
+		if m != fighting and m.occupies(c):
+			return false
+	return true

@@ -8,7 +8,7 @@ uniform float period = 2.6;  // sekundy między początkami kolejnych połysków
 uniform float sweep = 0.45;  // część okresu, w której pasek przechodzi przez sprite
 
 void fragment() {
-	vec4 base = texture(TEXTURE, UV) * COLOR;
+	vec4 base = COLOR;  // w Godot 4 COLOR to już tekstura × modulate (drugie texture() podnosi kolory do kwadratu)
 	vec2 size = 1.0 / TEXTURE_PIXEL_SIZE;
 	vec2 px = floor(UV * size);
 	float diag = px.x + px.y;  // ukos od lewego górnego rogu

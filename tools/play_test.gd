@@ -27,7 +27,7 @@ extends SceneTree
 ##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
 ##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
-##   fight                               w trwającej walce naciskaj Enter (Atak), aż walka się skończy;
+##   fight                               w trwającej walce naciskaj Enter (płatek Ostrza, Atak), aż walka się skończy;
 ##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
@@ -183,9 +183,9 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var presses := 0
 			while _scene.get("in_battle"):
-				# Potwór w pancerzu: Skill → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
+				# Potwór w pancerzu: płatek Ostrza → pierwsza umiejętność (cios rozbijający), inaczej Enter, Enter = Atak.
 				if _should_use_skill(root):
-					for step: String in ["move_down", "ui_accept", "ui_accept"]:
+					for step: String in ["ui_accept", "move_down", "ui_accept"]:
 						_action(step, true)
 						await _frames(2)
 						_action(step, false)
@@ -344,13 +344,17 @@ func _frames(n: int) -> void:
 ## Czy w walce warto użyć umiejętności: menu czeka na komendę, potwór ma cały pancerz, a postać
 ## może użyć umiejętności (pierwsza na liście to cios rozbijający pancerz).
 func _should_use_skill(root: Node) -> bool:
-	var menu: BattleCommandMenu = null
-	for node in root.find_children("*", "Control", true, false):
-		if node is BattleCommandMenu:
+	# Bez typu Battle: ten skrypt startuje przed autoloadami, a battle.gd używa DialogueService.
+	var menu: FlowerMenu = null
+	var battle: Node = null
+	for node in root.find_children("*", "", true, false):
+		if node is FlowerMenu:
 			menu = node
-	if menu == null:
+		elif node.has_method("enemy_guard_up"):
+			battle = node
+	if menu == null or battle == null:
 		return false
-	return menu.is_choosing_command() and menu.has_usable_skill() and _visible_text(root, tr("BATTLE_GUARD_TAG"))
+	return menu.is_choosing_command() and menu.has_usable_skill() and battle.call("enemy_guard_up")
 
 
 ## Nagrywa ekran przez `ms` milisekund w tempie 60 klatek na sekundę (gra bez vsync liczy klatki szybciej,

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/slash_0.png" id="slash0"]
+[ext_resource type="Texture2D" path="res://assets/effects/slash_1.png" id="slash1"]
+[ext_resource type="Texture2D" path="res://assets/effects/slash_2.png" id="slash2"]
+[ext_resource type="Texture2D" path="res://assets/effects/slash_3.png" id="slash3"]
+[ext_resource type="Texture2D" path="res://assets/effects/spark_0.png" id="spark0"]
+[ext_resource type="Texture2D" path="res://assets/effects/spark_1.png" id="spark1"]
+[ext_resource type="Texture2D" path="res://assets/effects/spark_2.png" id="spark2"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("slash0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("slash1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("slash2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("slash3")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spark0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spark1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spark2")
+}],
+"loop": false,
+"name": &"spark",
+"speed": 20.0
+}]

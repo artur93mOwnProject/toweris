@@ -136,6 +136,9 @@
 - ~~Schody w domu: jeden bieg przy prawej ścianie parteru w górę ku tylnej ścianie, nad nim na piętrze otwór z balustradą; wejście na górze od lewej obok tylnej ściany [?] (propozycja AI).~~ odrzucone 2026-12-05
 - Schody w poziomie: jeden prosty bieg wzdłuż tylnej ściany, na parterze cały bieg wznoszący się po ścianie, na piętrze otwór nad nim z poręczą i podestem za górnym stopniem; bohater widocznie idzie po stopniach, wejście pokazuje strzałka (propozycja AI, zatwierdzona 2026-12-05).
 - Schody i podobne elementy generujemy tak, żeby dało się je użyć w innych budynkach (osobne grafiki z przezroczystym tłem) (projektant).
+- Walka toczy się na mapie, w miejscu spotkania: bohater i potwór odskakują od siebie o kratkę, kamera staje między nimi, ciosy i efekty dzieją się na prawdziwej mapie, bez osobnego ekranu [?] (propozycja AI).
+- Menu walki jako kwiat wokół bohatera: pięć płatków (Ostrze, Tarcza, Żywioł, Źródło, Wiatr), płatek bez działań to zamknięty pąk, złoty pąk ekwipunku pod bohaterem; paski HP/SP pod postaciami, kolejka tur u góry [?] (propozycja AI).
+- Nad potworem ikona zamiaru (na razie atak); przy rozbitym pancerzu tarcza z liczbą rund do odrośnięcia [?] (propozycja AI).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

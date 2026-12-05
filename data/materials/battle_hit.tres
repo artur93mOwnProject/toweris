@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/battle_hit.gdshader" id="1_hit"]
+
+[resource]
+shader = ExtResource("1_hit")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash = 0.0
+shader_parameter/dissolve = 0.0

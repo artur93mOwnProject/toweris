@@ -24,8 +24,11 @@ skala całkowita, filtr nearest), więc na ekranie nie ma pół pikseli.
    (wiatr może wiać w dialogu); jeśli nie, steruj uniformem z węzła, który się pauzuje.
 6. **Najpierw shader, potem PixelLab.** Prosty efekt (połysk, błysk, odcień, kołysanie, oddech) robimy w kodzie
    za 0 generacji. Generowanie proponujemy dopiero, gdy shader nie wystarczy (nowy kształt, nowa poza).
-7. **`COLOR` w `fragment`** zawiera modulate: `texture(TEXTURE, UV) * COLOR`, żeby działały odcienie i miganie
-   ustawiane przez `modulate` (np. w walce).
+7. **`COLOR` w `fragment` to już tekstura × modulate** (Godot 4). Zaczynamy od `vec4 base = COLOR;`, nigdy
+   `texture(TEXTURE, UV) * COLOR`: to mnoży teksturę przez siebie i przyciemnia kolory (kwadrat; złapane 2026-12-05
+   na połysku pancerza). `texture(TEXTURE, ...)` tylko przy próbkowaniu w innym miejscu (np. przesunięcie w
+   `wind_sway`), wtedy razy modulate z wierzchołka, jeśli efekt ma go zachować. Sprawdzenie: kolor piksela sprite'a
+   z shaderem = kolor z pliku PNG.
 
 ## Kroki
 1. Napisz shader i materiał według zasad; podepnij materiał w scenie albo w kodzie (włączanie/wyłączanie efektu

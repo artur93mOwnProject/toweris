@@ -10,7 +10,6 @@ SKILL_COST,%d SP,%d SP
 SKILL_NOT_ENOUGH_SP,Not enough SP.,Za mało SP.
 SKILL_NEEDS_BLADE,Needs a blade weapon equipped (axe or sword).,Wymaga założonej broni siecznej (siekiera albo miecz).
 SKILL_CLEAVE,Cleave,Potężne cięcie
-BATTLE_GUARD_TAG,(armour),(pancerz)
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
 BATTLE_GUARD_BROKEN,%s's armour shatters!,Pancerz pęka: %s!
 BATTLE_GUARD_RESTORED,%s's armour hardens again!,%s znów twardnieje!
@@ -65,7 +64,7 @@ LOG_CHOP_1,Chop! Chop!,Rach! Ciach!
 LOG_CHOP_2,You got Firewood!,Zdobyto: Drewno!
 FIREWOOD_DONE,That's enough firewood. Time to head home!,Tyle drewna wystarczy. Czas wracać do domu!
 TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monsters act.","Walka jest turowa: najpierw wybierasz komendę, potem ruszają się potwory."
-TUTORIAL_BATTLE_2,Press Enter to Attack. An equipped weapon makes your hits stronger!,"Naciśnij Enter, żeby zaatakować. Założona broń wzmacnia ciosy!"
+TUTORIAL_BATTLE_2,"Turn the flower with the arrows and open the Blade petal with Enter: Attack is inside. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat, Enter otwiera płatek Ostrza, a w nim jest Atak. Założona broń wzmacnia ciosy!"
 TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
 TUTORIAL_BATTLE_4,"If you lose, you wake up at the start of the map with full HP.",Po porażce budzisz się na początku mapy z pełnym HP.
 LOG_GUARDED,A slime is lurking by the log! It won't let me near it.,Przy kłodzie czai się slime! Nie da mi podejść.
@@ -83,3 +82,9 @@ MOM_THANKS_7,"First, breakfast. Then we'll talk about the top of the world.","Na
 MOM_AFTER_PROLOGUE,"Breakfast is almost ready. Go wash that slime off, Cruxer!","Śniadanie prawie gotowe. Idź zmyć ten śluz, Cruxerze!"
 CHAPTER_END_PROLOGUE,End of Prologue,Koniec prologu
 CHAPTER_CONTINUE,Press Enter,Naciśnij Enter
+PETAL_BLADE,Blade,Ostrze
+PETAL_SHIELD,Shield,Tarcza
+PETAL_ELEMENT,Element,Żywioł
+PETAL_SOURCE,Source,Źródło
+PETAL_WIND,Wind,Wiatr
+PETAL_CLOSED,This petal hasn't bloomed yet.,Ten płatek jeszcze nie rozkwitł.

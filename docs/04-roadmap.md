@@ -38,7 +38,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki); pora dnia później
 - [x] Wnętrze domu i mama: pokój bohatera i parter z `create_room` (meble jako obiekty), nowa mama w stylu bohatera; pokój mamy i łazienka później
 - [x] Las, slime'y i King Slime: teren i kłody w nowym stylu, turkusowy skaczący slime, King Slime spada z góry w zasadzce, oddycha i lśni w pancerzu
-- [ ] Tło walki i efekty ciosów
+- [x] Efekty ciosów (cięcie, iskra, błysk, liczby, rozpad potwora) i walka na mapie zamiast tła walki [?]
 - [ ] Interfejs: ramki okien, czcionka pixelowa, ikony
 
 ## Później w etapie 1 (po prologu)

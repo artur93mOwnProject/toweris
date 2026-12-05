@@ -53,5 +53,5 @@ func test_knows_guard_breaker_after_learning_cleave() -> void:
 
 
 func test_guard_texts_are_translated() -> void:
-	for key in ["BATTLE_GUARD_TAG", "BATTLE_GUARD_BLOCK", "BATTLE_GUARD_BROKEN", "BATTLE_GUARD_RESTORED", "BATTLE_LEARNED"]:
+	for key in ["BATTLE_GUARD_BLOCK", "BATTLE_GUARD_BROKEN", "BATTLE_GUARD_RESTORED", "BATTLE_LEARNED"]:
 		assert_translated(key)

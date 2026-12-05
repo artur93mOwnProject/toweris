@@ -1,72 +1,96 @@
 class_name Battle
 extends CanvasLayer
-## Ekran walki turowej w stylu klasycznych FF.
-## Potwory po lewej, drużyna (do 4 bohaterów) w jednej kolumnie po prawej.
-## Tura: każdy żywy bohater wybiera komendę (Attack, umiejętność za SP albo Equip), potem atakują potwory.
-## Equip otwiera ekran ekwipunku; zmiana broni zużywa turę, wyjście bez zmiany wraca do komend.
+## Walka turowa na mapie, w miejscu spotkania: bohater i potwór odskakują od siebie (BattleStage),
+## kamera ustawia się między nimi, a ciosy, liczby i efekty dzieją się na prawdziwej mapie.
+## Tura: każdy żywy bohater wybiera działanie w menu-kwiecie (FlowerMenu: atak, umiejętność za SP albo
+## ekwipunek), potem atakują potwory. Nad potworem ikona zamiaru (EnemyIntent), pod postaciami paski HP/SP
+## (BattlerTag), u góry kolejka tur (TurnOrderBar).
+## Equip otwiera ekran ekwipunku; zmiana broni zużywa turę, wyjście bez zmiany wraca do kwiatu.
 ## Potwór z pancerzem (Guard) odbija zwykłe ataki; cios rozbijający pancerz go rozbija, a pancerz
 ## po kilku rundach odrasta. Pierwsze odbicie może nauczyć bohatera takiego ciosu (BattlerStats.guard_lesson).
-## Użycie: add_child(battle); battle.start(party, enemies); var won: bool = await battle.finished
-## Pierwsza walka w grze może dostać podpowiedzi (dialogi): przed pierwszą komendą i po zwycięstwie.
+## Użycie: add_child(battle); battle.stage_on(...); battle.start(party, enemies); var won: bool = await battle.finished
+## Pierwsza walka w grze może dostać podpowiedzi (dialogi): przed pierwszym wyborem i po zwycięstwie.
 
 signal finished(won: bool)
 
 const MAX_PARTY := 4
-const SCREEN := Vector2(480, 270)
-const FIELD_HEIGHT := 190.0  # pole walki nad okienkami
-const HORIZON_Y := 96.0
-const PARTY_X := 384.0
-const ENEMY_X := 112.0
-const SLOT_SPACING := 36.0  # odstęp bohaterów w kolumnie (4 × 36 wokół SLOT_CENTER_Y mieści się w polu)
-const SLOT_CENTER_Y := 136.0  # stopy środkowej postaci; nisko, żeby postać ok. 39 px nie wchodziła pod dialog u góry
-const LUNGE := 10.0  # o ile atakujący wyskakuje do przodu
+const LUNGE := 10.0  # o ile atakujący wyskakuje w stronę celu
 const SKILL_LUNGE := 22.0  # umiejętność: dłuższy wyskok
-const ROW_HEIGHT := 16
+const SKILL_SHAKE := 2  # umiejętność trzęsie kamerą (piksele)
+const HOP_TIME := 0.22  # odskok na miejsce walki
+const HOP_HEIGHT := 6.0
+const CAMERA_TIME := 0.35  # kamera przesuwa się między walczących i wraca po walce
+const FX_Z := 100  # efekty, liczby i paski nad całą mapą
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
+const MESSAGE_RECT := Rect2(130, 6, 220, 22)
+const ORDER_POSITION := Vector2(6, 32)  # kolejka tur pod napisami u góry
 
-const COLOR_BACK := Color("3e6b3a")  # tło lasu (tymczasowe, później grafika tła)
-const COLOR_GROUND := Color("79a447")
-const MAX_SKILL_ROWS := 4  # tyle umiejętności mieści się w okienku listy
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  # potwór w całym pancerzu jest chłodniejszy, „lśniący”
 const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  # i przebiega po nim połysk
 
+## Plecak drużyny (bronie do zmiany w walce); ustaw przed start(). null = bez ekwipunku w kwiecie.
+var inventory: Inventory
+
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
-var _sprites := {}  # Battler -> Node2D (Sprite2D albo AnimatedSprite2D potwora)
-var _party_rows := {}  # Battler -> Label
-var _enemy_list: Label
-var _commands: BattleCommandMenu
+var _heroes: Array[Hero] = []
+var _monsters: Array[Monster] = []
+var _can_stand: Callable
+var _actors := {}  # Battler -> BattleActor
+var _tags := {}  # Battler -> BattlerTag
+var _menu: FlowerMenu
+var _order_bar: TurnOrderBar
 var _message_panel: Panel
 var _message: Label
-## Plecak drużyny (bronie do zmiany w walce); ustaw przed start(). null = bez komendy Equip.
-var inventory: Inventory
+var _fx_root: Node2D
+var _camera: Camera2D
+var _effects: BattleEffects
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	add_to_group("battles")  # DialogueService pokazuje wtedy dialogi u góry, nad okienkami walki
+	add_to_group("battles")  # DialogueService pokazuje wtedy dialogi u góry
 	_rng.randomize()
+
+
+## Gdzie toczy się walka: `world` to korzeń mapy, `heroes` i `monsters` to postacie na mapie
+## (kolejno jak w drużynie i wśród wrogów), `can_stand`: (cell: Vector2i) -> bool dla odskoku.
+func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_stand: Callable) -> void:
+	_heroes = heroes
+	_monsters = monsters
+	_can_stand = can_stand
+	_fx_root = Node2D.new()
+	_fx_root.name = "BattleFx"
+	_fx_root.z_index = FX_Z
+	_fx_root.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie, efekty i paski nie
+	world.add_child(_fx_root)
+	_camera = get_viewport().get_camera_2d()
 
 
 ## `intro_hint` i `victory_hint` (opcjonalne): podpowiedzi samouczka w pierwszej walce.
 func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue = null, victory_hint: Dialogue = null) -> void:
 	assert(party.size() <= MAX_PARTY, "Drużyna może mieć najwyżej %d bohaterów" % MAX_PARTY)
+	assert(party.size() == _heroes.size() and enemies.size() == _monsters.size(), "Najpierw stage_on() z postaciami z mapy")
 	_party = party
 	_enemies = enemies
 	_intro_hint = intro_hint
 	_victory_hint = victory_hint
-	_build_field()
-	_build_windows()
-	_refresh()
+	_build()
 	_run()
+
+
+## Czy któryś żywy potwór ma cały pancerz (test w grze wybiera wtedy cios rozbijający).
+func enemy_guard_up() -> bool:
+	return _enemies.any(func(e: Battler) -> bool: return e.is_alive() and e.has_guard_up())
 
 
 # --- Przebieg walki ---
 
 func _run() -> void:
+	await _arrange()
 	var names := ", ".join(_enemies.map(func(e: Battler) -> String: return e.display_name()))
 	await _say(tr("BATTLE_APPEARS") % names, 1.0)
 	await DialogueService.play(_intro_hint)  # pusty = nic
@@ -75,8 +99,9 @@ func _run() -> void:
 		for member in _party:
 			if not member.is_alive():
 				continue
+			_show_order(member)
 			var choice := await _choose_command(member)
-			if choice[0] == BattleCommandMenu.CMD_EQUIP:
+			if choice[0] == FlowerMenu.CMD_EQUIP:
 				await _say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
 			else:
 				await _attack(member, _first_alive(_enemies), choice[1])
@@ -86,24 +111,26 @@ func _run() -> void:
 		for enemy in _enemies:
 			if not enemy.is_alive():
 				continue
+			_show_order(enemy)
 			await _attack(enemy, _random_alive(_party))
 			if _first_alive(_party) == null:
 				await _end(false)
 				return
 
 
-## Gracz wybiera komendę dla `member`; zwraca [klucz komendy, umiejętność albo null].
-## Equip wraca tu tylko wtedy, gdy bronią naprawdę zamieniono (inaczej menu komend otwiera się znowu).
+## Gracz wybiera działanie dla `member` w kwiecie; zwraca [klucz komendy, umiejętność albo null].
+## Equip wraca tu tylko wtedy, gdy bronią naprawdę zamieniono (inaczej kwiat otwiera się znowu).
 func _choose_command(member: Battler) -> Array:
 	var cursor_on := ""
 	while true:
-		_refresh(member)
-		_commands.open(member, inventory != null, cursor_on)
-		var choice: Array = await _commands.chosen
-		if choice[0] != BattleCommandMenu.CMD_EQUIP or await _change_equipment(member):
+		_refresh()
+		_menu.place(_to_screen(_actors[member].center()))
+		_menu.open(member, inventory != null, cursor_on)
+		var choice: Array = await _menu.chosen
+		if choice[0] != FlowerMenu.CMD_EQUIP or await _change_equipment(member):
 			_refresh()
 			return choice
-		cursor_on = BattleCommandMenu.CMD_EQUIP
+		cursor_on = FlowerMenu.CMD_EQUIP
 	return []
 
 
@@ -119,28 +146,33 @@ func _change_equipment(member: Battler) -> bool:
 
 ## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios).
 func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
-	var sprite: Node2D = _sprites[attacker]
-	var forward := -1.0 if _party.has(attacker) else 1.0
+	var actor: BattleActor = _actors[attacker]
+	var victim: BattleActor = _actors[target]
+	var toward := (victim.feet() - actor.feet()).normalized()
 	if skill:
 		attacker.spend_sp(skill)
 		_refresh()
 		_say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
 	else:
 		_say(tr("BATTLE_ATTACKS") % attacker.display_name())
+	var home := actor.node.position
 	var lunge := create_tween()
-	lunge.tween_property(sprite, "position:x", sprite.position.x + (SKILL_LUNGE if skill else LUNGE) * forward, 0.12)
-	lunge.tween_property(sprite, "position:x", sprite.position.x, 0.12)
+	lunge.tween_property(actor.node, "position", (home + toward * (SKILL_LUNGE if skill else LUNGE)).round(), 0.12)
+	lunge.tween_property(actor.node, "position", home, 0.12)
 	await lunge.finished
 	if target.guard and target.guard.blocks(skill):
-		await _blocked(attacker, target)
+		await _blocked(attacker, target, toward)
 		return
 	if target.guard and target.guard.breaks(skill):
 		target.guard.shatter()
 		_say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
 	var damage := attacker.roll_damage(skill, _rng)
 	target.take_damage(damage)
-	_popup_number(_sprites[target], damage)
-	await _flash(_sprites[target])
+	var strong := skill != null
+	if strong:
+		_effects.shake(SKILL_SHAKE)
+	_effects.number(victim, damage, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
+	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong)
 	_refresh()
 	if not target.is_alive():
 		await _knock_out(target)
@@ -149,8 +181,9 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 
 
 ## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.
-func _blocked(attacker: Battler, target: Battler) -> void:
-	_popup_number(_sprites[target], 0)
+func _blocked(attacker: Battler, target: Battler, toward: Vector2) -> void:
+	_effects.number(_actors[target], 0, BattleEffects.COLOR_BLOCKED)
+	await _effects.hit(_actors[target], toward, &"spark", false)
 	await _say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
 	var lesson := target.stats.guard_lesson
 	if lesson and _party.has(attacker) and not attacker.knows_guard_breaker():
@@ -165,13 +198,16 @@ func _regrow_guards() -> void:
 		if enemy.is_alive() and enemy.guard and enemy.guard.tick():
 			_refresh()
 			await _say(tr("BATTLE_GUARD_RESTORED") % enemy.display_name(), MESSAGE_TIME)
+	_refresh()
 
 
 func _end(won: bool) -> void:
+	_order_bar.hide()
 	await _say(tr("BATTLE_VICTORY") if won else tr("BATTLE_DEFEAT"), END_DELAY)
 	if won:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
+	await _leave_map()
 	finished.emit(won)
 	queue_free()
 
@@ -192,16 +228,58 @@ func _give_rewards() -> void:
 			await _say(tr("BATTLE_LEVEL_UP") % [member.display_name(), member.level], MESSAGE_TIME)
 
 
-# --- Efekty ---
+# --- Mapa: rozstawienie i sprzątanie ---
 
-func _flash(sprite: Node2D) -> void:
-	var base := sprite.modulate
+## Bohater i potwór odskakują na miejsca walki, odwracają się do siebie, kamera staje między nimi.
+func _arrange() -> void:
+	var hero := _heroes[0]
+	var monster := _monsters[0]
+	var spots := BattleStage.spots(hero.cell, monster.cell, monster.footprint, _can_stand)
+	hero.face(AmbushSpot.direction(spots[0], spots[1]))
+	_actors[_enemies[0]].visual.flip_h = Grid.to_position(spots[0]).x < Grid.to_position(spots[1]).x
+	_hop(_actors[_party[0]], spots[0])
+	await _hop(_actors[_enemies[0]], spots[1])
+	hero.place_at(spots[0])
+	monster.cell = spots[1]
+	var middle := (Grid.to_position(spots[0]) + Grid.to_position(spots[1])) / 2.0
+	await _move_camera((middle - hero.global_position).round())
+
+
+## Odskok postaci na kratkę `cell` z małym łukiem w górę.
+func _hop(actor: BattleActor, cell: Vector2i) -> void:
+	var target := Grid.to_position(cell)
+	if actor.node.position == target:
+		return
+	var base_y: float = actor.visual.offset.y
+	var arc := create_tween()
+	arc.tween_property(actor.visual, "offset:y", base_y - HOP_HEIGHT, HOP_TIME / 2.0)
+	arc.tween_property(actor.visual, "offset:y", base_y, HOP_TIME / 2.0)
+	var move := create_tween()
+	move.tween_property(actor.node, "position", target, HOP_TIME)
+	await move.finished
+
+
+## Po walce: kamera wraca do bohatera, postacie odzyskują zwykły wygląd, znaczniki znikają.
+func _leave_map() -> void:
+	for b: Battler in _actors:
+		var actor: BattleActor = _actors[b]
+		actor.visual.process_mode = Node.PROCESS_MODE_INHERIT
+		if b.is_alive() or _party.has(b):
+			actor.visual.modulate = Color.WHITE
+			actor.visual.material = null
+	await _move_camera(Vector2.ZERO)
+	_fx_root.queue_free()
+
+
+func _move_camera(offset: Vector2) -> void:
+	if _camera == null:
+		return
 	var tween := create_tween()
-	for i in 2:
-		tween.tween_property(sprite, "modulate", Color(base, 0.2), 0.06)
-		tween.tween_property(sprite, "modulate", base, 0.06)
+	tween.tween_property(_camera, "offset", offset, CAMERA_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
 
+
+# --- Efekty ---
 
 ## Kolor postaci na polu walki: potwór w całym pancerzu ma chłodny odcień.
 func _base_color(battler: Battler) -> Color:
@@ -209,25 +287,13 @@ func _base_color(battler: Battler) -> Color:
 
 
 func _knock_out(battler: Battler) -> void:
-	var sprite: Node2D = _sprites[battler]
+	_tags[battler].refresh()
+	if not _party.has(battler):
+		await _effects.dissolve(_actors[battler])  # potwór znika piksel po pikselu
+		return
 	var tween := create_tween()
-	if _party.has(battler):
-		tween.tween_property(sprite, "modulate", UiStyle.COLOR_DISABLED, 0.3)
-	else:
-		tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
+	tween.tween_property(_actors[battler].visual, "modulate", UiStyle.COLOR_DISABLED, 0.3)
 	await tween.finished
-
-
-func _popup_number(sprite: Node2D, value: int) -> void:
-	var label := UiStyle.make_label(str(value))
-	UiStyle.add_outline(label)
-	label.position = sprite.position + Vector2(-6, -36)
-	add_child(label)
-	var tween := create_tween()
-	tween.tween_property(label, "position:y", label.position.y - 10, 0.4)
-	tween.tween_interval(0.3)
-	tween.tween_property(label, "modulate:a", 0.0, 0.2)
-	tween.tween_callback(label.queue_free)
 
 
 func _say(text: String, hold := 0.0) -> void:
@@ -238,103 +304,64 @@ func _say(text: String, hold := 0.0) -> void:
 		_message_panel.hide()
 
 
-# --- Budowa ekranu ---
+# --- Budowa ---
 
-func _build_field() -> void:
-	_add_rect(Rect2(0, 0, SCREEN.x, HORIZON_Y), COLOR_BACK)
-	_add_rect(Rect2(0, HORIZON_Y, SCREEN.x, FIELD_HEIGHT - HORIZON_Y), COLOR_GROUND)
-	_add_rect(Rect2(0, FIELD_HEIGHT, SCREEN.x, SCREEN.y - FIELD_HEIGHT), UiStyle.COLOR_OUTLINE)
+func _build() -> void:
+	_effects = BattleEffects.new()
+	_effects.fx_root = _fx_root
+	_effects.camera = _camera
+	add_child(_effects)
+	for i in _party.size():
+		_add_actor(_party[i], _heroes[i], true)
 	for i in _enemies.size():
-		_add_sprite(_enemies[i], Vector2(ENEMY_X, _slot_y(i, _enemies.size())))
-	for i in _party.size():
-		_add_sprite(_party[i], Vector2(PARTY_X, _slot_y(i, _party.size())))
-
-
-## Kolumna wyśrodkowana w pionie: 1 bohater w środku, 4 bohaterów co SLOT_SPACING.
-func _slot_y(index: int, count: int) -> float:
-	return SLOT_CENTER_Y + (index - (count - 1) / 2.0) * SLOT_SPACING
-
-
-func _add_sprite(battler: Battler, pos: Vector2) -> void:
-	var sprite := _make_sprite(battler.stats)
-	sprite.position = pos
-	add_child(sprite)
-	Breathing.start(sprite, battler.stats.breathing)
-	_sprites[battler] = sprite
-
-
-## Potwór z klatkami animacji gra je (spoczynek w pętli), reszta stoi na jednej grafice; stopy na pozycji slotu.
-func _make_sprite(stats: BattlerStats) -> Node2D:
-	if stats.battle_frames:
-		var animated := AnimatedSprite2D.new()
-		animated.sprite_frames = stats.battle_frames
-		MonsterLook.play_idle(animated, _rng)
-		var height := stats.battle_frames.get_frame_texture(MonsterLook.IDLE, 0).get_height()
-		animated.offset = Vector2(0, -height / 2.0)
-		return animated
-	var sprite := Sprite2D.new()
-	sprite.texture = stats.battle_texture
-	sprite.offset = Vector2(0, -sprite.texture.get_height() / 2.0)
-	return sprite
-
-
-func _build_windows() -> void:
-	var top := FIELD_HEIGHT + 4
-	var height := SCREEN.y - top - 4
-	var enemy_panel := _make_panel(Rect2(4, top, 132, height))
-	_enemy_list = UiStyle.make_label("")
-	_enemy_list.position = Vector2(8, 4)
-	enemy_panel.add_child(_enemy_list)
-
-	_commands = BattleCommandMenu.new()
-	add_child(_commands)
-	_commands.build(Rect2(140, top, 88, height), Rect2(4, top, 224, height),
-			Rect2(8, 6, SCREEN.x - 16, 22), MAX_SKILL_ROWS)
-
-	var party_panel := _make_panel(Rect2(232, top, SCREEN.x - 236, height))
-	for i in _party.size():
-		var row := UiStyle.make_label("")
-		row.position = Vector2(8, 4 + i * ROW_HEIGHT)
-		party_panel.add_child(row)
-		_party_rows[_party[i]] = row
-
-	_message_panel = _make_panel(Rect2(SCREEN.x / 2 - 110, 6, 220, 22))
+		_add_actor(_enemies[i], _monsters[i], false)
+	_order_bar = TurnOrderBar.new()
+	_order_bar.position = ORDER_POSITION
+	add_child(_order_bar)
+	_menu = FlowerMenu.new()
+	add_child(_menu)
+	_message_panel = UiStyle.make_panel(MESSAGE_RECT)
+	add_child(_message_panel)
 	_message = UiStyle.make_label("")
 	_message.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_message_panel.add_child(_message)
 	_message_panel.hide()
+	_refresh()
 
 
-## Odświeża okienka; `active` to bohater, który teraz wybiera komendę (żółty).
-func _refresh(active: Battler = null) -> void:
-	var lines := PackedStringArray()
+func _add_actor(battler: Battler, map_node: Node2D, in_party: bool) -> void:
+	var actor := BattleActor.new(map_node)
+	actor.visual.process_mode = Node.PROCESS_MODE_ALWAYS  # animacja spoczynku gra mimo pauzy świata
+	_actors[battler] = actor
+	var tag := BattlerTag.new()
+	_fx_root.add_child(tag)
+	tag.setup(battler, actor, in_party, not in_party)
+	_tags[battler] = tag
+
+
+## Odświeża paski, zamiary i wygląd pancerza.
+func _refresh() -> void:
+	for b: Battler in _tags:
+		_tags[b].refresh()
 	for e in _enemies:
 		if e.is_alive():
-			lines.append(e.display_name() + (" " + tr("BATTLE_GUARD_TAG") if e.has_guard_up() else ""))
-			_sprites[e].modulate = _base_color(e)
-			_sprites[e].material = GUARD_SHEEN if e.has_guard_up() else null
-	_enemy_list.text = "\n".join(lines)
-	for member: Battler in _party_rows:
-		var row: Label = _party_rows[member]
-		row.text = tr("BATTLE_PARTY_ROW") % [member.display_name(), member.level, member.hp, member.max_hp(), member.sp, member.max_sp()]
-		var color := UiStyle.COLOR_HIGHLIGHT if member == active else (UiStyle.COLOR_TEXT if member.is_alive() else UiStyle.COLOR_DISABLED)
-		row.add_theme_color_override("font_color", color)
+			var visual: Node2D = _actors[e].visual
+			visual.modulate = _base_color(e)
+			visual.material = GUARD_SHEEN if e.has_guard_up() else null
 
 
-func _make_panel(rect: Rect2) -> Panel:
-	var panel := UiStyle.make_panel(rect)
-	add_child(panel)
-	return panel
+func _show_order(current: Battler) -> void:
+	var heads := {}
+	for b: Battler in _actors:
+		heads[b] = _actors[b].head()
+	_order_bar.show_round(TurnOrder.round(_party, _enemies), heads, current)
 
 
-func _add_rect(rect: Rect2, color: Color) -> void:
-	var r := ColorRect.new()
-	r.color = color
-	r.position = rect.position
-	r.size = rect.size
-	add_child(r)
+## Punkt mapy na ekranie (warstwa walki rysuje w układzie ekranu).
+func _to_screen(world_point: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform() * world_point
 
 
 func _first_alive(list: Array[Battler]) -> Battler:
