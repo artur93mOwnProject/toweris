@@ -21,11 +21,19 @@ func _initialize() -> void:
 		if filter != "" and path.findn(filter) == -1:
 			continue
 		var script := load(path) as GDScript
-		if script == null:
-			printerr("FAIL %s: nie da się wczytać skryptu" % path)
+		# Błąd składni: load() zwraca skrypt, ale bez metod, więc testy znikałyby po cichu.
+		if script == null or not script.can_instantiate():
+			printerr("FAIL %s: nie da się wczytać skryptu (błąd składni?)" % path)
 			failed += 1
 			continue
-		for method in _test_methods(script):
+		if script.get_global_name() == &"TestCase":
+			continue  # klasa bazowa testów (tests/test_case.gd), nie plik z testami
+		var methods := _test_methods(script)
+		if methods.is_empty():
+			printerr("FAIL %s: brak metod %s*" % [path, METHOD_PREFIX])
+			failed += 1
+			continue
+		for method in methods:
 			var failures := _run_test(script, method)
 			if failures.is_empty():
 				passed += 1
