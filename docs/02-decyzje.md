@@ -141,10 +141,11 @@
 - Menu walki to duży kwiat na dole ekranu z płatkami Atak, Umiejętności, Obrona, Przedmioty, Ucieczka; Umiejętności otwierają drugi kwiat z płatkami Ostrze, Tarcza, Żywioł, Źródło, Wiatr; karta drużyny z HP/SP liczbami w prawym dolnym rogu, nad potworem nazwa, pasek HP i ikona zamiaru, kolejka tur u góry (propozycja AI, zatwierdzona 2026-12-05).
 - Obrona: połowa obrażeń do następnej własnej tury i +1 SP; Ucieczka: 50% szans, każda nieudana próba +25%, z zasadzki i od bossa nie da się uciec [?] (propozycja AI).
 - Pole walki jest czyste: drzewa, kamienie i kłody nachodzące na arenę znikają na czas walki i wracają po niej; pole rośnie z liczbą walczących (drużyna i potwory w lekkim skosie po swoich stronach), a postacie stają tylko na kratkach, po których da się chodzić (propozycja AI, zatwierdzona 2026-12-05).
-- Kwiat walki obraca się: wybrany płatek jest zawsze na górze, pod złotym pierścieniem (projektant).
+- Kwiat walki obraca się: wybrany płatek jest zawsze na górze, ~~pod złotym pierścieniem~~ ze złotym obrysem (projektant; obrys zamiast pierścienia: propozycja AI, zatwierdzona 2026-12-05).
 - Wybór celu w walce: po Ataku albo umiejętności strzałki przesuwają cel po stojących potworach od lewej do prawej (w kółko), Enter potwierdza, Esc wraca do kwiatu; wskazany potwór ma żółtą nazwę i kołyszącą się strzałkę; przy jednym stojącym potworze wybór jest pomijany (propozycja AI, zatwierdzona 2026-12-05).
 - Nad potworem zwykle tylko ikony zamiaru i pancerza; nazwa i pasek HP wszystkich stojących potworów pojawiają się przy wyborze celu, a pasek trafionego potwora na ok. 1 s po ciosie (propozycja AI, zatwierdzona 2026-12-05).
 - Kierunek interfejsu „Zielnik”: okna jak kremowy papier zielnika w ramce z ciemnozielonej łodyżki z listkami i pąkami w rogach, aktywny wybór to rozwinięty pąk; płatki kwiatu walki różne dla każdej komendy (kształt i kolor), wybrany rozwija się ze złotą żyłką (propozycja AI, zatwierdzona 2026-12-05).
+- Płatki komend mają własne kształty i kolory z koncepcji „Zielnik” (Atak ostry karmazynowy, Umiejętności szeroki złoty płatek jak u jaskra, Obrona gruby niebieski liść jak u grubosza, Przedmioty zielony liść, Ucieczka pierzasty liliowy) i stoją pionowo, a cały kwiat obraca się wokół zielonego środka (propozycja AI, zatwierdzona 2026-12-05).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
