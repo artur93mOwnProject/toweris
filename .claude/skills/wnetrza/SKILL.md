@@ -26,6 +26,16 @@ schody donikąd albo drzwi, które nie pasują do domu z zewnątrz.
 6. **Grafika spójna:** ten sam styl, kontur i paleta (`style_room_id` dla pokoi jednego domu); poprawki robimy
    inpaintem z maską tylko na zmieniany fragment, żeby reszta została piksel w piksel (meble wycięte jako obiekty
    muszą dalej pasować do tła).
+7. **Po schodach widać ruch i wiadomo, gdzie wejść.** Schody budujemy `MapBuilder.add_stairs`, nie `add_exit`:
+   - `walk_in` to kroki po stopniach po wejściu na przejście; bohater idzie po nich, ciemnieje i znika w głębi
+     schodów (`StairWalk`, `Hero.walk`),
+   - `arrival_walk` to kroki na drugim piętrze, od końca tych samych schodów do kratki przybycia; bohater
+     wyłania się ze stopni i z nich schodzi,
+   - trasy idą po narysowanych stopniach (w dół biegu na górze, w górę biegu na dole), zgodnie z zasadą 3,
+   - na kratce wejścia stoi strzałka (`StairHint`, `assets/ui/stair_arrow.png`) skierowana w pierwszy krok
+     `walk_in`; `add_stairs` dodaje ją sama,
+   - wejście ma być widać też na samym rysunku: otwarty górny stopień bez ramy i poręczy na drodze, dolny stopień
+     dostępny z podłogi. Strzałka tylko podpowiada, nie zastępuje rysunku.
 
 ## Kroki
 1. Przed generowaniem narysuj plan domu w kratkach (piętra jedno pod drugim): gdzie ściany, drzwi, schody;
@@ -35,4 +45,5 @@ schody donikąd albo drzwi, które nie pasują do domu z zewnątrz.
    (`tests/maps/test_map_collisions.gd` sprawdza też, że każde wejście na mapę stawia bohatera na wolnej kratce).
 4. `/zagraj-test`: przejdź drogą gracza (schody w górę i w dół, drzwi tam i z powrotem) i sprawdź, czy bohater
    staje tam, gdzie wynika z budynku.
+   Przejście po schodach nagraj (`film:nazwa,ms`), żeby było widać wchodzenie i schodzenie po stopniach.
 5. Pokaż projektantowi plan i zrzuty.
