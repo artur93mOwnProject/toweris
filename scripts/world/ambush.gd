@@ -5,7 +5,7 @@ extends Node
 ## trzęsie, leci dialog, potem FloorMap zaczyna walkę. Po przegranej potwór znów się chowa i zasadzka
 ## czeka na kolejną próbę wyjścia; po wygranej (`monster.defeat_flag`) już się nie powtarza.
 
-const SHAKE_STRENGTH := 3.0  ## piksele
+const SHAKE_STRENGTH := 3  ## piksele
 const SHAKE_STEPS := 8
 const SHAKE_STEP_TIME := 0.05
 
@@ -33,7 +33,8 @@ func spring(hero: Hero) -> void:
 	monster.appear_at(monster.home if spot == AmbushSpot.NONE else spot)
 	hero.face(AmbushSpot.direction(hero.cell, monster.cell))
 	await monster.land()  # spada z góry; ziemia trzęsie się przy lądowaniu
-	await _shake(get_viewport().get_camera_2d())
+	var camera := CameraDirector.new(get_viewport().get_camera_2d())
+	await camera.shake(CameraDirector.rumble(SHAKE_STRENGTH, SHAKE_STEPS), SHAKE_STEP_TIME)
 	await DialogueService.play(dialogue)
 
 
@@ -50,15 +51,3 @@ func _is_free(c: Vector2i, hero: Hero) -> bool:
 		if other != monster and other.occupies(c):
 			return false
 	return true
-
-
-func _shake(camera: Camera2D) -> void:
-	if camera == null:
-		return
-	var start := camera.offset
-	var tween := create_tween()  # Ambush działa też w pauzie (dziedziczy tryb mapy)
-	for i in SHAKE_STEPS:
-		var side := 1.0 if i % 2 == 0 else -1.0
-		tween.tween_property(camera, "offset", start + Vector2(side * SHAKE_STRENGTH, 0), SHAKE_STEP_TIME)
-	tween.tween_property(camera, "offset", start, SHAKE_STEP_TIME)
-	await tween.finished

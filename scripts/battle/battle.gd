@@ -22,7 +22,6 @@ const DASH_GAP := 22.0  ## atakujący staje tyle pikseli przed celem
 const HOP_HEIGHT := 6.0  ## potwór skacze w biegu
 const HOP_TIME := 0.2
 const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
-const CAMERA_TIME := 0.45
 const ACTOR_Z := 90  ## walczący nad przyciemnieniem mapy
 const BACKDROP_Z := 80
 const FX_Z := 100  ## efekty, liczby i znaczniki nad wszystkim
@@ -56,8 +55,7 @@ var _order_bar: TurnOrderBar
 var _message: MessageBox
 var _fx_root: Node2D
 var _backdrop: BattleBackdrop
-var _camera: Camera2D
-var _camera_mode := Node.PROCESS_MODE_INHERIT  # tryb kamery przed walką (w walce działa mimo pauzy)
+var _camera: CameraDirector  # w walce kamera stoi nad areną zamiast iść za bohaterem
 var _effects: BattleEffects
 var _arena: BattleArena
 var _intro_hint: Dialogue
@@ -78,7 +76,7 @@ func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_
 	_heroes = heroes
 	_monsters = monsters
 	_can_flee = can_flee
-	_camera = get_viewport().get_camera_2d()
+	_camera = CameraDirector.new(get_viewport().get_camera_2d())
 	_backdrop = BattleBackdrop.new()
 	_backdrop.name = "BattleBackdrop"  # węzły na mapie zawsze z nazwą (zob. tests/maps/test_scene_names.gd)
 	_backdrop.z_index = BACKDROP_Z
@@ -281,13 +279,13 @@ func _give_rewards() -> void:
 ## na jej środku.
 func _enter_arena() -> void:
 	var view := get_viewport().get_visible_rect().size
-	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _map_rect(), view,
+	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _camera.map_rect(), view,
 			_can_stand, _party.size(), _enemies.size())
 	_backdrop.show_at(_arena.center, view, (_arena.hero_spots[0] + _arena.monster_spots[0]) / 2.0)
 	_hide_bystanders()
 	_clear_field()
-	_hold_camera()
-	_move_camera(_arena.center)
+	_camera.hold()
+	_camera.move_to(_arena.center)
 	var runs: Array[Array] = []  # [BattleActor, punkt]
 	for i in _party.size():
 		runs.append([_actors[_party[i]], _arena.hero_spots[i]])
@@ -302,7 +300,7 @@ func _enter_arena() -> void:
 func _leave_arena() -> void:
 	_menu.hide()
 	_backdrop.hide_away()
-	_move_camera(_homes[_party[0]])
+	_camera.move_to(_homes[_party[0]])
 	var uncover := create_tween().set_parallel()
 	uncover.tween_interval(BattleBackdrop.FADE_TIME)
 	_cover.uncover(uncover)
@@ -322,7 +320,7 @@ func _leave_arena() -> void:
 			actor.visual.modulate = Color.WHITE
 			actor.visual.material = null
 	_heroes[0].face(Vector2i.RIGHT if _homes[_enemies[0]].x >= _homes[_party[0]].x else Vector2i.LEFT)
-	_release_camera()
+	_camera.release()
 	for node in _hidden:
 		node.show()
 	_cover.put_back()
@@ -387,44 +385,6 @@ func _face_opponents(battler: Battler) -> void:
 		(actor.node as Hero).face(Vector2i.RIGHT)
 	elif actor.visual is AnimatedSprite2D:
 		(actor.visual as AnimatedSprite2D).flip_h = true  # potwory domyślnie patrzą w prawo
-
-
-## Kamera na czas walki: odczepiona od bohatera (stoi, gdy on biega) i działa mimo pauzy świata.
-func _hold_camera() -> void:
-	if _camera == null:
-		return
-	_camera_mode = _camera.process_mode
-	_camera.process_mode = Node.PROCESS_MODE_ALWAYS
-	var at := _camera.global_position
-	_camera.top_level = true
-	_camera.global_position = at
-
-
-## Kamera wraca pod bohatera (po powrocie wszystkich na kratki).
-func _release_camera() -> void:
-	if _camera == null:
-		return
-	_camera.top_level = false
-	_camera.position = Vector2.ZERO
-	_camera.offset = Vector2.ZERO
-	_camera.process_mode = _camera_mode
-
-
-## Kamera płynnie jedzie, aż środek ekranu stanie w punkcie mapy `point`.
-func _move_camera(point: Vector2) -> void:
-	if _camera == null:
-		return
-	var tween := create_tween()
-	tween.tween_property(_camera, "global_position", point.round(), CAMERA_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tween.finished
-
-
-## Prostokąt mapy w pikselach (granice kamery bohatera).
-func _map_rect() -> Rect2:
-	if _camera == null:
-		return Rect2(-100000, -100000, 200000, 200000)
-	var from := Vector2(_camera.limit_left, _camera.limit_top)
-	return Rect2(from, Vector2(_camera.limit_right, _camera.limit_bottom) - from)
 
 
 # --- Efekty ---

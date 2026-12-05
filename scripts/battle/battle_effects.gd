@@ -17,7 +17,7 @@ const COLOR_BLOCKED := Color("b8c0d8")  ## 0 przy odbiciu od pancerza
 const COLOR_SKILL := Color("ffe066")  ## obrażenia z umiejętności
 
 var fx_root: Node2D
-var camera: Camera2D
+var camera: CameraDirector
 
 
 ## Trafienie: cięcie (bohater) albo iskra (potwór i odbicie), błysk i odrzut w kierunku ciosu `toward`.
@@ -31,11 +31,7 @@ func hit(target: BattleActor, toward: Vector2, kind: StringName, strong: bool) -
 func shake(strength: int) -> void:
 	if camera == null:
 		return
-	var base := camera.offset
-	var tween := create_tween()
-	for offset in HitMotion.shake_offsets(strength):
-		tween.tween_property(camera, "offset", base + Vector2(offset), SHAKE_STEP)
-	await tween.finished
+	await camera.shake(HitMotion.shake_offsets(strength), SHAKE_STEP)
 
 
 ## Liczba na postaci: podskakuje (HitMotion.number_height), stoi chwilę i znika. Wyskakuje ze środka grafiki,
