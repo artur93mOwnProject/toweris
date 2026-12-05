@@ -183,6 +183,7 @@ func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool
 	if strong:
 		_effects.shake(SKILL_SHAKE)
 	_effects.number(victim, hit.damage, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
+	_hud.flash_hp(target)
 	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong)
 	_refresh()
 	if not target.is_alive():

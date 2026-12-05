@@ -1,7 +1,7 @@
 class_name TargetSelect
 extends Node
 ## Wybór celu ciosu na ekranie: strzałki przesuwają kursor (TargetPicker) po znacznikach potworów
-## (BattlerTag), Enter potwierdza, Esc rezygnuje. Wynik: sygnał `picked` (null = powrót do kwiatu).
+## (BattlerTag) z nazwami i paskami HP, Enter potwierdza, Esc rezygnuje. Wynik: sygnał `picked` (null = powrót do kwiatu).
 
 signal picked(target: Battler)
 
@@ -17,6 +17,8 @@ func _ready() -> void:
 func open(picker: TargetPicker, tags: Dictionary) -> void:
 	_picker = picker
 	_tags = tags
+	for tag: BattlerTag in _tags.values():
+		tag.show_details(true)
 	_mark()
 	set_process_unhandled_input(true)
 
@@ -44,4 +46,5 @@ func _finish(target: Battler) -> void:
 	set_process_unhandled_input(false)
 	for tag: BattlerTag in _tags.values():
 		tag.set_targeted(false)
+		tag.show_details(false)
 	picked.emit(target)

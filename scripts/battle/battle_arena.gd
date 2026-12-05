@@ -10,8 +10,9 @@ const SPREAD := 80.0  ## odległość pierwszych walczących od środka areny (1
 const STAGE_RISE := 4.0  ## linia stóp tyle pikseli nad środkiem ekranu (dół zajmuje kwiat i karta drużyny)
 const SEARCH := 6  ## jak daleko (w kratkach) arena może się przesunąć od miejsca spotkania
 const BODY_HEIGHT := 40.0  ## postać sięga tyle pikseli nad stopy (pole walki obejmuje całe sylwetki)
-## Szyk strony walki w kratkach, od pierwszego: x w głąb własnej strony, y w dół ekranu.
-const FORMATION: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, -2), Vector2i(1, 2), Vector2i(2, 0)]
+## Szyk strony walki w kratkach, od pierwszego: x w głąb własnej strony, y w dół ekranu. Kolejni stoją 3 kratki
+## w głąb, żeby ich znaczniki (ikony, nazwa, pasek) nie wchodziły na sylwetki stojących z przodu.
+const FORMATION: Array[Vector2i] = [Vector2i(0, 0), Vector2i(3, -2), Vector2i(3, 2), Vector2i(6, 0)]
 
 var center: Vector2  ## środek kamery
 var hero_spots: Array[Vector2] = []  ## stopy bohaterów (środki kratek), kolejno jak w drużynie

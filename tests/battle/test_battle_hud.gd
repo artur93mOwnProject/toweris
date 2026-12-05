@@ -18,3 +18,9 @@ func test_next_cards_stack_upward_with_a_gap() -> void:
 
 func test_full_party_fits_on_screen() -> void:
 	assert_true(BattleHud.card_position(VIEW, Battle.MAX_PARTY - 1).y >= 0.0, "cała drużyna mieści się na ekranie")
+
+
+func test_targets_read_left_to_right_then_top_down() -> void:
+	assert_true(BattleHud._reads_before(Vector2(10, 50), Vector2(20, 0)), "najpierw lewy")
+	assert_true(BattleHud._reads_before(Vector2(20, 0), Vector2(20, 50)), "w tej samej kolumnie wyższy")
+	assert_false(BattleHud._reads_before(Vector2(20, 50), Vector2(20, 0)))

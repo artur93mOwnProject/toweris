@@ -3,7 +3,8 @@ extends Node
 ## Wszystko, co walka pokazuje na ekranie (bez reguł): karty drużyny w prawym dolnym rogu (PartyCard),
 ## znaczniki nad potworami (BattlerTag), kolejka tur u góry (TurnOrderBar), kwiat komend (FlowerMenu),
 ## wybór celu (TargetSelect) i komunikaty (MessageBox). Battle mówi, co pokazać; HUD sam nie zmienia stanu walki.
-## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), pick_target(), say(), close().
+## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), pick_target(),
+## flash_hp(), say(), close().
 
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
@@ -62,11 +63,11 @@ func choose(member: Battler, can_equip: bool, can_flee: bool, cursor_on := "") -
 	return await _menu.chosen
 
 
-## Cel ciosu spośród stojących `enemies`, wybierany od lewej do prawej na ekranie; null = gracz wrócił do kwiatu.
+## Cel ciosu spośród stojących `enemies`, wybierany od lewej do prawej na ekranie (w kolumnie z góry); null = gracz wrócił do kwiatu.
 ## Przy jednym stojącym potworze nie pyta.
 func pick_target(enemies: Array[Battler]) -> Battler:
 	var order: Array[Battler] = enemies.duplicate()
-	order.sort_custom(func(a: Battler, b: Battler) -> bool: return _tags[a].actor.feet().x < _tags[b].actor.feet().x)
+	order.sort_custom(func(a: Battler, b: Battler) -> bool: return _reads_before(_tags[a].actor.feet(), _tags[b].actor.feet()))
 	var picker := TargetPicker.new(order)
 	if not picker.needs_choice():
 		return picker.current()
@@ -75,6 +76,12 @@ func pick_target(enemies: Array[Battler]) -> Battler:
 	var target: Battler = await _target_select.picked
 	_message.hide()
 	return target
+
+
+## Pasek HP nad potworem `battler` na chwilę (po trafieniu); bohaterowie mają HP na kartach.
+func flash_hp(battler: Battler) -> void:
+	if _tags.has(battler):
+		_tags[battler].flash_bar()
 
 
 ## Komunikat u góry; z `hold` > 0 czeka tyle sekund i go chowa.
@@ -102,6 +109,11 @@ func close() -> void:
 		card.hide()
 	for tag: BattlerTag in _tags.values():
 		tag.hide()
+
+
+## Czy postać ze stopami w `a` jest przed `b` w kolejności wyboru celu: od lewej, w tej samej kolumnie z góry.
+static func _reads_before(a: Vector2, b: Vector2) -> bool:
+	return a.x < b.x or (is_equal_approx(a.x, b.x) and a.y < b.y)
 
 
 ## Miejsce karty bohatera nr `index`: pierwsza w prawym dolnym rogu, kolejne nad nią.

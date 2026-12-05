@@ -142,6 +142,8 @@
 - Obrona: połowa obrażeń do następnej własnej tury i +1 SP; Ucieczka: 50% szans, każda nieudana próba +25%, z zasadzki i od bossa nie da się uciec [?] (propozycja AI).
 - Pole walki jest czyste: drzewa, kamienie i kłody nachodzące na arenę znikają na czas walki i wracają po niej; pole rośnie z liczbą walczących (drużyna i potwory w lekkim skosie po swoich stronach), a postacie stają tylko na kratkach, po których da się chodzić (propozycja AI, zatwierdzona 2026-12-05).
 - Kwiat walki obraca się: wybrany płatek jest zawsze na górze, pod złotym pierścieniem (projektant).
+- Wybór celu w walce: po Ataku albo umiejętności strzałki przesuwają cel po stojących potworach od lewej do prawej (w kółko), Enter potwierdza, Esc wraca do kwiatu; wskazany potwór ma żółtą nazwę i kołyszącą się strzałkę; przy jednym stojącym potworze wybór jest pomijany (propozycja AI, zatwierdzona 2026-12-05).
+- Nad potworem zwykle tylko ikony zamiaru i pancerza; nazwa i pasek HP wszystkich stojących potworów pojawiają się przy wyborze celu, a pasek trafionego potwora na ok. 1 s po ciosie (propozycja AI, zatwierdzona 2026-12-05).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
