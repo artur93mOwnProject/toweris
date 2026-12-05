@@ -29,6 +29,8 @@ extends SceneTree
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
 ##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może
+##   flee                                w trwającej walce wybieraj Ucieczkę, aż walka się skończy (ucieczka
+##                                       jest losowa, więc próbuje do skutku)
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
 ##   map:forest_1                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
@@ -42,6 +44,9 @@ extends SceneTree
 const MOVES := {"up": "move_up", "down": "move_down", "left": "move_left", "right": "move_right"}
 const STUCK_FRAMES := 30  # tyle klatek bez kroku = bohater utknął
 const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
+## Nazwy wyników walki w logu, w kolejności Battle.Result (WON, LOST, FLED).
+const BATTLE_RESULT_NAMES: Array[String] = ["wygrana", "przegrana", "ucieczka"]
+const FLEE_LABEL := "Flee"  # napis płatka Ucieczki w kwiecie walki (gra po angielsku)
 
 var _failed := false
 var _scene: Node
@@ -197,6 +202,20 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
+		elif verb == "flee":
+			if not _scene.get("in_battle"):
+				printerr("FAIL: flee bez trwającej walki")
+				_failed = true
+			var tries := 0
+			while _scene.get("in_battle"):
+				# Kwiat pokazuje nazwę wybranego płatka; dopóki to nie Ucieczka, kręć w lewo (Ucieczka jest obok Ataku).
+				var step := "ui_accept" if _visible_text(root, FLEE_LABEL) else "move_left"
+				_action(step, true)
+				await _frames(2)
+				_action(step, false)
+				tries += int(step == "ui_accept")
+				await _frames(10)
+			print("FLEE koniec po %d próbach" % tries)
 		elif verb == "dialog":
 			var service := root.get_node_or_null("DialogueService")
 			if service == null or not service.get("is_playing"):
@@ -292,8 +311,8 @@ func _bind(scene: Node) -> void:
 	_hero.connect("stepped", _on_stepped)
 	if scene.has_signal("battle_started"):
 		scene.connect("battle_started", func(m: Node) -> void: print("BATTLE z %s na %s" % [m.name, m.get("cell")]))
-		scene.connect("battle_finished", func(m: Node, won: bool) -> void:
-			print("BATTLE koniec (%s): %s" % [m.name, "wygrana" if won else "przegrana"]))
+		scene.connect("battle_finished", func(m: Node, result: int) -> void:
+			print("BATTLE koniec (%s): %s" % [m.name, BATTLE_RESULT_NAMES[result]]))
 	print("SCENE %s" % scene.scene_file_path)
 
 

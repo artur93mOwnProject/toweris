@@ -13,7 +13,7 @@ extends Node2D
 ## Esc otwiera menu ekwipunku.
 
 signal battle_started(monster: Monster)
-signal battle_finished(monster: Monster, won: bool)
+signal battle_finished(monster: Monster, result: Battle.Result)
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const HERO_STATS := preload("res://data/battlers/hero.tres")
@@ -244,7 +244,7 @@ func _on_encounter(monster: Monster, can_flee := true) -> bool:
 		monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
-	battle_finished.emit(monster, won)
+	battle_finished.emit(monster, result)
 	await DialogueService.play(after_battle)  # pusty = nic
 	return won
 
