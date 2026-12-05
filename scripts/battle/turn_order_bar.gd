@@ -1,6 +1,6 @@
 class_name TurnOrderBar
 extends Control
-## Kolejka tur u góry ekranu walki: miniatury głów w kolejności ruchów (TurnOrder), ten, kto teraz
+## Kolejka tur u góry ekranu walki (wyśrodkowana): miniatury głów w kolejności ruchów (TurnOrder), ten, kto teraz
 ## działa, w żółtej ramce.
 
 const SLOT := 18  ## miniatura 16 px + ramka
@@ -35,3 +35,5 @@ func show_round(order: Array[Battler], heads: Dictionary, current: Battler) -> v
 		head.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		frame.add_child(head)
 		_slots.append(frame)
+	var width := order.size() * (SLOT + GAP) - GAP
+	position.x = roundf((get_viewport_rect().size.x - width) / 2.0)

@@ -27,7 +27,7 @@ extends SceneTree
 ##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
 ##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
-##   fight                               w trwającej walce naciskaj Enter (płatek Ostrza, Atak), aż walka się skończy;
+##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
 ##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
@@ -183,9 +183,9 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var presses := 0
 			while _scene.get("in_battle"):
-				# Potwór w pancerzu: płatek Ostrza → pierwsza umiejętność (cios rozbijający), inaczej Enter, Enter = Atak.
+				# Potwór w pancerzu: Umiejętności → płatek → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
 				if _should_use_skill(root):
-					for step: String in ["ui_accept", "move_down", "ui_accept"]:
+					for step: String in ["move_right", "ui_accept", "ui_accept", "ui_accept"]:
 						_action(step, true)
 						await _frames(2)
 						_action(step, false)

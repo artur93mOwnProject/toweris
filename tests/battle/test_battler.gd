@@ -70,3 +70,23 @@ func test_roll_attack_stays_in_range() -> void:
 func test_display_name_is_translated() -> void:
 	var b := Battler.new(stats)
 	assert_eq(b.display_name(), "Hero")
+
+
+func test_defending_halves_damage_rounding_up() -> void:
+	var b := Battler.new(stats)
+	b.defend()
+	assert_eq(b.take_damage(5), 3)
+	assert_eq(b.hp, b.max_hp() - 3)
+	b.defending = false
+	assert_eq(b.take_damage(5), 5, "po obronie znowu pełne obrażenia")
+
+
+func test_defend_regains_a_little_sp_up_to_max() -> void:
+	stats.max_sp = 5
+	var b := Battler.new(stats)
+	b.sp = 0
+	b.defend()
+	assert_eq(b.sp, Battler.DEFEND_SP)
+	b.sp = b.max_sp()
+	b.defend()
+	assert_eq(b.sp, b.max_sp())

@@ -93,6 +93,11 @@ func vanish() -> void:
 	set_process(false)
 
 
+## Potwór stoi przez `seconds` sekund (np. po ucieczce bohatera, żeby nie zaczął od razu nowej walki).
+func rest(seconds: float) -> void:
+	_pause = seconds
+
+
 func _process(delta: float) -> void:
 	if _moving or not wander:
 		return

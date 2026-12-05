@@ -26,7 +26,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `monsters:N` – asercja liczby potworów na mapie,
    - `log` – wypisz pozycje potworów i HP drużyny,
    - `accept` – naciśnij Enter raz (np. wybór komendy w walce),
-   - `fight` – w trwającej walce naciskaj Enter (płatek Ostrza, potem Atak), aż walka się skończy (na potwora w pancerzu sam używa pierwszej umiejętności, jeśli może); umiejętność w walce: `accept press:move_down accept` (Ostrze → pierwsza umiejętność); żeby nagrać cios, daj `accept accept film:nazwa,ms` (sam `fight` blokuje kolejne komendy aż do końca walki),
+   - `fight` – w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy (na potwora w pancerzu sam używa pierwszej umiejętności, jeśli może); umiejętność w walce: `press:move_right accept accept accept` (Umiejętności → płatek → pierwsza umiejętność); żeby nagrać cios, daj `accept film:nazwa,ms` (sam `fight` blokuje kolejne komendy aż do końca walki),
    - `press:akcja` – naciśnij raz dowolną akcję, np. `press:ui_cancel` (Esc = menu ekwipunku), `press:move_down` (ruch kursora w menu),
    - `flag:nazwa` – ustaw flagę fabularną, `give:firewood` – daj przedmiot do plecaka, `equip:axe` – daj i załóż przedmiot z `data/items/`, `learn:cleave` – naucz bohatera umiejętności z `data/skills/`, `xp:10` – daj bohaterowi PD (10 = 2. poziom) (test od środka fabuły; flaga ustawiona już po wejściu na mapę nie usuwa potworów ani obiektów, które sprawdzają ją przy starcie mapy, np. pokonanego strażnika),
    - `accept` przed postacią (bohater obok niej, patrzy na nią, np. `start:2,2 left:1`) = rozmowa z NPC,
@@ -35,7 +35,7 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    (np. `res://scenes/world/home.tscn`, `res://scenes/world/hero_room.tscn`); całe intro: `accept`… → `dialog` (mama) → `map:hero_room` (bohater przy łóżku, 5,6),
    - `map:forest_1` – czekaj, aż gra przejdzie na inną mapę (ścieżka sceny zawiera tekst) i ekran się rozjaśni; test sam podpina się pod nową scenę,
    - `until:tekst` – naciskaj Enter, aż na ekranie pojawi się napis z tym tekstem (np. `until:level shot:awans`; gra jest po angielsku). Do zrzutów chwil w walce używaj tego zamiast `wait`, bo klatki bez vsync lecą szybciej niż 60/s.
-   - `see:tekst` – jak `until`, ale bez naciskania Enter: czekaj, aż napis się pojawi (np. `see:Blade` przed wyborem w kwiecie walki; `until` wybrałby w tym czasie Atak),
+   - `see:tekst` – jak `until`, ale bez naciskania Enter: czekaj, aż napis się pojawi (np. `see:Attack` przed wyborem w kwiecie walki; `until` wybrałby w tym czasie Atak),
    Spotkania wypisują się same: `BATTLE z Slime1 na (17, 20)` i `BATTLE koniec (Slime1): wygrana` (komunikaty samego testu zostają po polsku).
    Walkę zaczyna ruch w stronę potwora (np. `left:1` obok slime'a; ruch „utknie”, bo zamiast kroku jest spotkanie). Zrzut ekranu walki: `wait:90 shot:walka` po spotkaniu.
    Zachowania losowe (np. potwór sam wchodzi na bohatera) sprawdzaj bez `still`, z długim `wait`, i pamiętaj, że wynik może się różnić między uruchomieniami.

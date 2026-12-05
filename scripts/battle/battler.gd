@@ -11,6 +11,9 @@ var sp: int
 var skills: Array[Skill] = []
 var equipment := Equipment.new()
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
+var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
+
+const DEFEND_SP := 1  ## obrona odzyskuje tyle SP
 
 
 func _init(s: BattlerStats) -> void:
@@ -101,8 +104,22 @@ func spend_sp(skill: Skill) -> void:
 	sp = maxi(sp - skill.sp_cost, 0)
 
 
-func take_damage(amount: int) -> void:
-	hp = maxi(hp - amount, 0)
+## Ile obrażeń naprawdę wejdzie z ciosu `amount` (w obronie połowa, zaokrąglona w górę).
+func damage_taken(amount: int) -> int:
+	return ceili(amount / 2.0) if defending else amount
+
+
+## Przyjmuje cios `amount` (obrona go zmniejsza); zwraca, ile HP ubyło.
+func take_damage(amount: int) -> int:
+	var taken := damage_taken(amount)
+	hp = maxi(hp - taken, 0)
+	return taken
+
+
+## Obrona do następnej własnej tury: połowa obrażeń i odrobina SP.
+func defend() -> void:
+	defending = true
+	sp = mini(sp + DEFEND_SP, max_sp())
 
 
 ## Pełne HP i SP (awans, porażka, później odpoczynek).

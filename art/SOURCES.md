@@ -21,4 +21,5 @@
 | `assets/ui/stair_arrow.png` | narysowana pikselami skryptem (9×10 px, kremowa strzałka z brązowym konturem), 2026-12-05 | własne |
 | `assets/objects/stairs/stairs_flight.png`, `stairwell_opening.png` | wycięte (przezroczyste tło) z `room_stairs_h.png` parteru i piętra (joby `77b25e04-2196-4a4d-b15b-a6d05739900c`, `d792e44b-4dae-45c8-9d1d-e6856bf49ff6`), 2026-12-05; do ponownego użycia w innych domach. Nieudana próba `create_map_object` (obiekty `bad2752e-…`, `af1bd405-…`) w `art/pixellab/stairs/`, nieużywana | wygenerowane |
 | `assets/effects/slash_*.png`, `spark_*.png` | narysowane pikselami skryptem (cięcie 32×32 w 4 klatkach, iskra 24×24 w 3 klatkach), 2026-12-05 | własne |
-| `assets/ui/flower/*.png`, `assets/ui/intent_attack.png`, `intent_guard.png` | narysowane pikselami skryptem (płatek 13×13 do barwienia, pąk 9×9, złoty pąk 11×11, pierścień wyboru 17×17, ikony zamiaru 9×9), 2026-12-05 | własne |
+| `assets/ui/flower/*.png` | narysowane skryptem `tools/art/draw_battle_ui.py` (płatek 24×24 do barwienia, pąk 24×24, pierścień wyboru 30×30, ikony komend i płatków 11×11), 2026-12-05 | własne |
+| `assets/ui/intent_attack.png`, `intent_guard.png` | narysowane pikselami skryptem (ikony zamiaru 9×9), 2026-12-05 | własne |

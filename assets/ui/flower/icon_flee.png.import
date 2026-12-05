@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbphn0dxu3iql"
-path="res://.godot/imported/center.png-034b0cb4403a0959bcda20ea58c77788.ctex"
+uid="uid://2lbblpc8qjc5"
+path="res://.godot/imported/icon_flee.png-cca56db057634ff3f6f72fabf2465a40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/flower/center.png"
-dest_files=["res://.godot/imported/center.png-034b0cb4403a0959bcda20ea58c77788.ctex"]
+source_file="res://assets/ui/flower/icon_flee.png"
+dest_files=["res://.godot/imported/icon_flee.png-cca56db057634ff3f6f72fabf2465a40.ctex"]
 
 [params]
 

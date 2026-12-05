@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do2vgadtgls7t"
-path="res://.godot/imported/bud.png-26bfd28978b326fa1f5acb3bce47f768.ctex"
+uid="uid://dwue7x4bmukw2"
+path="res://.godot/imported/icon_flame.png-99a99529988aefcfa66ff110b7784392.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/flower/bud.png"
-dest_files=["res://.godot/imported/bud.png-26bfd28978b326fa1f5acb3bce47f768.ctex"]
+source_file="res://assets/ui/flower/icon_flame.png"
+dest_files=["res://.godot/imported/icon_flame.png-99a99529988aefcfa66ff110b7784392.ctex"]
 
 [params]
 

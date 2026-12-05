@@ -19,6 +19,7 @@ const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const HERO_STATS := preload("res://data/battlers/hero.tres")
 const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
 const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
+const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
 const BATTLE_TUTORIAL_FLAG := "battle_tutorial_seen"  # podpowiedzi tylko w pierwszej wygranej walce
 
 ## Drużyna na start gry (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
@@ -162,7 +163,7 @@ func _spring(ambush: Ambush) -> bool:
 	get_tree().paused = true  # bohater stoi, gdy ziemia się trzęsie
 	await ambush.spring(_hero)
 	get_tree().paused = false
-	var won := await _on_encounter(ambush.monster)
+	var won := await _on_encounter(ambush.monster, false)
 	if not won:
 		ambush.retreat()
 	return won
@@ -210,7 +211,8 @@ func _exit_at(cell: Vector2i) -> MapExit:
 
 
 ## Walka z potworem; zwraca, czy bohater wygrał.
-func _on_encounter(monster: Monster) -> bool:
+## `can_flee` = false przy zasadzce (i później przy bossach): z takiej walki nie da się uciec.
+func _on_encounter(monster: Monster, can_flee := true) -> bool:
 	if in_battle or Game.changing_map:
 		return false
 	in_battle = true
@@ -222,10 +224,11 @@ func _on_encounter(monster: Monster) -> bool:
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
 	var heroes: Array[Hero] = [_hero]
 	var monsters: Array[Monster] = [monster]
-	battle.stage_on(self, heroes, monsters, _can_stand_in_battle.bind(monster))
+	battle.stage_on(self, heroes, monsters, can_flee)
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
 	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
-	var won: bool = await battle.finished
+	var result: Battle.Result = await battle.finished
+	var won := result == Battle.Result.WON
 	var after_battle: Dialogue = null
 	if won:
 		Game.set_flag(BATTLE_TUTORIAL_FLAG)
@@ -233,22 +236,15 @@ func _on_encounter(monster: Monster) -> bool:
 			Game.set_flag(monster.defeat_flag)
 		after_battle = monster.defeat_dialogue
 		monster.queue_free()
-	else:
+	elif result == Battle.Result.LOST:
 		for member in party:
 			member.heal_full()
 		_hero.place_at(_hero_start)
+	else:
+		monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
 	battle_finished.emit(monster, won)
 	await DialogueService.play(after_battle)  # pusty = nic
 	return won
 
-
-## Czy postać może odskoczyć na kratkę `c` na początku walki: wolna podłoga bez innego potwora.
-func _can_stand_in_battle(c: Vector2i, fighting: Monster) -> bool:
-	if not _hero.can_enter(c):
-		return false
-	for m: Monster in get_tree().get_nodes_in_group("monsters"):
-		if m != fighting and m.occupies(c):
-			return false
-	return true

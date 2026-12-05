@@ -2,7 +2,7 @@ keys,en,pl
 NAME_HERO,Hero,Bohater
 NAME_SLIME,Slime,Slime
 CMD_ATTACK,Attack,Atak
-CMD_SKILL,Skill,Umiejętności
+CMD_SKILL,Skills,Umiejętności
 CMD_EQUIP,Equip,Ekwipunek
 BATTLE_EQUIPS,%s changes weapons!,%s zmienia broń!
 BATTLE_USES_SKILL,%s uses %s!,%s: %s!
@@ -64,7 +64,7 @@ LOG_CHOP_1,Chop! Chop!,Rach! Ciach!
 LOG_CHOP_2,You got Firewood!,Zdobyto: Drewno!
 FIREWOOD_DONE,That's enough firewood. Time to head home!,Tyle drewna wystarczy. Czas wracać do domu!
 TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monsters act.","Walka jest turowa: najpierw wybierasz komendę, potem ruszają się potwory."
-TUTORIAL_BATTLE_2,"Turn the flower with the arrows and open the Blade petal with Enter: Attack is inside. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat, Enter otwiera płatek Ostrza, a w nim jest Atak. Założona broń wzmacnia ciosy!"
+TUTORIAL_BATTLE_2,"Turn the flower at the bottom with the arrows and pick a petal with Enter. Attack is on top. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat na dole, Enter wybiera płatek. Atak jest na górze. Założona broń wzmacnia ciosy!"
 TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
 TUTORIAL_BATTLE_4,"If you lose, you wake up at the start of the map with full HP.",Po porażce budzisz się na początku mapy z pełnym HP.
 LOG_GUARDED,A slime is lurking by the log! It won't let me near it.,Przy kłodzie czai się slime! Nie da mi podejść.
@@ -88,3 +88,12 @@ PETAL_ELEMENT,Element,Żywioł
 PETAL_SOURCE,Source,Źródło
 PETAL_WIND,Wind,Wiatr
 PETAL_CLOSED,This petal hasn't bloomed yet.,Ten płatek jeszcze nie rozkwitł.
+CMD_DEFEND,Defend,Obrona
+CMD_ITEMS,Items,Przedmioty
+CMD_FLEE,Flee,Ucieczka
+CMD_SKILLS_NONE,No skills learned yet.,Nie znasz jeszcze żadnej umiejętności.
+CMD_ITEMS_NONE,Nothing to use here.,Nie ma tu czego użyć.
+CMD_FLEE_BLOCKED,There's no running from this fight!,Z tej walki nie da się uciec!
+BATTLE_DEFENDS,%s braces for the blow.,%s osłania się.
+BATTLE_FLED,You got away!,Udało się uciec!
+BATTLE_FLEE_FAILED,Couldn't get away!,Nie udało się uciec!

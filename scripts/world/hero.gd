@@ -140,6 +140,28 @@ func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void
 	_stand()
 
 
+## Bieg w walce, poza kratkami: bohater biegnie do punktu `target` (globalnie, piksele mapy) z animacją
+## chodu, `speed` pikseli na sekundę. Działa też w pauzie świata (walka ją włącza); `cell` się nie zmienia.
+func run_to(target: Vector2, speed: float) -> void:
+	var start := global_position
+	var distance := start.distance_to(target)
+	if distance < 1.0:
+		return
+	var delta := target - start
+	_moving = true
+	facing = Vector2i(signi(roundi(delta.x)), 0) if absf(delta.x) >= absf(delta.y) else Vector2i(0, signi(roundi(delta.y)))
+	var steps := maxi(1, roundi(distance / Grid.TILE_SIZE))
+	var step_duration := distance / speed / steps
+	for i in steps:
+		var tween := create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property(self, "global_position", start.lerp(target, (i + 1.0) / steps).round(), step_duration)
+		tween.tween_method(_show_walk_frame, 0.0, 1.0, step_duration)
+		await tween.finished
+		_walk.next_step()
+	_moving = false
+	_stand()
+
+
 func _step(dir: Vector2i) -> void:
 	_moving = true
 	cell += dir
