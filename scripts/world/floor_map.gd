@@ -224,7 +224,7 @@ func _on_encounter(monster: Monster, can_flee := true) -> bool:
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
 	var heroes: Array[Hero] = [_hero]
 	var monsters: Array[Monster] = [monster]
-	battle.stage_on(self, heroes, monsters, can_flee)
+	battle.stage_on(self, heroes, monsters, _hero.can_enter, can_flee)
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
 	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var result: Battle.Result = await battle.finished

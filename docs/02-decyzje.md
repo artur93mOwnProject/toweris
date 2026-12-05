@@ -140,6 +140,8 @@
 - Walka na mapie jako arena: mapa przygasa, inne potwory znikają, bohater i potwór wybiegają na środek ekranu po dwóch stronach (1/3 i 2/3 szerokości), atak to doskok do celu; po walce wszyscy wracają na swoje kratki (propozycja AI, zatwierdzona 2026-12-05).
 - Menu walki to duży kwiat na dole ekranu z płatkami Atak, Umiejętności, Obrona, Przedmioty, Ucieczka; Umiejętności otwierają drugi kwiat z płatkami Ostrze, Tarcza, Żywioł, Źródło, Wiatr; karta drużyny z HP/SP liczbami w prawym dolnym rogu, nad potworem nazwa, pasek HP i ikona zamiaru, kolejka tur u góry (propozycja AI, zatwierdzona 2026-12-05).
 - Obrona: połowa obrażeń do następnej własnej tury i +1 SP; Ucieczka: 50% szans, każda nieudana próba +25%, z zasadzki i od bossa nie da się uciec [?] (propozycja AI).
+- Arena omija drzewa: postacie stają tylko na wolnych kratkach (najlepiej z wolną drogą między nimi), a drzewa i obiekty nachodzące na arenę są w walce półprzezroczyste [?] (propozycja AI).
+- Kwiat walki obraca się: wybrany płatek jest zawsze na górze, pod złotym pierścieniem (projektant).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

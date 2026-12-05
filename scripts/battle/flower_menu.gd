@@ -3,7 +3,8 @@ extends Control
 ## Menu walki: duży kwiat na dole ekranu. Pięć płatków to komendy (BattleCommand): Atak, Umiejętności,
 ## Obrona, Przedmioty, Ucieczka. Umiejętności otwierają drugi kwiat z płatkami umiejętności (Petal),
 ## a płatek umiejętności listę jego ciosów obok kwiatu. Komenda bez wyboru to zamknięty pąk.
-## Strzałki obracają wybór po kwiecie, Enter wybiera, Esc wraca poziom wyżej.
+## Strzałki obracają cały kwiat, tak że wybrany płatek jest zawsze na górze (pod złotym pierścieniem);
+## Enter wybiera, Esc wraca poziom wyżej.
 ## Wynik: sygnał `chosen` z kluczem komendy (CMD_*) i umiejętnością (tylko przy CMD_SKILL).
 ## Co jest dostępne, liczy FlowerChoices; zasady użycia umiejętności są w Battler/SkillCheck.
 
@@ -45,7 +46,8 @@ const PETAL_ICONS := {
 }
 const CENTER := Vector2(240, 232)  ## środek kwiatu na ekranie (dół, środek)
 const RADIUS := 30.0  ## odległość płatków od środka kwiatu
-const POP := 4.0  ## wybrany płatek wysuwa się tyle pikseli na zewnątrz
+const POP := 4.0  ## płatek na górze wysuwa się tyle pikseli na zewnątrz
+const TURN_TIME := 0.15  ## obrót kwiatu o jeden płatek (sekundy)
 const NAME_RISE := 60  ## podpis wybranego płatka tyle pikseli nad środkiem kwiatu
 const CLOSED_ICON := Color(1, 1, 1, 0.35)  ## ikona na zamkniętym pąku
 const ROW_HEIGHT := 16.0
@@ -64,6 +66,8 @@ var _command_cursor := MenuCursor.new()
 var _petal_cursor := MenuCursor.new()
 var _action_cursor := MenuCursor.new()
 var _actions: Array[Skill] = []
+var _turn := 0.0  # obrót kwiatu w płatkach: płatek o tym numerze jest na górze (ułamek w trakcie obrotu)
+var _turn_tween: Tween
 
 var _flower: Control
 var _petals: Array[TextureRect] = []
@@ -110,6 +114,7 @@ func open(member: Battler, can_equip: bool, can_flee: bool, command := "") -> vo
 	_can_flee = can_flee
 	var kind: Variant = COMMAND_KEYS.find_key(command)
 	_command_cursor.index = BattleCommand.ORDER.find(kind) if kind != null else 0
+	_turn = _command_cursor.index
 	_set_mode(Mode.COMMANDS)
 
 
@@ -128,15 +133,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var cursor: MenuCursor = {Mode.COMMANDS: _command_cursor, Mode.PETALS: _petal_cursor}.get(_mode, _action_cursor)
 	if _pressed(event, ["move_up", "ui_up", "move_left", "ui_left"]):
-		cursor.move(-1)
+		_step(cursor, -1)
 	elif _pressed(event, ["move_down", "ui_down", "move_right", "ui_right"]):
-		cursor.move(1)
+		_step(cursor, 1)
 	elif event.is_action_pressed("ui_accept"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel"):
 		if _mode == Mode.ACTIONS:
 			_set_mode(Mode.PETALS)
 		elif _mode == Mode.PETALS:
+			_turn = _command_cursor.index
 			_set_mode(Mode.COMMANDS)
 	else:
 		return
@@ -152,6 +158,7 @@ func _confirm() -> void:
 				return
 			if command == BattleCommand.Kind.SKILLS:
 				_petal_cursor.index = Petal.ORDER.find(FlowerChoices.first_open(_member))
+				_turn = _petal_cursor.index
 				_set_mode(Mode.PETALS)
 			else:
 				_finish(COMMAND_KEYS[command], null)
@@ -166,6 +173,22 @@ func _confirm() -> void:
 			var skill := _actions[_action_cursor.index]
 			if _member.can_use(skill):
 				_finish(CMD_SKILL, skill)
+
+
+## Przesuwa wybór o `delta`; na kwiecie płynnie go obraca, aż nowy płatek stanie na górze.
+func _step(cursor: MenuCursor, delta: int) -> void:
+	cursor.move(delta)
+	if _mode == Mode.ACTIONS:
+		return
+	if _turn_tween:
+		_turn_tween.kill()
+	_turn_tween = create_tween()
+	_turn_tween.tween_method(_set_turn, _turn, roundf(_turn) + delta, TURN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _set_turn(value: float) -> void:
+	_turn = value
+	_layout_flower()
 
 
 func _finish(command: String, skill: Skill) -> void:
@@ -193,8 +216,9 @@ func _refresh() -> void:
 		_show_info(tr("PETAL_CLOSED"))
 
 
-## Płatki na pięciokącie wokół środka (od góry, zgodnie z ruchem wskazówek zegara): komendy albo, po
-## wejściu w Umiejętności, płatki umiejętności. Zamknięty płatek to pąk z przygaszoną ikoną.
+## Płatki na pięciokącie wokół środka (zgodnie z ruchem wskazówek zegara), obrócone o `_turn`, tak że
+## wybrany jest na górze: komendy albo, po wejściu w Umiejętności, płatki umiejętności. Zamknięty płatek
+## to pąk z przygaszoną ikoną.
 func _layout_flower() -> void:
 	var on_commands := _mode == Mode.COMMANDS
 	var selected := _command_cursor.index if on_commands else _petal_cursor.index
@@ -214,12 +238,14 @@ func _layout_flower() -> void:
 		_petals[i].texture = PETAL if open else BUD
 		_petals[i].modulate = color if open else Color.WHITE
 		_icons[i].modulate = Color.WHITE if open else CLOSED_ICON
-		var dir := Vector2.UP.rotated(TAU * i / _petals.size())
-		var pop := POP if i == selected and _mode != Mode.ACTIONS else 0.0
+		var count := _petals.size()
+		var from_top := wrapf(i - _turn, -count / 2.0, count / 2.0)  # 0 = na górze
+		var dir := Vector2.UP.rotated(TAU * from_top / count)
+		var pop := POP * clampf(1.0 - absf(from_top), 0.0, 1.0) if _mode != Mode.ACTIONS else 0.0
 		_put(_petals[i], CENTER + dir * (RADIUS + pop))
 		_put(_icons[i], CENTER + dir * (RADIUS + pop))
 	_ring.visible = _mode != Mode.ACTIONS
-	_put(_ring, CENTER + Vector2.UP.rotated(TAU * selected / _petals.size()) * (RADIUS + POP))
+	_put(_ring, CENTER + Vector2.UP * (RADIUS + POP))
 	if on_commands:
 		_name.text = tr(BattleCommand.NAMES[BattleCommand.ORDER[selected]])
 	else:

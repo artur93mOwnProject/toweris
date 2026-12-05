@@ -31,6 +31,7 @@ const MESSAGE_TIME := 1.2
 const MESSAGE_RECT := Rect2(100, 30, 280, 22)
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
+const BODY_HEIGHT := 40.0  ## wysokość postaci nad stopami (arena zajmuje pas od stóp w górę)
 
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  # potwór w całym pancerzu jest chłodniejszy, „lśniący”
 const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  # i przebiega po nim połysk
@@ -43,6 +44,7 @@ var _enemies: Array[Battler] = []
 var _heroes: Array[Hero] = []
 var _monsters: Array[Monster] = []
 var _can_flee := true
+var _can_stand := Callable()  # (cell: Vector2i) -> bool: czy na kratce można stanąć (arena omija drzewa)
 var _failed_flees := 0
 var _actors := {}  # Battler -> BattleActor
 var _homes := {}  # Battler -> pozycja na mapie przed walką (globalna)
@@ -50,6 +52,8 @@ var _home_z := {}  # Battler -> z_index węzła przed walką
 var _tags := {}  # Battler (potwór) -> BattlerTag
 var _cards := {}  # Battler (bohater) -> PartyCard
 var _hidden: Array[Node2D] = []  # inne potwory schowane na czas walki
+var _cover := ArenaCover.new()  # drzewa i obiekty, które zasłaniałyby arenę, są w walce półprzezroczyste
+var _world: Node2D
 var _menu: FlowerMenu
 var _order_bar: TurnOrderBar
 var _message_panel: Panel
@@ -71,8 +75,11 @@ func _ready() -> void:
 
 
 ## Gdzie toczy się walka: `world` to korzeń mapy, `heroes` i `monsters` to postacie na mapie
-## (kolejno jak w drużynie i wśród wrogów); `can_flee` = false przy zasadzce i bossie.
-func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_flee := true) -> void:
+## (kolejno jak w drużynie i wśród wrogów); `can_stand`: (cell: Vector2i) -> bool, gdzie wolno stanąć;
+## `can_flee` = false przy zasadzce i bossie.
+func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_stand: Callable, can_flee := true) -> void:
+	_can_stand = can_stand
+	_world = world
 	_heroes = heroes
 	_monsters = monsters
 	_can_flee = can_flee
@@ -280,9 +287,10 @@ func _give_rewards() -> void:
 ## Mapa przygasa, inne potwory znikają, walczący wybiegają na arenę, kamera staje na jej środku.
 func _enter_arena() -> void:
 	var view := get_viewport().get_visible_rect().size
-	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _map_rect(), view)
+	_arena = BattleArena.layout(_actors[_party[0]].feet(), _actors[_enemies[0]].feet(), _map_rect(), view, _can_stand)
 	_backdrop.show_at(_arena.center, view, (_arena.hero_spot + _arena.monster_spot) / 2.0)
 	_hide_bystanders()
+	_fade_cover()
 	_hold_camera()
 	_move_camera(_arena.center)
 	_move(_actors[_enemies[0]], _arena.monster_spot, RUN_SPEED)
@@ -317,6 +325,7 @@ func _leave_arena() -> void:
 	_release_camera()
 	for node in _hidden:
 		node.show()
+	_cover.restore()
 	_backdrop.queue_free()
 	_fx_root.queue_free()
 
@@ -327,6 +336,19 @@ func _hide_bystanders() -> void:
 		if not _monsters.has(node) and node.visible:
 			node.hide()
 			_hidden.append(node)
+
+
+## Drzewa i obiekty mapy nachodzące na pas areny (od stóp walczących w górę) stają się półprzezroczyste.
+func _fade_cover() -> void:
+	var width := _arena.monster_spot.x - _arena.hero_spot.x
+	var stage := Rect2(_arena.hero_spot - Vector2(Grid.TILE_SIZE, BODY_HEIGHT), Vector2(width + Grid.TILE_SIZE * 2, BODY_HEIGHT + Grid.TILE_SIZE))
+	var layers: Array[TileMapLayer] = []
+	for child in _world.get_children():
+		if child is TileMapLayer and (child as TileMapLayer).collision_enabled and child.name != "Ground":
+			layers.append(child)
+	var tween := create_tween().set_parallel()
+	tween.tween_interval(0.0)
+	_cover.cover(get_tree(), layers, stage, tween)
 
 
 ## Bieg postaci do punktu `to` (globalnie): bohater biegnie z animacją chodu, potwór podskakuje.
