@@ -2,7 +2,7 @@ class_name FlowerMenu
 extends Control
 ## Menu walki: duży kwiat na dole ekranu. Pięć płatków to komendy (BattleCommand): Atak, Umiejętności,
 ## Obrona, Przedmioty, Ucieczka. Umiejętności otwierają listę na papierze obok kwiatu, pogrupowaną po
-## płatkach umiejętności (Petal, listek w kolorze płatka przed nazwą). Komenda bez wyboru to zamknięty pąk.
+## płatkach umiejętności (Petal, listek w kolorze płatka przed nazwą). Komenda bez wyboru to przygaszony płatek.
 ## Płatki komend mają własne kształty i kolory (styl „Zielnik”, ikona w grafice) i stoją w równym odstępie
 ## od środka (FlowerLayout). Wybrany płatek ma złoty obrys (shader petal_outline).
 ## Strzałki obracają cały kwiat, tak że wybrany płatek jest zawsze na górze;
@@ -32,7 +32,6 @@ const MISSING_TEXT := {
 	SkillCheck.Missing.SP: "SKILL_NOT_ENOUGH_SP",
 	SkillCheck.Missing.WEAPON: "SKILL_NEEDS_BLADE",
 }
-const BUD := preload("res://assets/ui/flower/bud_big.png")
 const FLOWER_CENTER := preload("res://assets/ui/flower/flower_center.png")
 const SELECTED := preload("res://data/materials/petal_selected.tres")
 const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
@@ -42,19 +41,12 @@ const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.ITEMS: preload("res://assets/ui/flower/petal_items.png"),
 	BattleCommand.Kind.EQUIP: preload("res://assets/ui/flower/petal_equip.png"),
 }
-const COMMAND_ICONS := {
-	BattleCommand.Kind.ATTACK: preload("res://assets/ui/flower/icon_sword.png"),
-	BattleCommand.Kind.SKILLS: preload("res://assets/ui/flower/icon_star.png"),
-	BattleCommand.Kind.DEFEND: preload("res://assets/ui/flower/icon_shield.png"),
-	BattleCommand.Kind.ITEMS: preload("res://assets/ui/flower/icon_bag.png"),
-	BattleCommand.Kind.EQUIP: preload("res://assets/ui/flower/icon_equip.png"),
-}
 const CENTER := Vector2(240, 228)  ## środek kwiatu na ekranie (dół, środek)
 const GAP := 2.0  ## odstęp brzegu każdego płatka od brzegu środka kwiatu (piksele, FlowerLayout)
 const POP := 4.0  ## płatek na górze wysuwa się tyle pikseli na zewnątrz
 const TURN_TIME := 0.15  ## obrót kwiatu o jeden płatek (sekundy)
 const NAME_RISE := 68  ## podpis wybranego płatka tyle pikseli nad środkiem kwiatu
-const CLOSED_ICON := Color(1, 1, 1, 0.35)  ## ikona na zamkniętym pąku
+const CLOSED := Color(0.6, 0.6, 0.6, 0.55)  ## niedostępny płatek: przygaszony i półprzezroczysty
 const ROW_HEIGHT := 16.0
 const LIST_WIDTH := 134.0
 const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
@@ -78,7 +70,6 @@ var _hovered: Skill  # umiejętność pod kursorem listy (skill_hovered), null p
 var _flower: Control
 var _petals: Array[TextureRect] = []
 var _shapes := {}  # Texture2D -> kształt (FlowerLayout.opaque_offsets), liczony raz na teksturę
-var _icons: Array[TextureRect] = []
 var _name: Label
 var _list_panel: Panel
 var _rows: Array[Label] = []
@@ -99,7 +90,6 @@ func _ready() -> void:
 	_put(_texture(_flower, FLOWER_CENTER), CENTER)
 	for i in BattleCommand.ORDER.size():
 		_petals.append(_texture(_flower, COMMAND_PETALS[BattleCommand.ORDER[i]]))
-		_icons.append(_texture(_flower, COMMAND_ICONS[BattleCommand.ORDER[i]]))
 	_name = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_name)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -239,26 +229,21 @@ func _refresh() -> void:
 
 
 ## Płatki na pięciokącie wokół środka (zgodnie z ruchem wskazówek zegara), obrócone o `_turn`, tak że
-## wybrana komenda jest na górze (przy liście umiejętności Umiejętności zostają na górze). Zamknięty płatek
-## to pąk z przygaszoną ikoną.
+## wybrana komenda jest na górze (przy liście umiejętności Umiejętności zostają na górze). Niedostępny
+## płatek jest przygaszony (CLOSED), ale zawsze widać wszystkie pięć.
 func _layout_flower() -> void:
 	var selected := _command_cursor.index
 	for i in _petals.size():
 		var command: BattleCommand.Kind = BattleCommand.ORDER[i]
 		var open := _command_open(command)
-		_icons[i].texture = COMMAND_ICONS[command]
-		_petals[i].texture = COMMAND_PETALS[command] if open else BUD
-		_petals[i].size = _petals[i].texture.get_size()
+		_petals[i].modulate = Color.WHITE if open else CLOSED
 		_petals[i].material = SELECTED if i == selected else null
-		_icons[i].visible = not open  # otwarty płatek ma ikonę w grafice, pąk przygaszoną na wierzchu
-		_icons[i].modulate = CLOSED_ICON
 		var count := _petals.size()
 		var from_top := wrapf(i - _turn, -count / 2.0, count / 2.0)  # 0 = na górze
 		var dir := Vector2.UP.rotated(TAU * from_top / count)
 		var pop := POP * clampf(1.0 - absf(from_top), 0.0, 1.0) if _mode != Mode.ACTIONS else 0.0
 		var at := CENTER + FlowerLayout.petal_offset(_shape(_petals[i].texture), _shape(FLOWER_CENTER), dir, GAP) + dir * pop
 		_put(_petals[i], at)
-		_put(_icons[i], at)
 	_name.text = tr(BattleCommand.NAMES[BattleCommand.ORDER[selected]])
 	_name.position = (CENTER + Vector2(-_name.size.x / 2.0, -NAME_RISE)).round()
 

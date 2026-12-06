@@ -1,6 +1,6 @@
 class_name FlowerChoices
 extends RefCounted
-## Co można wybrać w kwiecie walki dla postaci: komendy (BattleCommand); komenda jest zamkniętym pąkiem,
+## Co można wybrać w kwiecie walki dla postaci: komendy (BattleCommand); komenda jest przygaszonym płatkiem,
 ## gdy nie ma czego wybrać (brak umiejętności, przedmiotów albo plecaka z bronią). Umiejętności to lista
 ## na papierze obok kwiatu, pogrupowana po płatkach (Petal).
 

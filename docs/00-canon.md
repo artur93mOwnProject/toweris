@@ -24,9 +24,9 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 ## Moc: bloom
 - Każdy ma wrodzony bloom. Etapy: nasiono, kiełek, pąk, rozkwit.
 - 1 punkt rozwoju za poziom postaci wzmacnia znane umiejętności; nowe uczą nauczyciele (złoto, surowce), specjalne fabuła i szczepy.
-- Kwiat umiejętności ma 5 płatków-ról: Ostrze, Tarcza, Źródło, Cierń, piąty od szybkości (nazwa otwarta). Żywioł (ogień, woda, ziemia, wiatr, błyskawica) daje wrodzony gatunek bloomu, u bohatera szczepy.
+- Kwiat umiejętności ma 5 płatków-ról: Ostrze (atak), Tarcza (obrona), Źródło (leczenie, aury), Cierń (klątwy), Korzeń (przywołania, kontrola pola). Żywioł (ogień, woda, ziemia, wiatr, błyskawica) daje wrodzony gatunek bloomu, u bohatera szczepy.
 - Przełom na wyższy etap dają rzeczy zdobyte na drzewie.
-- Gatunek bohatera wyrasta z wyborów gracza. Przy pełnym rozkwicie ujawnia się rzadki rdzeń: kwiat słońca. Główny wróg ma kwiat księżyca albo ciemności.
+- Gatunek bohatera wyrasta z wyborów gracza. Przy pełnym rozkwicie ujawnia się rzadki rdzeń: kwiat słońca. Główny wróg ma przeciwny kwiat księżyca albo ciemności (zło); fabularnie są powiązani.
 
 ## Otwarte
 - Tajemnica szczytu i co się stało z ojcem.

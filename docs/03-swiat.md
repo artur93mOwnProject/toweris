@@ -174,7 +174,8 @@ Kategorie w kole z % opanowania, wspólne podstawy władania i test z doniczką:
 - **Rozwój wewnętrznego bloomu (projektant):**
   - **1 punkt rozwoju za każdy poziom postaci.**
   - **Drzewko umiejętności w kształcie kwiatu z 5 płatkami;** każdy płatek to inna specjalizacja
-    Ostrze (wojownik), Tarcza (obrońca), Żywioł (mag), Źródło (uzdrowiciel), Wiatr (szybkość, uniki).
+    Ostrze (atak), Tarcza (obrona), Źródło (leczenie, aury), Cierń (klątwy, osłabienia), Korzeń
+    (przywołania, pułapki, kontrola pola); zmienione 2026-12-06: żywioł daje gatunek bloomu i szczepy, nie płatek.
     Punkty wydaje się na umiejętności w płatkach.
   - **Przełom:** na poziomach drzewa zdobywa się rzeczy, które pozwalają wejść na wyższy etap
     (nasiono → kiełek → pąk → rozkwit); wyższy etap odblokowuje wyższe umiejętności.

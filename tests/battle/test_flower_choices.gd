@@ -41,14 +41,14 @@ func test_attack_is_first_on_the_flower() -> void:
 
 func test_skill_list_is_grouped_by_petal() -> void:
 	var hero := _hero()
-	var gust := Skill.new()
-	gust.petal = Petal.Kind.WIND
-	hero.learn(gust)
+	var vine := Skill.new()
+	vine.petal = Petal.Kind.ROOT
+	hero.learn(vine)
 	hero.learn(CLEAVE)
 	var guard := Skill.new()
 	guard.petal = Petal.Kind.SHIELD
 	hero.learn(guard)
-	assert_eq(FlowerChoices.skills(hero), [CLEAVE, guard, gust] as Array[Skill], "Ostrze, Tarcza, Wiatr")
+	assert_eq(FlowerChoices.skills(hero), [CLEAVE, guard, vine] as Array[Skill], "Ostrze, Tarcza, Wiatr")
 	assert_eq(FlowerChoices.skills(_hero()), [] as Array[Skill])
 
 

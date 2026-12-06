@@ -15,7 +15,7 @@ const NAMES := {  ## klucze tłumaczeń
 	Kind.EQUIP: "CMD_EQUIP",
 }
 
-## Podpowiedź, gdy płatek jest zamknięty (pąk).
+## Podpowiedź, gdy płatek jest niedostępny (przygaszony).
 const CLOSED_TEXT := {
 	Kind.SKILLS: "CMD_SKILLS_NONE",
 	Kind.ITEMS: "CMD_ITEMS_NONE",

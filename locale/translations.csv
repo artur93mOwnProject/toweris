@@ -99,9 +99,9 @@ CHAPTER_END_PROLOGUE,End of Prologue,Koniec prologu
 CHAPTER_CONTINUE,Press Enter,Naciśnij Enter
 PETAL_BLADE,Blade,Ostrze
 PETAL_SHIELD,Shield,Tarcza
-PETAL_ELEMENT,Element,Żywioł
 PETAL_SOURCE,Source,Źródło
-PETAL_WIND,Wind,Wiatr
+PETAL_THORN,Thorn,Cierń
+PETAL_ROOT,Root,Korzeń
 CMD_DEFEND,Defend,Obrona
 CMD_ITEMS,Items,Przedmioty
 CMD_FLEE,Flee,Ucieczka
