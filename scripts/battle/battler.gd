@@ -8,7 +8,7 @@ var level := 1
 var xp := 0  # suma PD od początku gry
 var hp: int
 var sp: int
-var skills: Array[Skill] = []
+var skills := SkillLoadout.new()  ## poznane i przygotowane do walki
 var equipment := Equipment.new()
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
@@ -81,12 +81,11 @@ func has_guard_up() -> bool:
 
 ## Czy postać zna cios rozbijający pancerz.
 func knows_guard_breaker() -> bool:
-	return skills.any(func(skill: Skill) -> bool: return skill.breaks_guard)
+	return skills.known.any(func(skill: Skill) -> bool: return skill.breaks_guard)
 
 
 func learn(skill: Skill) -> void:
-	if not skills.has(skill):
-		skills.append(skill)
+	skills.learn(skill)
 
 
 ## Czego brakuje, żeby użyć umiejętności (NONE = można użyć).

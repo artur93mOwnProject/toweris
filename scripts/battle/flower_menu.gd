@@ -11,6 +11,8 @@ extends Control
 ## Co jest dostępne, liczy FlowerChoices; zasady użycia umiejętności są w Battler/SkillCheck.
 
 signal chosen(command: String, skill: Skill)
+## Kursor stanął na umiejętności z listy (null = lista zamknięta), np. żeby pokazać słabości potworów.
+signal skill_hovered(skill: Skill)
 
 enum Mode { CLOSED, COMMANDS, ACTIONS }
 
@@ -55,7 +57,6 @@ const CLOSED_ICON := Color(1, 1, 1, 0.35)  ## ikona na zamkniętym pąku
 const ROW_HEIGHT := 16.0
 const LIST_WIDTH := 134.0
 const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
-const SCROLL_ARROW := [Vector2(-3, 2), Vector2(4, 2), Vector2(0.5, -2)]  ## trójkąt w górę, środkiem na brzegu okienka
 const MARK_SPACE := 10.0  ## miejsce na listek płatka (PetalMark) przed nazwą umiejętności
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
@@ -71,6 +72,7 @@ var _action_cursor := MenuCursor.new()
 var _actions: Array[Skill] = []
 var _turn := 0.0  # obrót kwiatu w płatkach: płatek o tym numerze jest na górze (ułamek w trakcie obrotu)
 var _turn_tween: Tween
+var _hovered: Skill  # umiejętność pod kursorem listy (skill_hovered), null poza listą
 
 var _flower: Control
 var _petals: Array[TextureRect] = []
@@ -103,8 +105,8 @@ func _ready() -> void:
 	_command_cursor.count = BattleCommand.ORDER.size()
 	_list_panel = UiStyle.make_panel(Rect2(0, 0, LIST_WIDTH, ROW_HEIGHT + PADDING.y * 2))
 	add_child(_list_panel)
-	_more_up = _scroll_arrow(1.0)
-	_more_down = _scroll_arrow(-1.0)
+	_more_up = UiStyle.make_scroll_arrow(_list_panel, true)
+	_more_down = UiStyle.make_scroll_arrow(_list_panel, false)
 	_info = MessageBox.new()
 	add_child(_info)
 	_card = SkillCard.new()
@@ -130,7 +132,7 @@ func is_choosing_command() -> bool:
 
 ## Czy wybierająca postać może teraz użyć którejś umiejętności.
 func has_usable_skill() -> bool:
-	return _member != null and _member.skills.any(_member.can_use)
+	return _member != null and _member.skills.prepared.any(_member.can_use)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -202,6 +204,7 @@ func _refresh() -> void:
 	_list_panel.visible = _mode == Mode.ACTIONS
 	_info.hide()
 	_card.hide()
+	_hover(_actions[_action_cursor.index] if _mode == Mode.ACTIONS else null)
 	if _mode == Mode.CLOSED:
 		return
 	_layout_flower()
@@ -286,21 +289,14 @@ func _command_open(command: BattleCommand.Kind) -> bool:
 	return FlowerChoices.is_command_open(command, _member, _can_equip, _can_flee)
 
 
+func _hover(skill: Skill) -> void:
+	if skill != _hovered:
+		_hovered = skill
+		skill_hovered.emit(skill)
+
+
 func _show_info(text: String) -> void:
 	_info.show_text(text)
-
-
-## Strzałka „jest więcej” na brzegu listy: `up` 1 w górę (górny brzeg), -1 w dół (dolny brzeg).
-func _scroll_arrow(up: float) -> Polygon2D:
-	var arrow := Polygon2D.new()
-	var points := PackedVector2Array()
-	for p: Vector2 in SCROLL_ARROW:
-		points.append(Vector2(p.x, p.y * up))
-	arrow.polygon = points
-	arrow.color = UiStyle.COLOR_INK_HIGHLIGHT
-	arrow.position = Vector2(LIST_WIDTH / 2.0, 0)
-	_list_panel.add_child(arrow)
-	return arrow
 
 
 func _row(index: int, align: HorizontalAlignment) -> Label:

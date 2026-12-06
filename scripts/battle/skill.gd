@@ -9,4 +9,5 @@ extends Resource
 @export var power := 1.0  ## mnożnik obrażeń zwykłego ataku
 @export var required_weapon := Item.WeaponKind.NONE  ## NONE = bez wymagań
 @export var breaks_guard := false  ## rozbija pancerz potwora (Guard)
+@export var element := Element.Kind.NONE  ## żywioł ciosu (słabości i odporności celu)
 @export var petal := Petal.Kind.BLADE  ## płatek kwiatu, w którym jest w menu walki (FlowerMenu)

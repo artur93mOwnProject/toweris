@@ -23,7 +23,7 @@ static func enemy_target(party: Array[Battler], rng: RandomNumberGenerator) -> B
 
 
 ## Cios `attacker` w `target` (`skill` = null to zwykły atak): pancerz go odbija albo cios go rozbija,
-## potem obrażenia (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
+## potem obrażenia po słabości lub odporności na żywioł (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
 static func strike(attacker: Battler, target: Battler, skill: Skill, rng: RandomNumberGenerator) -> StrikeResult:
 	var result := StrikeResult.new()
 	if target.guard and target.guard.blocks(skill):
@@ -32,7 +32,8 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	if target.guard and target.guard.breaks(skill):
 		target.guard.shatter()
 		result.broke_guard = true
-	result.damage = target.take_damage(attacker.roll_damage(skill, rng))
+	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
+	result.damage = target.take_damage(Element.apply(attacker.roll_damage(skill, rng), result.affinity))
 	return result
 
 

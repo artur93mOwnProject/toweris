@@ -3,6 +3,7 @@ extends RefCounted
 ## Co karta umiejętności w walce mówi o umiejętności, bez sceny (do testów): zakres obrażeń w rękach
 ## danej postaci (z bronią, którą ma teraz założoną) i cechy jako klucze tłumaczeń.
 
+const TRAIT_SEPARATOR := " · "
 const TRAIT_BREAKS_GUARD := "SKILL_TRAIT_BREAKS_GUARD"
 const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 	Item.WeaponKind.BLADE: "SKILL_TRAIT_NEEDS_BLADE",
@@ -19,11 +20,29 @@ static func deals_damage(skill: Skill) -> bool:
 	return skill.power > 0.0
 
 
-## Klucze tłumaczeń cech umiejętności w stałej kolejności (pancerz, potem broń).
+## Klucze tłumaczeń cech umiejętności w stałej kolejności (żywioł, pancerz, broń).
 static func traits(skill: Skill) -> Array[String]:
 	var result: Array[String] = []
+	if Element.NAMES.has(skill.element):
+		result.append(Element.NAMES[skill.element])
 	if skill.breaks_guard:
 		result.append(TRAIT_BREAKS_GUARD)
 	if TRAIT_WEAPON.has(skill.required_weapon):
 		result.append(TRAIT_WEAPON[skill.required_weapon])
 	return result
+
+
+## Gotowy napis zakresu obrażeń („Damage 12–16”) albo "", gdy umiejętność nie zadaje obrażeń.
+static func damage_text(user: Battler, skill: Skill) -> String:
+	if not deals_damage(skill):
+		return ""
+	var span := damage_range(user, skill)
+	return TranslationServer.translate("SKILL_DAMAGE") % [span.x, span.y]
+
+
+## Gotowy napis cech („Breaks armour · Needs a blade”).
+static func traits_text(skill: Skill) -> String:
+	var names := PackedStringArray()
+	for key in traits(skill):
+		names.append(TranslationServer.translate(key))
+	return TRAIT_SEPARATOR.join(names)

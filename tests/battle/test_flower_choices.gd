@@ -52,3 +52,11 @@ func test_skill_list_is_grouped_by_petal() -> void:
 func test_command_texts_are_translated() -> void:
 	for key in BattleCommand.NAMES.values() + BattleCommand.CLOSED_TEXT.values():
 		assert_translated(key)
+
+
+func test_only_prepared_skills_are_in_battle() -> void:
+	var hero := _hero()
+	hero.learn(CLEAVE)
+	hero.skills.toggle(CLEAVE)
+	assert_eq(FlowerChoices.skills(hero).size(), 0, "odłożona poza walką")
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true, true))

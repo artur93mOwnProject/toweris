@@ -183,6 +183,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				skill.description = "Test skill %d" % (i + 1)
 				skill.sp_cost = i % 6
 				skill.petal = Petal.ORDER[i % Petal.ORDER.size()]
+				skill.element = i % Element.Kind.size() as Element.Kind  # 1. bez żywiołu, 2. ogień, 3. woda…
 				party[0].learn(skill)
 		elif verb == "press":
 			await _tap(arg, 2)

@@ -3,7 +3,8 @@ extends Node2D
 ## Znacznik potwora w walce na mapie: nad głową ikona zamiaru (EnemyIntent), przy rozbitym pancerzu tarcza
 ## z licznikiem rund do odrośnięcia. Idzie za postacią (BattleActor). Nazwa i pasek HP (bez liczb) tylko
 ## przy wyborze celu (show_details), sam pasek chwilę po trafieniu (flash_bar). Wskazany cel ciosu
-## (set_targeted): żółta nazwa i kołysząca się strzałka (ArrowBob) nad nią.
+## (set_targeted): żółta nazwa i kołysząca się strzałka (ArrowBob) nad nią. Przy nazwie odkryta słabość (zielony
+## trójkąt w górę) albo odporność (szary w dół) na żywioł wybranego ciosu.
 
 const BAR_WIDTH := 36
 const BAR_HEIGHT := 3
@@ -18,6 +19,12 @@ const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
 const FLASH_TIME := 1.0  ## tyle sekund widać pasek HP po trafieniu
+const HINT_SIZE := Vector2(9, 5)  ## trójkąt słabości/odporności za nazwą
+const HINT_GAP := 3  ## odstęp trójkąta od końca nazwy
+const HINT_COLORS := {
+	Element.Affinity.WEAK: Color("7be07b"),
+	Element.Affinity.RESIST: Color("9aa0b5"),
+}
 
 var actor: BattleActor
 var _battler: Battler
@@ -28,6 +35,7 @@ var _guard_turns: Label
 var _targeted := false
 var _details := false
 var _flash_left := 0.0
+var _hint := Element.Affinity.NORMAL
 
 
 func setup(battler: Battler, map_actor: BattleActor) -> void:
@@ -58,9 +66,10 @@ func refresh() -> void:
 	queue_redraw()
 
 
-## Pokazuje (albo chowa) nazwę i pasek HP, np. na czas wyboru celu.
-func show_details(on: bool) -> void:
+## Pokazuje (albo chowa) nazwę i pasek HP, np. na czas wyboru celu; `hint` to odkryta słabość albo odporność.
+func show_details(on: bool, hint := Element.Affinity.NORMAL) -> void:
 	_details = on
+	_hint = hint if on else Element.Affinity.NORMAL
 	_name.visible = on
 	queue_redraw()
 
@@ -96,6 +105,8 @@ func _draw() -> void:
 	if _details or _flash_left > 0.0:
 		var part := float(_battler.hp) / _battler.max_hp()
 		UiStyle.draw_bar(self, Rect2(-BAR_WIDTH / 2, 0, BAR_WIDTH, BAR_HEIGHT), part, COLOR_HP, COLOR_EMPTY)
+	if HINT_COLORS.has(_hint):
+		_draw_hint()
 	if _targeted:
 		_draw_arrow(Vector2(0, ARROW_TIP) + Vector2(ArrowBob.offset(Time.get_ticks_msec() / 1000.0, Vector2i.DOWN)))
 
@@ -108,6 +119,22 @@ func _draw_arrow(tip: Vector2) -> void:
 	draw_colored_polygon(outline, UiStyle.COLOR_OUTLINE)
 	var fill := PackedVector2Array([tip, tip + Vector2(-half, -ARROW_SIZE.y), tip + Vector2(half, -ARROW_SIZE.y)])
 	draw_colored_polygon(fill, UiStyle.COLOR_TEXT)
+
+
+## Trójkąt za nazwą: czubkiem w górę przy słabości, w dół przy odporności, z ciemnym obrysem.
+func _draw_hint() -> void:
+	var up := _hint == Element.Affinity.WEAK
+	var font := _name.get_theme_font("font")
+	var text_width := font.get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x
+	var center := (_name.position + Vector2((_name.size.x + text_width) / 2.0 + HINT_GAP + HINT_SIZE.x / 2.0,
+			_name.size.y / 2.0 - 1)).round()
+	var tip := center + Vector2(0, -HINT_SIZE.y / 2.0 if up else HINT_SIZE.y / 2.0)
+	var back := center + Vector2(0, HINT_SIZE.y / 2.0 if up else -HINT_SIZE.y / 2.0)
+	var half := HINT_SIZE.x / 2.0
+	var lean := -1.0 if up else 1.0  # obrys o piksel dalej od środka
+	draw_colored_polygon(PackedVector2Array([tip + Vector2(0, lean), back + Vector2(-half - 1, -lean),
+			back + Vector2(half + 1, -lean)]), UiStyle.COLOR_OUTLINE)
+	draw_colored_polygon(PackedVector2Array([tip, back + Vector2(-half, 0), back + Vector2(half, 0)]), HINT_COLORS[_hint])
 
 
 func _icon() -> Sprite2D:

@@ -153,6 +153,7 @@
 - Nad listą umiejętności karta: nazwa, listek płatka, koszt SP, obrażenia jako zakres (np. 8–12) i cechy (rozbija pancerz, wymaga ostrza, później żywioł); umiejętności wzmacniające pokażą mnożnik (do ataku, obrony, skuteczności), rozwijany z czasem (projektant; karta: propozycja AI).
 - Żywioły: ogień, woda, ziemia, wiatr, błyskawica; postać rozwinięta w dwóch żywiołach może rozwinąć kwiat łączony (np. ziemia + ogień → kwiat magmy/lawy) (projektant). Przykładowe pary: ogień + woda → para/mgła, wiatr + błyskawica → burza, ziemia + woda → bagno [?] (propozycja AI).
 - Słabości i odporności potworów: przy wyborze celu strzałka ▲ (słaby) / ▼ (odporny) przy umiejętności; widać je dopiero po pierwszym trafieniu danym żywiołem albo z bestiariusza na Karcie Cruxera (propozycja AI, zatwierdzona 2026-12-06).
+- Walki są zwykle z jednym potworem (wybór celu się nie pojawia), więc trójkąt ▲/▼ i nazwa potwora pokazują się już przy przeglądaniu listy umiejętności, dla wskazanej umiejętności; po trafieniu komunikat „X jest na to słaby!”/„…odporny…”; słabość ×1,5, odporność ×0,5; slime słaby na ogień, odporny na wodę [?] (propozycja AI).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

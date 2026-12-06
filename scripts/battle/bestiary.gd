@@ -1,0 +1,29 @@
+class_name Bestiary
+extends RefCounted
+## Co drużyna wie o potworach (bez sceny, do testów): które żywioły już wypróbowała na danym rodzaju
+## potwora. Słabość albo odporność widać przy wyborze celu dopiero, gdy jest odkryta (pierwsze trafienie
+## tym żywiołem; później też wpis z bestiariusza na Karcie Cruxera). Rodzaj potwora = jego BattlerStats.
+
+var _known := {}  # klucz rodzaju potwora -> Array[Element.Kind] odkrytych żywiołów
+
+
+func reveal(stats: BattlerStats, element: Element.Kind) -> void:
+	if element == Element.Kind.NONE:
+		return
+	var known: Array = _known.get_or_add(_key(stats), [])
+	if not known.has(element):
+		known.append(element)
+
+
+func knows(stats: BattlerStats, element: Element.Kind) -> bool:
+	return _known.get(_key(stats), []).has(element)
+
+
+## Podpowiedź przy wyborze celu: słabość albo odporność, jeśli odkryta; inaczej NORMAL (nic nie widać).
+func hint(stats: BattlerStats, element: Element.Kind) -> Element.Affinity:
+	return Element.affinity(stats, element) if knows(stats, element) else Element.Affinity.NORMAL
+
+
+## Rodzaj potwora: plik statystyk (wszystkie slime'y to jeden wpis), a bez pliku nazwa.
+func _key(stats: BattlerStats) -> String:
+	return stats.resource_path if stats.resource_path != "" else stats.display_name

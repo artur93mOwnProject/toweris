@@ -18,6 +18,10 @@ extends Resource
 @export var attack_per_level := 0  # bohaterowie: przyrost ataku (min i max) na poziom
 @export var sp_per_level := 0  # bohaterowie: przyrost max SP na poziom
 
+@export_group("Żywioły")
+@export var weak_to: Array[Element.Kind] = []  ## te żywioły ranią mocniej (Element.MULTIPLIER)
+@export var resists: Array[Element.Kind] = []  ## te żywioły ranią słabiej
+
 @export_group("Pancerz")
 @export var guard_regrow_turns := 0  # 0 = bez pancerza; inaczej po ilu rundach rozbity pancerz odrasta
 ## Lekcja: gdy zwykły atak bohatera odbije się od pancerza, a bohater nie zna ciosu rozbijającego

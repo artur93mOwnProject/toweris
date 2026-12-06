@@ -224,6 +224,7 @@ func _on_encounter(monster: Monster, can_flee := true) -> bool:
 	battle_started.emit(monster)
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	battle.inventory = Game.inventory
+	battle.bestiary = Game.bestiary
 	add_child(battle)
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
 	var heroes: Array[Hero] = [_hero]

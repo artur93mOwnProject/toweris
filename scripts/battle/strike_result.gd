@@ -5,3 +5,4 @@ extends RefCounted
 var blocked := false  ## cios odbił się od pancerza: 0 obrażeń
 var broke_guard := false  ## cios rozbił pancerz
 var damage := 0  ## obrażenia, które naprawdę weszły (po obronie)
+var affinity := Element.Affinity.NORMAL  ## cel słaby albo odporny na żywioł ciosu

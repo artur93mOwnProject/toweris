@@ -17,6 +17,7 @@ var spawn_lift: Array[int] = []  # wysokość bohatera na tych krokach (MapExit.
 var changing_map := false
 var flags := {}  # flagi fabularne, np. "quest_firewood" (co już się wydarzyło)
 var inventory := Inventory.new()  # plecak drużyny
+var bestiary := Bestiary.new()  # odkryte słabości i odporności potworów
 
 var _fade: ColorRect
 

@@ -14,6 +14,13 @@ SKILL_TRAIT_BREAKS_GUARD,Breaks armour,Rozbija pancerz
 SKILL_TRAIT_NEEDS_BLADE,Needs a blade,Wymaga ostrza
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
+BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!
+BATTLE_RESIST,%s resists it...,%s jest na to odporny...
+ELEMENT_FIRE,Fire,Ogień
+ELEMENT_WATER,Water,Woda
+ELEMENT_EARTH,Earth,Ziemia
+ELEMENT_WIND,Wind,Wiatr
+ELEMENT_LIGHTNING,Lightning,Błyskawica
 BATTLE_GUARD_BROKEN,%s's armour shatters!,Pancerz pęka: %s!
 BATTLE_GUARD_RESTORED,%s's armour hardens again!,%s znów twardnieje!
 BATTLE_LEARNED,%s learned %s!,%s: nowa umiejętność %s!
@@ -59,6 +66,10 @@ EQUIP_NONE,(none),(brak)
 EQUIP_REMOVE,Remove,Zdejmij
 EQUIP_PREVIEW,ATK %d–%d  »  %d–%d,Atak %d–%d  »  %d–%d
 EQUIP_EMPTY,No weapons in the bag.,Brak broni w plecaku.
+EQUIP_SKILLS,Skills: %d/%d prepared,Umiejętności: %d/%d przygotowanych
+EQUIP_SKILLS_INFO,Choose up to %d skills to take into battle.,Wybierz najwyżej %d umiejętności do walki.
+SKILL_PREPARE_FULL,Already %d prepared. Set one aside first.,Masz już %d przygotowanych. Najpierw odłóż jedną.
+SKILL_PREPARE_EMPTY,No skills learned yet.,Nie znasz jeszcze żadnej umiejętności.
 EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
 ITEM_FIREWOOD,Firewood,Drewno
 ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.

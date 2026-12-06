@@ -57,3 +57,12 @@ func test_traits_of_cleave() -> void:
 	assert_eq(traits[0], SkillInfo.TRAIT_BREAKS_GUARD)
 	assert_eq(traits[1], "SKILL_TRAIT_NEEDS_BLADE")
 	assert_eq(SkillInfo.traits(_skill(1.0)).size(), 0, "zwykła umiejętność bez cech")
+
+
+func test_element_is_the_first_trait() -> void:
+	var skill := _skill(1.0)
+	skill.element = Element.Kind.FIRE
+	skill.breaks_guard = true
+	var traits := SkillInfo.traits(skill)
+	assert_eq(traits[0], "ELEMENT_FIRE")
+	assert_eq(traits[1], SkillInfo.TRAIT_BREAKS_GUARD)

@@ -4,7 +4,9 @@ extends Node
 ## znaczniki nad potworami (BattlerTag), kolejka tur u góry (TurnOrderBar), kwiat komend (FlowerMenu),
 ## wybór celu (TargetSelect) i komunikaty (MessageBox). Battle mówi, co pokazać; HUD sam nie zmienia stanu walki.
 ## Użycie: build() gdy znane są drużyny i scena, potem refresh(), show_turn(), choose(), pick_target(),
-## flash_hp(), say(), close().
+## flash_hp(), say(), close(). Sygnał `skill_hovered`: gracz przegląda listę umiejętności (show_hints).
+
+signal skill_hovered(skill: Skill)
 
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
@@ -36,6 +38,7 @@ func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -
 	add_child(_order_bar)
 	_menu = FlowerMenu.new()
 	add_child(_menu)
+	_menu.skill_hovered.connect(skill_hovered.emit)
 	_target_select = TargetSelect.new()
 	add_child(_target_select)
 	_message = MessageBox.new()
@@ -64,18 +67,25 @@ func choose(member: Battler, can_equip: bool, can_flee: bool, cursor_on := "") -
 
 
 ## Cel ciosu spośród stojących `enemies`, wybierany od lewej do prawej na ekranie (w kolumnie z góry); null = gracz wrócił do kwiatu.
-## Przy jednym stojącym potworze nie pyta.
-func pick_target(enemies: Array[Battler]) -> Battler:
+## Przy jednym stojącym potworze nie pyta. `hints`: odkryta słabość albo odporność celu (Battler -> Element.Affinity).
+func pick_target(enemies: Array[Battler], hints := {}) -> Battler:
 	var order: Array[Battler] = enemies.duplicate()
 	order.sort_custom(func(a: Battler, b: Battler) -> bool: return _reads_before(_tags[a].actor.feet(), _tags[b].actor.feet()))
 	var picker := TargetPicker.new(order)
 	if not picker.needs_choice():
 		return picker.current()
 	_message.show_text(tr("BATTLE_PICK_TARGET"))
-	_target_select.open(picker, _tags)
+	_target_select.open(picker, _tags, hints)
 	var target: Battler = await _target_select.picked
 	_message.hide()
 	return target
+
+
+## Nazwy potworów z odkrytą słabością albo odpornością (`hints`: Battler -> Element.Affinity) na czas
+## przeglądania umiejętności; pusty słownik chowa nazwy.
+func show_hints(hints: Dictionary) -> void:
+	for b: Battler in _tags:
+		_tags[b].show_details(hints.has(b), hints.get(b, Element.Affinity.NORMAL))
 
 
 ## Pasek HP nad potworem `battler` na chwilę (po trafieniu); bohaterowie mają HP na kartach.

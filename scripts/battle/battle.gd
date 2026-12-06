@@ -21,9 +21,15 @@ const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
 const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
+const AFFINITY_TEXT := {  ## komunikat po trafieniu w słabość albo odporność
+	Element.Affinity.WEAK: "BATTLE_WEAK",
+	Element.Affinity.RESIST: "BATTLE_RESIST",
+}
 
 ## Plecak drużyny (bronie do zmiany w walce); ustaw przed start(). null = Przedmioty zamknięte.
 var inventory: Inventory
+## Co drużyna wie o słabościach potworów (Game.bestiary); trafienie żywiołem dopisuje wiedzę.
+var bestiary := Bestiary.new()
 
 var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
@@ -111,7 +117,7 @@ func _hero_turn(member: Battler) -> bool:
 			FlowerMenu.CMD_FLEE:
 				return await _try_flee()
 			_:
-				var target := await _hud.pick_target(_enemies)
+				var target := await _hud.pick_target(_enemies, _hints(choice[1]))
 				if target == null:
 					cursor_on = choice[0]
 					continue
@@ -138,7 +144,7 @@ func _change_equipment(member: Battler) -> bool:
 	var before := member.equipment.weapon
 	var menu := EquipmentMenu.new()
 	add_child(menu)
-	menu.open(member, inventory)
+	menu.open(member, inventory, false)  # przygotowane umiejętności zmienia się tylko poza walką
 	await menu.closed
 	return member.equipment.weapon != before
 
@@ -166,6 +172,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	await _stage.run_to(attacker, victim.feet() - toward * DASH_GAP, DASH_SPEED)
 	var hit := BattleRules.strike(attacker, target, skill, _rng)
+	if skill and not hit.blocked and _party.has(attacker):
+		bestiary.reveal(target.stats, skill.element)
 	if hit.blocked:
 		await _blocked(attacker, target, toward)
 	else:
@@ -175,11 +183,21 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	_hud.hide_message()
 
 
+## Odkryte słabości i odporności stojących potworów na żywioł umiejętności `skill` (Battler -> Element.Affinity).
+func _hints(skill: Skill) -> Dictionary:
+	var hints := {}
+	for enemy in BattleRules.standing(_enemies):
+		hints[enemy] = bestiary.hint(enemy.stats, skill.element) if skill else Element.Affinity.NORMAL
+	return hints
+
+
 ## Cios trafił (`hit` z BattleRules.strike): liczba, błysk i odrzut, przy umiejętności (`strong`) wstrząs.
 func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool, toward: Vector2) -> void:
 	var victim := _stage.actor(target)
 	if hit.broke_guard:
 		_hud.say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
+	elif AFFINITY_TEXT.has(hit.affinity):
+		_hud.say(tr(AFFINITY_TEXT[hit.affinity]) % target.display_name())
 	if strong:
 		_effects.shake(SKILL_SHAKE)
 	_effects.number(victim, hit.damage, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
@@ -261,6 +279,7 @@ func _build() -> void:
 	_hud.name = "Hud"
 	add_child(_hud)
 	_hud.build(_party, _enemies, _stage)
+	_hud.skill_hovered.connect(func(skill: Skill) -> void: _hud.show_hints(_hints(skill) if skill else {}))
 	_refresh()
 
 

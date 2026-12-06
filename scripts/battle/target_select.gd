@@ -13,12 +13,13 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 
 
-## Zaczyna wybór kursorem `picker`; `tags` to znaczniki potworów, na których widać wskazany cel.
-func open(picker: TargetPicker, tags: Dictionary) -> void:
+## Zaczyna wybór kursorem `picker`; `tags` to znaczniki potworów, na których widać wskazany cel,
+## `hints` odkryte słabości i odporności na żywioł ciosu (Battler -> Element.Affinity).
+func open(picker: TargetPicker, tags: Dictionary, hints := {}) -> void:
 	_picker = picker
 	_tags = tags
-	for tag: BattlerTag in _tags.values():
-		tag.show_details(true)
+	for b: Battler in _tags:
+		_tags[b].show_details(true, hints.get(b, Element.Affinity.NORMAL))
 	_mark()
 	set_process_unhandled_input(true)
 

@@ -8,7 +8,6 @@ const WIDTH := 280.0
 const PADDING := Vector2(8, 4)
 const LINE := 13.0  ## wysokość wiersza tekstu
 const MARK_SPACE := 10.0  ## miejsce na listek płatka przed nazwą
-const TRAIT_SEPARATOR := " · "
 
 var _mark: PetalMark
 var _name: Label
@@ -41,9 +40,8 @@ func show_skill(skill: Skill, user: Battler, missing := "") -> void:
 	_mark.petal = skill.petal
 	_name.text = tr(skill.display_name)
 	_cost.text = tr("SKILL_COST") % skill.sp_cost
-	var span := SkillInfo.damage_range(user, skill)
-	_damage.text = tr("SKILL_DAMAGE") % [span.x, span.y] if SkillInfo.deals_damage(skill) else ""
-	_traits.text = TRAIT_SEPARATOR.join(PackedStringArray(SkillInfo.traits(skill).map(tr)))
+	_damage.text = SkillInfo.damage_text(user, skill)
+	_traits.text = SkillInfo.traits_text(skill)
 	_text.text = ""  # stary, dłuższy tekst rozepchnąłby Label przed policzeniem wysokości
 	_text.size.y = 0
 	_text.text = tr(missing) if missing != "" else tr(skill.description)

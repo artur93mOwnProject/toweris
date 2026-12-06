@@ -42,7 +42,7 @@ func test_heal_full_restores_sp() -> void:
 func test_learn_adds_skill_once() -> void:
 	hero.learn(CLEAVE)
 	hero.learn(CLEAVE)
-	assert_eq(hero.skills.size(), 1)
+	assert_eq(hero.skills.known.size(), 1)
 
 
 func test_cleave_needs_blade_weapon() -> void:

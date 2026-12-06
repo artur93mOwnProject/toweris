@@ -14,6 +14,8 @@ const FRAME := preload("res://assets/ui/window/frame.png")
 const FRAME_SLICE := 24  ## 9-slice ramki: rogi z pąkami (piksele tekstury)
 const FRAME_OVERHANG := 11  ## łodyżka i pąki wystają tyle pikseli poza prostokąt okna (papier = prostokąt)
 
+const SCROLL_ARROW := [Vector2(-3, 2), Vector2(4, 2), Vector2(0.5, -2)]  ## trójkąt w górę, środkiem na brzegu okienka
+
 const COLOR_WINDOW := Color("f1e3bf")  # papier
 const COLOR_BORDER := Color("164c2d")  # łodyżka
 const COLOR_INK := Color("3d2b1f")  # tekst na papierze
@@ -87,3 +89,17 @@ static func draw_bar(item: CanvasItem, rect: Rect2, part: float, fill: Color, em
 ## Ile pikseli paska o szerokości `width` wypełnić dla części `part` (przycięte do 0–1, całe piksele).
 static func bar_fill(width: float, part: float) -> int:
 	return roundi(width * clampf(part, 0.0, 1.0))
+
+
+## Strzałka „jest więcej” na środku górnego (`up`) albo dolnego brzegu okienka `panel` listy.
+## Dolną trzeba przesunąć, gdy okienko zmienia wysokość (position.y = wysokość).
+static func make_scroll_arrow(panel: Control, up: bool) -> Polygon2D:
+	var arrow := Polygon2D.new()
+	var points := PackedVector2Array()
+	for p: Vector2 in SCROLL_ARROW:
+		points.append(Vector2(p.x, p.y if up else -p.y))
+	arrow.polygon = points
+	arrow.color = COLOR_INK_HIGHLIGHT
+	arrow.position = Vector2(panel.size.x / 2.0, 0.0 if up else panel.size.y)
+	panel.add_child(arrow)
+	return arrow
