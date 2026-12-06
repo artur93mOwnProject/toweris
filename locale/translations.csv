@@ -106,7 +106,9 @@ CMD_DEFEND,Defend,Obrona
 CMD_ITEMS,Items,Przedmioty
 CMD_FLEE,Flee,Ucieczka
 CMD_SKILLS_NONE,No skills learned yet.,Nie znasz jeszcze żadnej umiejętności.
-CMD_ITEMS_NONE,Nothing to use here.,Nie ma tu czego użyć.
+CMD_ITEMS_NONE,No items to use yet.,Nie masz jeszcze przedmiotów do użycia.
+CMD_EQUIP_NONE,No other weapons in the bag.,Nie masz w plecaku innej broni.
+BATTLE_FLEE_HINT,Hold Q+E: Flee,Przytrzymaj Q+E: ucieczka
 CMD_FLEE_BLOCKED,There's no running from this fight!,Z tej walki nie da się uciec!
 BATTLE_DEFENDS,%s braces for the blow.,%s osłania się.
 BATTLE_FLED,You got away!,Udało się uciec!

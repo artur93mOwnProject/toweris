@@ -32,7 +32,7 @@ extends SceneTree
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
 ##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może;
 ##                                       przy kilku potworach kolejny Enter potwierdza cel (pierwszy od lewej)
-##   flee                                w trwającej walce wybieraj Ucieczkę, aż walka się skończy (ucieczka
+##   flee                                w trwającej walce trzymaj Q+E (ucieczka), aż walka się skończy (ucieczka
 ##                                       jest losowa, więc próbuje do skutku)
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
@@ -49,7 +49,6 @@ const STUCK_FRAMES := 30  # tyle klatek bez kroku = bohater utknął
 const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
 ## Nazwy wyników walki w logu, w kolejności Battle.Result (WON, LOST, FLED).
 const BATTLE_RESULT_NAMES: Array[String] = ["wygrana", "przegrana", "ucieczka"]
-const FLEE_LABEL := "Flee"  # napis płatka Ucieczki w kwiecie walki (gra po angielsku)
 
 var _failed := false
 var _scene: Node
@@ -211,10 +210,14 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var tries := 0
 			while _scene.get("in_battle"):
-				# Kwiat pokazuje nazwę wybranego płatka; dopóki to nie Ucieczka, kręć w lewo (Ucieczka jest obok Ataku).
-				var step := "ui_accept" if _visible_text(root, FLEE_LABEL) else "move_left"
-				await _tap(step)
-				tries += int(step == "ui_accept")
+				# Ucieczka nie ma płatka: gdy kwiat czeka na komendę, przytrzymaj Q+E (FleeHold.TIME).
+				if _choosing_command(root):
+					_action("flee_left", true)
+					_action("flee_right", true)
+					await _frames(int(FleeHold.TIME * 60) + 30)
+					_action("flee_left", false)
+					_action("flee_right", false)
+					tries += 1
 				await _frames(10)
 			print("FLEE koniec po %d próbach" % tries)
 		elif verb == "dialog":
@@ -367,6 +370,13 @@ func _frames(n: int) -> void:
 
 ## Czy w walce warto użyć umiejętności: menu czeka na komendę, potwór ma cały pancerz, a postać
 ## może użyć umiejętności (pierwsza na liście to cios rozbijający pancerz).
+func _choosing_command(root: Node) -> bool:
+	for node in root.find_children("*", "", true, false):
+		if node is FlowerMenu:
+			return node.is_choosing_command()
+	return false
+
+
 func _should_use_skill(root: Node) -> bool:
 	# Bez typu Battle: ten skrypt startuje przed autoloadami, a battle.gd używa DialogueService.
 	var menu: FlowerMenu = null

@@ -20,12 +20,13 @@ const CMD_ATTACK := "CMD_ATTACK"  ## klucze z locale/translations.csv
 const CMD_SKILL := "CMD_SKILL"
 const CMD_DEFEND := "CMD_DEFEND"
 const CMD_EQUIP := "CMD_EQUIP"
+const CMD_ITEMS := "CMD_ITEMS"
 const CMD_FLEE := "CMD_FLEE"
 const COMMAND_KEYS := {
 	BattleCommand.Kind.ATTACK: CMD_ATTACK,
 	BattleCommand.Kind.DEFEND: CMD_DEFEND,
-	BattleCommand.Kind.ITEMS: CMD_EQUIP,
-	BattleCommand.Kind.FLEE: CMD_FLEE,
+	BattleCommand.Kind.ITEMS: CMD_ITEMS,
+	BattleCommand.Kind.EQUIP: CMD_EQUIP,
 }
 const MISSING_TEXT := {
 	SkillCheck.Missing.SP: "SKILL_NOT_ENOUGH_SP",
@@ -39,14 +40,14 @@ const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.SKILLS: preload("res://assets/ui/flower/petal_skills.png"),
 	BattleCommand.Kind.DEFEND: preload("res://assets/ui/flower/petal_defend.png"),
 	BattleCommand.Kind.ITEMS: preload("res://assets/ui/flower/petal_items.png"),
-	BattleCommand.Kind.FLEE: preload("res://assets/ui/flower/petal_flee.png"),
+	BattleCommand.Kind.EQUIP: preload("res://assets/ui/flower/petal_equip.png"),
 }
 const COMMAND_ICONS := {
 	BattleCommand.Kind.ATTACK: preload("res://assets/ui/flower/icon_sword.png"),
 	BattleCommand.Kind.SKILLS: preload("res://assets/ui/flower/icon_star.png"),
 	BattleCommand.Kind.DEFEND: preload("res://assets/ui/flower/icon_shield.png"),
 	BattleCommand.Kind.ITEMS: preload("res://assets/ui/flower/icon_bag.png"),
-	BattleCommand.Kind.FLEE: preload("res://assets/ui/flower/icon_flee.png"),
+	BattleCommand.Kind.EQUIP: preload("res://assets/ui/flower/icon_equip.png"),
 }
 const CENTER := Vector2(240, 228)  ## środek kwiatu na ekranie (dół, środek)
 const GAP := 2.0  ## odstęp brzegu każdego płatka od brzegu środka kwiatu (piksele, FlowerLayout)
@@ -87,6 +88,8 @@ var _scroll := ListScroll.new(MAX_ROWS)
 var _more_up: Polygon2D
 var _more_down: Polygon2D
 var _info: MessageBox
+var _flee_hint: FleeHint
+var _flee := FleeHold.new()
 var _card: SkillCard
 
 
@@ -111,6 +114,8 @@ func _ready() -> void:
 	add_child(_info)
 	_card = SkillCard.new()
 	add_child(_card)
+	_flee_hint = FleeHint.new()
+	add_child(_flee_hint)
 	_set_mode(Mode.CLOSED)
 
 
@@ -133,6 +138,21 @@ func is_choosing_command() -> bool:
 ## Czy wybierająca postać może teraz użyć którejś umiejętności.
 func has_usable_skill() -> bool:
 	return _member != null and _member.skills.prepared.any(_member.can_use)
+
+
+## Ucieczka: oba przyciski ucieczki trzymane przez FleeHold.TIME, gdy kwiat czeka na komendę.
+func _process(delta: float) -> void:
+	if _mode != Mode.COMMANDS:
+		return
+	var held := Input.is_action_pressed("flee_left") and Input.is_action_pressed("flee_right")
+	if not _can_flee:
+		if held and not _info.visible:
+			_show_info(tr("CMD_FLEE_BLOCKED"))
+		return
+	var done := _flee.update(held, delta)
+	_flee_hint.progress = _flee.progress
+	if done:
+		_finish(CMD_FLEE, null)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -204,6 +224,10 @@ func _refresh() -> void:
 	_list_panel.visible = _mode == Mode.ACTIONS
 	_info.hide()
 	_card.hide()
+	_flee_hint.visible = _mode == Mode.COMMANDS
+	_flee_hint.blocked = not _can_flee
+	_flee.reset()
+	_flee_hint.progress = 0.0
 	_hover(_actions[_action_cursor.index] if _mode == Mode.ACTIONS else null)
 	if _mode == Mode.CLOSED:
 		return
@@ -286,7 +310,7 @@ func _current_command() -> BattleCommand.Kind:
 
 
 func _command_open(command: BattleCommand.Kind) -> bool:
-	return FlowerChoices.is_command_open(command, _member, _can_equip, _can_flee)
+	return FlowerChoices.is_command_open(command, _member, _can_equip)
 
 
 func _hover(skill: Skill) -> void:

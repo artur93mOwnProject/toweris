@@ -127,7 +127,7 @@ func _hero_turn(member: Battler) -> bool:
 
 
 ## Gracz wybiera działanie dla `member` w kwiecie (wybór startuje na komendzie `cursor_on`); zwraca
-## [klucz komendy, umiejętność albo null]. Przedmioty wracają tu tylko wtedy, gdy broń naprawdę
+## [klucz komendy, umiejętność albo null]. Ekwipunek wraca tu tylko wtedy, gdy broń naprawdę
 ## zmieniono (inaczej kwiat otwiera się znowu).
 func _choose_command(member: Battler, cursor_on := "") -> Array:
 	while true:

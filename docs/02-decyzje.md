@@ -154,6 +154,12 @@
 - Żywioły: ogień, woda, ziemia, wiatr, błyskawica; postać rozwinięta w dwóch żywiołach może rozwinąć kwiat łączony (np. ziemia + ogień → kwiat magmy/lawy) (projektant). Przykładowe pary: ogień + woda → para/mgła, wiatr + błyskawica → burza, ziemia + woda → bagno [?] (propozycja AI).
 - Słabości i odporności potworów: przy wyborze celu strzałka ▲ (słaby) / ▼ (odporny) przy umiejętności; widać je dopiero po pierwszym trafieniu danym żywiołem albo z bestiariusza na Karcie Cruxera (propozycja AI, zatwierdzona 2026-12-06).
 - Walki są zwykle z jednym potworem (wybór celu się nie pojawia), więc trójkąt ▲/▼ i nazwa potwora pokazują się już przy przeglądaniu listy umiejętności, dla wskazanej umiejętności; po trafieniu komunikat „X jest na to słaby!”/„…odporny…”; słabość ×1,5, odporność ×0,5; slime słaby na ogień, odporny na wodę [?] (propozycja AI).
+- Płatki kwiatu umiejętności to role, nie żywioły: Ostrze (ciosy), Tarcza (obrona, kontry), Źródło (leczenie, aury), Cierń (klątwy, trucizny, osłabienia) i płatek szybkości i uników (nazwa otwarta: Liść/Zwinność) zamiast Żywiołu i Wiatru; żywioł umiejętności pochodzi z wrodzonego gatunku bloomu (bloom wiatru = umiejętności wiatru), a u bohatera ze szczepów zdobywanych na poziomach drzewa (propozycja AI, zatwierdzona 2026-12-06).
+- Rzadki rdzeń bohatera to kwiat słońca (moce światła); główny wróg ma przeciwny kwiat księżyca albo ciemności (projektant; zatwierdzone 2026-12-06).
+- Umiejętności: punkt za poziom wzmacnia znane umiejętności (rangi), nowe uczą nauczyciele za złoto albo surowce, specjalne dają fabuła, osiągnięcia i szczepy (projektant). Drzewko to kwiat czytany od środka (gatunek) na zewnątrz, pierścień na etap bloomu, stan umiejętności widać po kolorze [?] (propozycja AI; układ do wyboru na szkicach).
+- Bez dowolnego łączenia żywiołów: magma i podobne to rzadkie szczepy albo gatunki ważnych postaci; na etapie pąka wybór jednej specjalności w płatku [?] (propozycja AI).
+- Kwiat walki: Atak, Umiejętności, Obrona, Przedmioty (mikstury, kamienie) i Ekwipunek (zmiana broni); ucieczka bez płatka: przytrzymanie Q+E (pad: L+R) ok. 1 s z wypełniającym się kółkiem i napisem w rogu; Esc zostaje dla menu i pauzy (projektant; klawisze: propozycja AI, zatwierdzone 2026-12-06).
+- Środek kwiatu walki napełnia się złotem od zadanych i otrzymanych ciosów; pełny pozwala osobnym przyciskiem wywołać cios Crux (projektant).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
@@ -163,4 +169,4 @@
 - Imię i klan przyjaciela.
 - ~~Jak działa wybór klasy?~~ Rozstrzygnięte: płatki kwiatu umiejętności, rozwijane stopniowo punktami.
 - Skąd dołączają kolejni bohaterowie drużyny (do 4)?
-- Żywioł „wiatr” a płatek „Wiatr” w kwiecie umiejętności: ta sama nazwa dla dwóch rzeczy; zmienić nazwę płatka (np. „Zwinność”) czy płatek to właśnie żywioły?
+- ~~Żywioł „wiatr” a płatek „Wiatr”~~ rozstrzygnięte 2026-12-06: płatki to role. Otwarte: nazwa piątego płatka (szybkość, uniki): Liść czy Zwinność?

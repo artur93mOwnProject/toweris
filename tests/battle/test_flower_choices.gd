@@ -13,22 +13,25 @@ func _hero() -> Battler:
 func test_attack_and_defend_are_always_open() -> void:
 	var hero := _hero()
 	for command in [BattleCommand.Kind.ATTACK, BattleCommand.Kind.DEFEND]:
-		assert_true(FlowerChoices.is_command_open(command, hero, false, false))
+		assert_true(FlowerChoices.is_command_open(command, hero, false))
 
 
 func test_skills_open_after_learning_one() -> void:
 	var hero := _hero()
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
 	hero.learn(CLEAVE)
-	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true, true))
+	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
 
 
-func test_items_need_a_bag_and_flee_needs_permission() -> void:
+func test_equip_needs_a_bag_and_items_wait_for_shop() -> void:
 	var hero := _hero()
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, false, true))
-	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, true, true))
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.FLEE, hero, true, false), "zasadzka, boss")
-	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.FLEE, hero, true, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, false))
+	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, true), "brak mikstur do sklepu")
+
+
+func test_flee_has_no_petal() -> void:
+	assert_false(BattleCommand.NAMES.values().has("CMD_FLEE"), "ucieczka to przytrzymanie Q+E")
 
 
 func test_attack_is_first_on_the_flower() -> void:
@@ -59,4 +62,4 @@ func test_only_prepared_skills_are_in_battle() -> void:
 	hero.learn(CLEAVE)
 	hero.skills.toggle(CLEAVE)
 	assert_eq(FlowerChoices.skills(hero).size(), 0, "odłożona poza walką")
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
