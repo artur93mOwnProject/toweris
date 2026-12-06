@@ -31,7 +31,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Pancerz King Slime'a: zwykły atak nie działa, bohater w walce uczy się mocnego cięcia (Cleave), które go rozbija; pancerz odrasta po 3 rundach
 - [x] Komenda Equip w walce: zmiana broni kosztuje turę
 - [x] Karta umiejętności nad listą w walce: zakres obrażeń, SP, cechy
-- [x] Najwyżej 8 przygotowanych umiejętności + ekran wyboru poza walką (w ekranie ekwipunku pod Esc)
+- [x] Przygotowane umiejętności (najwyżej 2 w płatku) + ekran wyboru poza walką (w ekranie ekwipunku pod Esc)
 - [x] Żywioły (ogień, woda, ziemia, wiatr, błyskawica), słabości i odporności; strzałki ▲/▼ przy wyborze celu i liście umiejętności, odkrywane trafieniem
 - [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); pierwsze umiejętności żywiołów dla bohatera
 - [ ] Kwiaty łączone z dwóch żywiołów (np. magma), mnożniki umiejętności wzmacniających, leczenie żywiołem, nasycanie broni kwiatem/kamieniem (może po prologu)

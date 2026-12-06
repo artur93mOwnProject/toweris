@@ -129,7 +129,7 @@ func _info_text() -> String:
 	if _mode == Mode.SKILLS:
 		return _skills_panel.info_text()
 	if _mode == Mode.SLOTS and _cursor.index == Slot.SKILLS:
-		return tr("EQUIP_SKILLS_INFO") % SkillLoadout.MAX
+		return tr("EQUIP_SKILLS_INFO") % SkillLoadout.PER_PETAL
 	if _mode == Mode.SLOTS:
 		var weapon := _battler.equipment.weapon
 		return tr(weapon.description) if weapon else ""

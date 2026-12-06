@@ -1,7 +1,7 @@
 class_name SkillPreparePanel
 extends Panel
 ## Lista poznanych umiejętności na ekranie postaci (poza walką): Enter przygotowuje albo odkłada
-## umiejętność (najwyżej SkillLoadout.MAX w walce). Przygotowane mają pełny listek płatka, odłożone
+## umiejętność (najwyżej SkillLoadout.PER_PETAL w każdym płatku). Przygotowane mają pełny listek płatka, odłożone
 ## wyblakłe. Zasady są w SkillLoadout; tu tylko wyświetlanie. Wejście przekazuje EquipmentMenu.
 
 const ROWS := 8  ## tyle wierszy widać naraz, reszta po przewinięciu (ListScroll)
@@ -20,7 +20,7 @@ var _costs: Array[Label] = []
 var _marks: Array[PetalMark] = []
 var _more_up: Polygon2D
 var _more_down: Polygon2D
-var _full_warning := false  # ostatnie Enter nie zadziałało, bo zestaw jest pełny
+var _full_warning := false  # ostatnie Enter nie zadziałało, bo płatek jest pełny
 
 
 func _init(rect: Rect2) -> void:
@@ -74,7 +74,7 @@ func info_text() -> String:
 	if skill == null:
 		return tr("SKILL_PREPARE_EMPTY")
 	if _full_warning:
-		return tr("SKILL_PREPARE_FULL") % SkillLoadout.MAX
+		return tr("SKILL_PREPARE_FULL") % [SkillLoadout.PER_PETAL, tr(Petal.NAMES[skill.petal])]
 	var header := "   ".join(PackedStringArray([SkillInfo.damage_text(_user, skill), SkillInfo.traits_text(skill)]))
 	return "%s\n%s" % [header.strip_edges(), tr(skill.description)]
 

@@ -149,7 +149,7 @@
 
 ## 2026-12-06
 - Kwiat tylko w głównym menu walki; Umiejętności i inne podmenu to listy na papierze obok kwiatu, umiejętności pogrupowane po płatkach z kolorowym listkiem płatka przed nazwą; pełny kwiat pięciu płatków zostaje na ekran rozwoju postaci (propozycja AI, zatwierdzona 2026-12-06).
-- W walce bohater ma najwyżej 8 przygotowanych umiejętności, wybieranych poza walką; limit może się później zmniejszyć (projektant; pomysł limitu: propozycja AI).
+- ~~W walce bohater ma najwyżej 8 przygotowanych umiejętności, wybieranych poza walką~~ zmienione 2026-12-06: 2 na płatek (projektant; pomysł limitu: propozycja AI).
 - Nad listą umiejętności karta: nazwa, listek płatka, koszt SP, obrażenia jako zakres (np. 8–12) i cechy (rozbija pancerz, wymaga ostrza, później żywioł); umiejętności wzmacniające pokażą mnożnik (do ataku, obrony, skuteczności), rozwijany z czasem (projektant; karta: propozycja AI).
 - Żywioły: ogień, woda, ziemia, wiatr, błyskawica; postać rozwinięta w dwóch żywiołach może rozwinąć kwiat łączony (np. ziemia + ogień → kwiat magmy/lawy) (projektant). Przykładowe pary: ogień + woda → para/mgła, wiatr + błyskawica → burza, ziemia + woda → bagno [?] (propozycja AI).
 - Słabości i odporności potworów: przy wyborze celu strzałka ▲ (słaby) / ▼ (odporny) przy umiejętności; widać je dopiero po pierwszym trafieniu danym żywiołem albo z bestiariusza na Karcie Cruxera (propozycja AI, zatwierdzona 2026-12-06).
@@ -161,6 +161,14 @@
 - Kwiat walki: zawsze widać wszystkie 5 płatków, niedostępny jest przygaszony zamiast zamieniać się w pąk (projektant, 2026-12-06). Płatki: Atak, Umiejętności, Obrona, Przedmioty (mikstury, kamienie) i Ekwipunek (zmiana broni); ucieczka bez płatka: przytrzymanie Q+E (pad: L+R) ok. 1 s z wypełniającym się kółkiem i napisem w rogu; Esc zostaje dla menu i pauzy (projektant; klawisze: propozycja AI, zatwierdzone 2026-12-06).
 - Środek kwiatu walki napełnia się złotem od zadanych i otrzymanych ciosów; pełny pozwala osobnym przyciskiem wywołać cios Crux (projektant).
 - Crux: środek kwiatu napełnia się złotem od dołu; obrażenia otrzymane równe całemu HP postaci dają pełny pasek, zadane równe całemu HP celu pół paska; pasek pusty na starcie każdej walki; przycisk C (pad Y), napis „C: Crux” nad podpowiedzią ucieczki; Cios Cruxa: potrójne obrażenia, rozbija pancerz, bez SP [?] (propozycja AI).
+- Postacie uczą się tylko umiejętności żywiołu swojego bloomu (bloom ognia: tylko ogniste wersje umiejętności we wszystkich płatkach); bohater nie ma tego ograniczenia. Na którymś poziomie drzewa okazuje się, że jego bloom to słońce; wcześniej wszyscy biorą go za bloom ognia (projektant, 2026-12-06).
+- Rangi umiejętności: nauczona umiejętność ma rangę 0, punkty rozwoju podnoszą ją do 1, 2 i 3, każda kolejna ranga droższa (np. 1, 2, 3 punkty) [?]; nie da się rozwinąć wszystkiego, trzeba wybierać (projektant; koszty: propozycja AI).
+- W każdym płatku 2 umiejętności na etap bloomu (40 w kwiecie), zaczynamy od pierścienia nasiona; liczby do poprawiania w trakcie (propozycja AI, zatwierdzona 2026-12-06).
+- Cofnięcie punktów u nauczyciela albo w Gildii za złoto, cena rośnie z poziomem (propozycja AI, zatwierdzona 2026-12-06).
+- Umiejętności można znać dużo, ale do walki ustawia się najwyżej 2 w każdym płatku (2 ataku, 2 obrony itd.) (projektant, 2026-12-06).
+- Żywioł zmienia typ obrażeń (słabości i odporności), a niektóre umiejętności działają z nim inaczej, bez przekombinowania: np. tarcza z ognia rani atakującego, tarcza z wiatru daje szansę na unik (projektant). Efekt żywiołu jest wpisany w daną umiejętność, nie w każdą (propozycja AI).
+- Bohater ustawia żywioł osobno dla każdej umiejętności z tych, które zna (np. atak wodny i obrona ognista naraz); inni mają wszystkie umiejętności w żywiole swojego bloomu (projektant, 2026-12-06).
+- Podstawowe żywioły to tylko te 5 (ogień, woda, ziemia, wiatr, błyskawica); lód, lawa i podobne to rzadkie żywioły pochodne (anomalie), które mają tylko niektóre postacie jako wyjątkowe umiejętności (projektant, 2026-12-06).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
@@ -171,3 +179,4 @@
 - ~~Jak działa wybór klasy?~~ Rozstrzygnięte: płatki kwiatu umiejętności, rozwijane stopniowo punktami.
 - Skąd dołączają kolejni bohaterowie drużyny (do 4)?
 - ~~Żywioł „wiatr” a płatek „Wiatr”~~ rozstrzygnięte 2026-12-06: płatki to role. Piąty płatek: Korzeń (2026-12-06).
+- ~~Lód: osobny żywioł czy odmiana wody?~~ rozstrzygnięte 2026-12-06: żywioł pochodny (anomalia).
