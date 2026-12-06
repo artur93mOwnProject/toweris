@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+display_name = "SKILL_COUNTER"
+description = "SKILL_COUNTER_DESC"
+sp_cost = 3
+power = 0.0
+petal = 1

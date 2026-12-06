@@ -10,6 +10,8 @@ var hp: int
 var sp: int
 var skills := SkillLoadout.new()  ## poznane i przygotowane do walki
 var equipment := Equipment.new()
+var bloom_stage := 0  ## etap bloomu: 0 nasiono, 1 kiełek, 2 pąk, 3 rozkwit (otwiera pierścienie kwiatu)
+var skill_points := 0  ## punkty rozwoju: 1 za każdy awans, wydawane na rangi umiejętności
 var crux := CruxGauge.new()  ## pasek ciosu Crux (bohaterowie), pusty na starcie każdej walki
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
@@ -73,7 +75,7 @@ func roll_attack(rng: RandomNumberGenerator) -> int:
 ## Obrażenia zwykłego ataku (`skill` = null) albo umiejętności (atak × moc umiejętności).
 func roll_damage(skill: Skill, rng: RandomNumberGenerator) -> int:
 	var damage := roll_attack(rng)
-	return roundi(damage * skill.power) if skill else damage
+	return roundi(damage * skills.power_of(skill)) if skill else damage
 
 
 func has_guard_up() -> bool:
@@ -135,6 +137,7 @@ func gain_xp(amount: int) -> int:
 	while xp >= xp_for_level(level + 1):
 		level += 1
 		gained += 1
+		skill_points += 1
 	if gained > 0:
 		heal_full()
 	return gained

@@ -33,6 +33,9 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Karta umiejętności nad listą w walce: zakres obrażeń, SP, cechy
 - [x] Przygotowane umiejętności (najwyżej 2 w płatku) + ekran wyboru poza walką (w ekranie ekwipunku pod Esc)
 - [x] Żywioły (ogień, woda, ziemia, wiatr, błyskawica), słabości i odporności; strzałki ▲/▼ przy wyborze celu i liście umiejętności, odkrywane trafieniem
+- [x] Kwiat umiejętności (Esc → Bloom): pierścień nasiona z 10 umiejętnościami, rangi 0–3 za punkty z awansów
+- [ ] System efektów w walce (wzmocnienia, osłabienia, unieruchomienie, podpalenie) i działanie 9 nowych umiejętności
+- [ ] Pierwszy nauczyciel w Erabarze (nauka umiejętności za złoto), cofanie punktów
 - [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); pierwsze umiejętności żywiołów dla bohatera
 - [ ] Kwiaty łączone z dwóch żywiołów (np. magma), mnożniki umiejętności wzmacniających, leczenie żywiołem, nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu

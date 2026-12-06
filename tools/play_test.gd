@@ -188,6 +188,10 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var crew: Array = root.get_node("Game").get("party")
 			crew[0].crux.value = int(arg)  # w trwającej walce: walka zeruje pasek na starcie
 			print("CRUX pasek %s" % arg)
+		elif verb == "points":
+			var crew2: Array = root.get_node("Game").get("party")
+			crew2[0].skill_points = int(arg)
+			print("POINTS %s" % arg)
 		elif verb == "press":
 			await _tap(arg, 2)
 		elif verb == "accept":

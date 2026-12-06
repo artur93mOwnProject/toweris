@@ -16,6 +16,24 @@ SKILL_CRUX_STRIKE,Crux Strike,Cios Cruxa
 SKILL_CRUX_STRIKE_DESC,"Everything the fight gave you, in one blow: triple damage, breaks armour.","Wszystko, co dała ci walka, w jednym ciosie: potrójne obrażenia, rozbija pancerz."
 CMD_CRUX,Crux,Crux
 BATTLE_CRUX_HINT,C: Crux,C: Crux
+SKILL_TWIN_CUT,Twin Cut,Podwójne cięcie
+SKILL_TWIN_CUT_DESC,Two quick strikes in one turn.,Dwa szybkie ciosy w jednej turze.
+SKILL_GUARD_STANCE,Guard Stance,Postawa obronna
+SKILL_GUARD_STANCE_DESC,Halves damage taken for two turns.,Przez dwie tury dostajesz połowę obrażeń.
+SKILL_COUNTER,Counter,Kontra
+SKILL_COUNTER_DESC,Strikes back at whoever hits you next.,Oddajesz cios temu, kto trafi cię następny.
+SKILL_MEND,Mend,Opatrzenie
+SKILL_MEND_DESC,Heals about a third of HP.,Leczy około jednej trzeciej HP.
+SKILL_BLOOM_AURA,Bloom Aura,Aura rozkwitu
+SKILL_BLOOM_AURA_DESC,The party hits harder for three turns.,Drużyna bije mocniej przez trzy tury.
+SKILL_WEAKEN,Weaken,Osłabienie
+SKILL_WEAKEN_DESC,The enemy hits softer for three turns.,Wróg bije słabiej przez trzy tury.
+SKILL_THORN_MARK,Thorn Mark,Znak ciernia
+SKILL_THORN_MARK_DESC,The marked enemy takes more damage.,Oznaczony wróg dostaje więcej obrażeń.
+SKILL_SNARE,Snare,Sidła z pnączy
+SKILL_SNARE_DESC,Vines hold an enemy in place for a turn.,Pnącza trzymają wroga w miejscu przez turę.
+SKILL_SAPLING,Sapling,Sadzonka
+SKILL_SAPLING_DESC,A sapling fights at your side for three turns.,Sadzonka walczy u twojego boku przez trzy tury.
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
 BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!
@@ -74,6 +92,22 @@ EQUIP_SKILLS,Skills: %d/%d prepared,Umiejętności: %d/%d przygotowanych
 EQUIP_SKILLS_INFO,Choose up to %d skills per petal to take into battle.,Wybierz do walki najwyżej %d umiejętności z każdego płatka.
 SKILL_PREPARE_FULL,Already %d prepared in %s. Set one aside first.,Masz już %d przygotowane w płatku %s. Najpierw odłóż jedną.
 SKILL_PREPARE_EMPTY,No skills learned yet.,Nie znasz jeszcze żadnej umiejętności.
+TREE_TITLE,Bloom of %s,Bloom: %s
+TREE_HEADER,Stage: %s   Points: %d,Etap: %s   Punkty: %d
+TREE_RANK,%s · Rank %d/%d,%s · Ranga %d/%d
+TREE_NEXT_RANK,Next rank: %d points,Następna ranga: %d pkt
+TREE_MAX_RANK,Highest rank reached.,Najwyższa ranga.
+TREE_TEACHER,Learn it from a teacher.,Naucz się jej u nauczyciela.
+TREE_LOCKED,Opens at the %s stage.,Otworzy się na etapie: %s.
+TREE_RAISED,Rank %d reached!,Ranga %d osiągnięta!
+TREE_NO_POINTS,Not enough points.,Za mało punktów.
+TREE_HINT,Enter: raise rank   Esc: back,Enter: ranga w górę   Esc: wróć
+BLOOM_SEED,Seed,Nasiono
+BLOOM_SPROUT,Sprout,Kiełek
+BLOOM_BUD,Bud,Pąk
+BLOOM_BLOOM,Bloom,Rozkwit
+EQUIP_BLOOM,Bloom: %d points,Bloom: %d pkt
+EQUIP_BLOOM_INFO,Your skill flower: raise skill ranks with points.,Twój kwiat umiejętności: punkty podnoszą rangi umiejętności.
 EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
 ITEM_FIREWOOD,Firewood,Drewno
 ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.

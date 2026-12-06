@@ -169,6 +169,8 @@
 - Żywioł zmienia typ obrażeń (słabości i odporności), a niektóre umiejętności działają z nim inaczej, bez przekombinowania: np. tarcza z ognia rani atakującego, tarcza z wiatru daje szansę na unik (projektant). Efekt żywiołu jest wpisany w daną umiejętność, nie w każdą (propozycja AI).
 - Bohater ustawia żywioł osobno dla każdej umiejętności z tych, które zna (np. atak wodny i obrona ognista naraz); inni mają wszystkie umiejętności w żywiole swojego bloomu (projektant, 2026-12-06).
 - Podstawowe żywioły to tylko te 5 (ogień, woda, ziemia, wiatr, błyskawica); lód, lawa i podobne to rzadkie żywioły pochodne (anomalie), które mają tylko niektóre postacie jako wyjątkowe umiejętności (projektant, 2026-12-06).
+- Ekran kwiatu umiejętności według szkicu A (kwiat od środka, pierścienie = etapy), wejście z ekwipunku (Esc → Bloom) (projektant, 2026-12-06).
+- Pierścień nasiona bohatera: Ostrze: Cleave, Twin Cut; Tarcza: Guard Stance, Counter; Źródło: Mend, Bloom Aura; Cierń: Weaken, Thorn Mark; Korzeń: Snare, Sapling; każda ranga +20% mocy [?] (propozycja AI; działania poza obrażeniami dojdą z systemem efektów).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
