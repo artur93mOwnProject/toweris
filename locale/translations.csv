@@ -12,6 +12,10 @@ SKILL_NEEDS_BLADE,Needs a blade weapon equipped (axe or sword).,Wymaga założon
 SKILL_DAMAGE,Damage %d–%d,Obrażenia %d–%d
 SKILL_TRAIT_BREAKS_GUARD,Breaks armour,Rozbija pancerz
 SKILL_TRAIT_NEEDS_BLADE,Needs a blade,Wymaga ostrza
+SKILL_CRUX_STRIKE,Crux Strike,Cios Cruxa
+SKILL_CRUX_STRIKE_DESC,"Everything the fight gave you, in one blow: triple damage, breaks armour.","Wszystko, co dała ci walka, w jednym ciosie: potrójne obrażenia, rozbija pancerz."
+CMD_CRUX,Crux,Crux
+BATTLE_CRUX_HINT,C: Crux,C: Crux
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
 BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!

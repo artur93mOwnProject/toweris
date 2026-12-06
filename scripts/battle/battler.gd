@@ -10,6 +10,7 @@ var hp: int
 var sp: int
 var skills := SkillLoadout.new()  ## poznane i przygotowane do walki
 var equipment := Equipment.new()
+var crux := CruxGauge.new()  ## pasek ciosu Crux (bohaterowie), pusty na starcie każdej walki
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
 

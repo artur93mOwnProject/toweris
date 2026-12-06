@@ -160,6 +160,7 @@
 - Bez dowolnego łączenia żywiołów: magma i podobne to rzadkie szczepy albo gatunki ważnych postaci; na etapie pąka wybór jednej specjalności w płatku [?] (propozycja AI).
 - Kwiat walki: zawsze widać wszystkie 5 płatków, niedostępny jest przygaszony zamiast zamieniać się w pąk (projektant, 2026-12-06). Płatki: Atak, Umiejętności, Obrona, Przedmioty (mikstury, kamienie) i Ekwipunek (zmiana broni); ucieczka bez płatka: przytrzymanie Q+E (pad: L+R) ok. 1 s z wypełniającym się kółkiem i napisem w rogu; Esc zostaje dla menu i pauzy (projektant; klawisze: propozycja AI, zatwierdzone 2026-12-06).
 - Środek kwiatu walki napełnia się złotem od zadanych i otrzymanych ciosów; pełny pozwala osobnym przyciskiem wywołać cios Crux (projektant).
+- Crux: środek kwiatu napełnia się złotem od dołu; obrażenia otrzymane równe całemu HP postaci dają pełny pasek, zadane równe całemu HP celu pół paska; pasek pusty na starcie każdej walki; przycisk C (pad Y), napis „C: Crux” nad podpowiedzią ucieczki; Cios Cruxa: potrójne obrażenia, rozbija pancerz, bez SP [?] (propozycja AI).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

@@ -65,6 +65,8 @@ func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue 
 	assert(_stage != null, "Najpierw stage_on() z postaciami z mapy")
 	_party = party
 	_enemies = enemies
+	for battler in party + enemies:
+		battler.crux.reset()  # Crux ładuje się od nowa w każdej walce
 	_intro_hint = intro_hint
 	_victory_hint = victory_hint
 	_build()
@@ -122,6 +124,9 @@ func _hero_turn(member: Battler) -> bool:
 					cursor_on = choice[0]
 					continue
 				await _attack(member, target, choice[1])
+				if choice[0] == FlowerMenu.CMD_CRUX:
+					member.crux.spend()  # po ciosie, żeby jego trafienie nie ładowało paska od razu
+					_refresh()
 		return false
 	return false
 

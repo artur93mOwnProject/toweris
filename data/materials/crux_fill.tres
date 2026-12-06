@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/crux_fill.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/fill = 0.0
+shader_parameter/art_top = 2.0
+shader_parameter/art_bottom = 32.0
+shader_parameter/gold_dark = Color(0.55, 0.33, 0.06, 1)
+shader_parameter/gold_light = Color(1, 0.88, 0.42, 1)
+shader_parameter/shine_speed = 14.0
+shader_parameter/shine_period = 40.0
+shader_parameter/shine_width = 3.0

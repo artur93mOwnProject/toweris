@@ -12,6 +12,9 @@ extends Resource
 @export var battle_frames: SpriteFrames
 @export var breathing := 0.0  ## o ile potwór rozpłaszcza się przy oddechu (0 = bez oddechu), na mapie i w walce
 
+## Bohaterowie: cios Crux, gdy pasek Crux jest pełny (null = postać nie ma ciosu Crux).
+@export var crux_skill: Skill
+
 @export_group("Rozwój")
 @export var xp_reward := 0  # potwory: ile PD daje za pokonanie
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom

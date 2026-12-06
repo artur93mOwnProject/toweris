@@ -34,6 +34,8 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 		result.broke_guard = true
 	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
 	result.damage = target.take_damage(Element.apply(attacker.roll_damage(skill, rng), result.affinity))
+	attacker.crux.on_dealt(result.damage, target.max_hp())
+	target.crux.on_taken(result.damage, target.max_hp())
 	return result
 
 

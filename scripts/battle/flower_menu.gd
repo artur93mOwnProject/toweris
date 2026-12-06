@@ -22,6 +22,7 @@ const CMD_DEFEND := "CMD_DEFEND"
 const CMD_EQUIP := "CMD_EQUIP"
 const CMD_ITEMS := "CMD_ITEMS"
 const CMD_FLEE := "CMD_FLEE"
+const CMD_CRUX := "CMD_CRUX"  ## cios Crux: osobny przycisk, gdy pasek Crux jest pełny
 const COMMAND_KEYS := {
 	BattleCommand.Kind.ATTACK: CMD_ATTACK,
 	BattleCommand.Kind.DEFEND: CMD_DEFEND,
@@ -34,6 +35,8 @@ const MISSING_TEXT := {
 }
 const FLOWER_CENTER := preload("res://assets/ui/flower/flower_center.png")
 const SELECTED := preload("res://data/materials/petal_selected.tres")
+const CRUX_FILL := preload("res://data/materials/crux_fill.tres")  ## złoty środek: pasek Crux
+const CRUX_HINT_SPOT := Vector2(8, 236)  ## napis „C: Crux” nad podpowiedzią ucieczki
 const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.ATTACK: preload("res://assets/ui/flower/petal_attack.png"),
 	BattleCommand.Kind.SKILLS: preload("res://assets/ui/flower/petal_skills.png"),
@@ -81,13 +84,17 @@ var _more_down: Polygon2D
 var _info: MessageBox
 var _flee_hint: FleeHint
 var _flee := FleeHold.new()
+var _center: TextureRect
+var _crux_hint: Label
 var _card: SkillCard
 
 
 func _ready() -> void:
 	_flower = Control.new()
 	add_child(_flower)
-	_put(_texture(_flower, FLOWER_CENTER), CENTER)
+	_center = _texture(_flower, FLOWER_CENTER)
+	_center.material = CRUX_FILL.duplicate()  # własny `fill` (materiał z pliku jest wspólny)
+	_put(_center, CENTER)
 	for i in BattleCommand.ORDER.size():
 		_petals.append(_texture(_flower, COMMAND_PETALS[BattleCommand.ORDER[i]]))
 	_name = UiStyle.make_label("", UiStyle.COLOR_TEXT)
@@ -106,6 +113,10 @@ func _ready() -> void:
 	add_child(_card)
 	_flee_hint = FleeHint.new()
 	add_child(_flee_hint)
+	_crux_hint = UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
+	UiStyle.add_outline(_crux_hint)
+	_crux_hint.position = CRUX_HINT_SPOT
+	add_child(_crux_hint)
 	_set_mode(Mode.CLOSED)
 
 
@@ -147,6 +158,11 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _mode == Mode.CLOSED:
+		return
+	if _mode == Mode.COMMANDS and event.is_action_pressed("crux"):
+		if _can_crux():
+			_finish(CMD_CRUX, _member.stats.crux_skill)
+		get_viewport().set_input_as_handled()
 		return
 	var cursor := _command_cursor if _mode == Mode.COMMANDS else _action_cursor
 	var step := MenuCursor.step_from(event)
@@ -215,6 +231,10 @@ func _refresh() -> void:
 	_info.hide()
 	_card.hide()
 	_flee_hint.visible = _mode == Mode.COMMANDS
+	_crux_hint.text = tr("BATTLE_CRUX_HINT")
+	_crux_hint.visible = _mode == Mode.COMMANDS and _can_crux()
+	if _member:
+		(_center.material as ShaderMaterial).set_shader_parameter("fill", _member.crux.fill())
 	_flee_hint.blocked = not _can_flee
 	_flee.reset()
 	_flee_hint.progress = 0.0
@@ -296,6 +316,11 @@ func _current_command() -> BattleCommand.Kind:
 
 func _command_open(command: BattleCommand.Kind) -> bool:
 	return FlowerChoices.is_command_open(command, _member, _can_equip)
+
+
+## Czy wybierająca postać może teraz użyć ciosu Crux (pełny pasek i postać ma taki cios).
+func _can_crux() -> bool:
+	return _member != null and _member.stats.crux_skill != null and _member.crux.is_full()
 
 
 func _hover(skill: Skill) -> void:
