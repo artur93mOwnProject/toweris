@@ -88,7 +88,6 @@ PETAL_SHIELD,Shield,Tarcza
 PETAL_ELEMENT,Element,Żywioł
 PETAL_SOURCE,Source,Źródło
 PETAL_WIND,Wind,Wiatr
-PETAL_CLOSED,This petal hasn't bloomed yet.,Ten płatek jeszcze nie rozkwitł.
 CMD_DEFEND,Defend,Obrona
 CMD_ITEMS,Items,Przedmioty
 CMD_FLEE,Flee,Ucieczka

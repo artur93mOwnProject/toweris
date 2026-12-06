@@ -183,10 +183,10 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			var presses := 0
 			while _scene.get("in_battle"):
-				# Potwór w pancerzu: Umiejętności → płatek → pierwsza umiejętność (cios rozbijający), inaczej Enter = Atak.
+				# Potwór w pancerzu: Umiejętności → pierwsza umiejętność z listy (cios rozbijający), inaczej Enter = Atak.
 				# Przy wyborze celu kwiat nie czeka na komendę, więc ten sam Enter potwierdza wskazany cel.
 				if _should_use_skill(root):
-					for step: String in ["move_right", "ui_accept", "ui_accept", "ui_accept"]:
+					for step: String in ["move_right", "ui_accept", "ui_accept"]:
 						await _tap(step, 4)
 				else:
 					await _tap("ui_accept")

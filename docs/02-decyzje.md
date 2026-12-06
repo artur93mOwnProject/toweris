@@ -138,7 +138,7 @@
 - Schody i podobne elementy generujemy tak, żeby dało się je użyć w innych budynkach (osobne grafiki z przezroczystym tłem) (projektant).
 - ~~Walka w miejscu spotkania z odskokiem o kratkę, kwiat wokół bohatera i małe paski pod postaciami.~~ odrzucone 2026-12-05 (mało czytelne, walka w rogu ekranu)
 - Walka na mapie jako arena: mapa przygasa, inne potwory znikają, bohater i potwór wybiegają na środek ekranu po dwóch stronach (1/3 i 2/3 szerokości), atak to doskok do celu; po walce wszyscy wracają na swoje kratki (propozycja AI, zatwierdzona 2026-12-05).
-- Menu walki to duży kwiat na dole ekranu z płatkami Atak, Umiejętności, Obrona, Przedmioty, Ucieczka; Umiejętności otwierają drugi kwiat z płatkami Ostrze, Tarcza, Żywioł, Źródło, Wiatr; karta drużyny z HP/SP liczbami w prawym dolnym rogu, nad potworem nazwa, pasek HP i ikona zamiaru, kolejka tur u góry (propozycja AI, zatwierdzona 2026-12-05).
+- Menu walki to duży kwiat na dole ekranu z płatkami Atak, Umiejętności, Obrona, Przedmioty, Ucieczka; ~~Umiejętności otwierają drugi kwiat z płatkami Ostrze, Tarcza, Żywioł, Źródło, Wiatr~~ (zmienione 2026-12-06); karta drużyny z HP/SP liczbami w prawym dolnym rogu, nad potworem nazwa, pasek HP i ikona zamiaru, kolejka tur u góry (propozycja AI, zatwierdzona 2026-12-05).
 - Obrona: połowa obrażeń do następnej własnej tury i +1 SP; Ucieczka: 50% szans, każda nieudana próba +25%, z zasadzki i od bossa nie da się uciec [?] (propozycja AI).
 - Pole walki jest czyste: drzewa, kamienie i kłody nachodzące na arenę znikają na czas walki i wracają po niej; pole rośnie z liczbą walczących (drużyna i potwory w lekkim skosie po swoich stronach), a postacie stają tylko na kratkach, po których da się chodzić (propozycja AI, zatwierdzona 2026-12-05).
 - Kwiat walki obraca się: wybrany płatek jest zawsze na górze, ~~pod złotym pierścieniem~~ ze złotym obrysem (projektant; obrys zamiast pierścienia: propozycja AI, zatwierdzona 2026-12-05).
@@ -146,6 +146,9 @@
 - Nad potworem zwykle tylko ikony zamiaru i pancerza; nazwa i pasek HP wszystkich stojących potworów pojawiają się przy wyborze celu, a pasek trafionego potwora na ok. 1 s po ciosie (propozycja AI, zatwierdzona 2026-12-05).
 - Kierunek interfejsu „Zielnik”: okna jak kremowy papier zielnika w ramce z ciemnozielonej łodyżki z listkami i pąkami w rogach, aktywny wybór to rozwinięty pąk; płatki kwiatu walki różne dla każdej komendy (kształt i kolor), wybrany rozwija się ze złotą żyłką (propozycja AI, zatwierdzona 2026-12-05).
 - Płatki komend mają własne kształty i kolory z koncepcji „Zielnik” (Atak ostry karmazynowy, Umiejętności szeroki złoty płatek jak u jaskra, Obrona gruby niebieski liść jak u grubosza, Przedmioty zielony liść, Ucieczka pierzasty liliowy) i stoją pionowo, a cały kwiat obraca się wokół zielonego środka (propozycja AI, zatwierdzona 2026-12-05).
+
+## 2026-12-06
+- Kwiat tylko w głównym menu walki; Umiejętności i inne podmenu to listy na papierze obok kwiatu, umiejętności pogrupowane po płatkach z kolorowym listkiem płatka przed nazwą; pełny kwiat pięciu płatków zostaje na ekran rozwoju postaci (propozycja AI, zatwierdzona 2026-12-06).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

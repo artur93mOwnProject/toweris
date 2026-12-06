@@ -1,5 +1,5 @@
 extends TestCase
-## Testy kwiatu walki: komendy zamknięte, gdy nie ma czego wybrać; płatki umiejętności rozkwitają po nauce.
+## Testy kwiatu walki: komendy zamknięte, gdy nie ma czego wybrać; umiejętności na liście pogrupowane po płatkach.
 
 const CLEAVE := preload("res://data/skills/cleave.tres")
 
@@ -36,22 +36,17 @@ func test_attack_is_first_on_the_flower() -> void:
 	assert_eq(BattleCommand.ORDER.size(), 5)
 
 
-func test_learning_a_skill_opens_its_petal() -> void:
+func test_skill_list_is_grouped_by_petal() -> void:
 	var hero := _hero()
-	assert_false(FlowerChoices.is_open(Petal.Kind.WIND, hero))
 	var gust := Skill.new()
 	gust.petal = Petal.Kind.WIND
 	hero.learn(gust)
-	assert_true(FlowerChoices.is_open(Petal.Kind.WIND, hero))
-	assert_eq(FlowerChoices.actions(Petal.Kind.WIND, hero), [gust] as Array[Skill])
-	assert_eq(FlowerChoices.first_open(hero), Petal.Kind.WIND)
-
-
-func test_cleave_lives_in_blade() -> void:
-	var hero := _hero()
 	hero.learn(CLEAVE)
-	assert_eq(FlowerChoices.actions(Petal.Kind.BLADE, hero), [CLEAVE] as Array[Skill])
-	assert_eq(FlowerChoices.first_open(hero), Petal.Kind.BLADE)
+	var guard := Skill.new()
+	guard.petal = Petal.Kind.SHIELD
+	hero.learn(guard)
+	assert_eq(FlowerChoices.skills(hero), [CLEAVE, guard, gust] as Array[Skill], "Ostrze, Tarcza, Wiatr")
+	assert_eq(FlowerChoices.skills(_hero()), [] as Array[Skill])
 
 
 func test_command_texts_are_translated() -> void:

@@ -11,7 +11,7 @@ enum Mode { SLOTS, CHOOSE }
 const LAYER := 50
 const PANEL := Rect2(40, 20, 400, 230)
 const LIST_PANEL := Rect2(220, 84, 204, 100)
-const INFO_PANEL := Rect2(40, 196, 400, 54)
+const INFO_PANEL := Rect2(52, 190, 376, 50)  ## wewnątrz głównego okna, nad dolną łodyżką ramki
 const PADDING := Vector2(12, 8)
 const LINE_HEIGHT := 14.0
 const CURSOR := "> "

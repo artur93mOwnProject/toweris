@@ -14,13 +14,7 @@ const NAMES := {  ## klucze tłumaczeń
 	Kind.ITEMS: "CMD_ITEMS",
 	Kind.FLEE: "CMD_FLEE",
 }
-const COLORS := {
-	Kind.ATTACK: Color("e8504a"),
-	Kind.SKILLS: Color("b070e0"),
-	Kind.DEFEND: Color("4f8fe0"),
-	Kind.ITEMS: Color("f0a030"),
-	Kind.FLEE: Color("a7e3e8"),
-}
+
 ## Podpowiedź, gdy płatek jest zamknięty (pąk).
 const CLOSED_TEXT := {
 	Kind.SKILLS: "CMD_SKILLS_NONE",

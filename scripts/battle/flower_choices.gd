@@ -1,8 +1,8 @@
 class_name FlowerChoices
 extends RefCounted
-## Co można wybrać w kwiecie walki dla postaci. Pierwszy kwiat: komendy (BattleCommand); komenda jest
-## zamkniętym pąkiem, gdy nie ma czego wybrać (brak umiejętności, plecaka albo ucieczka zablokowana).
-## Drugi kwiat (Umiejętności): płatki umiejętności (Petal), otwarte, gdy postać zna w nich umiejętność.
+## Co można wybrać w kwiecie walki dla postaci: komendy (BattleCommand); komenda jest zamkniętym pąkiem,
+## gdy nie ma czego wybrać (brak umiejętności, plecaka albo ucieczka zablokowana). Umiejętności to lista
+## na papierze obok kwiatu, pogrupowana po płatkach (Petal).
 
 
 ## Czy komenda jest dostępna: `can_equip` = jest plecak z bronią, `can_flee` = walka pozwala uciec.
@@ -17,23 +17,11 @@ static func is_command_open(command: BattleCommand.Kind, member: Battler, can_eq
 	return true
 
 
-## Umiejętności płatka `petal`, w kolejności nauki.
-static func actions(petal: Petal.Kind, member: Battler) -> Array[Skill]:
+## Lista umiejętności w walce: pogrupowane po płatkach (kolejność Petal.ORDER), w płatku w kolejności nauki.
+static func skills(member: Battler) -> Array[Skill]:
 	var result: Array[Skill] = []
-	for skill in member.skills:
-		if skill.petal == petal:
-			result.append(skill)
+	for petal in Petal.ORDER:
+		for skill in member.skills:
+			if skill.petal == petal:
+				result.append(skill)
 	return result
-
-
-## Czy płatek umiejętności już rozkwitł (postać zna w nim umiejętność).
-static func is_open(petal: Petal.Kind, member: Battler) -> bool:
-	return not actions(petal, member).is_empty()
-
-
-## Pierwszy rozkwitły płatek umiejętności (od niego startuje wybór); BLADE, gdy żaden.
-static func first_open(member: Battler) -> Petal.Kind:
-	for kind in Petal.ORDER:
-		if is_open(kind, member):
-			return kind
-	return Petal.Kind.BLADE

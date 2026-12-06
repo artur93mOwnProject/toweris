@@ -72,7 +72,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Ramki okienek | **w grze:** styl „Zielnik” (`ui_style.gd`): duże okna w ramce z pąkami (`assets/ui/window/frame.png`, 20 gen. wydane), małe papier z cienką zieloną ramką w kodzie | zakładka z imieniem jako liść, kursor-pąk (zamknięty/otwarty), wskaźnik „dalej” | `create_image_pro` wg `art/concepts/ui/herbarium.jpeg` | ok. 10 |
-| Płatki kwiatu walki | **w grze:** 5 płatków komend i środek kwiatu „Zielnik” (`assets/ui/flower/petal_*.png`, 20 gen. wydane), wybrany ze złotym obrysem (shader `petal_outline`) | płatki drugiego kwiatu (Ostrze, Tarcza, Żywioł, Źródło, Wiatr) w tym stylu; zamknięty pąk; `select_big.png` już nieużywany | `create_1_direction_object` 32 px | 10 |
+| Płatki kwiatu walki | **w grze:** 5 płatków komend i środek kwiatu „Zielnik” (`assets/ui/flower/petal_*.png`, 20 gen. wydane), wybrany ze złotym obrysem (shader `petal_outline`) | zamknięty pąk w tym stylu; nieużywane już `petal_big.png`, `select_big.png`, `icon_flame/drop/wind.png` do usunięcia (drugiego kwiatu nie ma, decyzja 2026-12-06) | `create_1_direction_object` 32 px | 10 |
 | Czcionka | domyślna czcionka Godota | czcionka pixelowa z polskimi znakami | `create_font` | 15 |
 | Ikony przedmiotów | siekiera z Ninja Adventure, drewno bez ikony | ikony 16 px: siekiera, drewno (później mikstura, kamień) | `create_image_pixen` | 2 |
 | Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |

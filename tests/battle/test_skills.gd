@@ -79,6 +79,6 @@ func test_skill_data_is_complete() -> void:
 	assert_eq(CLEAVE.required_weapon, Item.WeaponKind.BLADE)
 	assert_eq(AXE.weapon_kind, Item.WeaponKind.BLADE, "siekiera to broń sieczna")
 	assert_true(HERO.max_sp >= CLEAVE.sp_cost, "bohater ma SP na cięcie")
-	for key in ["CMD_EQUIP", "PETAL_CLOSED", "PETAL_BLADE", "PETAL_SHIELD", "PETAL_ELEMENT", "PETAL_SOURCE", "PETAL_WIND", "BATTLE_EQUIPS", "SKILL_COST", "SKILL_NOT_ENOUGH_SP", "SKILL_NEEDS_BLADE", "BATTLE_USES_SKILL",
+	for key in ["CMD_EQUIP", "PETAL_BLADE", "PETAL_SHIELD", "PETAL_ELEMENT", "PETAL_SOURCE", "PETAL_WIND", "BATTLE_EQUIPS", "SKILL_COST", "SKILL_NOT_ENOUGH_SP", "SKILL_NEEDS_BLADE", "BATTLE_USES_SKILL",
 			CLEAVE.display_name, CLEAVE.description]:
 		assert_translated(key)

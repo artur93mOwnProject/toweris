@@ -4,8 +4,8 @@ extends Panel
 ## obronie. Postać, która teraz wybiera, ma złote imię.
 
 const SIZE := Vector2(156, 42)
-const BAR_X := 22
-const BAR_WIDTH := 70
+const BAR_X := 26  ## pasek z odstępem od napisu „HP”/„SP”
+const BAR_WIDTH := 66
 const BAR_HEIGHT := 4
 const HP_Y := 21
 const SP_Y := 33
