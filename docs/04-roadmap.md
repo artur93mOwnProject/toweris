@@ -30,7 +30,10 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Walka: menu komend (Attack / Skill), punkty SP, umiejętności w danych (`data/skills/`), pierwsza umiejętność Cleave (na razie nikt jej nie uczy)
 - [x] Pancerz King Slime'a: zwykły atak nie działa, bohater w walce uczy się mocnego cięcia (Cleave), które go rozbija; pancerz odrasta po 3 rundach
 - [x] Komenda Equip w walce: zmiana broni kosztuje turę
-- [ ] Słabe i mocne strony (żywioły, odporności, leczenie żywiołem), nasycanie broni kwiatem/kamieniem (może po prologu)
+- [x] Karta umiejętności nad listą w walce: zakres obrażeń, SP, cechy
+- [ ] Najwyżej 8 przygotowanych umiejętności + ekran wyboru poza walką
+- [ ] Żywioły (ogień, woda, ziemia, wiatr, błyskawica), słabości i odporności; strzałki ▲/▼ przy wyborze celu, odkrywane trafieniem albo bestiariuszem
+- [ ] Kwiaty łączone z dwóch żywiołów (np. magma), mnożniki umiejętności wzmacniających, leczenie żywiołem, nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
 - [x] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
 

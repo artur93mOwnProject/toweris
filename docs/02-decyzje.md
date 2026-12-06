@@ -149,6 +149,10 @@
 
 ## 2026-12-06
 - Kwiat tylko w głównym menu walki; Umiejętności i inne podmenu to listy na papierze obok kwiatu, umiejętności pogrupowane po płatkach z kolorowym listkiem płatka przed nazwą; pełny kwiat pięciu płatków zostaje na ekran rozwoju postaci (propozycja AI, zatwierdzona 2026-12-06).
+- W walce bohater ma najwyżej 8 przygotowanych umiejętności, wybieranych poza walką; limit może się później zmniejszyć (projektant; pomysł limitu: propozycja AI).
+- Nad listą umiejętności karta: nazwa, listek płatka, koszt SP, obrażenia jako zakres (np. 8–12) i cechy (rozbija pancerz, wymaga ostrza, później żywioł); umiejętności wzmacniające pokażą mnożnik (do ataku, obrony, skuteczności), rozwijany z czasem (projektant; karta: propozycja AI).
+- Żywioły: ogień, woda, ziemia, wiatr, błyskawica; postać rozwinięta w dwóch żywiołach może rozwinąć kwiat łączony (np. ziemia + ogień → kwiat magmy/lawy) (projektant). Przykładowe pary: ogień + woda → para/mgła, wiatr + błyskawica → burza, ziemia + woda → bagno [?] (propozycja AI).
+- Słabości i odporności potworów: przy wyborze celu strzałka ▲ (słaby) / ▼ (odporny) przy umiejętności; widać je dopiero po pierwszym trafieniu danym żywiołem albo z bestiariusza na Karcie Cruxera (propozycja AI, zatwierdzona 2026-12-06).
 
 ## Otwarte pytania
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
@@ -158,3 +162,4 @@
 - Imię i klan przyjaciela.
 - ~~Jak działa wybór klasy?~~ Rozstrzygnięte: płatki kwiatu umiejętności, rozwijane stopniowo punktami.
 - Skąd dołączają kolejni bohaterowie drużyny (do 4)?
+- Żywioł „wiatr” a płatek „Wiatr” w kwiecie umiejętności: ta sama nazwa dla dwóch rzeczy; zmienić nazwę płatka (np. „Zwinność”) czy płatek to właśnie żywioły?

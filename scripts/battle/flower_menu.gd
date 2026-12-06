@@ -85,6 +85,7 @@ var _scroll := ListScroll.new(MAX_ROWS)
 var _more_up: Polygon2D
 var _more_down: Polygon2D
 var _info: MessageBox
+var _card: SkillCard
 
 
 func _ready() -> void:
@@ -106,6 +107,8 @@ func _ready() -> void:
 	_more_down = _scroll_arrow(-1.0)
 	_info = MessageBox.new()
 	add_child(_info)
+	_card = SkillCard.new()
+	add_child(_card)
 	_set_mode(Mode.CLOSED)
 
 
@@ -198,6 +201,7 @@ func _refresh() -> void:
 	_flower.visible = _mode != Mode.CLOSED
 	_list_panel.visible = _mode == Mode.ACTIONS
 	_info.hide()
+	_card.hide()
 	if _mode == Mode.CLOSED:
 		return
 	_layout_flower()
@@ -232,7 +236,7 @@ func _layout_flower() -> void:
 	_name.position = (CENTER + Vector2(-_name.size.x / 2.0, -NAME_RISE)).round()
 
 
-## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, opis u góry; najwyżej MAX_ROWS wierszy,
+## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, karta wybranej (SkillCard) u góry; najwyżej MAX_ROWS wierszy,
 ## resztę przewija ListScroll, a strzałki na brzegach mówią, że jest więcej.
 func _refresh_actions() -> void:
 	var count := _scroll.shown(_actions.size())
@@ -271,7 +275,7 @@ func _refresh_actions() -> void:
 		UiStyle.paint_choice(_costs[i], false, usable)
 	var current := _actions[_action_cursor.index]
 	var missing := _member.missing_for(current)
-	_show_info(tr(MISSING_TEXT[missing]) if MISSING_TEXT.has(missing) else tr(current.description))
+	_card.show_skill(current, _member, MISSING_TEXT.get(missing, ""))
 
 
 func _current_command() -> BattleCommand.Kind:
