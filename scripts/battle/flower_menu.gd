@@ -54,6 +54,8 @@ const NAME_RISE := 68  ## podpis wybranego płatka tyle pikseli nad środkiem kw
 const CLOSED_ICON := Color(1, 1, 1, 0.35)  ## ikona na zamkniętym pąku
 const ROW_HEIGHT := 16.0
 const LIST_WIDTH := 134.0
+const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
+const SCROLL_ARROW := [Vector2(-3, 2), Vector2(4, 2), Vector2(0.5, -2)]  ## trójkąt w górę, środkiem na brzegu okienka
 const MARK_SPACE := 10.0  ## miejsce na listek płatka (PetalMark) przed nazwą umiejętności
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
@@ -79,6 +81,9 @@ var _list_panel: Panel
 var _rows: Array[Label] = []
 var _costs: Array[Label] = []
 var _marks: Array[PetalMark] = []
+var _scroll := ListScroll.new(MAX_ROWS)
+var _more_up: Polygon2D
+var _more_down: Polygon2D
 var _info: MessageBox
 
 
@@ -97,6 +102,8 @@ func _ready() -> void:
 	_command_cursor.count = BattleCommand.ORDER.size()
 	_list_panel = UiStyle.make_panel(Rect2(0, 0, LIST_WIDTH, ROW_HEIGHT + PADDING.y * 2))
 	add_child(_list_panel)
+	_more_up = _scroll_arrow(1.0)
+	_more_down = _scroll_arrow(-1.0)
 	_info = MessageBox.new()
 	add_child(_info)
 	_set_mode(Mode.CLOSED)
@@ -151,6 +158,7 @@ func _confirm() -> void:
 				_actions = FlowerChoices.skills(_member)
 				_action_cursor.count = _actions.size()
 				_action_cursor.index = 0
+				_scroll.top = 0
 				_set_mode(Mode.ACTIONS)
 			else:
 				_finish(COMMAND_KEYS[command], null)
@@ -224,9 +232,11 @@ func _layout_flower() -> void:
 	_name.position = (CENTER + Vector2(-_name.size.x / 2.0, -NAME_RISE)).round()
 
 
-## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, opis u góry.
+## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, opis u góry; najwyżej MAX_ROWS wierszy,
+## resztę przewija ListScroll, a strzałki na brzegach mówią, że jest więcej.
 func _refresh_actions() -> void:
-	while _rows.size() < _actions.size():
+	var count := _scroll.shown(_actions.size())
+	while _rows.size() < count:
 		var mark := PetalMark.new()
 		mark.position = PADDING + Vector2(0, _rows.size() * ROW_HEIGHT + (ROW_HEIGHT - PetalMark.SIZE.y) / 2.0 - 2)
 		_list_panel.add_child(mark)
@@ -236,22 +246,27 @@ func _refresh_actions() -> void:
 		row.size.x -= MARK_SPACE
 		_rows.append(row)
 		_costs.append(_row(_costs.size(), HORIZONTAL_ALIGNMENT_RIGHT))  # koszt SP przy prawej krawędzi
-	var height := _actions.size() * ROW_HEIGHT + PADDING.y * 2
+	_scroll.follow(_action_cursor.index, _actions.size())
+	var height := count * ROW_HEIGHT + PADDING.y * 2
 	var top := minf(CENTER.y - height / 2.0, get_viewport_rect().size.y - height - 4)
 	_list_panel.position = Vector2(CENTER.x - LIST_GAP - LIST_WIDTH, top).round()
 	_list_panel.size = Vector2(LIST_WIDTH, height)
+	_more_up.visible = _scroll.more_above()
+	_more_down.visible = _scroll.more_below(_actions.size())
+	_more_down.position.y = height
 	for i in _rows.size():
-		var shown := i < _actions.size()
+		var shown := i < count
 		_rows[i].visible = shown
 		_marks[i].visible = shown
 		_costs[i].visible = shown
 		if not shown:
 			continue
-		var skill := _actions[i]
+		var index := _scroll.top + i
+		var skill := _actions[index]
 		_marks[i].petal = skill.petal
 		var usable := _member.can_use(skill)
-		_rows[i].text = (CURSOR if i == _action_cursor.index else NO_CURSOR) + tr(skill.display_name)
-		UiStyle.paint_choice(_rows[i], i == _action_cursor.index, usable)
+		_rows[i].text = (CURSOR if index == _action_cursor.index else NO_CURSOR) + tr(skill.display_name)
+		UiStyle.paint_choice(_rows[i], index == _action_cursor.index, usable)
 		_costs[i].text = tr("SKILL_COST") % skill.sp_cost
 		UiStyle.paint_choice(_costs[i], false, usable)
 	var current := _actions[_action_cursor.index]
@@ -269,6 +284,19 @@ func _command_open(command: BattleCommand.Kind) -> bool:
 
 func _show_info(text: String) -> void:
 	_info.show_text(text)
+
+
+## Strzałka „jest więcej” na brzegu listy: `up` 1 w górę (górny brzeg), -1 w dół (dolny brzeg).
+func _scroll_arrow(up: float) -> Polygon2D:
+	var arrow := Polygon2D.new()
+	var points := PackedVector2Array()
+	for p: Vector2 in SCROLL_ARROW:
+		points.append(Vector2(p.x, p.y * up))
+	arrow.polygon = points
+	arrow.color = UiStyle.COLOR_INK_HIGHLIGHT
+	arrow.position = Vector2(LIST_WIDTH / 2.0, 0)
+	_list_panel.add_child(arrow)
+	return arrow
 
 
 func _row(index: int, align: HorizontalAlignment) -> Label:

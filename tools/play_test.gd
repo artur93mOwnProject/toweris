@@ -25,6 +25,8 @@ extends SceneTree
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi
 ##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
+##   skills:20                           naucz bohatera N próbnych umiejętności (po kolei z każdego płatka),
+##                                       np. do sprawdzenia długiej listy w walce
 ##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
@@ -173,6 +175,15 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				_failed = true
 			else:
 				party[0].learn(load("res://data/skills/%s.tres" % arg))
+		elif verb == "skills":
+			var party: Array = root.get_node("Game").get("party")
+			for i in int(arg):
+				var skill := Skill.new()
+				skill.display_name = "Test skill %d" % (i + 1)
+				skill.description = "Test skill %d" % (i + 1)
+				skill.sp_cost = i % 6
+				skill.petal = Petal.ORDER[i % Petal.ORDER.size()]
+				party[0].learn(skill)
 		elif verb == "press":
 			await _tap(arg, 2)
 		elif verb == "accept":
