@@ -87,16 +87,16 @@ func knows_guard_breaker() -> bool:
 	return skills.known.any(func(skill: Skill) -> bool: return skill.breaks_guard)
 
 
-## Czy postać może się nauczyć umiejętności: jeszcze jej nie zna, a w płatku jest miejsce na jej etapie bloomu.
+## Czy postać może się nauczyć umiejętności: jeszcze jej nie zna, a jej bloom doszedł do etapu umiejętności.
 func can_learn(skill: Skill) -> bool:
-	return not skills.known.has(skill) and skills.has_room(skill.petal, bloom_stage)
+	return not skills.known.has(skill) and skill.stage <= bloom_stage
 
 
-## Uczy umiejętności; false, gdy się nie da (zna ją już albo płatek pełny).
+## Uczy umiejętności (sama trafia w wolne miejsce kwiatu, jeśli jest); false, gdy się nie da.
 func learn(skill: Skill) -> bool:
 	if not can_learn(skill):
 		return false
-	skills.learn(skill)
+	skills.learn(skill, bloom_stage)
 	return true
 
 

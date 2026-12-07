@@ -2,9 +2,10 @@ class_name SkillTreeMenu
 extends CanvasLayer
 ## Ekran kwiatu umiejętności (z ekwipunku, poza walką): kwiat (SkillFlowerView) i opis wybranego miejsca.
 ## W lewo i w prawo kursor chodzi po umiejętnościach, a za ostatnią w płatku kwiat obraca się do sąsiedniego
-## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter bierze znaną
-## umiejętność do walki albo ją odkłada (SkillLoadout.PER_PETAL na płatek), R podnosi rangę za punkty rozwoju,
-## Esc wraca. Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
+## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter na otwartym
+## miejscu otwiera listę (SkillPickList): znana umiejętność, która pasuje do miejsca, albo puste miejsce.
+## Wszystko, co stoi w kwiecie, jest w walce. R podnosi rangę za punkty rozwoju, Esc wraca (z listy do kwiatu).
+## Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
 
 signal closed
 
@@ -21,11 +22,13 @@ var _user: Battler
 var _cursor := SkillTreeCursor.new()
 var _turn := 0.0  # docelowy obrót kwiatu (płatki, bez zawijania, żeby obrót szedł krótszą drogą)
 var _turn_tween: Tween
-var _message := ""  # odpowiedź na ostatni Enter albo R (np. płatek pełny, za mało punktów)
+var _message := ""  # odpowiedź na ostatnie R (np. za mało punktów)
 
 var _view: SkillFlowerView
 var _header: Label
 var _info: Label
+var _hint: Label
+var _pick: SkillPickList
 
 
 func open(user: Battler) -> void:
@@ -37,6 +40,9 @@ func open(user: Battler) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _pick.visible:
+		_pick_input(event)
+		return
 	if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
 		_move_side(-1)
 	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
@@ -48,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cursor.move_ring(-1)
 		_message = ""
 	elif event.is_action_pressed("ui_accept"):
-		_toggle()
+		_open_pick()
 	elif event.is_action_pressed("rank_up"):
 		_raise()
 	elif event.is_action_pressed("ui_cancel"):
@@ -74,20 +80,34 @@ func _move_side(step: int) -> void:
 	_turn_tween.tween_property(_view, "turn", _turn, TURN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-## Bierze wskazaną umiejętność do walki albo ją odkłada; pełny płatek mówi, co zrobić. Umiejętność zmienia
-## miejsce w płatku (wzięte do walki stoją najbliżej środka), więc kursor idzie za nią.
-func _toggle() -> void:
-	var skill := _current()
-	if skill == null:
-		_message = ""
+## Lista wyboru dla wskazanego miejsca; zamknięty pierścień nic nie robi (opis mówi, kiedy się otworzy).
+func _open_pick() -> void:
+	_message = ""
+	if not _view.is_open(_cursor.stage):
 		return
-	if not _user.skills.toggle(skill):
-		_message = tr("TREE_PETAL_FULL") % [SkillLoadout.PER_PETAL, tr(Petal.NAMES[skill.petal])]
+	_pick.open(_user, Petal.ORDER[_cursor.petal], _cursor.stage, _current())
+	_hint.text = tr("TREE_PICK_HINT")
+
+
+func _pick_input(event: InputEvent) -> void:
+	var step := MenuCursor.step_from(event)
+	if step != 0:
+		_pick.move(step)
+	elif event.is_action_pressed("ui_accept"):
+		_user.skills.place(Petal.ORDER[_cursor.petal], _cursor.stage, _cursor.side, _pick.current(),
+				_user.bloom_stage)
+		_close_pick()
+	elif event.is_action_pressed("ui_cancel"):
+		_close_pick()
+	else:
 		return
-	_message = tr("TREE_PREPARED" if _user.skills.is_prepared(skill) else "TREE_SET_ASIDE")
-	var place := _user.skills.petal_skills(skill.petal).find(skill)
-	_cursor.stage = floori(place / float(SkillLoadout.PER_PETAL))
-	_cursor.side = place % SkillLoadout.PER_PETAL
+	get_viewport().set_input_as_handled()
+	_refresh()
+
+
+func _close_pick() -> void:
+	_pick.hide()
+	_hint.text = tr("TREE_HINT")
 
 
 func _raise() -> void:
@@ -103,7 +123,7 @@ func _raise() -> void:
 
 
 func _current() -> Skill:
-	return _view.skill_at(_cursor.petal, _cursor.stage, _cursor.side)
+	return _user.skills.at(Petal.ORDER[_cursor.petal], _cursor.stage, _cursor.side)
 
 
 func _refresh() -> void:
@@ -113,8 +133,8 @@ func _refresh() -> void:
 	_info.text = _info_text()
 
 
-## Opis wybranego miejsca: nazwa, płatek i ranga, obrażenia i cechy, czy w walce, koszt następnej rangi
-## i opis; wolne miejsce albo etap, na którym pierścień się otworzy.
+## Opis wybranego miejsca: nazwa, płatek i ranga, obrażenia i cechy, etap bloomu umiejętności, koszt
+## następnej rangi i opis; wolne miejsce albo etap, na którym pierścień się otworzy.
 func _info_text() -> String:
 	var skill := _current()
 	if skill == null:
@@ -126,7 +146,7 @@ func _info_text() -> String:
 	for extra in [SkillInfo.damage_text(_user, skill), SkillInfo.traits_text(skill)]:
 		if extra != "":
 			lines.append(extra)
-	lines.append(tr("TREE_IN_BATTLE" if _user.skills.is_prepared(skill) else "TREE_NOT_IN_BATTLE"))
+	lines.append(tr("TREE_STAGE") % tr(STAGE_NAMES[skill.stage]))
 	var cost := SkillTreeRules.next_cost(_user, skill)
 	lines.append(tr("TREE_NEXT_RANK") % cost if cost > 0 else tr("TREE_MAX_RANK"))
 	lines.append("")
@@ -155,7 +175,9 @@ func _build() -> void:
 	_info.size = INFO.size - PADDING * 2
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info_panel.add_child(_info)
-	var hint := UiStyle.make_label(tr("TREE_HINT"), UiStyle.COLOR_INK_DISABLED)
-	hint.position = Vector2(INFO.position.x, PANEL.size.y - PADDING.y - LINE - 4)
-	main.add_child(hint)
+	_hint = UiStyle.make_label(tr("TREE_HINT"), UiStyle.COLOR_INK_DISABLED)
+	_hint.position = Vector2(INFO.position.x, PANEL.size.y - PADDING.y - LINE - 4)
+	main.add_child(_hint)
+	_pick = SkillPickList.new(Rect2(PANEL.position + INFO.position, INFO.size))
+	add_child(_pick)
 

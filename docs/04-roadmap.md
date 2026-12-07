@@ -33,7 +33,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Karta umiejętności nad listą w walce: zakres obrażeń, SP, cechy
 - [x] Przygotowane umiejętności (najwyżej 2 w płatku) + ekran wyboru poza walką (w ekranie ekwipunku pod Esc)
 - [x] Żywioły (ogień, woda, ziemia, wiatr, błyskawica), słabości i odporności; strzałki ▲/▼ przy wyborze celu i liście umiejętności, odkrywane trafieniem
-- [x] Kwiat umiejętności (Esc → Bloom): tylko znane umiejętności, miejsca w płatku rosną z etapem bloomu, Enter bierze do walki (2 na płatek), R rangi 0–3 za punkty z awansów
+- [x] Kwiat umiejętności (Esc → Bloom): tylko znane umiejętności, miejsca w płatku rosną z etapem bloomu (2/4/6/8), Enter wkłada w miejsce umiejętność z listy albo je opróżnia, wszystko w kwiecie jest w walce, R rangi 0–3 za punkty z awansów
 - [ ] System efektów w walce (wzmocnienia, osłabienia, unieruchomienie, podpalenie) i działanie 9 nowych umiejętności
 - [ ] Pierwszy nauczyciel w Erabarze (nauka umiejętności za złoto), cofanie punktów
 - [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); pierwsze umiejętności żywiołów dla bohatera

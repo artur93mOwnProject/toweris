@@ -11,3 +11,4 @@ extends Resource
 @export var breaks_guard := false  ## rozbija pancerz potwora (Guard)
 @export var element := Element.Kind.NONE  ## żywioł ciosu (słabości i odporności celu)
 @export var petal := Petal.Kind.BLADE  ## płatek kwiatu, w którym jest w menu walki (FlowerMenu)
+@export_range(0, 3) var stage := 0  ## etap bloomu potrzebny do nauki: 0 nasiono, 1 kiełek, 2 pąk, 3 rozkwit

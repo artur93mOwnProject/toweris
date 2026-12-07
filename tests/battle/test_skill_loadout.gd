@@ -1,62 +1,75 @@
 extends TestCase
-## Testy przygotowanych umiejętności: najwyżej 2 w płatku, nowe trafiają tam same, kolejność nauki.
+## Testy miejsc kwiatu: nowa umiejętność trafia sama w wolne miejsce, wybór z listy, opróżnianie, przenoszenie,
+## zamknięte pierścienie i zasada etapu (niższy etap pasuje wyżej, wyższy nigdy niżej).
 
 
-func _skills(count: int, petal := Petal.Kind.BLADE) -> Array[Skill]:
-	var result: Array[Skill] = []
-	for i in count:
-		var skill := Skill.new()
-		skill.petal = petal
-		result.append(skill)
-	return result
+func _skill(petal := Petal.Kind.BLADE, stage := 0) -> Skill:
+	var skill := Skill.new()
+	skill.petal = petal
+	skill.stage = stage
+	return skill
 
 
-func test_each_petal_holds_two() -> void:
+func test_learning_fills_free_places_of_open_rings() -> void:
 	var loadout := SkillLoadout.new()
-	var blades := _skills(3)
-	var shields := _skills(2, Petal.Kind.SHIELD)
-	for skill in blades + shields:
+	var blades: Array[Skill] = [_skill(), _skill(), _skill()]
+	for skill in blades:
 		loadout.learn(skill)
-	assert_eq(loadout.known.size(), 5)
-	assert_eq(loadout.prepared.size(), 4, "2 ostrza + 2 tarcze")
-	assert_false(loadout.is_prepared(blades[2]), "trzecie ostrze czeka poza walką")
-	assert_true(loadout.is_full(Petal.Kind.BLADE))
-	assert_false(loadout.is_full(Petal.Kind.ROOT))
+	assert_eq(loadout.known.size(), 3)
+	assert_eq(loadout.prepared, [blades[0], blades[1]] as Array[Skill], "nasiono: 2 miejsca w płatku")
+	assert_false(loadout.is_prepared(blades[2]), "trzecia znana, ale bez miejsca")
+	var more := _skill()
+	loadout.learn(more, 1)
+	assert_eq(loadout.at(Petal.Kind.BLADE, 1, 0), more, "kiełek otwiera kolejny pierścień")
 
 
 func test_learning_twice_changes_nothing() -> void:
 	var loadout := SkillLoadout.new()
-	var skill := Skill.new()
+	var skill := _skill()
 	loadout.learn(skill)
 	loadout.learn(skill)
 	assert_eq(loadout.known.size(), 1)
 	assert_eq(loadout.prepared.size(), 1)
 
 
-func test_toggle_swaps_inside_petal_and_keeps_learning_order() -> void:
+func test_lower_stage_fits_higher_ring_but_not_back() -> void:
+	assert_true(SkillLoadout.fits(_skill(Petal.Kind.BLADE, 0), Petal.Kind.BLADE, 2))
+	assert_true(SkillLoadout.fits(_skill(Petal.Kind.BLADE, 2), Petal.Kind.BLADE, 2))
+	assert_false(SkillLoadout.fits(_skill(Petal.Kind.BLADE, 2), Petal.Kind.BLADE, 1))
+	assert_false(SkillLoadout.fits(_skill(Petal.Kind.SHIELD, 0), Petal.Kind.BLADE, 0), "inny płatek")
+
+
+func test_choices_list_fitting_known_skills() -> void:
 	var loadout := SkillLoadout.new()
-	var all := _skills(3)
-	for skill in all:
-		loadout.learn(skill)
-	assert_false(loadout.toggle(all[2]), "pełny płatek: najpierw coś odłóż")
-	assert_true(loadout.toggle(all[0]), "odłożenie")
-	assert_true(loadout.toggle(all[2]))
-	assert_true(loadout.toggle(all[1]))
-	assert_true(loadout.toggle(all[0]))
-	assert_eq(loadout.prepared[0], all[0], "wraca na swoje miejsce z kolejności nauki")
-	assert_eq(loadout.prepared[1], all[2])
+	var low := _skill()
+	var high := _skill(Petal.Kind.BLADE, 1)
+	var shield := _skill(Petal.Kind.SHIELD)
+	for skill in [low, high, shield]:
+		loadout.learn(skill, 1)
+	assert_eq(loadout.choices(Petal.Kind.BLADE, 0), [low] as Array[Skill])
+	assert_eq(loadout.choices(Petal.Kind.BLADE, 1), [low, high] as Array[Skill])
 
 
-func test_full_petal_does_not_block_another() -> void:
+func test_place_moves_skill_and_empty_clears() -> void:
 	var loadout := SkillLoadout.new()
-	for skill in _skills(2):
-		loadout.learn(skill)
-	var thorn := _skills(1, Petal.Kind.THORN)[0]
-	loadout.learn(thorn)
-	assert_true(loadout.is_prepared(thorn))
+	var skill := _skill()
+	loadout.learn(skill, 3)
+	assert_eq(loadout.at(Petal.Kind.BLADE, 0, 0), skill)
+	assert_true(loadout.place(Petal.Kind.BLADE, 3, 1, skill, 3))
+	assert_eq(loadout.at(Petal.Kind.BLADE, 0, 0), null, "przeniesiona, nie skopiowana")
+	assert_eq(loadout.at(Petal.Kind.BLADE, 3, 1), skill)
+	assert_true(loadout.place(Petal.Kind.BLADE, 3, 1, null, 3))
+	assert_false(loadout.is_prepared(skill), "puste miejsce: umiejętność znana, poza walką")
+	assert_true(loadout.known.has(skill))
 
 
-func test_unknown_skill_cannot_be_prepared() -> void:
+func test_place_refuses_locked_ring_unknown_and_wrong_stage() -> void:
 	var loadout := SkillLoadout.new()
-	assert_false(loadout.toggle(Skill.new()))
-	assert_eq(loadout.prepared.size(), 0)
+	var skill := _skill()
+	loadout.learn(skill)
+	assert_false(loadout.place(Petal.Kind.BLADE, 1, 0, skill, 0), "pierścień kiełka zamknięty")
+	assert_false(loadout.place(Petal.Kind.BLADE, 0, 0, _skill(), 0), "nieznana")
+	var high := _skill(Petal.Kind.BLADE, 2)
+	loadout.learn(high, 2)
+	assert_false(loadout.place(Petal.Kind.BLADE, 1, 0, high, 2), "etap pąka nie wejdzie na kiełek")
+	assert_true(loadout.place(Petal.Kind.BLADE, 2, 0, high, 2))

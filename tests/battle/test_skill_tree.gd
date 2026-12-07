@@ -1,5 +1,5 @@
 extends TestCase
-## Testy kwiatu umiejętności: miejsca w płatku zależne od etapu bloomu, kolejność w płatku, rangi za coraz więcej punktów, ranga wzmacnia obrażenia.
+## Testy kwiatu umiejętności: nauka zależna od etapu bloomu, znane bez limitu, rangi za coraz więcej punktów, ranga wzmacnia obrażenia.
 
 const CLEAVE := preload("res://data/skills/cleave.tres")
 
@@ -21,40 +21,26 @@ func _blade(name: String) -> Skill:
 	return skill
 
 
-func test_capacity_grows_with_bloom_stage() -> void:
-	assert_eq(SkillLoadout.capacity(0), 2, "nasiono")
-	assert_eq(SkillLoadout.capacity(1), 4, "kiełek")
-	assert_eq(SkillLoadout.capacity(3), 8, "rozkwit")
+func test_higher_stage_skill_needs_bloom() -> void:
+	var bud := _blade("bud")
+	bud.stage = 2
+	assert_false(hero.learn(bud), "nasiono nie nauczy się umiejętności pąka")
+	hero.bloom_stage = 2
+	assert_true(hero.learn(bud))
+	assert_false(hero.learn(bud), "już znana")
 
 
-func test_cannot_learn_past_petal_capacity() -> void:
-	assert_true(hero.learn(_blade("a")))
-	assert_true(hero.learn(_blade("b")))
-	var third := _blade("c")
-	assert_false(hero.learn(third), "nasiono: 2 miejsca w płatku")
-	assert_false(hero.skills.known.has(third))
-	hero.bloom_stage = 1
-	assert_true(hero.learn(third), "kiełek otwiera kolejne miejsca")
-	assert_false(hero.learn(third), "już znana")
+func test_known_skills_have_no_limit() -> void:
+	for name in ["a", "b", "c", "d"]:
+		assert_true(hero.learn(_blade(name)))
+	assert_eq(hero.skills.known.size(), 4)
+	assert_eq(hero.skills.prepared.size(), 2, "w kwiecie tyle, ile miejsc na nasionie")
 
 
-func test_petal_skills_put_battle_skills_first() -> void:
-	hero.bloom_stage = 1
-	var a := _blade("a")
-	var b := _blade("b")
-	var c := _blade("c")
-	for skill in [a, b, c]:
-		hero.learn(skill)
-	assert_eq(hero.skills.petal_skills(Petal.Kind.BLADE), [a, b, c] as Array[Skill])
-	hero.skills.toggle(a)
-	hero.skills.toggle(c)
-	assert_eq(hero.skills.petal_skills(Petal.Kind.BLADE), [b, c, a] as Array[Skill], "odłożona idzie na koniec")
-
-
-func test_guard_lesson_needs_room_in_petal() -> void:
+func test_guard_lesson_learnable_with_full_petal() -> void:
 	hero.learn(_blade("a"))
 	hero.learn(_blade("b"))
-	assert_false(hero.can_learn(CLEAVE), "płatek Ostrza pełny na etapie nasiona")
+	assert_true(hero.can_learn(CLEAVE), "pełny płatek nie blokuje nauki")
 
 
 func test_each_rank_costs_more() -> void:

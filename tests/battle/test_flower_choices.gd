@@ -60,6 +60,6 @@ func test_command_texts_are_translated() -> void:
 func test_only_prepared_skills_are_in_battle() -> void:
 	var hero := _hero()
 	hero.learn(CLEAVE)
-	hero.skills.toggle(CLEAVE)
+	hero.skills.place(CLEAVE.petal, 0, 0, null, 0)
 	assert_eq(FlowerChoices.skills(hero).size(), 0, "odłożona poza walką")
 	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))

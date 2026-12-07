@@ -117,7 +117,7 @@ func _refresh() -> void:
 ## Opis i podgląd ataku dla wskazanej rzeczy.
 func _info_text() -> String:
 	if _mode == Mode.SLOTS and _cursor.index == Slot.BLOOM:
-		return tr("EQUIP_BLOOM_INFO") % SkillLoadout.PER_PETAL
+		return tr("EQUIP_BLOOM_INFO")
 	if _mode == Mode.SLOTS:
 		var weapon := _battler.equipment.weapon
 		return tr(weapon.description) if weapon else ""
