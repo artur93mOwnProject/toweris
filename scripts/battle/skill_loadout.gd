@@ -3,12 +3,14 @@ extends RefCounted
 ## Umiejętności postaci bez sceny (do testów): wszystkie poznane i przygotowane do walki, najwyżej
 ## PER_PETAL w każdym płatku (2 ataku, 2 obrony itd.). Przygotowane wybiera się poza walką; nowa
 ## umiejętność sama trafia do przygotowanych, jeśli w jej płatku jest miejsce. Przygotowane są zawsze
-## w kolejności nauki. Rangi umiejętności (0–MAX_RANK) wzmacniają ich moc.
+## w kolejności nauki. Ile umiejętności płatka postać może znać, zależy od etapu bloomu (capacity).
+## Rangi umiejętności (0–MAX_RANK) wzmacniają ich moc.
 
 const PER_PETAL := 2
 const MAX := PER_PETAL * 5  ## wszystkie 5 płatków (Petal.ORDER) pełne
 const MAX_RANK := 3
 const RANK_POWER := 0.2  ## każda ranga: +20% mocy umiejętności [?]
+const STAGES := 4  ## etapy bloomu: nasiono, kiełek, pąk, rozkwit
 
 var known: Array[Skill] = []
 var prepared: Array[Skill] = []
@@ -21,6 +23,25 @@ func learn(skill: Skill) -> void:
 	known.append(skill)
 	if not is_full(skill.petal):
 		prepared.append(skill)
+
+
+## Ile umiejętności jednego płatka zna postać na etapie bloomu `stage` (nasiono 2, kiełek 4, pąk 6, rozkwit 8).
+static func capacity(stage: int) -> int:
+	return PER_PETAL * (clampi(stage, 0, STAGES - 1) + 1)
+
+
+## Znane umiejętności płatka: najpierw wzięte do walki, potem odłożone (w obu grupach kolejność nauki).
+func petal_skills(petal: Petal.Kind) -> Array[Skill]:
+	var own := known.filter(func(s: Skill) -> bool: return s.petal == petal)
+	var result: Array[Skill] = []
+	result.assign(own.filter(func(s: Skill) -> bool: return prepared.has(s))
+			+ own.filter(func(s: Skill) -> bool: return not prepared.has(s)))
+	return result
+
+
+## Czy postać na etapie `stage` ma jeszcze miejsce na nową umiejętność w płatku `petal`.
+func has_room(petal: Petal.Kind, stage: int) -> bool:
+	return known.filter(func(s: Skill) -> bool: return s.petal == petal).size() < capacity(stage)
 
 
 func rank(skill: Skill) -> int:

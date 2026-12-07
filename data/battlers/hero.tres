@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/west.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/skills/crux_strike.tres" id="3_crux"]
-[ext_resource type="Resource" path="res://data/skill_trees/hero.tres" id="4_tree"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -14,7 +13,6 @@ attack_max = 6
 max_sp = 10
 battle_texture = ExtResource("2_tex")
 crux_skill = ExtResource("3_crux")
-skill_tree = ExtResource("4_tree")
 hp_per_level = 6
 attack_per_level = 1
 sp_per_level = 2

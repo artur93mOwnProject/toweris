@@ -94,7 +94,7 @@ TREE_HEADER,Stage: %s   Points: %d,Etap: %s   Punkty: %d
 TREE_RANK,%s · Rank %d/%d,%s · Ranga %d/%d
 TREE_NEXT_RANK,Next rank: %d points,Następna ranga: %d pkt
 TREE_MAX_RANK,Highest rank reached.,Najwyższa ranga.
-TREE_TEACHER,Learn it from a teacher.,Naucz się jej u nauczyciela.
+TREE_EMPTY,Free place for a %s skill.,Wolne miejsce na umiejętność płatka %s.
 TREE_LOCKED,Opens at the %s stage.,Otworzy się na etapie: %s.
 TREE_RAISED,Rank %d reached!,Ranga %d osiągnięta!
 TREE_NO_POINTS,Not enough points.,Za mało punktów.

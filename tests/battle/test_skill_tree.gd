@@ -1,7 +1,6 @@
 extends TestCase
-## Testy kwiatu umiejętności: stany miejsc, rangi za coraz więcej punktów, ranga wzmacnia obrażenia.
+## Testy kwiatu umiejętności: miejsca w płatku zależne od etapu bloomu, kolejność w płatku, rangi za coraz więcej punktów, ranga wzmacnia obrażenia.
 
-const TREE := preload("res://data/skill_trees/hero.tres")
 const CLEAVE := preload("res://data/skills/cleave.tres")
 
 var hero: Battler
@@ -15,21 +14,47 @@ func before_each() -> void:
 	hero = Battler.new(stats)
 
 
-func test_hero_tree_has_two_skills_per_petal_in_seed_ring() -> void:
-	for petal in Petal.ORDER:
-		var slots := TREE.petal_slots(petal)
-		assert_eq(slots.size(), 2, "płatek %d" % petal)
-		assert_eq(slots[0].side, 0)
+func _blade(name: String) -> Skill:
+	var skill := Skill.new()
+	skill.display_name = name
+	skill.petal = Petal.Kind.BLADE
+	return skill
 
 
-func test_states_follow_knowledge_and_stage() -> void:
-	var slot := SkillTreeSlot.new()
-	slot.skill = CLEAVE
-	assert_eq(SkillTreeRules.state(hero, slot), SkillTreeRules.State.TEACHER)
-	slot.stage = 1
-	assert_eq(SkillTreeRules.state(hero, slot), SkillTreeRules.State.LOCKED, "kiełek jeszcze zamknięty")
-	hero.learn(CLEAVE)
-	assert_eq(SkillTreeRules.state(hero, slot), SkillTreeRules.State.KNOWN)
+func test_capacity_grows_with_bloom_stage() -> void:
+	assert_eq(SkillLoadout.capacity(0), 2, "nasiono")
+	assert_eq(SkillLoadout.capacity(1), 4, "kiełek")
+	assert_eq(SkillLoadout.capacity(3), 8, "rozkwit")
+
+
+func test_cannot_learn_past_petal_capacity() -> void:
+	assert_true(hero.learn(_blade("a")))
+	assert_true(hero.learn(_blade("b")))
+	var third := _blade("c")
+	assert_false(hero.learn(third), "nasiono: 2 miejsca w płatku")
+	assert_false(hero.skills.known.has(third))
+	hero.bloom_stage = 1
+	assert_true(hero.learn(third), "kiełek otwiera kolejne miejsca")
+	assert_false(hero.learn(third), "już znana")
+
+
+func test_petal_skills_put_battle_skills_first() -> void:
+	hero.bloom_stage = 1
+	var a := _blade("a")
+	var b := _blade("b")
+	var c := _blade("c")
+	for skill in [a, b, c]:
+		hero.learn(skill)
+	assert_eq(hero.skills.petal_skills(Petal.Kind.BLADE), [a, b, c] as Array[Skill])
+	hero.skills.toggle(a)
+	hero.skills.toggle(c)
+	assert_eq(hero.skills.petal_skills(Petal.Kind.BLADE), [b, c, a] as Array[Skill], "odłożona idzie na koniec")
+
+
+func test_guard_lesson_needs_room_in_petal() -> void:
+	hero.learn(_blade("a"))
+	hero.learn(_blade("b"))
+	assert_false(hero.can_learn(CLEAVE), "płatek Ostrza pełny na etapie nasiona")
 
 
 func test_each_rank_costs_more() -> void:

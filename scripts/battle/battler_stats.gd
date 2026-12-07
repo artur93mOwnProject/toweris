@@ -12,8 +12,6 @@ extends Resource
 @export var battle_frames: SpriteFrames
 @export var breathing := 0.0  ## o ile potwór rozpłaszcza się przy oddechu (0 = bez oddechu), na mapie i w walce
 
-## Bohaterowie: kwiat umiejętności (miejsca na umiejętności po płatkach i etapach), null = brak.
-@export var skill_tree: SkillTree
 ## Bohaterowie: cios Crux, gdy pasek Crux jest pełny (null = postać nie ma ciosu Crux).
 @export var crux_skill: Skill
 

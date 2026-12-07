@@ -1,15 +1,7 @@
 class_name SkillTreeRules
 extends RefCounted
-## Zasady kwiatu umiejętności bez sceny (do testów): co postać widzi w danym miejscu kwiatu i czy może
-## podnieść rangę umiejętności za punkty rozwoju.
-
-enum State { KNOWN, TEACHER, LOCKED }  ## znana / do nauczenia u nauczyciela / pierścień jeszcze zamknięty
-
-
-static func state(user: Battler, slot: SkillTreeSlot) -> State:
-	if user.skills.known.has(slot.skill):
-		return State.KNOWN
-	return State.TEACHER if slot.stage <= user.bloom_stage else State.LOCKED
+## Zasady kwiatu umiejętności bez sceny (do testów): czy postać może podnieść rangę umiejętności
+## za punkty rozwoju.
 
 
 ## Ile punktów kosztuje następna ranga (0 = już maksymalna).

@@ -43,7 +43,7 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 ## rozbijającego pancerz, jeśli potwór ma taką lekcję, a bohater jeszcze takiego ciosu nie zna.
 static func guard_lesson(attacker: Battler, target: Battler, party: Array[Battler]) -> Skill:
 	var lesson := target.stats.guard_lesson
-	if lesson and party.has(attacker) and not attacker.knows_guard_breaker():
+	if lesson and party.has(attacker) and not attacker.knows_guard_breaker() and attacker.can_learn(lesson):
 		return lesson
 	return null
 

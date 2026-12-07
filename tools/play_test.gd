@@ -176,6 +176,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				party[0].learn(load("res://data/skills/%s.tres" % arg))
 		elif verb == "skills":
 			var party: Array = root.get_node("Game").get("party")
+			party[0].bloom_stage = SkillLoadout.STAGES - 1  # rozkwit: miejsce na 8 umiejętności w płatku
 			for i in int(arg):
 				var skill := Skill.new()
 				skill.display_name = "Test skill %d" % (i + 1)

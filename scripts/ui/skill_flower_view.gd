@@ -1,10 +1,11 @@
 class_name SkillFlowerView
 extends Control
-## Rysunek kwiatu umiejętności (szkic A): środek to gatunek bloomu, 5 płatków-ról, 4 pierścienie etapów
-## i miejsca na umiejętności. Znana: kółko w kolorze płatka z kropkami rangi, pełne i z jasnym środkiem, gdy
-## wzięta do walki, wyblakłe, gdy odłożona; u nauczyciela: obrys;
-## zamknięta: szara kropka. Wybrane miejsce ma złoty pierścień. Kwiat obraca się tak, żeby płatek nr `turn`
-## był na górze (ułamek w trakcie obrotu). Tylko rysuje; stan i wejście są w SkillTreeMenu.
+## Rysunek kwiatu umiejętności (szkic A): środek to gatunek bloomu, 5 płatków-ról, 4 pierścienie etapów.
+## Na pierścieniach płatka stoją znane umiejętności tej roli (SkillLoadout.petal_skills): najbliżej środka wzięte
+## do walki (pełny kolor, jasny środek), dalej odłożone (wyblakłe); kropki pod kółkiem to ranga. Wolne miejsce
+## na otwartym etapie to pusty obrys, pierścień wyższego etapu bloomu: szara kropka. Wybrane miejsce ma złoty
+## pierścień. Kwiat obraca się tak, żeby płatek nr `turn` był na górze (ułamek w trakcie obrotu). Tylko rysuje;
+## stan i wejście są w SkillTreeMenu.
 
 const RING_RADII := [32.0, 48.0, 64.0, 80.0]  ## odległość miejsc od środka na kolejnych etapach (piksele)
 const PETAL_TIP := 96.0
@@ -22,7 +23,6 @@ const SET_ASIDE_FADE := 0.55  ## odłożona umiejętność: tyle koloru płatka 
 const PREPARED_DOT := 2.0  ## jasny środek umiejętności wziętej do walki (piksele)
 
 var user: Battler
-var tree: SkillTree
 var turn := 0.0:  ## płatek na górze (Petal.ORDER), ułamek w trakcie obrotu
 	set(value):
 		turn = value
@@ -56,12 +56,17 @@ static func slot_position(index: int, stage: int, side: int, turn: float) -> Vec
 	return (dir * (RING_RADII[stage] + 4.0) + across).round()
 
 
-## Umiejętność w danym miejscu kwiatu albo null (pierścień bez umiejętności w danych).
-func slot_at(index: int, stage: int, side: int) -> SkillTreeSlot:
-	for slot in tree.slots:
-		if slot.skill.petal == Petal.ORDER[index] and slot.stage == stage and slot.side == side:
-			return slot
-	return null
+## Znana umiejętność w danym miejscu kwiatu albo null (miejsce wolne albo zamknięte). Miejsca płatka
+## zapełniają się od środka: pierścień po pierścieniu, w każdym najpierw lewa strona.
+func skill_at(index: int, stage: int, side: int) -> Skill:
+	var own := user.skills.petal_skills(Petal.ORDER[index])
+	var place := stage * SkillLoadout.PER_PETAL + side  # na pierścieniu tyle miejsc, ile do walki z płatka
+	return own[place] if place < own.size() else null
+
+
+## Czy pierścień `stage` jest już otwarty (etap bloomu postaci).
+func is_open(stage: int) -> bool:
+	return stage <= user.bloom_stage
 
 
 func _place_names() -> void:
@@ -97,24 +102,22 @@ func _draw_petal(c: Vector2, index: int) -> void:
 
 func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 	var at := c + slot_position(index, stage, side, turn)
-	var slot := slot_at(index, stage, side)
+	var skill := skill_at(index, stage, side)
 	var color: Color = Petal.COLORS[Petal.ORDER[index]]
-	var state := SkillTreeRules.state(user, slot) if slot else SkillTreeRules.State.LOCKED
-	match state:
-		SkillTreeRules.State.KNOWN:
-			var prepared := user.skills.is_prepared(slot.skill)
-			draw_circle(at, NODE_RADIUS + 1, UiStyle.COLOR_INK)
-			draw_circle(at, NODE_RADIUS, color if prepared else color.lerp(UiStyle.COLOR_WINDOW, SET_ASIDE_FADE))
-			if prepared:
-				draw_circle(at, PREPARED_DOT, UiStyle.COLOR_WINDOW)
-			var rank := user.skills.rank(slot.skill)
-			for r in SkillLoadout.MAX_RANK:
-				var dot := Rect2(at + Vector2(-5 + r * 4, NODE_RADIUS + 2), Vector2(2, 2))
-				draw_rect(dot, COLOR_SELECTED if r < rank else COLOR_RING)
-		SkillTreeRules.State.TEACHER:
-			draw_circle(at, NODE_RADIUS, UiStyle.COLOR_WINDOW)
-			draw_arc(at, NODE_RADIUS - 1, 0, TAU, 24, color, 2.0)
-		_:
-			draw_circle(at, NODE_RADIUS - 2, COLOR_RING)
+	if skill:
+		var prepared := user.skills.is_prepared(skill)
+		draw_circle(at, NODE_RADIUS + 1, UiStyle.COLOR_INK)
+		draw_circle(at, NODE_RADIUS, color if prepared else color.lerp(UiStyle.COLOR_WINDOW, SET_ASIDE_FADE))
+		if prepared:
+			draw_circle(at, PREPARED_DOT, UiStyle.COLOR_WINDOW)
+		var rank := user.skills.rank(skill)
+		for r in SkillLoadout.MAX_RANK:
+			var dot := Rect2(at + Vector2(-5 + r * 4, NODE_RADIUS + 2), Vector2(2, 2))
+			draw_rect(dot, COLOR_SELECTED if r < rank else COLOR_RING)
+	elif is_open(stage):
+		draw_circle(at, NODE_RADIUS, UiStyle.COLOR_WINDOW)
+		draw_arc(at, NODE_RADIUS - 1, 0, TAU, 24, color.lerp(UiStyle.COLOR_WINDOW, SET_ASIDE_FADE), 1.0)
+	else:
+		draw_circle(at, NODE_RADIUS - 2, COLOR_RING)
 	if Vector3i(index, stage, side) == selected:
 		draw_arc(at, NODE_RADIUS + 3, 0, TAU, 24, COLOR_SELECTED, 2.0)

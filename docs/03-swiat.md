@@ -179,8 +179,9 @@ Kategorie w kole z % opanowania, wspólne podstawy władania i test z doniczką:
     Punkty wydaje się na umiejętności w płatkach.
   - **Przełom:** na poziomach drzewa zdobywa się rzeczy, które pozwalają wejść na wyższy etap
     (nasiono → kiełek → pąk → rozkwit); wyższy etap odblokowuje wyższe umiejętności.
-  - Propozycja szczegółów [?]: każdy płatek ma 4 pierścienie umiejętności, po jednym na etap;
-    pierścień otwiera się z etapem. Środek kwiatu to wrodzony gatunek: jedna unikalna technika,
+  - Każdy płatek ma 4 pierścienie, po jednym na etap; każdy etap daje 2 nowe miejsca na znane
+    umiejętności płatka (nasiono 2, kiełek 4, pąk 6, rozkwit 8). Kwiat pokazuje tylko umiejętności, które
+    postać już zna (nie ma z góry wpisanej listy); najbliżej środka stoją 2 wzięte do walki. Środek kwiatu to wrodzony gatunek: jedna unikalna technika,
     która rośnie z każdym etapem. Przykładowe rzeczy przełomu: Rosa Hanataki, Słój pnia, Owoc Hanataki.
 - **Wrodzony gatunek (środek kwiatu):** każdy rodzi się z bloomem jakiegoś gatunku kwiatu, który daje
   cechę stałą i technikę popisową rosnącą z etapem (np. róża: kolce raniące atakującego) [?].
