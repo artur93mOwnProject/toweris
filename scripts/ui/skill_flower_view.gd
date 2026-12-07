@@ -2,7 +2,8 @@ class_name SkillFlowerView
 extends Control
 ## Rysunek kwiatu umiejętności (szkic A): środek to gatunek bloomu, 5 płatków-ról, 4 pierścienie etapów
 ## i miejsca na umiejętności. Znana: pełne kółko w kolorze płatka z kropkami rangi; u nauczyciela: obrys;
-## zamknięta: szara kropka. Wybrane miejsce ma złoty pierścień. Tylko rysuje; stan daje SkillTreeMenu.
+## zamknięta: szara kropka. Wybrane miejsce ma złoty pierścień. Kwiat obraca się tak, żeby płatek nr `turn`
+## był na górze (ułamek w trakcie obrotu). Tylko rysuje; stan i wejście są w SkillTreeMenu.
 
 const RING_RADII := [32.0, 48.0, 64.0, 80.0]  ## odległość miejsc od środka na kolejnych etapach (piksele)
 const PETAL_TIP := 96.0
@@ -11,29 +12,64 @@ const PETAL_WIDE_AT := 60.0
 const SIDE_SPREAD := 9.0  ## lewe i prawe miejsce tyle pikseli od osi płatka
 const NODE_RADIUS := 6.0
 const CENTER_RADIUS := 14.0
+const NAME_GAP := 8.0  ## nazwa płatka tyle pikseli za czubkiem
+const NAME_SIZE := Vector2(60, 13)
 const COLOR_RING := Color("a89478")
 const COLOR_CENTER := Color("ffaa50")  ## bohater: „chyba ogień” (słońce ujawni się później)
 const COLOR_SELECTED := Color("ffd24d")
 
 var user: Battler
 var tree: SkillTree
-var selected: SkillTreeSlot
+var turn := 0.0:  ## płatek na górze (Petal.ORDER), ułamek w trakcie obrotu
+	set(value):
+		turn = value
+		_place_names()
+		queue_redraw()
+var selected := Vector3i(0, 0, 0)  ## wybrane miejsce: płatek, pierścień, strona
+
+var _names: Array[Label] = []
 
 
-## Kierunek płatka nr `index` (Petal.ORDER), od góry zgodnie z ruchem wskazówek zegara.
-static func petal_dir(index: int) -> Vector2:
-	return Vector2.UP.rotated(TAU * index / Petal.ORDER.size())
+func _ready() -> void:
+	for petal in Petal.ORDER:
+		var label := UiStyle.make_label(tr(Petal.NAMES[petal]), Petal.COLORS[petal])
+		UiStyle.add_outline(label, 2)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.size = NAME_SIZE
+		add_child(label)
+		_names.append(label)
+	_place_names()
+
+
+## Kierunek płatka nr `index` przy obrocie `turn` (płatek `turn` na górze, kolejne zgodnie z zegarem).
+static func petal_dir(index: int, turn: float) -> Vector2:
+	return Vector2.UP.rotated(TAU * (index - turn) / Petal.ORDER.size())
 
 
 ## Środek miejsca na pierścieniu `stage` po stronie `side` płatka nr `index` (względem środka kwiatu).
-static func slot_position(index: int, stage: int, side: int) -> Vector2:
-	var dir := petal_dir(index)
-	var across := dir.orthogonal() * (SIDE_SPREAD if side == 1 else -SIDE_SPREAD)
+static func slot_position(index: int, stage: int, side: int, turn: float) -> Vector2:
+	var dir := petal_dir(index, turn)
+	var across := dir.orthogonal() * (SIDE_SPREAD if side == 0 else -SIDE_SPREAD)  # 0 = lewa przy płatku na górze
 	return (dir * (RING_RADII[stage] + 4.0) + across).round()
 
 
-func _draw() -> void:
+## Umiejętność w danym miejscu kwiatu albo null (pierścień bez umiejętności w danych).
+func slot_at(index: int, stage: int, side: int) -> SkillTreeSlot:
+	for slot in tree.slots:
+		if slot.skill.petal == Petal.ORDER[index] and slot.stage == stage and slot.side == side:
+			return slot
+	return null
+
+
+func _place_names() -> void:
 	var c := size / 2.0
+	for i in _names.size():
+		var at := c + petal_dir(i, turn) * (PETAL_TIP + NAME_GAP)
+		_names[i].position = (at - NAME_SIZE / 2.0).round()
+
+
+func _draw() -> void:
+	var c := (size / 2.0).round()
 	for radius: float in RING_RADII:
 		draw_arc(c, radius, 0, TAU, 48, COLOR_RING, 1.0)
 	for i in Petal.ORDER.size():
@@ -47,19 +83,18 @@ func _draw() -> void:
 
 
 func _draw_petal(c: Vector2, index: int) -> void:
-	var dir := petal_dir(index)
+	var dir := petal_dir(index, turn)
 	var color: Color = Petal.COLORS[Petal.ORDER[index]]
-	var points := PackedVector2Array([c, c + dir.rotated(-PETAL_WIDTH) * PETAL_WIDE_AT, c + dir * PETAL_TIP,
-			c + dir.rotated(PETAL_WIDTH) * PETAL_WIDE_AT])
+	var points := PackedVector2Array([c, (c + dir.rotated(-PETAL_WIDTH) * PETAL_WIDE_AT).round(),
+			(c + dir * PETAL_TIP).round(), (c + dir.rotated(PETAL_WIDTH) * PETAL_WIDE_AT).round()])
 	draw_colored_polygon(points, UiStyle.COLOR_WINDOW.lerp(color, 0.25))
 	points.append(c)
 	draw_polyline(points, color, 1.0)
 
 
-## Miejsce z danych kwiatu albo pusta szara kropka (pierścień bez umiejętności w danych).
 func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
-	var at := c + slot_position(index, stage, side)
-	var slot := _slot_at(Petal.ORDER[index], stage, side)
+	var at := c + slot_position(index, stage, side, turn)
+	var slot := slot_at(index, stage, side)
 	var color: Color = Petal.COLORS[Petal.ORDER[index]]
 	var state := SkillTreeRules.state(user, slot) if slot else SkillTreeRules.State.LOCKED
 	match state:
@@ -75,12 +110,5 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 			draw_arc(at, NODE_RADIUS - 1, 0, TAU, 24, color, 2.0)
 		_:
 			draw_circle(at, NODE_RADIUS - 2, COLOR_RING)
-	if slot and slot == selected:
+	if Vector3i(index, stage, side) == selected:
 		draw_arc(at, NODE_RADIUS + 3, 0, TAU, 24, COLOR_SELECTED, 2.0)
-
-
-func _slot_at(petal: Petal.Kind, stage: int, side: int) -> SkillTreeSlot:
-	for slot in tree.slots:
-		if slot.skill.petal == petal and slot.stage == stage and slot.side == side:
-			return slot
-	return null

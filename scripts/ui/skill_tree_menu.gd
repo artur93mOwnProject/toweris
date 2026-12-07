@@ -1,7 +1,8 @@
 class_name SkillTreeMenu
 extends CanvasLayer
-## Ekran kwiatu umiejętności (z ekwipunku, poza walką): kwiat (SkillFlowerView) i opis wybranej umiejętności.
-## Strzałki w lewo i w prawo zmieniają płatek, w górę i w dół miejsce w płatku, Enter podnosi rangę
+## Ekran kwiatu umiejętności (z ekwipunku, poza walką): kwiat (SkillFlowerView) i opis wybranego miejsca.
+## W lewo i w prawo kursor chodzi po umiejętnościach, a za ostatnią w płatku kwiat obraca się do sąsiedniego
+## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter podnosi rangę
 ## za punkty rozwoju, Esc wraca. Zasady są w SkillTreeRules; tu tylko wyświetlanie i wejście.
 
 signal closed
@@ -13,11 +14,13 @@ const INFO := Rect2(258, 30, 178, 186)  ## wewnątrz panelu
 const PADDING := Vector2(8, 6)
 const LINE := 13.0
 const STAGE_NAMES := ["BLOOM_SEED", "BLOOM_SPROUT", "BLOOM_BUD", "BLOOM_BLOOM"]
+const TURN_TIME := 0.25  ## obrót kwiatu o jeden płatek (sekundy)
 
 var _user: Battler
 var _tree: SkillTree
-var _petal := 0  # indeks w Petal.ORDER
-var _row := 0  # miejsce w płatku (SkillTree.petal_slots)
+var _cursor := SkillTreeCursor.new()
+var _turn := 0.0  # docelowy obrót kwiatu (płatki, bez zawijania, żeby obrót szedł krótszą drogą)
+var _turn_tween: Tween
 var _message := ""  # odpowiedź na ostatnie Enter (np. za mało punktów)
 
 var _view: SkillFlowerView
@@ -36,13 +39,15 @@ func open(user: Battler) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
-		_move_petal(-1)
+		_move_side(-1)
 	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
-		_move_petal(1)
+		_move_side(1)
 	elif event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
-		_move_row(1)
+		_cursor.move_ring(1)
+		_message = ""
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
-		_move_row(-1)
+		_cursor.move_ring(-1)
+		_message = ""
 	elif event.is_action_pressed("ui_accept"):
 		_raise()
 	elif event.is_action_pressed("ui_cancel"):
@@ -56,15 +61,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	_refresh()
 
 
-func _move_petal(step: int) -> void:
-	_petal = posmod(_petal + step, Petal.ORDER.size())
-	_row = clampi(_row, 0, maxi(_slots().size() - 1, 0))
+func _move_side(step: int) -> void:
 	_message = ""
-
-
-func _move_row(step: int) -> void:
-	_row = posmod(_row + step, maxi(_slots().size(), 1))
-	_message = ""
+	var spin := _cursor.move_side(step)
+	if spin == 0:
+		return
+	_turn += spin
+	if _turn_tween:
+		_turn_tween.kill()
+	_turn_tween = create_tween()
+	_turn_tween.tween_property(_view, "turn", _turn, TURN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _raise() -> void:
@@ -79,18 +85,13 @@ func _raise() -> void:
 		_message = ""
 
 
-func _slots() -> Array[SkillTreeSlot]:
-	return _tree.petal_slots(Petal.ORDER[_petal])
-
-
 func _current() -> SkillTreeSlot:
-	var slots := _slots()
-	return slots[_row] if _row < slots.size() else null
+	return _view.slot_at(_cursor.petal, _cursor.stage, _cursor.side)
 
 
 func _refresh() -> void:
 	_header.text = tr("TREE_HEADER") % [tr(STAGE_NAMES[_user.bloom_stage]), _user.skill_points]
-	_view.selected = _current()
+	_view.selected = Vector3i(_cursor.petal, _cursor.stage, _cursor.side)
 	_view.queue_redraw()
 	_info.text = _info_text()
 
@@ -99,8 +100,8 @@ func _refresh() -> void:
 ## umiejętność wziąć, opis.
 func _info_text() -> String:
 	var slot := _current()
-	if slot == null:
-		return ""
+	if slot == null:  # pierścień bez umiejętności w danych: na razie tylko etap, na którym się otworzy
+		return tr("TREE_LOCKED") % tr(STAGE_NAMES[_cursor.stage])
 	var skill := slot.skill
 	var lines := PackedStringArray([tr(skill.display_name)])
 	var rank := _user.skills.rank(skill)
@@ -136,7 +137,6 @@ func _build() -> void:
 	_view.position = FLOWER.position
 	_view.size = FLOWER.size
 	main.add_child(_view)
-	_add_petal_names(main)
 	var info_panel := UiStyle.make_panel(Rect2(PANEL.position + INFO.position, INFO.size))
 	add_child(info_panel)
 	_info = UiStyle.make_label("", UiStyle.COLOR_INK)
@@ -148,14 +148,3 @@ func _build() -> void:
 	hint.position = Vector2(INFO.position.x, PANEL.size.y - PADDING.y - LINE - 4)
 	main.add_child(hint)
 
-
-## Nazwy płatków za czubkami płatków, w ich kolorach.
-func _add_petal_names(main: Control) -> void:
-	for i in Petal.ORDER.size():
-		var name_label := UiStyle.make_label(tr(Petal.NAMES[Petal.ORDER[i]]), Petal.COLORS[Petal.ORDER[i]])
-		UiStyle.add_outline(name_label, 2)
-		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.size = Vector2(60, LINE)
-		var at := FLOWER.position + FLOWER.size / 2.0 + SkillFlowerView.petal_dir(i) * (SkillFlowerView.PETAL_TIP + 8)
-		name_label.position = (at - name_label.size / 2.0).round()
-		main.add_child(name_label)
