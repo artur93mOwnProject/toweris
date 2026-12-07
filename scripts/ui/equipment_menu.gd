@@ -1,19 +1,17 @@
 class_name EquipmentMenu
 extends CanvasLayer
 ## Ekran ekwipunku (Esc na mapie): statystyki postaci, założona broń i wybór broni z plecaka
-## z podglądem ataku, a poza walką także umiejętności przygotowane do walki (SkillPreparePanel)
-## i kwiat umiejętności z rangami (SkillTreeMenu). Enter = wybierz, Esc = wróć / zamknij. Zatrzymuje świat, dopóki jest otwarty.
+## z podglądem ataku, a poza walką także kwiat umiejętności (SkillTreeMenu): wybór umiejętności do walki i rangi. Enter = wybierz, Esc = wróć / zamknij. Zatrzymuje świat, dopóki jest otwarty.
 ## Zasady zakładania są w Equipment; tu tylko wyświetlanie i wejście.
 
 signal closed
 
-enum Mode { SLOTS, CHOOSE, SKILLS }
-enum Slot { WEAPON, SKILLS, BLOOM }  ## wiersze ekranu głównego
+enum Mode { SLOTS, CHOOSE }
+enum Slot { WEAPON, BLOOM }  ## wiersze ekranu głównego
 
 const LAYER := 50
 const PANEL := Rect2(40, 20, 400, 230)
 const LIST_PANEL := Rect2(220, 84, 204, 100)
-const SKILLS_PANEL := Rect2(220, 56, 204, 128)  ## 8 wierszy umiejętności
 const INFO_PANEL := Rect2(52, 190, 376, 50)  ## wewnątrz głównego okna, nad dolną łodyżką ramki
 const PADDING := Vector2(12, 8)
 const LINE_HEIGHT := 14.0
@@ -29,9 +27,7 @@ var _choices: Array[Item] = []
 
 var _stats: Label
 var _weapon_row: Label
-var _skills_row: Label
 var _bloom_row: Label
-var _skills_panel: SkillPreparePanel
 var _list_panel: Panel
 var _list_rows: Array[Label] = []
 var _info: Label
@@ -39,7 +35,7 @@ var _hint: Label
 
 
 ## Pokazuje menu dla postaci `battler` i plecaka `inventory`; `closed` po zamknięciu. `can_prepare`:
-## czy da się zmieniać przygotowane umiejętności (w walce nie).
+## czy da się otworzyć kwiat umiejętności (w walce nie).
 func open(battler: Battler, inventory: Inventory, can_prepare := true) -> void:
 	_battler = battler
 	_inventory = inventory
@@ -67,19 +63,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _move(step: int) -> void:
-	if _mode == Mode.SKILLS:
-		_skills_panel.move(step)
-	else:
-		_cursor.move(step)
+	_cursor.move(step)
 
 
 func _confirm() -> void:
-	if _mode == Mode.SKILLS:
-		_skills_panel.toggle()
-	elif _mode == Mode.SLOTS and _cursor.index == Slot.SKILLS:
-		_mode = Mode.SKILLS
-		_skills_panel.open(_battler)
-	elif _mode == Mode.SLOTS and _cursor.index == Slot.BLOOM:
+	if _mode == Mode.SLOTS and _cursor.index == Slot.BLOOM:
 		_open_tree()
 	elif _mode == Mode.SLOTS:
 		_mode = Mode.CHOOSE
@@ -98,9 +86,8 @@ func _confirm() -> void:
 func _back() -> void:
 	if _mode != Mode.SLOTS:
 		_cursor.count = _slot_count()
-		_cursor.index = Slot.SKILLS if _mode == Mode.SKILLS else Slot.WEAPON
+		_cursor.index = Slot.WEAPON
 		_mode = Mode.SLOTS
-		_skills_panel.hide()
 		return
 	closed.emit()
 	queue_free()
@@ -112,11 +99,6 @@ func _refresh() -> void:
 	var weapon := _battler.equipment.weapon
 	_weapon_row.text = "%s%s %s" % [CURSOR if _mode == Mode.SLOTS else NO_CURSOR, tr("EQUIP_WEAPON"), _item_name(weapon)]
 	UiStyle.paint_choice(_weapon_row, _mode == Mode.SLOTS and _cursor.index == Slot.WEAPON)
-	var skills := _battler.skills
-	_skills_row.visible = _can_prepare
-	_skills_row.text = "%s%s" % [CURSOR if _mode == Mode.SLOTS and _cursor.index == Slot.SKILLS else NO_CURSOR,
-			tr("EQUIP_SKILLS") % [skills.prepared.size(), SkillLoadout.MAX]]
-	UiStyle.paint_choice(_skills_row, _mode == Mode.SKILLS or (_mode == Mode.SLOTS and _cursor.index == Slot.SKILLS))
 	_bloom_row.visible = _can_prepare
 	_bloom_row.text = "%s%s" % [CURSOR if _mode == Mode.SLOTS and _cursor.index == Slot.BLOOM else NO_CURSOR,
 			tr("EQUIP_BLOOM") % _battler.skill_points]
@@ -134,12 +116,8 @@ func _refresh() -> void:
 
 ## Opis i podgląd ataku dla wskazanej rzeczy.
 func _info_text() -> String:
-	if _mode == Mode.SKILLS:
-		return _skills_panel.info_text()
-	if _mode == Mode.SLOTS and _cursor.index == Slot.SKILLS:
-		return tr("EQUIP_SKILLS_INFO") % SkillLoadout.PER_PETAL
 	if _mode == Mode.SLOTS and _cursor.index == Slot.BLOOM:
-		return tr("EQUIP_BLOOM_INFO")
+		return tr("EQUIP_BLOOM_INFO") % SkillLoadout.PER_PETAL
 	if _mode == Mode.SLOTS:
 		var weapon := _battler.equipment.weapon
 		return tr(weapon.description) if weapon else ""
@@ -168,11 +146,8 @@ func _build() -> void:
 	_weapon_row = UiStyle.make_label("")
 	_weapon_row.position = PADDING + Vector2(0, LINE_HEIGHT * 3.5)
 	main.add_child(_weapon_row)
-	_skills_row = UiStyle.make_label("")
-	_skills_row.position = PADDING + Vector2(0, LINE_HEIGHT * 4.5)
-	main.add_child(_skills_row)
 	_bloom_row = UiStyle.make_label("")
-	_bloom_row.position = PADDING + Vector2(0, LINE_HEIGHT * 5.5)
+	_bloom_row.position = PADDING + Vector2(0, LINE_HEIGHT * 4.5)
 	main.add_child(_bloom_row)
 	_hint = UiStyle.make_label(tr("EQUIP_HINT"), UiStyle.COLOR_INK_DISABLED)
 	_hint.position = Vector2(PANEL.size.x - 150, PADDING.y)
@@ -186,9 +161,6 @@ func _build() -> void:
 		row.position = PADDING + Vector2(0, LINE_HEIGHT * i)
 		_list_panel.add_child(row)
 		_list_rows.append(row)
-
-	_skills_panel = SkillPreparePanel.new(SKILLS_PANEL)
-	add_child(_skills_panel)
 
 	var info_panel := UiStyle.make_panel(INFO_PANEL)
 	add_child(info_panel)
@@ -211,6 +183,6 @@ func _open_tree() -> void:
 	_refresh()
 
 
-## Wiersze ekranu głównego: broń, a poza walką też umiejętności i kwiat.
+## Wiersze ekranu głównego: broń, a poza walką też kwiat umiejętności.
 func _slot_count() -> int:
 	return Slot.size() if _can_prepare else 1

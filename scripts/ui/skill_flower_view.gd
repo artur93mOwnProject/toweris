@@ -1,7 +1,8 @@
 class_name SkillFlowerView
 extends Control
 ## Rysunek kwiatu umiejętności (szkic A): środek to gatunek bloomu, 5 płatków-ról, 4 pierścienie etapów
-## i miejsca na umiejętności. Znana: pełne kółko w kolorze płatka z kropkami rangi; u nauczyciela: obrys;
+## i miejsca na umiejętności. Znana: kółko w kolorze płatka z kropkami rangi, pełne i z jasnym środkiem, gdy
+## wzięta do walki, wyblakłe, gdy odłożona; u nauczyciela: obrys;
 ## zamknięta: szara kropka. Wybrane miejsce ma złoty pierścień. Kwiat obraca się tak, żeby płatek nr `turn`
 ## był na górze (ułamek w trakcie obrotu). Tylko rysuje; stan i wejście są w SkillTreeMenu.
 
@@ -17,6 +18,8 @@ const NAME_SIZE := Vector2(60, 13)
 const COLOR_RING := Color("a89478")
 const COLOR_CENTER := Color("ffaa50")  ## bohater: „chyba ogień” (słońce ujawni się później)
 const COLOR_SELECTED := Color("ffd24d")
+const SET_ASIDE_FADE := 0.55  ## odłożona umiejętność: tyle koloru płatka ustępuje tłu okna
+const PREPARED_DOT := 2.0  ## jasny środek umiejętności wziętej do walki (piksele)
 
 var user: Battler
 var tree: SkillTree
@@ -99,8 +102,11 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 	var state := SkillTreeRules.state(user, slot) if slot else SkillTreeRules.State.LOCKED
 	match state:
 		SkillTreeRules.State.KNOWN:
+			var prepared := user.skills.is_prepared(slot.skill)
 			draw_circle(at, NODE_RADIUS + 1, UiStyle.COLOR_INK)
-			draw_circle(at, NODE_RADIUS, color)
+			draw_circle(at, NODE_RADIUS, color if prepared else color.lerp(UiStyle.COLOR_WINDOW, SET_ASIDE_FADE))
+			if prepared:
+				draw_circle(at, PREPARED_DOT, UiStyle.COLOR_WINDOW)
 			var rank := user.skills.rank(slot.skill)
 			for r in SkillLoadout.MAX_RANK:
 				var dot := Rect2(at + Vector2(-5 + r * 4, NODE_RADIUS + 2), Vector2(2, 2))

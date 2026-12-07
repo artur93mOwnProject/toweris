@@ -2,8 +2,9 @@ class_name SkillTreeMenu
 extends CanvasLayer
 ## Ekran kwiatu umiejętności (z ekwipunku, poza walką): kwiat (SkillFlowerView) i opis wybranego miejsca.
 ## W lewo i w prawo kursor chodzi po umiejętnościach, a za ostatnią w płatku kwiat obraca się do sąsiedniego
-## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter podnosi rangę
-## za punkty rozwoju, Esc wraca. Zasady są w SkillTreeRules; tu tylko wyświetlanie i wejście.
+## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter bierze znaną
+## umiejętność do walki albo ją odkłada (SkillLoadout.PER_PETAL na płatek), R podnosi rangę za punkty rozwoju,
+## Esc wraca. Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
 
 signal closed
 
@@ -21,7 +22,7 @@ var _tree: SkillTree
 var _cursor := SkillTreeCursor.new()
 var _turn := 0.0  # docelowy obrót kwiatu (płatki, bez zawijania, żeby obrót szedł krótszą drogą)
 var _turn_tween: Tween
-var _message := ""  # odpowiedź na ostatnie Enter (np. za mało punktów)
+var _message := ""  # odpowiedź na ostatni Enter albo R (np. płatek pełny, za mało punktów)
 
 var _view: SkillFlowerView
 var _header: Label
@@ -49,6 +50,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cursor.move_ring(-1)
 		_message = ""
 	elif event.is_action_pressed("ui_accept"):
+		_toggle()
+	elif event.is_action_pressed("rank_up"):
 		_raise()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -71,6 +74,19 @@ func _move_side(step: int) -> void:
 		_turn_tween.kill()
 	_turn_tween = create_tween()
 	_turn_tween.tween_property(_view, "turn", _turn, TURN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+## Bierze wskazaną znaną umiejętność do walki albo ją odkłada; pełny płatek mówi, co zrobić.
+func _toggle() -> void:
+	var slot := _current()
+	if slot == null or not _user.skills.known.has(slot.skill):
+		_message = ""
+		return
+	var skill := slot.skill
+	if not _user.skills.toggle(skill):
+		_message = tr("TREE_PETAL_FULL") % [SkillLoadout.PER_PETAL, tr(Petal.NAMES[skill.petal])]
+	else:
+		_message = tr("TREE_PREPARED" if _user.skills.is_prepared(skill) else "TREE_SET_ASIDE")
 
 
 func _raise() -> void:
@@ -111,6 +127,7 @@ func _info_text() -> String:
 			lines.append(extra)
 	match SkillTreeRules.state(_user, slot):
 		SkillTreeRules.State.KNOWN:
+			lines.append(tr("TREE_IN_BATTLE" if _user.skills.is_prepared(skill) else "TREE_NOT_IN_BATTLE"))
 			var cost := SkillTreeRules.next_cost(_user, skill)
 			lines.append(tr("TREE_NEXT_RANK") % cost if cost > 0 else tr("TREE_MAX_RANK"))
 		SkillTreeRules.State.TEACHER:
