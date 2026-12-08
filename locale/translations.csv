@@ -163,3 +163,4 @@ MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
 MAP_WAY,Way,Przejście
 MAP_CLOSE,M - close,M - zamknij
+TUTORIAL_MAP,Press M to see the map and where to go next.,"Naciśnij M, żeby zobaczyć mapę i dokąd iść dalej."

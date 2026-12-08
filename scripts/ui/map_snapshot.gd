@@ -1,12 +1,11 @@
 class_name MapSnapshot
 extends SubViewport
 ## Obraz całej mapy w skali 1:1: kafelki i obiekty (MapObject) w obecnym stanie, bez bohatera,
-## potworów i efektów. Renderowany raz; `refresh()` po zmianie na mapie.
+## potworów i efektów. Renderowany raz, przy otwarciu mapy.
 
 var world_size := Vector2i.ZERO
 
 var _map: Node
-var _content: Node2D
 
 
 func _init(map: Node, ground: TileMapLayer) -> void:
@@ -18,21 +17,14 @@ func _init(map: Node, ground: TileMapLayer) -> void:
 
 
 func _ready() -> void:
-	refresh()
-
-
-func refresh() -> void:
-	if _content:
-		remove_child(_content)
-		_content.queue_free()
-	_content = Node2D.new()
-	add_child(_content)
+	var content := Node2D.new()
+	add_child(content)
 	for child in _map.get_children():
 		if child is TileMapLayer:
-			_content.add_child(child.duplicate())
+			content.add_child(child.duplicate())
 	var objects := Node2D.new()
 	objects.y_sort_enabled = true
-	_content.add_child(objects)
+	content.add_child(objects)
 	for child in _map.get_children():
 		if child is MapObject and not child.is_queued_for_deletion():
 			var copy := Node2D.new()

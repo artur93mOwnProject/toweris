@@ -58,6 +58,11 @@ static func make_panel(rect: Rect2, framed := false) -> Panel:
 	return panel
 
 
+## Sama zielona obwódka na zewnątrz obrazka `content` (mapa): obrazek jej nie zasłania.
+static func make_border(content: Rect2) -> Panel:
+	return make_panel(content.grow(BORDER_WIDTH))
+
+
 ## Napis w okienku (domyślnie ciemny tekst na papierze; napisy na mapie podają COLOR_TEXT i obrys).
 static func make_label(text: String, color := COLOR_INK) -> Label:
 	var label := Label.new()

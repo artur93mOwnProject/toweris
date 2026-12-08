@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/map_paint.gdshader" id="1_paint"]
+
+[resource]
+shader = ExtResource("1_paint")
+shader_parameter/spread = 6.0
+shader_parameter/saturation = 0.77

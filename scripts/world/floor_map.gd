@@ -22,6 +22,8 @@ const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victo
 const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
 const INTERACT_TUTORIAL := preload("res://data/dialogues/tutorial_interact.tres")
 const INTERACT_TUTORIAL_FLAG := "interact_tutorial_seen"
+const MAP_TUTORIAL := preload("res://data/dialogues/tutorial_map.tres")
+const MAP_TUTORIAL_FLAG := "map_tutorial_seen"  # po przyjęciu pierwszego zadania
 const BATTLE_TUTORIAL_FLAG := "battle_tutorial_seen"  # podpowiedzi tylko w pierwszej wygranej walce
 
 ## Drużyna na start gry (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
@@ -35,7 +37,6 @@ var party: Array[Battler]:
 
 var _hero: Hero
 var _hero_start := Vector2i.ZERO
-var _minimap: MinimapHud
 
 
 func _ready() -> void:
@@ -54,16 +55,13 @@ func _ready() -> void:
 			child.bumped.connect(_on_hero_bumped)
 			child.interacted.connect(_on_hero_interacted)
 			child.menu_requested.connect(_on_menu_requested)
+			child.map_requested.connect(_on_map_requested)
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
 	if _hero:
 		var hud := QuestHud.new()
 		hud.name = "QuestHud"
 		add_child(hud)
-		_minimap = MinimapHud.new(self, get_node("Ground"), _hero)
-		_minimap.name = "MinimapHud"
-		_minimap.full_map_requested.connect(_on_full_map_requested)
-		add_child(_minimap)
 		var highlight := ActionHighlight.new(_hero)
 		highlight.highlighted.connect(_on_target_highlighted)
 		add_child(highlight)
@@ -159,6 +157,9 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		Game.set_flag(target.done_flag)
 	for quest in Game.complete_quests():
 		await DialogueService.play(quest.done_dialogue)
+	if rule.marker == TalkRule.Marker.QUEST and not Game.has_flag(MAP_TUTORIAL_FLAG):
+		Game.set_flag(MAP_TUTORIAL_FLAG)
+		await DialogueService.play(MAP_TUTORIAL)
 	if not rule.chapter_end.is_empty():
 		await _show_chapter_end(rule.chapter_end)
 
@@ -191,12 +192,12 @@ func _spring(ambush: Ambush) -> bool:
 	return won
 
 
-func _on_full_map_requested() -> void:
+func _on_map_requested() -> void:
 	if not _can_open_screen():
 		return
 	_hero.release_keys()
 	get_tree().paused = true
-	var screen := FullMapScreen.new(_minimap, _hero, scene_file_path)
+	var screen := FullMapScreen.new(self, get_node("Ground"), _hero)
 	screen.name = "FullMapScreen"
 	add_child(screen)
 	await screen.closed

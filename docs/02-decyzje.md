@@ -182,8 +182,11 @@
 - Sety: na start 1–2 sety w etapie 2; zapisane zestawy ekwipunku na później (projektant).
 - Promocja po etapie 2 (projektant).
 - Najpierw domykamy prolog: znaczniki zadań, podpowiedź przy przedmiotach, mała mapa, przegląd całości (projektant; szczegóły [?]).
-- Mała mapa stale w rogu ekranu, cała mapa pod klawiszem (projektant; klawisz M: propozycja AI, zatwierdzona 2026-12-08).
+- ~~Mała mapa stale w rogu ekranu~~ odrzucone 2026-12-08; cała mapa pod klawiszem (projektant; klawisz M: propozycja AI, zatwierdzona 2026-12-08).
+- Bez mini-mapy w rogu: wystarczy mapa pod M; o mini-mapie pomyślimy przy mapie świata do przemieszczania się (projektant).
+- Po przyjęciu pierwszego zadania raz pojawia się podpowiedź o klawiszu M (propozycja AI, zatwierdzona 2026-12-08).
 - Mapa to pomniejszony obraz prawdziwego świata bez drobnych szczegółów, ze znacznikami i legendą; schematyczna siatka kratek odrzucona (projektant).
+- Mapa i legenda mają sam zielony obrys; ramka z różami zostaje przy rozmowach, w ekwipunku i kwiecie umiejętności (projektant).
 - Cel na mapie wynika ze znaczników rozmów: „!” i „?” ważniejsze niż błysk, a cel na innej mapie zaznacza przejście, które do niego prowadzi; bez znacznika mapa nie pokazuje celu (propozycja AI, zatwierdzona 2026-12-08).
 - Znaczniki zadań: „!” i „?” nad postacią lub obiektem, rysowane w kodzie, lekko podskakują; wielokrotnego użytku: wystarczy ustawić `marker` w regule rozmowy w `data/talks/` (propozycja AI, zatwierdzona 2026-12-08).
 - Podpowiedzi przy interakcjach: mrugający błysk nad tym, co można wziąć, i złoty obrys postaci lub przedmiotu, na który bohater patrzy; dymek „Enter” odrzucony (projektant wybrał obrys, 2026-12-08). Przy pierwszym obrysie w grze raz pojawia się podpowiedź, że działa klawisz Enter (propozycja AI, zatwierdzona 2026-12-08).

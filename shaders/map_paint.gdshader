@@ -1,8 +1,10 @@
 shader_type canvas_item;
 // Mapa w pomniejszeniu bez drobnicy: z kilku próbek wokół piksela bierze tę najbliższą ich średniej,
-// więc znikają trawki i dachówki, a kolory zostają prawdziwe (bez rozmycia). Efekt nieruchomy.
+// więc znikają trawki i dachówki bez rozmycia; kolory lekko przygasza, żeby znaczniki się wybijały.
+// Efekt nieruchomy.
 
 uniform float spread = 6.0;  // bok obszaru próbkowania w pikselach świata
+uniform float saturation = 1.0;  // nasycenie obrazu: 1 = jak w świecie, 0 = szary
 
 const int TAPS = 5;
 
@@ -24,5 +26,6 @@ void fragment() {
 			best = samples[i];
 		}
 	}
-	COLOR = vec4(best, 1.0);
+	float grey = dot(best, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(mix(vec3(grey), best, saturation), 1.0);
 }
