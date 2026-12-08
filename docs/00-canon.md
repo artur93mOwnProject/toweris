@@ -6,7 +6,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - Jasne, turowe RPG 2D w stylu klasycznych Final Fantasy. Godot 4.7, 480×270, kafelki 16 px, postacie 32 px.
 - Gra po angielsku, tłumaczenia (polski) przez klucze.
 - Grafika: ładny, nowoczesny pixel art w grze; intro malowane jak w anime, logo TOWERIS w kolorach płatków kwiatu.
-- 10–15 h, 5–10 poziomów drzewa. Ton: najpierw zabawnie, potem epicko, ale wesoło.
+- 10–15 h (bez sztucznego skracania, jeśli gra się rozrośnie), 5–10 poziomów drzewa. Ton: najpierw zabawnie, potem epicko, ale wesoło.
 
 ## Świat
 - **Nemoto:** świat na dole, kilka kontynentów na morzu, mapa świata jak w JRPG.

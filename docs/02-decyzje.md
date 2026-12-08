@@ -175,7 +175,14 @@
 - Ekran kwiatu umiejętności według szkicu A (kwiat od środka, pierścienie = etapy), wejście z ekwipunku (Esc → Bloom) (projektant, 2026-12-06).
 - Pierścień nasiona bohatera: Ostrze: Cleave, Twin Cut; Tarcza: Guard Stance, Counter; Źródło: Mend, Bloom Aura; Cierń: Weaken, Thorn Mark; Korzeń: Snare, Sapling; każda ranga +20% mocy [?] (propozycja AI; działania poza obrażeniami dojdą z systemem efektów).
 
-## Otwarte pytania
+## 2026-12-08
+- Zasady projektu (sety, bestiariusz, grafika 80/20, promocja) zapisane w `05-zasady-projektu.md` (projektant).
+- Rozmiary pikseli i paleta bez zmian: zostaje to, co w kanonie i `art/TODO.md` (projektant).
+- Długość gry 10–15 h, ale jeśli się rozrośnie, nie skracamy jej sztucznie (projektant).
+- Sety: na start 1–2 sety w etapie 2; zapisane zestawy ekwipunku na później (projektant).
+- Promocja po etapie 2 (projektant).
+- Najpierw domykamy prolog: znaczniki zadań, podpowiedź przy przedmiotach, mała mapa, przegląd całości (projektant; szczegóły [?]).
+
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).

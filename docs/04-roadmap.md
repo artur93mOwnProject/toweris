@@ -41,8 +41,14 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
 - [x] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
 
+## Domknięcie prologu (projektant, 2026-12-08)
+- [ ] Znacznik zadania nad postacią: „!” gdy ma zadanie, „?” gdy czeka na zwrot (zależny od flag; może użyć `arrow_bob.gd`) [?]
+- [ ] Podpowiedź przy przedmiocie do wzięcia (siekiera): błysk nad przedmiotem i dymek z klawiszem akcji obok, wspólny dla wszystkich interakcji [?]
+- [ ] Mała mapa: bohater, przejścia i cel; w rogu ekranu albo pod klawiszem [?]
+- [ ] Przegląd prologu: przejście od intro do King Slime'a, poprawki błędów i wydajności, `/code-review`
+
 ## Grafika prologu (kolejność i koszty: `art/TODO.md`)
-- [ ] Decyzje o stylu: rozmiary, paleta, kontur [?]
+- [x] Decyzje o stylu: rozmiary, paleta, kontur (`art/TODO.md`, zasady w `docs/05-zasady-projektu.md`)
 - [ ] Nowy wygląd bohatera (grafiki koncepcyjne → PixelLab, animacje chodu i walki)
 - [x] Próbka stylu: ekran przed domem (kafelki terenu, drzewa, dom piętrowy, światło, cząsteczki); pora dnia później
 - [x] Wnętrze domu i mama: pokój bohatera i parter z `create_room` (meble jako obiekty), nowa mama w stylu bohatera; pokój mamy i łazienka później
@@ -61,7 +67,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Mapa świata (pierwszy region) z losowymi walkami i opcją ich wyłączenia
 - [ ] Miasteczko po drodze, pierwsze misje
 - [ ] Zapis gry (karczma lub punkt zapisu)
-- [ ] Nowe potwory w regionie
+- [ ] Nowe potwory w regionie (warianty żywiołów shaderem podmiany kolorów)
+- [ ] Pierwsze 1–2 sety ekwipunku (3 części, aura przy komplecie) i kowal z przekuwaniem (`docs/05-zasady-projektu.md`)
 
 ## Etap 3: egzamin gildii
 - [ ] Stolica i Gildia Cruxerów
@@ -80,3 +87,4 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - Szczepy, Crux, zapylanie krzyżowe
 - Ulepszony wygląd walki (ramki, czcionka, tła), animacje
 - Menu wyboru języka
+- Promocja: klipy z mechaniką, wycinek gry na Itch.io, karta Steam i Next Fest (`docs/05-zasady-projektu.md`)

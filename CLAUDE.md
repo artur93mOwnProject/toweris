@@ -11,6 +11,7 @@ Role: użytkownik jest **głównym projektantem**. AI proponuje opcje, pisze kod
 - `docs/02-decyzje.md` — dziennik decyzji i otwarte pytania (aktualizuj po każdej decyzji)
 - `docs/03-swiat.md` — szczegóły świata, fabuły i systemu bloom
 - `docs/04-roadmap.md` — kolejność budowy (odhaczaj zrobione kroki)
+- `docs/05-zasady-projektu.md` — zasady mechaniki (sety, bestiariusz), grafiki (80/20) i promocji
 
 ## Struktura
 - `assets/tiles/` kafelki 16 px z Ninja Adventure (CC0), `assets/sprites/` postacie
