@@ -57,6 +57,7 @@ func _ready() -> void:
 		var hud := QuestHud.new()
 		hud.name = "QuestHud"
 		add_child(hud)
+		add_child(ActionPrompt.new(_hero))
 		_hero_start = _hero.cell
 		if Game.spawn_cell != Game.NO_SPAWN:
 			_place_arriving_hero()

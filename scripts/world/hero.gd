@@ -50,6 +50,10 @@ func _ready() -> void:
 	_fit_camera_to_map()
 
 
+func is_moving() -> bool:
+	return _moving
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and not _moving:
 		get_viewport().set_input_as_handled()

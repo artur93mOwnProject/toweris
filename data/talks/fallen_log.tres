@@ -11,6 +11,7 @@
 script = ExtResource("2_rule")
 requires_equipped = ExtResource("5_axe")
 dialogue = ExtResource("3_chop")
+marker = 3
 gives_item = ExtResource("6_firewood")
 marks_done = true
 

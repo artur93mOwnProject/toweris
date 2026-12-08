@@ -1,14 +1,15 @@
 class_name QuestMarkerArt
 extends RefCounted
-## Piksele znacznika zadania („!” i „?”) i miejsce nad postacią, w którym ma wisieć.
+## Piksele znaczników nad postacią lub przedmiotem („!”, „?”, błysk) i miejsce, w którym mają wisieć.
 ## Sam kształt i obliczenia; rysuje QuestMarkerView.
 
-const GAP := 2  ## odstęp w pikselach między czubkiem postaci a obrysem znacznika
+const GAP := 2  ## odstęp w pikselach między czubkiem obiektu a obrysem znacznika
 const OUTLINE := 1
-const DEFAULT_TOP := -24.0  ## czubek, gdy obiekt nie ma sprite'a
+const FRAME_TIME := 0.4  ## sekundy na klatkę mrugania
 
+## Klatki każdego znacznika (wszystkie klatki jednego znacznika mają ten sam rozmiar).
 const SHAPES := {
-	TalkRule.Marker.QUEST: [
+	TalkRule.Marker.QUEST: [[
 		"###",
 		"###",
 		"###",
@@ -18,8 +19,8 @@ const SHAPES := {
 		"...",
 		"###",
 		"###",
-	],
-	TalkRule.Marker.TURN_IN: [
+	]],
+	TalkRule.Marker.TURN_IN: [[
 		".###.",
 		"##.##",
 		"...##",
@@ -29,14 +30,39 @@ const SHAPES := {
 		".....",
 		"..#..",
 		"..#..",
-	],
+	]],
+	TalkRule.Marker.PICKUP: [[
+		"...#...",
+		"...#...",
+		"..###..",
+		"#######",
+		"..###..",
+		"...#...",
+		"...#...",
+	], [
+		".......",
+		".......",
+		"...#...",
+		"..###..",
+		"...#...",
+		".......",
+		".......",
+	]],
 }
 
 
+## Która klatka w chwili `time` (sekundy).
+static func frame_at(marker: TalkRule.Marker, time: float) -> int:
+	var count: int = SHAPES.get(marker, [[]]).size()
+	return int(time / FRAME_TIME) % count
+
+
 ## Piksele znaku: lewy górny róg w (0, 0). Pusta lista dla NONE.
-static func pixels(marker: TalkRule.Marker) -> Array[Vector2i]:
+static func pixels(marker: TalkRule.Marker, frame := 0) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	var rows: Array = SHAPES.get(marker, [])
+	if not SHAPES.has(marker):
+		return result
+	var rows: Array = SHAPES[marker][frame]
 	for y in rows.size():
 		for x in (rows[y] as String).length():
 			if rows[y][x] == "#":
@@ -58,18 +84,9 @@ static func outline(shape: Array[Vector2i]) -> Array[Vector2i]:
 	return result
 
 
-## Gdzie postawić lewy górny róg znaku, żeby był wyśrodkowany i wisiał nad `top` (y czubka postaci).
-static func origin(marker: TalkRule.Marker, top: float) -> Vector2:
-	var rows: Array = SHAPES.get(marker, [""])
+## Gdzie postawić lewy górny róg znaku, żeby wisiał nad środkiem obiektu o granicach `bounds`.
+static func origin(marker: TalkRule.Marker, bounds: Rect2) -> Vector2:
+	var rows: Array = SHAPES.get(marker, [[""]])[0]
 	var width := (rows[0] as String).length()
-	return Vector2(-ceili(width / 2.0), floori(top) - GAP - OUTLINE - rows.size())
-
-
-## Y najwyższego widocznego piksela sprite'a (bez przezroczystego marginesu płótna), względem rodzica.
-static func top_of(sprite: Sprite2D) -> float:
-	if sprite == null or sprite.texture == null:
-		return DEFAULT_TOP
-	var top := sprite.position.y + sprite.offset.y
-	if sprite.centered:
-		top -= sprite.texture.get_height() / 2.0
-	return top + sprite.texture.get_image().get_used_rect().position.y
+	return Vector2(floori(bounds.get_center().x) - ceili(width / 2.0),
+			floori(bounds.position.y) - GAP - OUTLINE - rows.size())

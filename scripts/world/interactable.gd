@@ -3,7 +3,7 @@ extends MapObject
 ## Postać albo obiekt na mapie, z którym bohater wchodzi w interakcję (mama, mieszkańcy, pieniek
 ## z siekierą): stoi na swojej kratce, blokuje ruch i reaguje, gdy bohater stanie obok, patrzy na nią
 ## i naciśnie klawisz akcji (Enter). Co się dzieje, zależy od flag fabularnych (`talk`);
-## samą rozmowę prowadzi mapa (FloorMap). Jeśli któraś rozmowa ma znacznik zadania („!”, „?”),
+## samą rozmowę prowadzi mapa (FloorMap). Jeśli któraś rozmowa ma znacznik („!”, „?”, błysk),
 ## nad obiektem sam pojawia się QuestMarkerView.
 
 @export var talk: Talk
@@ -24,7 +24,7 @@ func _ready() -> void:
 		return
 	Game.flag_set.connect(_on_flag_set)
 	if talk != null and talk.has_markers():
-		add_child(QuestMarkerView.new(talk, get_node_or_null("Sprite") as Sprite2D))
+		add_child(QuestMarkerView.new(talk))
 
 
 ## Strażnik, jeśli jeszcze pilnuje obiektu; inaczej null.
@@ -32,6 +32,11 @@ func active_guard() -> Monster:
 	if is_instance_valid(guard) and guard.is_present():
 		return guard
 	return null
+
+
+## Czy klawisz akcji coś teraz zrobi (strażnik albo pasująca rozmowa).
+func has_action(context: TalkContext) -> bool:
+	return active_guard() != null or (talk != null and talk.pick(context) != null)
 
 
 func _on_flag_set(_flag: String) -> void:

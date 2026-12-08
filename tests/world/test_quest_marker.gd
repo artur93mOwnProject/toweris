@@ -34,21 +34,35 @@ func test_outline_surrounds_shape_without_overlap() -> void:
 	assert_false(outline.has(Vector2i.ZERO))
 
 
-func test_every_marker_hangs_above_the_character() -> void:
-	for marker: TalkRule.Marker in [TalkRule.Marker.QUEST, TalkRule.Marker.TURN_IN]:
-		var shape := QuestMarkerArt.pixels(marker)
-		assert_false(shape.is_empty())
-		var origin := QuestMarkerArt.origin(marker, -30.0)
-		for pixel in QuestMarkerArt.outline(shape):
-			assert_true(origin.y + pixel.y < -30.0, "znacznik nachodzi na postać")
+func test_every_marker_hangs_above_the_object() -> void:
+	var bounds := Rect2(-10, -30, 20, 36)
+	for marker: TalkRule.Marker in QuestMarkerArt.SHAPES:
+		var origin := QuestMarkerArt.origin(marker, bounds)
+		for frame in QuestMarkerArt.SHAPES[marker].size():
+			var shape := QuestMarkerArt.pixels(marker, frame)
+			assert_false(shape.is_empty())
+			for pixel in QuestMarkerArt.outline(shape):
+				assert_true(origin.y + pixel.y < bounds.position.y, "znacznik nachodzi na obiekt")
 
 
-func test_top_of_sprite_skips_transparent_margin() -> void:
-	var image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
-	image.set_pixel(8, 4, Color.WHITE)
-	var sprite := Sprite2D.new()
-	sprite.texture = ImageTexture.create_from_image(image)
-	sprite.offset = Vector2(0, -12)
-	assert_eq(QuestMarkerArt.top_of(sprite), -16.0)  # -12 - 16/2 + 4
-	assert_eq(QuestMarkerArt.top_of(null), QuestMarkerArt.DEFAULT_TOP)
-	sprite.free()
+func test_pickup_sparkle_blinks() -> void:
+	assert_eq(QuestMarkerArt.frame_at(TalkRule.Marker.PICKUP, 0.0), 0)
+	assert_eq(QuestMarkerArt.frame_at(TalkRule.Marker.PICKUP, QuestMarkerArt.FRAME_TIME * 1.5), 1)
+	assert_eq(QuestMarkerArt.frame_at(TalkRule.Marker.PICKUP, QuestMarkerArt.FRAME_TIME * 2.5), 0)
+	assert_eq(QuestMarkerArt.frame_at(TalkRule.Marker.QUEST, 5.0), 0)
+
+
+func test_axe_stump_sparkles_until_the_axe_is_taken() -> void:
+	var stump: Talk = load("res://data/talks/chopping_log.tres")
+	var has := func(flag: String) -> bool: return _flags.has(flag)
+	assert_eq(stump.marker(TalkContext.new(has)), TalkRule.Marker.PICKUP)
+	_flags.append("axe_taken")
+	assert_eq(stump.marker(TalkContext.new(has)), TalkRule.Marker.NONE)
+
+
+func test_fallen_log_sparkles_only_with_axe_equipped() -> void:
+	var log_talk: Talk = load("res://data/talks/fallen_log.tres")
+	var has := func(_flag: String) -> bool: return false
+	assert_eq(log_talk.marker(TalkContext.new(has)), TalkRule.Marker.NONE)
+	var equipped := func(_item: Item) -> bool: return true
+	assert_eq(log_talk.marker(TalkContext.new(has, equipped)), TalkRule.Marker.PICKUP)

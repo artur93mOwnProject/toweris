@@ -5,8 +5,9 @@ extends Resource
 ## dać przedmiot do plecaka (np. siekierę z pieńka), zabrać przedmioty (drewno dla mamy),
 ## „zakończyć” obiekt (np. porąbany kloc znika) i zamknąć rozdział planszą (koniec prologu).
 
-## Znacznik nad postacią, gdy to jej następna rozmowa: QUEST „!” (ma zadanie), TURN_IN „?” (czeka na zwrot).
-enum Marker { NONE, QUEST, TURN_IN }
+## Znacznik nad postacią, gdy to jej następna rozmowa: QUEST „!” (ma zadanie), TURN_IN „?” (czeka na zwrot),
+## PICKUP błysk (jest tu coś do wzięcia).
+enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 
 @export var requires_flags: Array[String] = []  ## wszystkie muszą być ustawione
 @export var missing_flags: Array[String] = []  ## żadna nie może być ustawiona

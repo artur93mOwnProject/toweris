@@ -10,6 +10,7 @@
 script = ExtResource("2_rule")
 missing_flags = Array[String](["axe_taken"])
 dialogue = ExtResource("3_axe_dialogue")
+marker = 3
 sets_flag = "axe_taken"
 gives_item = ExtResource("5_axe")
 
