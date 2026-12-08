@@ -25,6 +25,8 @@ const DIRECTION_NAMES := {
 }
 const IDLE := "idle_"  ## animacje w `frames`: idle_south, walk_south, ...
 const WALK := "walk_"
+const HOP_TIME := 0.25
+const HOP_HEIGHT := 8.0  ## piksele w najwyższym punkcie skoku
 
 @export var step_time := 0.27  ## ok. 60 px/s: przy 60 kl./s bohater przesuwa się o 1 px na klatkę, ruch jest płynny (bez szarpania)
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
@@ -147,6 +149,25 @@ func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void
 		_walk.next_step()
 	_moving = false
 	_stand()
+
+
+## Odskok na kratkę `target` łukiem, bez zmiany kierunku patrzenia (np. przed potworem z zasadzki).
+## Działa też w pauzie świata.
+func hop_to(target: Vector2i) -> void:
+	if target == cell:
+		return
+	_moving = true
+	release_keys()
+	var start := position
+	var end := Grid.to_position(target)
+	var ground_y := _sprite.position.y
+	cell = target
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_method(func(progress: float) -> void:
+		position = start.lerp(end, progress).round()
+		_sprite.position.y = ground_y - roundf(sin(progress * PI) * HOP_HEIGHT), 0.0, 1.0, HOP_TIME)
+	await tween.finished
+	_moving = false
 
 
 ## Bieg w walce, poza kratkami: bohater biegnie do punktu `target` (globalnie, piksele mapy) z animacją

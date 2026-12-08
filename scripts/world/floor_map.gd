@@ -20,6 +20,7 @@ const HERO_STATS := preload("res://data/battlers/hero.tres")
 const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
 const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
 const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
+const LEAVE_SPEED := 90.0  # px/s: bieg do wyjścia po wygranej zasadzce
 const INTERACT_TUTORIAL := preload("res://data/dialogues/tutorial_interact.tres")
 const INTERACT_TUTORIAL_FLAG := "interact_tutorial_seen"
 const MAP_TUTORIAL := preload("res://data/dialogues/tutorial_map.tres")
@@ -103,6 +104,8 @@ func _on_hero_stepped(cell: Vector2i) -> void:
 		if door:
 			door.set_open(false)  # przegrana: bohater wraca na start mapy, drzwi się zamykają
 		return
+	if ambush:
+		await _hero.run_to(Grid.to_position(cell), LEAVE_SPEED)  # z miejsca walki z powrotem do wyjścia
 	if door:
 		get_tree().paused = true  # bohater nie wycofa się, gdy drzwi stoją otwarte
 		await door.open()

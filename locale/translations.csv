@@ -59,7 +59,7 @@ BATTLE_XP_GAINED,Gained %d EXP,Zdobyto %d PD
 BATTLE_LEVEL_UP,%s reached level %d!,%s: poziom %d!
 BATTLE_PARTY_ROW,%-10s Lv.%2d   HP %3d/%d   SP %2d/%d,%-10s Poz.%2d   HP %3d/%d   SP %2d/%d
 NAME_KING_SLIME,King Slime,Król Slime
-EXIT_LOCKED_CHORES,Mom asked me to bring firewood from the forest first.,"Mama prosiła, żebym najpierw przyniósł drewno z lasu."
+EXIT_LOCKED_CHORES,No reason to head that way right now.,Teraz nie mam po co tam iść.
 INTRO_SLIDE_1,Within every person sleeps a seed.,W każdym człowieku śpi nasiono.
 INTRO_SLIDE_2,Those who let it bloom gain a power. We call it bloom.,"Kto pozwoli mu rozkwitnąć, zyskuje moc. Nazywamy ją bloomem."
 INTRO_SLIDE_3,"At the heart of the world grows Hanataka. It rises like a tower, and at its top blooms a flower no one has ever touched.","Pośrodku świata rośnie Hanataka. Wznosi się jak wieża, a na jej szczycie kwitnie kwiat, którego nikt nigdy nie dotknął."

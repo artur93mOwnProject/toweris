@@ -1,12 +1,33 @@
 class_name AmbushSpot
 extends RefCounted
-## Szuka miejsca, w którym potwór z zasadzki wyskoczy przed bohatera: najpierw w kierunku,
+## Zasadzka: bohater odskakuje do tyłu (`retreat`), a potwór spada tuż przy miejscu, gdzie przed chwilą stał (`landing`).
+## Gdy się tam nie mieści, `find` szuka miejsca przed bohaterem: najpierw w kierunku,
 ## w którym bohater patrzy, potem w pozostałych, coraz dalej (do MAX_DISTANCE kratek).
 ## Duży potwór (footprint) potrzebuje wolnych wszystkich swoich kratek.
 
 const NONE := Vector2i(-9999, -9999)  ## nie ma wolnego miejsca
 const MAX_DISTANCE := 3
+const RETREAT := 3  ## kratki odskoku
 const DIRS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]
+
+
+## Dokąd bohater odskoczy: do RETREAT kratek tyłem, aż do pierwszej zajętej (może zostać na miejscu).
+static func retreat(hero_cell: Vector2i, facing: Vector2i, is_free: Callable) -> Vector2i:
+	var result := hero_cell
+	for step in RETREAT:
+		if not is_free.call(result - facing):
+			break
+		result -= facing
+	return result
+
+
+## Gdzie spadnie potwór, gdy bohater odskoczył z `from` na `back`: kratkę przed `from`, bo przy wyjściu
+## `from` leży na samej krawędzi ekranu i duży potwór byłby przycięty.
+static func landing(from: Vector2i, back: Vector2i, facing: Vector2i, footprint: Rect2i, is_free: Callable) -> Vector2i:
+	var spot := from - facing
+	if back != from and spot != back and _fits(spot, footprint, is_free):
+		return spot
+	return find(back, facing, footprint, is_free)
 
 
 ## `footprint`: kratki potwora względem jego kratki (Grid.centered_footprint).

@@ -35,3 +35,22 @@ func test_direction_to_monster() -> void:
 	assert_eq(AmbushSpot.direction(HERO, Vector2i(10, 9)), Vector2i.UP)
 	assert_eq(AmbushSpot.direction(HERO, Vector2i(8, 10)), Vector2i.LEFT)
 	assert_eq(AmbushSpot.direction(HERO, Vector2i(11, 12)), Vector2i.DOWN, "bardziej w pionie")
+
+
+func test_hero_retreats_three_cells_backwards() -> void:
+	assert_eq(AmbushSpot.retreat(HERO, Vector2i.DOWN, _free), Vector2i(10, 7))
+
+
+func test_retreat_stops_before_an_obstacle() -> void:
+	_blocked.append(Vector2i(10, 8))
+	assert_eq(AmbushSpot.retreat(HERO, Vector2i.DOWN, _free), Vector2i(10, 9))
+	_blocked.append(Vector2i(10, 9))
+	assert_eq(AmbushSpot.retreat(HERO, Vector2i.DOWN, _free), HERO, "za plecami ściana: zostaje")
+
+
+func test_monster_lands_one_cell_before_the_old_spot() -> void:
+	var back := Vector2i(10, 7)
+	var free := func(c: Vector2i) -> bool: return c != back and not _blocked.has(c)
+	assert_eq(AmbushSpot.landing(HERO, back, Vector2i.DOWN, WIDE, free), Vector2i(10, 9))
+	_blocked.append(Vector2i(9, 9))
+	assert_eq(AmbushSpot.landing(HERO, back, Vector2i.DOWN, WIDE, free), Vector2i(10, 8), "nie mieści się: tuż przed bohaterem")

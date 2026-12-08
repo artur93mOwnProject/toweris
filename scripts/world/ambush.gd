@@ -25,11 +25,15 @@ func is_due(has_flag: Callable) -> bool:
 	return monster != null and FlagGate.new(trigger_flag, monster.defeat_flag).is_open(has_flag)
 
 
-## Potwór wyskakuje obok bohatera i ląduje, bohater się do niego odwraca, ziemia się trzęsie, leci dialog;
+## Bohater odskakuje, potwór spada przed nim, ziemia się trzęsie, leci dialog;
 ## po tym trzeba zacząć walkę z `monster`.
 func spring(hero: Hero) -> void:
 	var footprint := Grid.centered_footprint(monster.footprint)
-	var spot := AmbushSpot.find(hero.cell, hero.facing, footprint, _is_free.bind(hero))
+	var is_free := _is_free.bind(hero)
+	var from := hero.cell
+	var back := AmbushSpot.retreat(from, hero.facing, is_free)
+	hero.hop_to(back)  # bez await: odskok trwa, gdy potwór spada
+	var spot := AmbushSpot.landing(from, back, hero.facing, footprint, is_free)
 	monster.appear_at(monster.home if spot == AmbushSpot.NONE else spot)
 	hero.face(AmbushSpot.direction(hero.cell, monster.cell))
 	await monster.land()  # spada z góry; ziemia trzęsie się przy lądowaniu

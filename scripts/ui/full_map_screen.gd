@@ -9,9 +9,9 @@ const MAP_BOX := Rect2(22, 38, 288, 192)
 const LEGEND := Rect2(344, 38, 116, 100)
 const TITLE_Y := 10.0
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
-const ICON_X := 19.0  ## środek kolumny znaków
-const ICON_GAP := 12.0  ## odstęp środków, gdy w wierszu są dwa znaki
-const TEXT_X := 36.0
+const ICON_X := 22.0  ## środek kolumny znaków
+const ICON_GAP := 12.0  ## odstęp środków, gdy w wierszu jest kilka znaków
+const TEXT_X := 42.0
 const FIRST_ROW := 24.0
 const ROW := 18.0
 
@@ -73,7 +73,8 @@ func _add_legend() -> void:
 	panel.add_child(heading)
 	var rows := [
 		[[MapIcons.hero()], MapView.HERO_COLOR, "MAP_YOU"],
-		[[QuestMarkerArt.pixels(TalkRule.Marker.QUEST), QuestMarkerArt.pixels(TalkRule.Marker.PICKUP)],
+		[[QuestMarkerArt.pixels(TalkRule.Marker.QUEST), QuestMarkerArt.pixels(TalkRule.Marker.TURN_IN),
+				QuestMarkerArt.pixels(TalkRule.Marker.PICKUP)],
 				UiStyle.COLOR_HIGHLIGHT, "MAP_GOAL"],
 		[[MapIcons.way(Vector2i.UP)], MapView.WAY_COLOR, "MAP_WAY"],
 	]
