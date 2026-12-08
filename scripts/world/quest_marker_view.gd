@@ -40,11 +40,7 @@ func _draw() -> void:
 	if _marker == TalkRule.Marker.NONE:
 		return
 	var origin := QuestMarkerArt.origin(_marker, _bounds)
-	var shape := QuestMarkerArt.pixels(_marker, _frame)
-	for pixel in QuestMarkerArt.outline(shape):
-		draw_rect(Rect2(origin + Vector2(pixel), Vector2.ONE), UiStyle.COLOR_OUTLINE)
-	for pixel in shape:
-		draw_rect(Rect2(origin + Vector2(pixel), Vector2.ONE), UiStyle.COLOR_HIGHLIGHT)
+	UiStyle.draw_icon(self, QuestMarkerArt.pixels(_marker, _frame), origin, UiStyle.COLOR_HIGHLIGHT)
 
 
 func _on_flag_set(_flag: String) -> void:

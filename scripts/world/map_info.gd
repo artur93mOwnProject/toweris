@@ -1,0 +1,47 @@
+class_name MapInfo
+extends RefCounted
+## Spis jednej mapy potrzebny mapie w rogu: przejścia i obiekty, z którymi się rozmawia.
+## Czytany ze sceny bez wstawiania jej do gry, więc cel można znaleźć także na innej mapie.
+
+
+class Exit:
+	var cells := Rect2i()  ## kratki przejścia na mapie
+	var target := ""
+	var open_flag := ""
+	var has_locked_dialogue := false
+
+	func _init(exit_cells: Rect2i, target_map: String, flag := "", locked_dialogue := false) -> void:
+		cells = exit_cells
+		target = target_map
+		open_flag = flag
+		has_locked_dialogue = locked_dialogue
+
+	func is_open(has_flag: Callable) -> bool:
+		return not MapExit.is_closed(target, open_flag, has_locked_dialogue, has_flag)
+
+
+class Spot:
+	var cell := Vector2i.ZERO
+	var talk: Talk
+	var done_flag := ""
+
+	func _init(spot_cell: Vector2i, spot_talk: Talk, flag := "") -> void:
+		cell = spot_cell
+		talk = spot_talk
+		done_flag = flag
+
+
+var exits: Array[Exit] = []
+var spots: Array[Spot] = []
+
+
+## Spis z korzenia sceny mapy (przejścia i obiekty są jego bezpośrednimi dziećmi).
+static func read(root: Node) -> MapInfo:
+	var info := MapInfo.new()
+	for child in root.get_children():
+		if child is MapExit:
+			var cells := Rect2i(Grid.to_cell(child.position) + child.area.position, child.area.size)
+			info.exits.append(Exit.new(cells, child.target_map, child.open_flag, child.locked_dialogue != null))
+		elif child is Interactable and child.talk != null:
+			info.spots.append(Spot.new(Grid.to_cell(child.position), child.talk, child.done_flag))
+	return info

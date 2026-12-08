@@ -154,3 +154,12 @@ BATTLE_DEFENDS,%s braces for the blow.,%s osłania się.
 BATTLE_FLED,You got away!,Udało się uciec!
 BATTLE_FLEE_FAILED,Couldn't get away!,Nie udało się uciec!
 TUTORIAL_INTERACT,A golden outline means you can do something there. Press Enter.,"Złoty obrys oznacza, że możesz coś tu zrobić. Naciśnij Enter."
+MAP_HOME,Outside home,Przed domem
+MAP_FOREST_1,Forest,Las
+MAP_HERO_ROOM,Your room,Twój pokój
+MAP_HOUSE_GROUND,Ground floor,Parter
+MAP_LEGEND,Legend,Legenda
+MAP_YOU,You,Ty
+MAP_GOAL,Goal,Cel
+MAP_WAY,Way,Przejście
+MAP_CLOSE,M - close,M - zamknij

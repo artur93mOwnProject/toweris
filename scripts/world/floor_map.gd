@@ -35,6 +35,7 @@ var party: Array[Battler]:
 
 var _hero: Hero
 var _hero_start := Vector2i.ZERO
+var _minimap: MinimapHud
 
 
 func _ready() -> void:
@@ -59,6 +60,10 @@ func _ready() -> void:
 		var hud := QuestHud.new()
 		hud.name = "QuestHud"
 		add_child(hud)
+		_minimap = MinimapHud.new(self, get_node("Ground"), _hero)
+		_minimap.name = "MinimapHud"
+		_minimap.full_map_requested.connect(_on_full_map_requested)
+		add_child(_minimap)
 		var highlight := ActionHighlight.new(_hero)
 		highlight.highlighted.connect(_on_target_highlighted)
 		add_child(highlight)
@@ -186,8 +191,24 @@ func _spring(ambush: Ambush) -> bool:
 	return won
 
 
+func _on_full_map_requested() -> void:
+	if not _can_open_screen():
+		return
+	_hero.release_keys()
+	get_tree().paused = true
+	var screen := FullMapScreen.new(_minimap, _hero, scene_file_path)
+	screen.name = "FullMapScreen"
+	add_child(screen)
+	await screen.closed
+	get_tree().paused = false
+
+
+func _can_open_screen() -> bool:
+	return not (in_battle or DialogueService.is_playing or Game.changing_map or get_tree().paused)
+
+
 func _on_menu_requested() -> void:
-	if in_battle or DialogueService.is_playing or Game.changing_map or get_tree().paused:
+	if not _can_open_screen():
 		return
 	_hero.release_keys()
 	get_tree().paused = true

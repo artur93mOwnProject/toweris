@@ -35,11 +35,16 @@ func _ready() -> void:
 
 
 func is_locked() -> bool:
-	if target_map.is_empty():
+	return is_closed(target_map, open_flag, locked_dialogue != null, has_flag)
+
+
+## Reguła zamknięcia przejścia (wspólna ze spisem map MapInfo).
+static func is_closed(target: String, flag: String, has_locked_dialogue: bool, check: Callable) -> bool:
+	if target.is_empty():
 		return true
-	if not open_flag.is_empty():
-		return not has_flag.call(open_flag)
-	return locked_dialogue != null
+	if not flag.is_empty():
+		return not check.call(flag)
+	return has_locked_dialogue
 
 
 func contains(c: Vector2i) -> bool:

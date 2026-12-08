@@ -86,6 +86,14 @@ static func draw_bar(item: CanvasItem, rect: Rect2, part: float, fill: Color, em
 	item.draw_rect(Rect2(rect.position, Vector2(bar_fill(rect.size.x, part), rect.size.y)), fill)
 
 
+## Znak z pikseli `shape` (lewy górny róg w `origin`) z ciemnym obrysem: znaczniki zadań i mapa.
+static func draw_icon(item: CanvasItem, shape: Array[Vector2i], origin: Vector2, color: Color) -> void:
+	for pixel in QuestMarkerArt.outline(shape):
+		item.draw_rect(Rect2(origin + Vector2(pixel), Vector2.ONE), COLOR_OUTLINE)
+	for pixel in shape:
+		item.draw_rect(Rect2(origin + Vector2(pixel), Vector2.ONE), color)
+
+
 ## Ile pikseli paska o szerokości `width` wypełnić dla części `part` (przycięte do 0–1, całe piksele).
 static func bar_fill(width: float, part: float) -> int:
 	return roundi(width * clampf(part, 0.0, 1.0))
