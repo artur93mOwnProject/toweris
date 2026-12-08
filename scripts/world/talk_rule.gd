@@ -5,10 +5,14 @@ extends Resource
 ## dać przedmiot do plecaka (np. siekierę z pieńka), zabrać przedmioty (drewno dla mamy),
 ## „zakończyć” obiekt (np. porąbany kloc znika) i zamknąć rozdział planszą (koniec prologu).
 
+## Znacznik nad postacią, gdy to jej następna rozmowa: QUEST „!” (ma zadanie), TURN_IN „?” (czeka na zwrot).
+enum Marker { NONE, QUEST, TURN_IN }
+
 @export var requires_flags: Array[String] = []  ## wszystkie muszą być ustawione
 @export var missing_flags: Array[String] = []  ## żadna nie może być ustawiona
 @export var requires_equipped: Item  ## musi być założony (np. siekiera do rąbania); puste = bez warunku
 @export var dialogue: Dialogue
+@export var marker := Marker.NONE
 @export var sets_flag := ""  ## ustawiana po rozmowie; pusta = nic
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
 @export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic

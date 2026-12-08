@@ -42,7 +42,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)
 
 ## Domknięcie prologu (projektant, 2026-12-08)
-- [ ] Znacznik zadania nad postacią: „!” gdy ma zadanie, „?” gdy czeka na zwrot (zależny od flag; może użyć `arrow_bob.gd`) [?]
+- [x] Znacznik zadania nad postacią: „!” gdy ma zadanie, „?” gdy czeka na zwrot (pole `marker` w regule rozmowy)
 - [ ] Podpowiedź przy przedmiocie do wzięcia (siekiera): błysk nad przedmiotem i dymek z klawiszem akcji obok, wspólny dla wszystkich interakcji [?]
 - [ ] Mała mapa: stale w rogu ekranu (bohater, przejścia, cel), cała mapa pod klawiszem (np. M [?])
 - [ ] Przegląd prologu: przejście od intro do King Slime'a, poprawki błędów i wydajności, `/code-review`

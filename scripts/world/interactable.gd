@@ -3,7 +3,8 @@ extends MapObject
 ## Postać albo obiekt na mapie, z którym bohater wchodzi w interakcję (mama, mieszkańcy, pieniek
 ## z siekierą): stoi na swojej kratce, blokuje ruch i reaguje, gdy bohater stanie obok, patrzy na nią
 ## i naciśnie klawisz akcji (Enter). Co się dzieje, zależy od flag fabularnych (`talk`);
-## samą rozmowę prowadzi mapa (FloorMap).
+## samą rozmowę prowadzi mapa (FloorMap). Jeśli któraś rozmowa ma znacznik zadania („!”, „?”),
+## nad obiektem sam pojawia się QuestMarkerView.
 
 @export var talk: Talk
 ## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
@@ -22,6 +23,8 @@ func _ready() -> void:
 		_remove()
 		return
 	Game.flag_set.connect(_on_flag_set)
+	if talk != null and talk.has_markers():
+		add_child(QuestMarkerView.new(talk, get_node_or_null("Sprite") as Sprite2D))
 
 
 ## Strażnik, jeśli jeszcze pilnuje obiektu; inaczej null.

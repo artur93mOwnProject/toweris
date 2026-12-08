@@ -12,6 +12,7 @@
 script = ExtResource("2_rule")
 missing_flags = Array[String](["quest_firewood"])
 dialogue = ExtResource("3_firewood")
+marker = 1
 sets_flag = "quest_firewood"
 
 [sub_resource type="Resource" id="Rule_thanks"]
@@ -19,6 +20,7 @@ script = ExtResource("2_rule")
 requires_flags = Array[String](["firewood_collected", "king_slime_defeated"])
 missing_flags = Array[String](["prologue_done"])
 dialogue = ExtResource("5_thanks")
+marker = 2
 sets_flag = "prologue_done"
 takes_item = ExtResource("7_wood")
 takes_amount = 3
