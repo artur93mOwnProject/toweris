@@ -20,6 +20,8 @@ const HERO_STATS := preload("res://data/battlers/hero.tres")
 const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
 const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
 const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
+const INTERACT_TUTORIAL := preload("res://data/dialogues/tutorial_interact.tres")
+const INTERACT_TUTORIAL_FLAG := "interact_tutorial_seen"
 const BATTLE_TUTORIAL_FLAG := "battle_tutorial_seen"  # podpowiedzi tylko w pierwszej wygranej walce
 
 ## Drużyna na start gry (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
@@ -57,7 +59,9 @@ func _ready() -> void:
 		var hud := QuestHud.new()
 		hud.name = "QuestHud"
 		add_child(hud)
-		add_child(ActionPrompt.new(_hero))
+		var highlight := ActionHighlight.new(_hero)
+		highlight.highlighted.connect(_on_target_highlighted)
+		add_child(highlight)
 		_hero_start = _hero.cell
 		if Game.spawn_cell != Game.NO_SPAWN:
 			_place_arriving_hero()
@@ -117,6 +121,15 @@ func _on_hero_bumped(cell: Vector2i) -> void:
 	if exit and exit.locked_dialogue and not DialogueService.is_playing:
 		_hero.release_keys()  # inaczej trzymany klawisz od razu powtórzyłby dialog
 		DialogueService.play(exit.locked_dialogue)
+
+
+## Przy pierwszym obrysie w grze: który klawisz działa.
+func _on_target_highlighted() -> void:
+	if Game.has_flag(INTERACT_TUTORIAL_FLAG):
+		return
+	Game.set_flag(INTERACT_TUTORIAL_FLAG)
+	_hero.release_keys()
+	DialogueService.play(INTERACT_TUTORIAL)
 
 
 func _on_hero_interacted(cell: Vector2i) -> void:

@@ -184,7 +184,7 @@
 - Najpierw domykamy prolog: znaczniki zadań, podpowiedź przy przedmiotach, mała mapa, przegląd całości (projektant; szczegóły [?]).
 - Mała mapa stale w rogu ekranu, cała mapa pod klawiszem (projektant; klawisz M [?]).
 - Znaczniki zadań: „!” i „?” nad postacią lub obiektem, rysowane w kodzie, lekko podskakują; wielokrotnego użytku: wystarczy ustawić `marker` w regule rozmowy w `data/talks/` (propozycja AI, zatwierdzona 2026-12-08).
-- Podpowiedzi przy interakcjach: mrugający błysk nad tym, co można wziąć, i dymek „Enter” obok każdej postaci lub przedmiotu, na który bohater patrzy (propozycja AI, zatwierdzona 2026-12-08).
+- Podpowiedzi przy interakcjach: mrugający błysk nad tym, co można wziąć, i złoty obrys postaci lub przedmiotu, na który bohater patrzy; dymek „Enter” odrzucony (projektant wybrał obrys, 2026-12-08). Przy pierwszym obrysie w grze raz pojawia się podpowiedź, że działa klawisz Enter (propozycja AI, zatwierdzona 2026-12-08).
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.

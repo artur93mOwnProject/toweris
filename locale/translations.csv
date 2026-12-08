@@ -153,4 +153,4 @@ CMD_FLEE_BLOCKED,There's no running from this fight!,Z tej walki nie da się uci
 BATTLE_DEFENDS,%s braces for the blow.,%s osłania się.
 BATTLE_FLED,You got away!,Udało się uciec!
 BATTLE_FLEE_FAILED,Couldn't get away!,Nie udało się uciec!
-ACTION_KEY_ACCEPT,Enter,Enter
+TUTORIAL_INTERACT,A golden outline means you can do something there. Press Enter.,"Złoty obrys oznacza, że możesz coś tu zrobić. Naciśnij Enter."
