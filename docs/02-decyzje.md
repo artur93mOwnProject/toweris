@@ -182,6 +182,7 @@
 - Sety: na start 1–2 sety w etapie 2; zapisane zestawy ekwipunku na później (projektant).
 - Promocja po etapie 2 (projektant).
 - Najpierw domykamy prolog: znaczniki zadań, podpowiedź przy przedmiotach, mała mapa, przegląd całości (projektant; szczegóły [?]).
+- Mała mapa stale w rogu ekranu, cała mapa pod klawiszem (projektant; klawisz M [?]).
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.
