@@ -31,6 +31,12 @@ script = ExtResource("2_rule")
 requires_flags = Array[String](["prologue_done"])
 dialogue = ExtResource("6_after")
 
+[sub_resource type="Resource" id="Rule_bring_home"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["firewood_collected"])
+dialogue = ExtResource("4_reminder")
+marker = 2
+
 [sub_resource type="Resource" id="Rule_reminder"]
 script = ExtResource("2_rule")
 requires_flags = Array[String](["quest_firewood"])
@@ -38,4 +44,4 @@ dialogue = ExtResource("4_reminder")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_thanks"), SubResource("Rule_after"), SubResource("Rule_reminder")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_thanks"), SubResource("Rule_after"), SubResource("Rule_bring_home"), SubResource("Rule_reminder")])

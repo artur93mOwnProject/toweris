@@ -45,7 +45,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Znacznik zadania nad postacią: „!” gdy ma zadanie, „?” gdy czeka na zwrot (pole `marker` w regule rozmowy)
 - [x] Podpowiedź przy przedmiocie do wzięcia: błysk nad przedmiotem (`marker = Pickup`) i złoty obrys tego, na co bohater patrzy, wspólny dla wszystkich interakcji
 - [x] Mapa lokacji pod M: pomniejszony obraz świata z bohaterem, przejściami, celem i legendą (bez mini-mapy w rogu)
-- [ ] Przegląd prologu: przejście od intro do King Slime'a, poprawki błędów i wydajności, `/code-review`
+- [x] Przegląd prologu: przejście od intro do King Slime'a, poprawki błędów i wydajności, `/code-review`
 
 ## Grafika prologu (kolejność i koszty: `art/TODO.md`)
 - [x] Decyzje o stylu: rozmiary, paleta, kontur (`art/TODO.md`, zasady w `docs/05-zasady-projektu.md`)

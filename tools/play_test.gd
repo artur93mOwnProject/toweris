@@ -24,6 +24,7 @@ extends SceneTree
 ##   flag:quest_firewood                 ustaw flagę fabularną (test od środka fabuły, bez przechodzenia całości)
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi
+##   hp:1                                ustaw HP bohatera (np. żeby sprawdzić przegraną walkę)
 ##   learn:cleave                        naucz bohatera umiejętności z data/skills/<nazwa>.tres
 ##   skills:20                           naucz bohatera N próbnych umiejętności (po kolei z każdego płatka),
 ##                                       np. do sprawdzenia długiej listy w walce
@@ -163,6 +164,10 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			if party.is_empty() or not party[0].equipment.equip(item, game.get("inventory")):
 				printerr("FAIL: nie udało się założyć %s" % arg)
 				_failed = true
+		elif verb == "hp":
+			var wounded: Array = root.get_node("Game").get("party")
+			if not wounded.is_empty():
+				wounded[0].hp = clampi(int(arg), 1, wounded[0].max_hp())
 		elif verb == "xp":
 			var heroes: Array = root.get_node("Game").get("party")
 			if not heroes.is_empty():

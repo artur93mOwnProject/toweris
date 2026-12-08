@@ -190,6 +190,10 @@
 - Cel na mapie wynika ze znaczników rozmów: „!” i „?” ważniejsze niż błysk, a cel na innej mapie zaznacza przejście, które do niego prowadzi; bez znacznika mapa nie pokazuje celu (propozycja AI, zatwierdzona 2026-12-08).
 - Znaczniki zadań: „!” i „?” nad postacią lub obiektem, rysowane w kodzie, lekko podskakują; wielokrotnego użytku: wystarczy ustawić `marker` w regule rozmowy w `data/talks/` (propozycja AI, zatwierdzona 2026-12-08).
 - Podpowiedzi przy interakcjach: mrugający błysk nad tym, co można wziąć, i złoty obrys postaci lub przedmiotu, na który bohater patrzy; dymek „Enter” odrzucony (projektant wybrał obrys, 2026-12-08). Przy pierwszym obrysie w grze raz pojawia się podpowiedź, że działa klawisz Enter (propozycja AI, zatwierdzona 2026-12-08).
+- Przegląd prologu: po zebraniu drewna mapa pokazuje cel „?” prowadzący do domu (dotąd nie pokazywała żadnego) [?] (propozycja AI).
+- Zamknięte drogi przy domu mówią neutralnie „Teraz nie mam po co tam iść.” zamiast o drewnie dla mamy, bo to zdanie pada też przed zleceniem i po prologu [?] (propozycja AI).
+- King Slime w zasadzce ląduje obok bohatera, a nie za jego plecami, żeby bohater go nie zasłaniał [?] (propozycja AI).
+- Legenda mapy pokazuje też znak „?” w wierszu „Cel” [?] (propozycja AI).
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.
