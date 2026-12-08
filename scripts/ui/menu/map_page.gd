@@ -1,14 +1,10 @@
-class_name FullMapScreen
-extends CanvasLayer
-## Cała mapa lokacji (obraz, cel, przejścia) z nazwą i legendą na przyciemnionym ekranie; zamyka ją M albo Esc.
+class_name MapPage
+extends MenuPage
+## Zakładka Mapa: cała lokacja (obraz, cel, przejścia) z nazwą i legendą.
 
-signal closed
-
-const LAYER := 50
-const MAP_BOX := Rect2(22, 38, 288, 192)
-const LEGEND := Rect2(344, 38, 116, 100)
-const TITLE_Y := 10.0
-const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
+const MAP_BOX := Rect2(14, 18, 312, 192)
+const LEGEND := Rect2(336, 18, 116, 80)
+const TITLE_Y := 2.0
 const ICON_X := 22.0  ## środek kolumny znaków
 const ICON_GAP := 12.0  ## odstęp środków, gdy w wierszu jest kilka znaków
 const TEXT_X := 42.0
@@ -17,31 +13,24 @@ const ROW := 18.0
 
 var _map: Node
 var _ground: TileMapLayer
-var _hero: Hero
+var _hero_cell: Vector2i
 
 
-func _init(map: Node, ground: TileMapLayer, hero: Hero) -> void:
-	layer = LAYER
-	process_mode = Node.PROCESS_MODE_ALWAYS
+func _init(map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
 	_map = map
 	_ground = ground
-	_hero = hero
+	_hero_cell = hero_cell
 
 
 func _ready() -> void:
-	var dim := ColorRect.new()
-	dim.color = DIM
-	dim.size = get_viewport().get_visible_rect().size
-	add_child(dim)
 	var snapshot := MapSnapshot.new(_map, _ground)
 	add_child(snapshot)
 	var goals := GoalFinder.find(_map.scene_file_path, MapAtlas.info, TalkContext.new(Game.has_flag, Game.is_equipped))
-	var view := MapView.new(snapshot, _hero.cell, _ways(), goals, MAP_BOX.size)
+	var view := MapView.new(snapshot, _hero_cell, _ways(), goals, MAP_BOX.size)
 	view.position = MAP_BOX.position + ((MAP_BOX.size - view.size) / 2.0).floor()
 	add_child(UiStyle.make_border(Rect2(view.position, view.size)))
 	add_child(view)
-	var title := UiStyle.make_label(tr("MAP_" + _map.scene_file_path.get_file().get_basename().to_upper()), UiStyle.COLOR_TEXT)
-	UiStyle.add_outline(title)
+	var title := UiStyle.make_label(tr("MAP_" + _map.scene_file_path.get_file().get_basename().to_upper()))
 	title.position = Vector2(MAP_BOX.position.x, TITLE_Y)
 	title.size.x = MAP_BOX.size.x
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -49,11 +38,8 @@ func _ready() -> void:
 	_add_legend()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("map") or event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		closed.emit()
-		queue_free()
+func hint() -> String:
+	return tr("MENU_HINT_MAP")
 
 
 ## Kratki przejść, które dokądś prowadzą.
@@ -92,6 +78,3 @@ func _add_legend() -> void:
 				var x := ICON_X + (j - (shapes.size() - 1) / 2.0) * ICON_GAP
 				var center := Vector2(x, FIRST_ROW + i * ROW + 7)
 				UiStyle.draw_icon(icons, shape, (center - Vector2(MapIcons.size_of(shape) / 2)).floor(), rows[i][1]))
-	var hint := UiStyle.make_label(tr("MAP_CLOSE"), UiStyle.COLOR_INK_NARRATION)
-	hint.position = Vector2(8, FIRST_ROW + rows.size() * ROW + 2)
-	panel.add_child(hint)

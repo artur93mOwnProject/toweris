@@ -149,7 +149,7 @@ func _change_equipment(member: Battler) -> bool:
 	var before := member.equipment.weapon
 	var menu := EquipmentMenu.new()
 	add_child(menu)
-	menu.open(member, inventory, false)  # przygotowane umiejętności zmienia się tylko poza walką
+	menu.open(member, inventory)
 	await menu.closed
 	return member.equipment.weapon != before
 

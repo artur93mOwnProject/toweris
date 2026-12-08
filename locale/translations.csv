@@ -88,7 +88,6 @@ EQUIP_NONE,(none),(brak)
 EQUIP_REMOVE,Remove,Zdejmij
 EQUIP_PREVIEW,ATK %d–%d  »  %d–%d,Atak %d–%d  »  %d–%d
 EQUIP_EMPTY,No weapons in the bag.,Brak broni w plecaku.
-TREE_TITLE,Bloom of %s,Bloom: %s
 TREE_HEADER,Stage: %s   Points: %d,Etap: %s   Punkty: %d
 TREE_RANK,%s · Rank %d/%d,%s · Ranga %d/%d
 TREE_NEXT_RANK,Next rank: %d points,Następna ranga: %d pkt
@@ -96,7 +95,7 @@ TREE_MAX_RANK,Highest rank reached.,Najwyższa ranga.
 TREE_LOCKED,Opens at the %s stage.,Otworzy się na etapie: %s.
 TREE_RAISED,Rank %d reached!,Ranga %d osiągnięta!
 TREE_NO_POINTS,Not enough points.,Za mało punktów.
-TREE_HINT,Enter: choose   R: rank up   Esc: back,Enter: wybierz   R: ranga   Esc: wróć
+TREE_HINT,Enter: choose   R: rank up   Q/E: tab   Esc: close,Enter: wybierz   R: ranga   Q/E: zakładka   Esc: zamknij
 TREE_EMPTY,Free place in %s. Enter: choose a skill.,Wolne miejsce w płatku %s. Enter: wybierz umiejętność.
 TREE_STAGE,Bloom stage: %s,Etap bloomu: %s
 TREE_PICK_TITLE,Place in %s,Miejsce w płatku %s
@@ -109,7 +108,6 @@ BLOOM_SPROUT,Sprout,Kiełek
 BLOOM_BUD,Bud,Pąk
 BLOOM_BLOOM,Bloom,Rozkwit
 EQUIP_BLOOM,Bloom: %d points,Bloom: %d pkt
-EQUIP_BLOOM_INFO,"Your skill flower: put skills into its places to take them into battle, raise ranks with points.","Twój kwiat umiejętności: włóż umiejętności w jego miejsca, żeby brać je do walki; punkty podnoszą rangi."
 EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
 ITEM_FIREWOOD,Firewood,Drewno
 ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.
@@ -162,5 +160,19 @@ MAP_LEGEND,Legend,Legenda
 MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
 MAP_WAY,Way,Przejście
-MAP_CLOSE,M - close,M - zamknij
 TUTORIAL_MAP,Press M to see the map and where to go next.,"Naciśnij M, żeby zobaczyć mapę i dokąd iść dalej."
+TAB_HERO,Hero,Bohater
+TAB_FLOWER,Flower,Kwiat
+TAB_BAG,Bag,Plecak
+TAB_MAP,Map,Mapa
+TAB_SYSTEM,System,System
+MENU_HINT,Q/E: tab   Esc: close,Q/E: zakładka   Esc: zamknij
+MENU_HINT_CHOOSE,Enter: choose   Q/E: tab   Esc: close,Enter: wybierz   Q/E: zakładka   Esc: zamknij
+MENU_HINT_MAP,Q/E: tab   M/Esc: close,Q/E: zakładka   M/Esc: zamknij
+BAG_EMPTY,Your bag is empty.,Plecak jest pusty.
+BAG_ATTACK_BONUS,ATK +%d,Atak +%d
+LANGUAGE_NAME,English,Polski
+SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
+SYSTEM_QUIT,Quit game,Wyjdź z gry
+SYSTEM_QUIT_ASK,Really quit? Progress is not saved yet.,Na pewno wyjść? Postęp nie jest jeszcze zapisywany.
+SYSTEM_QUIT_HINT,Enter: quit   Esc: back,Enter: wyjdź   Esc: wróć

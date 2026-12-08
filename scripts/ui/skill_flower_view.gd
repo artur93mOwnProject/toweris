@@ -5,7 +5,7 @@ extends Control
 ## w walce; kropki pod kółkiem to ranga. Wolne miejsce na otwartym etapie to pusty obrys, pierścień wyższego
 ## etapu bloomu: szara kropka. Wybrane miejsce ma złoty
 ## pierścień. Kwiat obraca się tak, żeby płatek nr `turn` był na górze (ułamek w trakcie obrotu). Tylko rysuje;
-## stan i wejście są w SkillTreeMenu.
+## stan i wejście są w FlowerPage.
 
 const RING_RADII := [32.0, 48.0, 64.0, 80.0]  ## odległość miejsc od środka na kolejnych etapach (piksele)
 const PETAL_TIP := 96.0

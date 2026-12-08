@@ -1,0 +1,120 @@
+class_name TabbedMenu
+extends CanvasLayer
+## Menu gry na mapie (Esc): zakładki Bohater, Kwiat, Plecak, Mapa, System. Q i E zmieniają zakładkę,
+## M prowadzi na mapę (na mapie zamyka), Esc zamyka. Która zakładka jest otwarta, wie MenuTabs;
+## treść zakładek to MenuPage. Świat zatrzymuje ten, kto menu otwiera.
+
+signal closed
+
+const LAYER := 50
+const PANEL := Rect2(8, 8, 464, 254)
+const PAGE := Rect2(0, 22, 464, 214)  ## wewnątrz okna, pod paskiem zakładek
+const HINT_Y := 238.0
+const MARGIN := 10.0
+const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
+
+var _tabs: MenuTabs
+var _battler: Battler
+var _inventory: Inventory
+var _map: Node
+var _ground: TileMapLayer
+var _hero_cell: Vector2i
+
+var _window: Panel
+var _bar: MenuTabBar
+var _page: MenuPage
+var _hint: Label
+
+
+func _init(battler: Battler, inventory: Inventory, map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
+	layer = LAYER
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_battler = battler
+	_inventory = inventory
+	_map = map
+	_ground = ground
+	_hero_cell = hero_cell
+
+
+## Pokazuje menu na zakładce `start`; `closed` po zamknięciu.
+func open(start := MenuTabs.Tab.HERO) -> void:
+	_tabs = MenuTabs.new(start)
+	var dim := ColorRect.new()
+	dim.color = DIM
+	dim.size = get_viewport().get_visible_rect().size
+	add_child(dim)
+	_window = UiStyle.make_panel(PANEL)
+	add_child(_window)
+	_bar = MenuTabBar.new(PANEL.size.x)
+	_window.add_child(_bar)
+	_hint = UiStyle.make_label("", UiStyle.COLOR_INK_DISABLED)
+	_hint.position = Vector2(MARGIN, HINT_Y)
+	_hint.size.x = PANEL.size.x - MARGIN * 2
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_window.add_child(_hint)
+	_show_page()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var used := _page.handle(event)
+	if not used and not _page.is_busy():
+		used = _handle_menu_key(event)
+	if used:
+		get_viewport().set_input_as_handled()
+		_hint.text = _page.hint()
+
+
+## Klawisze samego menu: zakładki, skrót do mapy, zamknięcie.
+func _handle_menu_key(event: InputEvent) -> bool:
+	if event.is_action_pressed("tab_prev"):
+		_switch(-1)
+	elif event.is_action_pressed("tab_next"):
+		_switch(1)
+	elif event.is_action_pressed("map"):
+		if _tabs.press_map():
+			_show_page()
+		else:
+			_close()
+	elif event.is_action_pressed("ui_cancel"):
+		_close()
+	else:
+		return false
+	return true
+
+
+func _switch(step: int) -> void:
+	_tabs.step(step)
+	_show_page()
+
+
+func _close() -> void:
+	closed.emit()
+	queue_free()
+
+
+## Buduje od nowa treść bieżącej zakładki.
+func _show_page() -> void:
+	if _page:
+		_window.remove_child(_page)
+		_page.queue_free()
+	_page = _make_page()
+	_page.position = PAGE.position
+	_page.size = PAGE.size
+	_window.add_child(_page)
+	_bar.show_current(_tabs.current)
+	_hint.text = _page.hint()
+
+
+func _make_page() -> MenuPage:
+	match _tabs.current:
+		MenuTabs.Tab.FLOWER:
+			return FlowerPage.new(_battler)
+		MenuTabs.Tab.BAG:
+			return BagPage.new(_inventory)
+		MenuTabs.Tab.MAP:
+			return MapPage.new(_map, _ground, _hero_cell)
+		MenuTabs.Tab.SYSTEM:
+			var system := SystemPage.new()
+			system.language_changed.connect(_show_page, CONNECT_DEFERRED)
+			return system
+	return EquipmentPage.new(_battler, _inventory, true)

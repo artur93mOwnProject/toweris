@@ -20,7 +20,8 @@ extends SceneTree
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
-##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu)
+##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu,
+##                                       tab_next / tab_prev = zakładki menu, map = zakładka mapy)
 ##   flag:quest_firewood                 ustaw flagę fabularną (test od środka fabuły, bez przechodzenia całości)
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi

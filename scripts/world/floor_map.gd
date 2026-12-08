@@ -10,7 +10,7 @@ extends Node2D
 ## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
 ## po wygranej z zasadzki bohater wychodzi dalej, po przegranej zostaje na mapie.
 ## Rozmowa może zamknąć rozdział planszą (ChapterCard), np. koniec prologu u mamy.
-## Esc otwiera menu ekwipunku.
+## Esc otwiera menu z zakładkami (TabbedMenu), M od razu zakładkę mapy.
 
 signal battle_started(monster: Monster)
 signal battle_finished(monster: Monster, result: Battle.Result)
@@ -196,15 +196,7 @@ func _spring(ambush: Ambush) -> bool:
 
 
 func _on_map_requested() -> void:
-	if not _can_open_screen():
-		return
-	_hero.release_keys()
-	get_tree().paused = true
-	var screen := FullMapScreen.new(self, get_node("Ground"), _hero)
-	screen.name = "FullMapScreen"
-	add_child(screen)
-	await screen.closed
-	get_tree().paused = false
+	_open_menu(MenuTabs.Tab.MAP)
 
 
 func _can_open_screen() -> bool:
@@ -212,14 +204,18 @@ func _can_open_screen() -> bool:
 
 
 func _on_menu_requested() -> void:
+	_open_menu(MenuTabs.Tab.HERO)
+
+
+func _open_menu(tab: MenuTabs.Tab) -> void:
 	if not _can_open_screen():
 		return
 	_hero.release_keys()
 	get_tree().paused = true
-	var menu := EquipmentMenu.new()
-	menu.name = "EquipmentMenu"
+	var menu := TabbedMenu.new(Game.party[0], Game.inventory, self, get_node("Ground"), _hero.cell)
+	menu.name = "TabbedMenu"
 	add_child(menu)
-	menu.open(Game.party[0], Game.inventory)
+	menu.open(tab)
 	await menu.closed
 	get_tree().paused = false
 

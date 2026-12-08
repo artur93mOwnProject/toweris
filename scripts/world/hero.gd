@@ -8,7 +8,7 @@ signal stepped(cell: Vector2i)
 signal encountered(monster: Monster)  # bohater wszedł na potwora
 signal bumped(cell: Vector2i)  # bohater próbował wejść na zablokowaną kratkę
 signal interacted(cell: Vector2i)  # klawisz akcji (Enter): kratka, na którą bohater patrzy
-signal menu_requested  # Esc: gracz chce otworzyć menu (na razie ekwipunek)
+signal menu_requested  # Esc: gracz chce otworzyć menu
 signal map_requested  # M: gracz chce zobaczyć mapę
 
 const ACTIONS := {

@@ -1,20 +1,15 @@
-class_name SkillTreeMenu
-extends CanvasLayer
-## Ekran kwiatu umiejętności (z ekwipunku, poza walką): kwiat (SkillFlowerView) i opis wybranego miejsca.
+class_name FlowerPage
+extends MenuPage
+## Zakładka Kwiat: kwiat umiejętności (SkillFlowerView) i opis wybranego miejsca.
 ## W lewo i w prawo kursor chodzi po umiejętnościach, a za ostatnią w płatku kwiat obraca się do sąsiedniego
 ## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter na otwartym
 ## miejscu otwiera listę (SkillPickList): znana umiejętność, która pasuje do miejsca, albo puste miejsce.
-## Wszystko, co stoi w kwiecie, jest w walce. R podnosi rangę za punkty rozwoju, Esc wraca (z listy do kwiatu).
+## Wszystko, co stoi w kwiecie, jest w walce. R podnosi rangę za punkty rozwoju, Esc wraca z listy do kwiatu.
 ## Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
 
-signal closed
-
-const LAYER := 60  ## nad ekranem ekwipunku
-const PANEL := Rect2(16, 12, 448, 246)
-const FLOWER := Rect2(14, 30, 236, 210)  ## wewnątrz panelu
-const INFO := Rect2(258, 30, 178, 186)  ## wewnątrz panelu
+const FLOWER := Rect2(14, 2, 236, 210)
+const INFO := Rect2(264, 20, 188, 192)
 const PADDING := Vector2(8, 6)
-const LINE := 13.0
 const STAGE_NAMES := ["BLOOM_SEED", "BLOOM_SPROUT", "BLOOM_BUD", "BLOOM_BLOOM"]
 const TURN_TIME := 0.25  ## obrót kwiatu o jeden płatek (sekundy)
 
@@ -27,22 +22,21 @@ var _message := ""  # odpowiedź na ostatnie R (np. za mało punktów)
 var _view: SkillFlowerView
 var _header: Label
 var _info: Label
-var _hint: Label
 var _pick: SkillPickList
 
 
-func open(user: Battler) -> void:
+func _init(user: Battler) -> void:
 	_user = user
-	layer = LAYER
-	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
 	_build()
 	_refresh()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func handle(event: InputEvent) -> bool:
 	if _pick.visible:
-		_pick_input(event)
-		return
+		return _pick_input(event)
 	if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
 		_move_side(-1)
 	elif event.is_action_pressed("move_right") or event.is_action_pressed("ui_right"):
@@ -57,15 +51,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		_open_pick()
 	elif event.is_action_pressed("rank_up"):
 		_raise()
-	elif event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		closed.emit()
-		queue_free()
-		return
 	else:
-		return
-	get_viewport().set_input_as_handled()
+		return false
 	_refresh()
+	return true
+
+
+func is_busy() -> bool:
+	return _pick.visible
+
+
+func hint() -> String:
+	return tr("TREE_PICK_HINT") if _pick.visible else tr("TREE_HINT")
 
 
 func _move_side(step: int) -> void:
@@ -86,28 +83,22 @@ func _open_pick() -> void:
 	if not _view.is_open(_cursor.stage):
 		return
 	_pick.open(_user, Petal.ORDER[_cursor.petal], _cursor.stage, _current())
-	_hint.text = tr("TREE_PICK_HINT")
 
 
-func _pick_input(event: InputEvent) -> void:
+func _pick_input(event: InputEvent) -> bool:
 	var step := MenuCursor.step_from(event)
 	if step != 0:
 		_pick.move(step)
 	elif event.is_action_pressed("ui_accept"):
 		_user.skills.place(Petal.ORDER[_cursor.petal], _cursor.stage, _cursor.side, _pick.current(),
 				_user.bloom_stage)
-		_close_pick()
+		_pick.hide()
 	elif event.is_action_pressed("ui_cancel"):
-		_close_pick()
+		_pick.hide()
 	else:
-		return
-	get_viewport().set_input_as_handled()
+		return false
 	_refresh()
-
-
-func _close_pick() -> void:
-	_pick.hide()
-	_hint.text = tr("TREE_HINT")
+	return true
 
 
 func _raise() -> void:
@@ -155,29 +146,20 @@ func _info_text() -> String:
 
 
 func _build() -> void:
-	var main := UiStyle.make_panel(PANEL, true)
-	add_child(main)
-	var title := UiStyle.make_label(tr("TREE_TITLE") % _user.display_name(), UiStyle.COLOR_INK_HIGHLIGHT)
-	title.position = PADDING
-	main.add_child(title)
 	_header = UiStyle.make_label("")
-	_header.position = Vector2(INFO.position.x, PADDING.y)  # nad opisem, z dala od nazw płatków
-	main.add_child(_header)
+	_header.position = Vector2(INFO.position.x, FLOWER.position.y)  # nad opisem, z dala od nazw płatków
+	add_child(_header)
 	_view = SkillFlowerView.new()
 	_view.user = _user
 	_view.position = FLOWER.position
 	_view.size = FLOWER.size
-	main.add_child(_view)
-	var info_panel := UiStyle.make_panel(Rect2(PANEL.position + INFO.position, INFO.size))
+	add_child(_view)
+	var info_panel := UiStyle.make_panel(INFO)
 	add_child(info_panel)
 	_info = UiStyle.make_label("", UiStyle.COLOR_INK)
 	_info.position = PADDING
 	_info.size = INFO.size - PADDING * 2
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info_panel.add_child(_info)
-	_hint = UiStyle.make_label(tr("TREE_HINT"), UiStyle.COLOR_INK_DISABLED)
-	_hint.position = Vector2(INFO.position.x, PANEL.size.y - PADDING.y - LINE - 4)
-	main.add_child(_hint)
-	_pick = SkillPickList.new(Rect2(PANEL.position + INFO.position, INFO.size))
+	_pick = SkillPickList.new(INFO)
 	add_child(_pick)
-

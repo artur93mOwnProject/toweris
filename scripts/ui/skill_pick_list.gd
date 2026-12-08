@@ -1,9 +1,9 @@
 class_name SkillPickList
 extends Panel
-## Lista wyboru umiejętności do miejsca kwiatu (SkillTreeMenu): pierwsza pozycja zostawia miejsce puste,
+## Lista wyboru umiejętności do miejsca kwiatu (FlowerPage): pierwsza pozycja zostawia miejsce puste,
 ## dalej znane umiejętności, które pasują do miejsca (SkillLoadout.choices). Te, które już są w kwiecie,
 ## mają dopisek po prawej (wybranie przenosi je tutaj). Pod listą opis wskazanej umiejętności.
-## Tylko wyświetlanie; wejście przekazuje SkillTreeMenu.
+## Tylko wyświetlanie; wejście przekazuje FlowerPage.
 
 const ROWS := 6  ## tyle wierszy widać naraz, reszta po przewinięciu (ListScroll)
 const LINE_HEIGHT := 13.0

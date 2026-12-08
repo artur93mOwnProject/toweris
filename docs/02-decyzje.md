@@ -194,6 +194,8 @@
 - Zamknięte drogi przy domu mówią neutralnie „Teraz nie mam po co tam iść.” zamiast o drewnie dla mamy, bo to zdanie pada też przed zleceniem i po prologu (propozycja AI, zatwierdzona 2026-12-08).
 - ~~King Slime w zasadzce ląduje obok bohatera~~ odrzucone 2026-12-08; bohater odskakuje do tyłu, a King Slime spada przed nim, między nim a wyjściem (projektant).
 - Legenda mapy pokazuje też znak „?” w wierszu „Cel” (propozycja AI, zatwierdzona 2026-12-08).
+- Menu pod Esc ma zakładki Bohater, Kwiat, Plecak, Mapa, System (bez pustych zakładek; Bestiariusz i Zadania później); Q/E zmieniają zakładkę, M otwiera od razu mapę (projektant).
+- Okno menu ma cienką zieloną ramkę zamiast ramki z różami i zajmuje prawie cały ekran; zastępuje to ramkę z różami w ekwipunku i kwiecie poza walką. Q/E zawijają, w otwartej liście Esc cofa, a Q/E i M nie działają; w walce ekwipunek zostaje osobnym małym oknem; w System wybór języka (en/pl, do zamknięcia gry) i wyjście z potwierdzeniem (propozycja AI, zatwierdzona 2026-12-08).
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.

@@ -26,6 +26,11 @@ func _ready() -> void:
 	_refresh()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _rows:  # zmiana języka w menu
+		_refresh()
+
+
 func _on_flag_set(_flag: String) -> void:
 	_refresh()
 

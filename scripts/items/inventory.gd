@@ -30,6 +30,15 @@ func count(item: Item) -> int:
 	return items.count(item)
 
 
+## Rodzaje przedmiotów bez powtórzeń, w kolejności zdobycia (lista w menu; sztuki liczy count()).
+func unique() -> Array[Item]:
+	var kinds: Array[Item] = []
+	for item in items:
+		if not kinds.has(item):
+			kinds.append(item)
+	return kinds
+
+
 ## Przedmioty, które da się założyć w danym miejscu (np. wszystkie bronie).
 func for_slot(slot: Item.Slot) -> Array[Item]:
 	return items.filter(func(item: Item) -> bool: return item.slot == slot)
