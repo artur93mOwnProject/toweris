@@ -35,7 +35,7 @@ skala całkowita, filtr nearest), więc na ekranie nie ma pół pikseli.
    przez `material = ... / null`, jak połysk pancerza w `battle.gd`).
 2. `/godot-check` (import łapie błędy kompilacji shadera).
 3. **Sprawdź nagraniem, nie jednym zrzutem** (`/zagraj-test` z `film:nazwa,2000`): sklej kolejne klatki
-   z wycinkiem wokół efektu w pasek, powiększ 3–5× NEAREST i obejrzyj. Szukaj: rozjeżdżania na paski,
+   z wycinkiem wokół efektu w jeden pasek (najwyżej 6–8 klatek), powiększ 2× NEAREST i obejrzyj raz. Szukaj: rozjeżdżania na paski,
    półprzezroczystych krawędzi, skoków przy zapętleniu, efektu widocznego tam, gdzie nie powinien.
    Efekt cykliczny (np. połysk co kilka sekund) znajdź w nagraniu po zmianie jasności wycinka.
 4. Pokaż projektantowi pasek klatek albo GIF (SendUserFile) z jednym zdaniem podpisu.

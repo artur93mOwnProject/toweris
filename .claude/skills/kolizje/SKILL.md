@@ -26,16 +26,17 @@ description: Pilnuje kolizji na mapach Toweris – footprinty obiektów dopasowa
 1. Zmień mapę przez jej builder w `tools/maps/build_*.gd` (nie ręcznie w `.tscn`, jeśli mapa ma builder), przebuduj z `-- --force`.
    Nowa mapa plenerowa: `WangMapBuilder` + `forest_border()` + `seal_border()` + `report_leaks()`.
 2. Nowy obiekt: footprint tylko pod częścią stojącą na ziemi; otwory (`openings`) np. na drzwi z `MapExit`.
-3. Wyrenderuj mapę dwa razy (z oknem, wynik do scratchpadu):
+3. Wyrenderuj mapę kolizji (z oknem, wynik do scratchpadu; nakładka leży na grafice mapy, więc zwykły podgląd jest zbędny):
    ```bash
-   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map.png" --scale=2
-   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions --scale=2
+   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions.png" --collisions
+   godot --path . --script res://tools/render_map.gd -- res://scenes/world/<mapa>.tscn "<scratchpad>/map_collisions_2x.png" --collisions --scale=2
    ```
+   Sam oglądam wersję 1× (mniej tokenów), projektantowi wysyłam 2× bez czytania jej.
    Czerwone = zablokowane, niebieskie = przejścia, żółte = dziury w brzegu. Konsola wypisuje `Dziury w brzegu` i `Przejścia bez dojścia`.
-4. Obejrzyj mapę kolizji: czy czerwone nie wystaje poza grafikę, czy da się obejść budynki, czy nie ma żółtych kratek
+4. Najpierw przeczytaj konsolę (dziury, przejścia bez dojścia), potem obejrzyj mapę kolizji 1×: czy czerwone nie wystaje poza grafikę, czy da się obejść budynki, czy nie ma żółtych kratek
    i czy pod każdą czerwoną kratką coś widać (zasada 4; tego test nie sprawdzi, tylko oko).
 5. Uruchom testy (`/godot-check`) i krótki `/zagraj-test` przy zmienionym miejscu (np. obejście domu, dojście do wyjścia).
-6. **Zawsze** wyślij projektantowi oba obrazy (mapa i mapa kolizji) z jednym zdaniem podpisu.
+6. **Zawsze** wyślij projektantowi mapę kolizji 2× (`SendUserFile`) z jednym zdaniem podpisu.
 
 ## Raport
 - Co zmieniono w kolizjach, wynik testu `test_map_collisions`, dziury (powinno być: brak), oba obrazy.

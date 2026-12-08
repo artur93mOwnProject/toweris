@@ -48,8 +48,8 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    Wynik zapisuj do pliku, nie przez potok (`| grep`), bo potok buforuje wyjście i ukrywa kod wyjścia. Test ma własny bezpiecznik 60 s.
    Opcjonalnie 3. argument: ścieżka sceny (`res://scenes/...tscn`), domyślnie scena główna.
 3. Przeczytaj wynik: linie z ruchem (`up:6: (21, 23) -> (21, 17), kroki 6/6`), `OK`/`FAIL` i kod wyjścia.
-4. **Obejrzyj zrzuty** (Read na PNG; dla czytelności powiększ 2–3× filtrem NEAREST albo sklej kilka obok siebie). Sprawdź: czy bohater stoi tam, gdzie powinien, kolejność rysowania (czy coś go nie zasłania), kamerę, artefakty pikseli.
-5. Najlepszy zrzut wyślij projektantowi (SendUserFile) z jednym zdaniem podpisu.
+4. **Obejrzyj zrzuty** tylko wtedy, gdy wynik tekstowy nie wystarcza (Read na PNG w skali 1×, bez powiększania; każdy obraz to dużo tokenów, więc najwyżej 1–2). Sprawdź: czy bohater stoi tam, gdzie powinien, kolejność rysowania (czy coś go nie zasłania), kamerę, artefakty pikseli.
+5. Najlepszy zrzut wyślij projektantowi (SendUserFile) z jednym zdaniem podpisu; nie czytaj go ponownie.
 
 ## Zmiana mapy
 Przy każdej zmianie mapy użyj też `/kolizje` (mapa kolizji dla projektanta, szczelny brzeg, footprinty), a przy wnętrzach i budynkach `/wnetrza`.

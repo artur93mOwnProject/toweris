@@ -26,7 +26,7 @@ description: Tworzy grafiki do Toweris w PixelLab (postacie, potwory, przedmioty
 1. Sprawdź saldo (`get_balance`) i koszt narzędzia (w jego opisie). Pokaż projektantowi: prompt, parametry, koszt, saldo. Czekaj na „tak”.
 2. Uruchom (postać/potwór: `create_character`; obiekt: `create_*_object`; kafelki: `create_topdown_tileset`). Zadania są w kolejce – czekaj narzędziem do czekania (`wait_for_jobs` / `get_character`), nie odpytuj w pętli co sekundę.
 3. Pobierz wynik (linki z `get_character` itp.) przez `curl -sSfL -o` do `art/pixellab/<nazwa>/` (surowe, + `preview.png` jeśli jest). Sprawdź rozmiary PNG.
-4. Obejrzyj każdy kierunek (Read na PNG, powiększ 4–8× NEAREST). Jeśli coś jest nie tak (zły kierunek, ucięte, inny styl), powiedz projektantowi, zanim użyjesz – kolejna próba to kolejne kredyty.
+4. Sklej wszystkie kierunki w jeden arkusz, powiększ 2–3× NEAREST i obejrzyj go jednym Read (nie każdy kierunek osobno). Jeśli coś jest nie tak (zły kierunek, ucięte, inny styl), powiedz projektantowi, zanim użyjesz – kolejna próba to kolejne kredyty.
 5. Skopiuj wersje do gry do `assets/sprites/<nazwa>/` (`south.png`, `east.png`, `north.png`, `west.png`) i podepnij je (np. podmień `placeholder.png` w scenie potwora; potwór ma jedną teksturę – na razie `south.png`, chyba że skrypt obsługuje kierunki).
 6. `/godot-check`, potem krótki `/zagraj-test` z `start:x,y` obok nowej grafiki i zrzutem ekranu dla projektanta.
 7. Zapisz id postaci/zadania z PixelLab w `art/SOURCES.md` (przyda się do animacji i wariantów).
