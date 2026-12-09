@@ -184,6 +184,11 @@ STAT_HP,HP,HP
 STAT_SP,SP,SP
 STAT_ATTACK,Attack,Atak
 STAT_DAMAGE,Damage,Obrażenia
+STAT_DAMAGE_REDUCTION,Damage reduction,Redukcja obrażeń
+STAT_MAGIC_REDUCTION,Magic reduction,Redukcja magii
+STAT_SKILL_BONUS,Skill damage,Siła umiejętności
+STAT_CRIT_CHANCE,Critical chance,Szansa na krytyk
+STAT_DODGE_CHANCE,Dodge chance,Szansa na unik
 STAT_DEFENSE,Defense,Obrona
 STAT_MAGIC_DEFENSE,Magic defense,Obrona magiczna
 STAT_POWER,Power,Moc

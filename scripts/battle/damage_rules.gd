@@ -15,6 +15,11 @@ static func power_multiplier(power: int) -> float:
 	return 1.0 + power * POWER_STEP
 
 
+## O ile procent Obrona (zwykła albo magiczna) zmniejsza obrażenia (bez zaokrąglenia do 1).
+static func reduction_percent(defense: int) -> float:
+	return 100.0 * (1.0 - DEFENSE_SCALE / (DEFENSE_SCALE + maxi(defense, 0)))
+
+
 ## Obrażenia po Obronie (zwykłej albo magicznej); trafienie za co najmniej 1 zostaje za co najmniej 1.
 static func mitigate(damage: int, defense: int) -> int:
 	if damage <= 0:

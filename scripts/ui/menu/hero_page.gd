@@ -10,16 +10,13 @@ const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const NAME_WIDTH := 140.0  ## imię między strzałkami
 const ARROW_GAP := 14.0
 const VALUE_X := 130.0  ## wartości lewej kolumny
-const RIGHT_COLUMN_X := 240.0
-const RIGHT_VALUE_X := 350.0
-const COLUMN_ROWS := 4  ## wierszy statystyk walki na kolumnę
+const RIGHT_COLUMN_X := 236.0  ## prawa kolumna: co statystyki dają w walce
+const RIGHT_VALUE_X := 386.0
 const BAR_X := 196.0
 const BAR_SIZE := Vector2(120, 6)
 const BAR_DROP := 7.0  ## pasek tyle pikseli pod górą wiersza: na wysokości środka liter
-const COMBAT_ROWS := 7  ## 4 w lewej kolumnie, 3 w prawej
 const SEPARATOR_LINE := 4.5
 const COMBAT_LINE := 5
-const WEAPON_LINE := 10
 
 var _picker: PartyPicker
 var _name: Label
@@ -27,7 +24,8 @@ var _level: Label
 var _xp: Label
 var _weapon: Label
 var _vital_labels: Array[Label] = []  ## na zmianę nazwa i wartość
-var _combat_labels: Array[Label] = []
+var _base_labels: Array[Label] = []
+var _detail_labels: Array[Label] = []
 var _bars: Array[HeroSheet.Row] = []
 
 
@@ -74,7 +72,8 @@ func _refresh() -> void:
 	_xp.text = tr("HERO_XP") % [hero.xp, hero.xp_to_next_level()]
 	_bars = HeroSheet.vital_rows(hero)
 	_fill(_vital_labels, _bars)
-	_fill(_combat_labels, HeroSheet.combat_rows(hero))
+	_fill(_base_labels, HeroSheet.base_rows(hero))
+	_fill(_detail_labels, HeroSheet.detail_rows(hero))
 	var weapon := hero.equipment.weapon
 	_weapon.text = "%s %s" % [tr("EQUIP_WEAPON"), tr(weapon.display_name) if weapon else tr("EQUIP_NONE")]
 	queue_redraw()
@@ -100,11 +99,12 @@ func _build() -> void:
 	_xp = _add_label(Vector2(MARGIN, _line_y(1)), UiStyle.COLOR_INK_NARRATION)
 	for i in 2:
 		_add_pair(_vital_labels, Vector2(MARGIN, _line_y(2 + i)), VALUE_X)
-	for i in COMBAT_ROWS:
-		var right := i >= COLUMN_ROWS
-		var x := RIGHT_COLUMN_X if right else MARGIN
-		_add_pair(_combat_labels, Vector2(x, _line_y(COMBAT_LINE + i % COLUMN_ROWS)), RIGHT_VALUE_X if right else VALUE_X)
-	_weapon = _add_label(Vector2(MARGIN, _line_y(WEAPON_LINE)))
+	for i in HeroSheet.ROWS_PER_COLUMN:
+		_add_pair(_base_labels, Vector2(MARGIN, _line_y(COMBAT_LINE + i)), VALUE_X)
+		_add_pair(_detail_labels, Vector2(RIGHT_COLUMN_X, _line_y(COMBAT_LINE + i)), RIGHT_VALUE_X)
+	_weapon = _add_label(Vector2(MARGIN, _line_y(1)))
+	_weapon.size.x = size.x - MARGIN * 2
+	_weapon.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 
 func _add_pair(labels: Array[Label], at: Vector2, value_x: float) -> void:

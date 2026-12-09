@@ -17,15 +17,34 @@ func _hero() -> Battler:
 	return Battler.new(stats)
 
 
-func test_combat_rows_in_card_order() -> void:
-	var rows := HeroSheet.combat_rows(_hero())
-	var keys: Array[String] = []
+func _values(rows: Array[HeroSheet.Row]) -> Array[String]:
 	var values: Array[String] = []
 	for row in rows:
-		keys.append(row.key)
 		values.append(row.value)
-	assert_eq(keys, ["STAT_ATTACK", "STAT_DAMAGE", "STAT_DEFENSE", "STAT_MAGIC_DEFENSE", "STAT_POWER", "STAT_SPEED", "STAT_LUCK"] as Array[String])
-	assert_eq(values, ["1", "3-5", "2", "1", "3", "5", "7"] as Array[String])
+	return values
+
+
+func test_base_rows_are_growing_stats() -> void:
+	var rows := HeroSheet.base_rows(_hero())
+	assert_eq(rows.size(), HeroSheet.ROWS_PER_COLUMN)
+	assert_eq(rows[0].key, "STAT_ATTACK")
+	assert_eq(_values(rows), ["1", "2", "1", "3", "5", "7"] as Array[String])
+
+
+func test_detail_rows_follow_damage_rules() -> void:
+	var rows := HeroSheet.detail_rows(_hero())
+	assert_eq(rows.size(), HeroSheet.ROWS_PER_COLUMN)
+	assert_eq(rows[0].key, "STAT_DAMAGE")
+	# Obrona 2: 10/12 obrażeń, czyli -16.7%; Moc 3: +15%; Szczęście 7: krytyk 7%, unik 3.5%
+	assert_eq(_values(rows), ["3-5", "16.7%", "9.1%", "+15%", "7%", "3.5%"] as Array[String])
+
+
+func test_chances_are_capped() -> void:
+	var hero := _hero()
+	hero.stats.luck = 80
+	var rows := HeroSheet.detail_rows(hero)
+	assert_eq(rows[4].value, "25%")
+	assert_eq(rows[5].value, "25%")
 
 
 func test_vital_rows_show_current_of_max_with_bar() -> void:
