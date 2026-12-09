@@ -181,6 +181,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 		bestiary.reveal(target.stats, skill.element)
 	if hit.blocked:
 		await _blocked(attacker, target, toward)
+	elif hit.dodged:
+		await _dodged(target)
 	else:
 		await _strike(attacker, target, hit, skill != null, toward)
 	await _stage.run_to(attacker, spot, DASH_SPEED)
@@ -201,6 +203,8 @@ func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool
 	var victim := _stage.actor(target)
 	if hit.broke_guard:
 		_hud.say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
+	elif hit.critical:
+		_hud.say(tr("BATTLE_CRITICAL"))
 	elif AFFINITY_TEXT.has(hit.affinity):
 		_hud.say(tr(AFFINITY_TEXT[hit.affinity]) % target.display_name())
 	if strong:
@@ -212,6 +216,12 @@ func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool
 	if not target.is_alive():
 		await _knock_out(target)
 	await get_tree().create_timer(AFTER_HIT).timeout
+
+
+## Cel zrobił unik (Szczęście): 0 obrażeń i napis.
+func _dodged(target: Battler) -> void:
+	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
+	await _hud.say(tr("BATTLE_DODGE") % target.display_name(), MESSAGE_TIME)
 
 
 ## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.

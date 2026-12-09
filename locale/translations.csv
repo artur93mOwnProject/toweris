@@ -43,6 +43,8 @@ ELEMENT_WATER,Water,Woda
 ELEMENT_EARTH,Earth,Ziemia
 ELEMENT_WIND,Wind,Wiatr
 ELEMENT_LIGHTNING,Lightning,Błyskawica
+BATTLE_CRITICAL,Critical hit!,Cios krytyczny!
+BATTLE_DODGE,%s dodges!,%s robi unik!
 BATTLE_GUARD_BROKEN,%s's armour shatters!,Pancerz pęka: %s!
 BATTLE_GUARD_RESTORED,%s's armour hardens again!,%s znów twardnieje!
 BATTLE_LEARNED,%s learned %s!,%s: nowa umiejętność %s!

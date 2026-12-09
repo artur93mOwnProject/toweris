@@ -11,6 +11,11 @@ enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sie
 @export var icon: Texture2D
 @export var slot := Slot.NONE
 @export var attack_bonus := 0  ## dodawane do ataku (min i max), gdy przedmiot jest założony
+@export var defense_bonus := 0  ## premie do pozostałych statystyk, gdy przedmiot jest założony
+@export var magic_defense_bonus := 0
+@export var power_bonus := 0
+@export var speed_bonus := 0
+@export var luck_bonus := 0
 @export var weapon_kind := WeaponKind.NONE
 
 

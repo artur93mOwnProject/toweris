@@ -53,6 +53,31 @@ func attack_max() -> int:
 	return stats.attack_max + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
 
 
+func defense() -> int:
+	return _grown(stats.defense, stats.defense_per_level) + equipment.stat_bonus(&"defense_bonus")
+
+
+func magic_defense() -> int:
+	return _grown(stats.magic_defense, stats.magic_defense_per_level) + equipment.stat_bonus(&"magic_defense_bonus")
+
+
+func power() -> int:
+	return _grown(stats.power, stats.power_per_level) + equipment.stat_bonus(&"power_bonus")
+
+
+func speed() -> int:
+	return _grown(stats.speed, stats.speed_per_level) + equipment.stat_bonus(&"speed_bonus")
+
+
+func luck() -> int:
+	return _grown(stats.luck, stats.luck_per_level) + equipment.stat_bonus(&"luck_bonus")
+
+
+## Statystyka po awansach: przyrost ułamkowy liczy się w dół (0.5 na poziom = +1 co dwa poziomy).
+func _grown(base: int, per_level: float) -> int:
+	return base + floori((level - 1) * per_level + 0.0001)
+
+
 ## Atak (min, max), gdyby postać miała założoną broń `weapon` zamiast obecnej (null = bez broni);
 ## podgląd w menu ekwipunku.
 func attack_with(weapon: Item) -> Vector2i:
@@ -72,10 +97,12 @@ func roll_attack(rng: RandomNumberGenerator) -> int:
 	return rng.randi_range(attack_min(), attack_max())
 
 
-## Obrażenia zwykłego ataku (`skill` = null) albo umiejętności (atak × moc umiejętności).
+## Obrażenia zwykłego ataku (`skill` = null) albo umiejętności (atak × moc umiejętności × Moc postaci).
 func roll_damage(skill: Skill, rng: RandomNumberGenerator) -> int:
 	var damage := roll_attack(rng)
-	return roundi(damage * skills.power_of(skill)) if skill else damage
+	if skill == null:
+		return damage
+	return roundi(damage * skills.power_of(skill) * DamageRules.power_multiplier(power()))
 
 
 func has_guard_up() -> bool:

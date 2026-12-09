@@ -7,6 +7,11 @@ extends Resource
 @export var attack_min := 1
 @export var attack_max := 2
 @export var max_sp := 0  ## punkty umiejętności (bohaterowie)
+@export var defense := 0  ## Obrona: zmniejsza obrażenia ciosów bez żywiołu (DamageRules)
+@export var magic_defense := 0  ## Obrona magiczna: zmniejsza obrażenia umiejętności z żywiołem
+@export var power := 0  ## Moc: siła umiejętności bloomu (+5% obrażeń umiejętności za punkt)
+@export var speed := 0  ## Szybkość: kto szybszy, ten wcześniej rusza się w rundzie (TurnOrder)
+@export var luck := 0  ## Szczęście: szansa na cios krytyczny (%) i unik (połowa tego)
 @export var battle_texture: Texture2D  # bohaterowie patrzą w lewo (west), potwory w prawo/przód
 ## Potwory: klatki animacji (data/sprites/, animacja `idle`); gdy są, walka gra je zamiast battle_texture.
 @export var battle_frames: SpriteFrames
@@ -20,6 +25,12 @@ extends Resource
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom
 @export var attack_per_level := 0  # bohaterowie: przyrost ataku (min i max) na poziom
 @export var sp_per_level := 0  # bohaterowie: przyrost max SP na poziom
+## Przyrosty ułamkowe (0.5 = +1 co dwa poziomy); każda postać ma własny profil rozwoju.
+@export var defense_per_level := 0.0
+@export var magic_defense_per_level := 0.0
+@export var power_per_level := 0.0
+@export var speed_per_level := 0.0
+@export var luck_per_level := 0.0
 
 @export_group("Żywioły")
 @export var weak_to: Array[Element.Kind] = []  ## te żywioły ranią mocniej (Element.MULTIPLIER)

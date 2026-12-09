@@ -23,7 +23,8 @@ static func enemy_target(party: Array[Battler], rng: RandomNumberGenerator) -> B
 
 
 ## Cios `attacker` w `target` (`skill` = null to zwykły atak): pancerz go odbija albo cios go rozbija,
-## potem obrażenia po słabości lub odporności na żywioł (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
+## cel może zrobić unik (Szczęście), potem obrażenia: krytyk, słabość lub odporność na żywioł, Obrona
+## celu (DamageRules), postawa obronna (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
 static func strike(attacker: Battler, target: Battler, skill: Skill, rng: RandomNumberGenerator) -> StrikeResult:
 	var result := StrikeResult.new()
 	if target.guard and target.guard.blocks(skill):
@@ -32,11 +33,24 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	if target.guard and target.guard.breaks(skill):
 		target.guard.shatter()
 		result.broke_guard = true
+	if not _sure_hit(attacker, skill) and DamageRules.happens(DamageRules.dodge_chance(target.luck()), rng):
+		result.dodged = true
+		return result
+	var damage := attacker.roll_damage(skill, rng)
+	if DamageRules.happens(DamageRules.crit_chance(attacker.luck()), rng):
+		result.critical = true
+		damage = DamageRules.critical(damage)
 	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
-	result.damage = target.take_damage(Element.apply(attacker.roll_damage(skill, rng), result.affinity))
+	damage = Element.apply(damage, result.affinity)
+	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, skill)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())
 	return result
+
+
+## Cios Crux zawsze trafia (nie da się przed nim zrobić uniku).
+static func _sure_hit(attacker: Battler, skill: Skill) -> bool:
+	return skill != null and skill == attacker.stats.crux_skill
 
 
 ## Czego bohater uczy się, gdy jego cios odbił się od pancerza `target` (null = niczego): ciosu

@@ -12,6 +12,11 @@ func attack_bonus() -> int:
 	return weapon.attack_bonus if weapon else 0
 
 
+## Premia założonych rzeczy do statystyki: `property` to pole Item, np. &"defense_bonus".
+func stat_bonus(property: StringName) -> int:
+	return int(weapon.get(property)) if weapon else 0
+
+
 ## Zakłada przedmiot z plecaka; poprzednio założony wraca do plecaka. false = nie da się założyć.
 func equip(item: Item, inventory: Inventory) -> bool:
 	if item == null or item.slot != Item.Slot.WEAPON or not inventory.remove(item):
