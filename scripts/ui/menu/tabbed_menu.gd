@@ -14,7 +14,7 @@ const MARGIN := 10.0
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
 
 var _tabs: MenuTabs
-var _battler: Battler
+var _party: Array[Battler]
 var _inventory: Inventory
 var _map: Node
 var _ground: TileMapLayer
@@ -26,10 +26,10 @@ var _page: MenuPage
 var _hint: Label
 
 
-func _init(battler: Battler, inventory: Inventory, map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
+func _init(party: Array[Battler], inventory: Inventory, map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
 	layer = LAYER
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_battler = battler
+	_party = party
 	_inventory = inventory
 	_map = map
 	_ground = ground
@@ -108,7 +108,7 @@ func _show_page() -> void:
 func _make_page() -> MenuPage:
 	match _tabs.current:
 		MenuTabs.Tab.FLOWER:
-			return FlowerPage.new(_battler)
+			return FlowerPage.new(_party[0])
 		MenuTabs.Tab.BAG:
 			return BagPage.new(_inventory)
 		MenuTabs.Tab.MAP:
@@ -117,4 +117,4 @@ func _make_page() -> MenuPage:
 			var system := SystemPage.new()
 			system.language_changed.connect(_show_page, CONNECT_DEFERRED)
 			return system
-	return EquipmentPage.new(_battler, _inventory, true)
+	return HeroPage.new(_party)

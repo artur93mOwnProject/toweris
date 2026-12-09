@@ -109,7 +109,6 @@ BLOOM_SEED,Seed,Nasiono
 BLOOM_SPROUT,Sprout,Kiełek
 BLOOM_BUD,Bud,Pąk
 BLOOM_BLOOM,Bloom,Rozkwit
-EQUIP_BLOOM,Bloom: %d points,Bloom: %d pkt
 EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
 ITEM_FIREWOOD,Firewood,Drewno
 ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.
@@ -178,3 +177,15 @@ SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
 SYSTEM_QUIT,Quit game,Wyjdź z gry
 SYSTEM_QUIT_ASK,Really quit? Progress is not saved yet.,Na pewno wyjść? Postęp nie jest jeszcze zapisywany.
 SYSTEM_QUIT_HINT,Enter: quit   Esc: back,Enter: wyjdź   Esc: wróć
+HERO_LEVEL,Level %d,Poziom %d
+HERO_XP,XP %d   next level in %d,PD %d   do awansu %d
+HERO_HINT,Left/Right: hero   Q/E: tab   Esc: close,Lewo/prawo: postać   Q/E: zakładka   Esc: zamknij
+STAT_HP,HP,HP
+STAT_SP,SP,SP
+STAT_ATTACK,Attack,Atak
+STAT_DAMAGE,Damage,Obrażenia
+STAT_DEFENSE,Defense,Obrona
+STAT_MAGIC_DEFENSE,Magic defense,Obrona magiczna
+STAT_POWER,Power,Moc
+STAT_SPEED,Speed,Szybkość
+STAT_LUCK,Luck,Szczęście

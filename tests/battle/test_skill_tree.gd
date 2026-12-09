@@ -9,8 +9,8 @@ var hero: Battler
 func before_each() -> void:
 	var stats := BattlerStats.new()
 	stats.max_hp = 30
-	stats.attack_min = 10
-	stats.attack_max = 10
+	stats.damage_min = 10
+	stats.damage_max = 10
 	hero = Battler.new(stats)
 
 

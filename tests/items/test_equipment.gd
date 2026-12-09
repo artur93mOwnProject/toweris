@@ -74,13 +74,13 @@ func test_inventory_lists_items_for_slot() -> void:
 
 func test_battler_attack_includes_weapon_bonus() -> void:
 	var stats := BattlerStats.new()
-	stats.attack_min = 4
-	stats.attack_max = 6
+	stats.damage_min = 4
+	stats.damage_max = 6
 	var hero := Battler.new(stats)
 	inventory.add(axe)
 	hero.equipment.equip(axe, inventory)
-	assert_eq(hero.attack_min(), 6)
-	assert_eq(hero.attack_max(), 8)
+	assert_eq(hero.damage_min(), 6)
+	assert_eq(hero.damage_max(), 8)
 
 
 func test_weapon_choices_without_weapon_lists_only_inventory() -> void:
@@ -99,11 +99,11 @@ func test_weapon_choices_with_weapon_ends_with_remove() -> void:
 
 func test_attack_preview_with_other_weapon() -> void:
 	var stats := BattlerStats.new()
-	stats.attack_min = 4
-	stats.attack_max = 6
+	stats.damage_min = 4
+	stats.damage_max = 6
 	var hero := Battler.new(stats)
-	assert_eq(hero.attack_with(axe), Vector2i(6, 8))
+	assert_eq(hero.damage_with(axe), Vector2i(6, 8))
 	inventory.add(axe)
 	hero.equipment.equip(axe, inventory)
-	assert_eq(hero.attack_with(sword), Vector2i(8, 10))
-	assert_eq(hero.attack_with(null), Vector2i(4, 6), "podgląd zdjęcia broni")
+	assert_eq(hero.damage_with(sword), Vector2i(8, 10))
+	assert_eq(hero.damage_with(null), Vector2i(4, 6), "podgląd zdjęcia broni")

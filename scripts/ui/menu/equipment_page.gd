@@ -1,7 +1,7 @@
 class_name EquipmentPage
 extends MenuPage
-## Statystyki postaci, założona broń i wybór broni z plecaka z podglądem ataku: zakładka Bohater,
-## a w walce zawartość okna EquipmentMenu. Układ dopasowuje się do rozmiaru nadanego z zewnątrz.
+## Statystyki postaci, założona broń i wybór broni z plecaka z podglądem ataku: zawartość okna
+## EquipmentMenu w walce. Układ dopasowuje się do rozmiaru nadanego z zewnątrz.
 ## Zasady zakładania są w Equipment; tu tylko wyświetlanie i wejście.
 
 const LIST_SIZE := Vector2(204, 100)
@@ -15,24 +15,20 @@ const NO_CURSOR := "   "
 
 var _battler: Battler
 var _inventory: Inventory
-var _show_points: bool
 var _choosing := false  ## otwarta lista broni
 var _cursor := MenuCursor.new()
 var _choices: Array[Item] = []
 
 var _stats: Label
-var _points: Label
 var _weapon_row: Label
 var _list_panel: Panel
 var _list_rows: Array[Label] = []
 var _info: Label
 
 
-## `show_points`: czy pokazać punkty bloomu (poza walką).
-func _init(battler: Battler, inventory: Inventory, show_points := false) -> void:
+func _init(battler: Battler, inventory: Inventory) -> void:
 	_battler = battler
 	_inventory = inventory
-	_show_points = show_points
 
 
 func _ready() -> void:
@@ -81,9 +77,8 @@ func _confirm() -> void:
 
 
 func _refresh() -> void:
-	var attack := _battler.attack_with(_battler.equipment.weapon)
+	var attack := _battler.damage_with(_battler.equipment.weapon)
 	_stats.text = tr("EQUIP_STATS") % [_battler.display_name(), _battler.level, attack.x, attack.y]
-	_points.text = tr("EQUIP_BLOOM") % _battler.skill_points
 	var weapon := _battler.equipment.weapon
 	_weapon_row.text = "%s%s %s" % [NO_CURSOR if _choosing else CURSOR, tr("EQUIP_WEAPON"), _item_name(weapon)]
 	UiStyle.paint_choice(_weapon_row, not _choosing)
@@ -107,8 +102,8 @@ func _info_text() -> String:
 	if _choices.is_empty():
 		return tr("EQUIP_EMPTY")
 	var choice := _choices[_cursor.index]
-	var now := _battler.attack_with(_battler.equipment.weapon)
-	var after := _battler.attack_with(choice)
+	var now := _battler.damage_with(_battler.equipment.weapon)
+	var after := _battler.damage_with(choice)
 	var preview := tr("EQUIP_PREVIEW") % [now.x, now.y, after.x, after.y]
 	return "%s\n%s" % [tr(choice.description) if choice else "", preview]
 
@@ -119,8 +114,6 @@ func _item_name(item: Item) -> String:
 
 func _build() -> void:
 	_stats = _add_row(0)
-	_points = _add_row(1)
-	_points.visible = _show_points
 	_weapon_row = _add_row(3)
 
 	var info_panel := UiStyle.make_panel(Rect2(MARGIN, size.y - INFO_HEIGHT - 6, size.x - MARGIN * 2, INFO_HEIGHT))

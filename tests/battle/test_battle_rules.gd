@@ -122,8 +122,8 @@ func test_defending_target_takes_half() -> void:
 	var hero := _battler(20)
 	hero.defend()
 	var attacker := _battler(10)
-	attacker.stats.attack_min = 4
-	attacker.stats.attack_max = 4
+	attacker.stats.damage_min = 4
+	attacker.stats.damage_max = 4
 	assert_eq(BattleRules.strike(attacker, hero, null, _rng(1)).damage, 2)
 
 

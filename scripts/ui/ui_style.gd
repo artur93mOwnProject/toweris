@@ -31,6 +31,11 @@ const COLOR_HIGHLIGHT := Color("ffe066")  # aktywny wybór, imię mówcy
 const COLOR_DISABLED := Color("9aa0b5")  # np. bohater bez przytomności
 const COLOR_NARRATION := Color("d8e2ff")  # tekst narratora
 const COLOR_OUTLINE := Color("101830")  # obrys liczb, ciemne tło pod okienkami
+const COLOR_BAR_EMPTY := Color("3a2030")  # puste tło pasków HP i SP
+const COLOR_BAR_HP := Color("6cd05a")
+const COLOR_BAR_HP_LOW := Color("e8504a")
+const COLOR_BAR_SP := Color("5aa8f0")
+const BAR_LOW_HP := 0.3  ## poniżej tej części HP pasek robi się czerwony
 
 
 ## Tło okienka: papier z cienką ramką z łodyżki, a z `framed` pełna ramka z pąkami w rogach (dla dużych
@@ -93,6 +98,11 @@ static func draw_bar(item: CanvasItem, rect: Rect2, part: float, fill: Color, em
 	item.draw_rect(rect.grow(1), COLOR_OUTLINE)
 	item.draw_rect(rect, empty)
 	item.draw_rect(Rect2(rect.position, Vector2(bar_fill(rect.size.x, part), rect.size.y)), fill)
+
+
+## Kolor paska HP wypełnionego w części `part`: czerwony, gdy zostało mało.
+static func hp_bar_color(part: float) -> Color:
+	return COLOR_BAR_HP_LOW if part < BAR_LOW_HP else COLOR_BAR_HP
 
 
 ## Znak z pikseli `shape` (lewy górny róg w `origin`) z ciemnym obrysem: znaczniki zadań i mapa.

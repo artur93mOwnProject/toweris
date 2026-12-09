@@ -57,7 +57,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Efekty ciosów (cięcie, iskra, błysk, liczby, rozpad potwora) i walka na mapie jako arena z dużym kwiatem komend (Atak, Umiejętności, Obrona, Przedmioty, Ucieczka)
 - [ ] Interfejs: ramki okien, ~~czcionka pixelowa~~ (zrobione 2026-12-09: m6x11plus), ikony
 - [x] Statystyki w walce: Obrona, Obrona magiczna, Moc, Szybkość, Szczęście (z testami)
-- [ ] Menu, zakładka Bohater: karta postaci z pełnymi statystykami, przełączanie postaci
+- [x] Menu, zakładka Bohater: karta postaci z pełnymi statystykami, przełączanie postaci
 - [ ] Menu, zakładka Ekwipunek (jak Diablo): postać i 7 miejsc; potem warstwy rzeczy na postaci (tylko w menu)
 
 ## Później w etapie 1 (po prologu)

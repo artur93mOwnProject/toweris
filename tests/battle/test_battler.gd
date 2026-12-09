@@ -8,8 +8,8 @@ func before_each() -> void:
 	stats = BattlerStats.new()
 	stats.display_name = "NAME_HERO"
 	stats.max_hp = 30
-	stats.attack_min = 4
-	stats.attack_max = 6
+	stats.damage_min = 4
+	stats.damage_max = 6
 	stats.hp_per_level = 6
 	stats.attack_per_level = 1
 
@@ -54,8 +54,8 @@ func test_level_up_raises_stats_and_heals() -> void:
 	b.gain_xp(10)
 	assert_eq(b.max_hp(), 36)
 	assert_eq(b.hp, 36, "awans leczy do pełna")
-	assert_eq(b.attack_min(), 5)
-	assert_eq(b.attack_max(), 7)
+	assert_eq(b.damage_min(), 5)
+	assert_eq(b.damage_max(), 7)
 
 
 func test_roll_attack_stays_in_range() -> void:
@@ -90,3 +90,15 @@ func test_defend_regains_a_little_sp_up_to_max() -> void:
 	b.sp = b.max_sp()
 	b.defend()
 	assert_eq(b.sp, b.max_sp())
+
+
+func test_damage_is_range_plus_attack() -> void:
+	stats.attack = 3
+	stats.damage_min = 1
+	stats.damage_max = 3
+	var b := Battler.new(stats)
+	assert_eq(b.attack(), 3)
+	assert_eq(Vector2i(b.damage_min(), b.damage_max()), Vector2i(4, 6))
+	b.gain_xp(10)
+	assert_eq(b.attack(), 4, "Atak rośnie z poziomem")
+	assert_eq(b.damage_max(), 7)

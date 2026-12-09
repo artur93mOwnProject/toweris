@@ -8,8 +8,9 @@
 script = ExtResource("1_stats")
 display_name = "NAME_HERO"
 max_hp = 30
-attack_min = 4
-attack_max = 6
+attack = 3
+damage_min = 1
+damage_max = 3
 max_sp = 10
 defense = 2
 magic_defense = 1

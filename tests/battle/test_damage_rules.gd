@@ -5,8 +5,8 @@ extends TestCase
 func _battler(attack := 4) -> Battler:
 	var stats := BattlerStats.new()
 	stats.max_hp = 100
-	stats.attack_min = attack
-	stats.attack_max = attack
+	stats.damage_min = attack
+	stats.damage_max = attack
 	return Battler.new(stats)
 
 

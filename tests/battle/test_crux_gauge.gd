@@ -32,8 +32,8 @@ func test_zero_damage_gives_nothing_and_spend_empties() -> void:
 func test_strike_charges_both_sides() -> void:
 	var stats := BattlerStats.new()
 	stats.max_hp = 20
-	stats.attack_min = 10
-	stats.attack_max = 10
+	stats.damage_min = 10
+	stats.damage_max = 10
 	var a := Battler.new(stats)
 	var b := Battler.new(stats)
 	BattleRules.strike(a, b, null, RandomNumberGenerator.new())

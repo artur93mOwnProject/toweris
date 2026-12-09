@@ -13,8 +13,8 @@ var inventory: Inventory
 func before_each() -> void:
 	stats = BattlerStats.new()
 	stats.max_hp = 30
-	stats.attack_min = 5
-	stats.attack_max = 5
+	stats.damage_min = 5
+	stats.damage_max = 5
 	stats.max_sp = 10
 	stats.sp_per_level = 2
 	hero = Battler.new(stats)

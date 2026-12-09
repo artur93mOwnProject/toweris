@@ -13,7 +13,7 @@ const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 ## Najmniejsze i największe obrażenia, jakie `user` zada umiejętnością `skill` (jak Battler.roll_damage).
 static func damage_range(user: Battler, skill: Skill) -> Vector2i:
 	var power := user.skills.power_of(skill)
-	return Vector2i(roundi(user.attack_min() * power), roundi(user.attack_max() * power))
+	return Vector2i(roundi(user.damage_min() * power), roundi(user.damage_max() * power))
 
 
 ## Czy umiejętność w ogóle zadaje obrażenia (wzmocnienia i leczenie nie mają zakresu).

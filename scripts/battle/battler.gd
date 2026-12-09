@@ -45,12 +45,18 @@ func max_sp() -> int:
 	return stats.max_sp + (level - 1) * stats.sp_per_level
 
 
-func attack_min() -> int:
-	return stats.attack_min + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
+## Atak: baza postaci, przyrost z poziomem i premia założonej broni.
+func attack() -> int:
+	return stats.attack + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
 
 
-func attack_max() -> int:
-	return stats.attack_max + (level - 1) * stats.attack_per_level + equipment.attack_bonus()
+## Obrażenia ciosu (min i max) = zakres postaci + Atak.
+func damage_min() -> int:
+	return stats.damage_min + attack()
+
+
+func damage_max() -> int:
+	return stats.damage_max + attack()
 
 
 func defense() -> int:
@@ -80,9 +86,9 @@ func _grown(base: int, per_level: float) -> int:
 
 ## Atak (min, max), gdyby postać miała założoną broń `weapon` zamiast obecnej (null = bez broni);
 ## podgląd w menu ekwipunku.
-func attack_with(weapon: Item) -> Vector2i:
+func damage_with(weapon: Item) -> Vector2i:
 	var bonus := (weapon.attack_bonus if weapon else 0) - equipment.attack_bonus()
-	return Vector2i(attack_min() + bonus, attack_max() + bonus)
+	return Vector2i(damage_min() + bonus, damage_max() + bonus)
 
 
 func xp_to_next_level() -> int:
@@ -94,7 +100,7 @@ func is_alive() -> bool:
 
 
 func roll_attack(rng: RandomNumberGenerator) -> int:
-	return rng.randi_range(attack_min(), attack_max())
+	return rng.randi_range(damage_min(), damage_max())
 
 
 ## Obrażenia zwykłego ataku (`skill` = null) albo umiejętności (atak × moc umiejętności × Moc postaci).

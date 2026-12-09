@@ -212,7 +212,7 @@ func _open_menu(tab: MenuTabs.Tab) -> void:
 		return
 	_hero.release_keys()
 	get_tree().paused = true
-	var menu := TabbedMenu.new(Game.party[0], Game.inventory, self, get_node("Ground"), _hero.cell)
+	var menu := TabbedMenu.new(Game.party, Game.inventory, self, get_node("Ground"), _hero.cell)
 	menu.name = "TabbedMenu"
 	add_child(menu)
 	menu.open(tab)

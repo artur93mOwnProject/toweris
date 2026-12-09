@@ -8,8 +8,8 @@
 script = ExtResource("1_stats")
 display_name = "NAME_SLIME"
 max_hp = 12
-attack_min = 1
-attack_max = 3
+damage_min = 1
+damage_max = 3
 speed = 3
 luck = 2
 battle_texture = ExtResource("2_tex")

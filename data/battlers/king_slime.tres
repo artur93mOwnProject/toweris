@@ -10,8 +10,9 @@
 script = ExtResource("1_stats")
 display_name = "NAME_KING_SLIME"
 max_hp = 50
-attack_min = 3
-attack_max = 5
+attack = 2
+damage_min = 1
+damage_max = 3
 defense = 2
 magic_defense = 1
 speed = 2

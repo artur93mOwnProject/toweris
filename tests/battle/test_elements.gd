@@ -6,8 +6,8 @@ func _slime() -> BattlerStats:
 	var stats := BattlerStats.new()
 	stats.display_name = "NAME_SLIME"
 	stats.max_hp = 100
-	stats.attack_min = 1
-	stats.attack_max = 1
+	stats.damage_min = 1
+	stats.damage_max = 1
 	stats.weak_to = [Element.Kind.FIRE]
 	stats.resists = [Element.Kind.WATER]
 	return stats
@@ -37,8 +37,8 @@ func test_apply_scales_damage_but_keeps_a_hit() -> void:
 func test_strike_uses_element_of_skill() -> void:
 	var hero_stats := BattlerStats.new()
 	hero_stats.max_hp = 10
-	hero_stats.attack_min = 10
-	hero_stats.attack_max = 10
+	hero_stats.damage_min = 10
+	hero_stats.damage_max = 10
 	var hero := Battler.new(hero_stats)
 	var rng := RandomNumberGenerator.new()
 	var fire := BattleRules.strike(hero, Battler.new(_slime()), _skill(Element.Kind.FIRE), rng)
