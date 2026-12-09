@@ -6,7 +6,7 @@ extends Panel
 ## Tylko wyświetlanie; wejście przekazuje FlowerPage.
 
 const ROWS := 6  ## tyle wierszy widać naraz, reszta po przewinięciu (ListScroll)
-const LINE_HEIGHT := 13.0
+const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const PADDING := Vector2(8, 6)
 const LIST_TOP := 16.0  ## pod tytułem
 const CURSOR := "> "

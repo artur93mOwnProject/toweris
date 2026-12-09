@@ -3,7 +3,7 @@ extends RefCounted
 ## Co karta umiejętności w walce mówi o umiejętności, bez sceny (do testów): zakres obrażeń w rękach
 ## danej postaci (z bronią, którą ma teraz założoną) i cechy jako klucze tłumaczeń.
 
-const TRAIT_SEPARATOR := " · "
+const TRAIT_SEPARATOR := ", "  ## czcionka nie ma „·”
 const TRAIT_BREAKS_GUARD := "SKILL_TRAIT_BREAKS_GUARD"
 const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 	Item.WeaponKind.BLADE: "SKILL_TRAIT_NEEDS_BLADE",
@@ -41,7 +41,7 @@ static func damage_text(user: Battler, skill: Skill) -> String:
 	return TranslationServer.translate("SKILL_DAMAGE") % [span.x, span.y]
 
 
-## Gotowy napis cech („Breaks armour · Needs a blade”).
+## Gotowy napis cech („Breaks armour, Needs a blade”).
 static func traits_text(skill: Skill) -> String:
 	var names := PackedStringArray()
 	for key in traits(skill):

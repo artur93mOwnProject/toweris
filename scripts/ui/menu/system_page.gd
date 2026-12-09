@@ -8,7 +8,7 @@ signal language_changed
 enum Row { LANGUAGE, QUIT }
 
 const ORIGIN := Vector2(12, 8)
-const LINE_HEIGHT := 16.0
+const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const CURSOR := "> "
 const NO_CURSOR := "   "
 

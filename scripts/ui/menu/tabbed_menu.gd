@@ -9,7 +9,7 @@ signal closed
 const LAYER := 50
 const PANEL := Rect2(8, 8, 464, 254)
 const PAGE := Rect2(0, 22, 464, 214)  ## wewnątrz okna, pod paskiem zakładek
-const HINT_Y := 238.0
+const HINT_Y := 234.0
 const MARGIN := 10.0
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
 

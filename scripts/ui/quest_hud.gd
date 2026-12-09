@@ -5,8 +5,8 @@ extends CanvasLayer
 
 const LAYER := 10
 const MARGIN := Vector2(6, 6)
-const PADDING := Vector2(6, 3)
-const ROW_HEIGHT := 14.0
+const PADDING := Vector2(6, 1)  ## pionowo mało: nad literami jest już miejsce na kreski (LINE_HEIGHT)
+const ROW_HEIGHT := UiStyle.LINE_HEIGHT
 const WIDTH := 96.0
 
 var _panel: Panel

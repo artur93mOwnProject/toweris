@@ -5,7 +5,7 @@ extends MenuPage
 const LIST := Rect2(12, 4, 220, 200)
 const INFO := Rect2(240, 4, 212, 200)
 const PADDING := Vector2(8, 8)
-const LINE_HEIGHT := 16.0
+const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const ICON_BOX := Vector2(14, 14)
 const TEXT_X := 22.0
 const BIG_ICON_SCALE := 3

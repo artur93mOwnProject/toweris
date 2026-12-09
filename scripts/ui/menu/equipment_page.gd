@@ -9,7 +9,7 @@ const LIST_Y := 30.0
 const INFO_HEIGHT := 50.0
 const MARGIN := 12.0
 const PADDING := Vector2(12, 8)
-const LINE_HEIGHT := 14.0
+const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const CURSOR := "> "
 const NO_CURSOR := "   "
 

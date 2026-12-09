@@ -7,7 +7,7 @@ extends MenuPage
 ## Wszystko, co stoi w kwiecie, jest w walce. R podnosi rangę za punkty rozwoju, Esc wraca z listy do kwiatu.
 ## Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
 
-const FLOWER := Rect2(14, 2, 236, 210)
+const FLOWER := Rect2(14, 10, 236, 204)
 const INFO := Rect2(264, 20, 188, 192)
 const PADDING := Vector2(8, 6)
 const STAGE_NAMES := ["BLOOM_SEED", "BLOOM_SPROUT", "BLOOM_BUD", "BLOOM_BLOOM"]
@@ -147,7 +147,7 @@ func _info_text() -> String:
 
 func _build() -> void:
 	_header = UiStyle.make_label("")
-	_header.position = Vector2(INFO.position.x, FLOWER.position.y)  # nad opisem, z dala od nazw płatków
+	_header.position = Vector2(INFO.position.x, INFO.position.y - UiStyle.LINE_HEIGHT)  # nad opisem, z dala od nazw płatków
 	add_child(_header)
 	_view = SkillFlowerView.new()
 	_view.user = _user

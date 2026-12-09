@@ -196,6 +196,7 @@
 - Legenda mapy pokazuje też znak „?” w wierszu „Cel” (propozycja AI, zatwierdzona 2026-12-08).
 - Menu pod Esc ma zakładki Bohater, Kwiat, Plecak, Mapa, System (bez pustych zakładek; Bestiariusz i Zadania później); Q/E zmieniają zakładkę, M otwiera od razu mapę (projektant).
 - Okno menu ma cienką zieloną ramkę zamiast ramki z różami i zajmuje prawie cały ekran; zastępuje to ramkę z różami w ekwipunku i kwiecie poza walką. Q/E zawijają, w otwartej liście Esc cofa, a Q/E i M nie działają; w walce ekwipunek zostaje osobnym małym oknem; w System wybór języka (en/pl, do zamknięcia gry) i wyjście z potwierdzeniem (propozycja AI, zatwierdzona 2026-12-08).
+- Czcionka gry: pixelowa m6x11plus (Daniel Linssen; darmowa z podaniem autora w napisach końcowych) w rozmiarze 18, czyli 1 piksel czcionki na 1 piksel gry; odrzucone: Galmuri, Departure Mono, m5x7 (za delikatna do ramki), monogram, Jacquarda Bastarda, Press Start 2P, Monocraft, Ark Pixel (projektant, 2026-12-09). Czcionka nie ma „–”, „…” ani „·”, więc teksty używają „-”, „...” i przecinka; test `tests/ui/test_font.gd` pilnuje znaków w `translations.csv` (propozycja AI).
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.

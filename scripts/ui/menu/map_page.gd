@@ -3,13 +3,14 @@ extends MenuPage
 ## Zakładka Mapa: cała lokacja (obraz, cel, przejścia) z nazwą i legendą.
 
 const MAP_BOX := Rect2(14, 18, 312, 192)
-const LEGEND := Rect2(336, 18, 116, 80)
+const LEGEND := Rect2(336, 18, 116, 84)
 const TITLE_Y := 2.0
-const ICON_X := 22.0  ## środek kolumny znaków
+const ICON_X := 20.0  ## środek kolumny znaków
 const ICON_GAP := 12.0  ## odstęp środków, gdy w wierszu jest kilka znaków
-const TEXT_X := 42.0
+const TEXT_X := 44.0
 const FIRST_ROW := 24.0
-const ROW := 18.0
+const ROW := UiStyle.LINE_HEIGHT
+const ICON_DROP := 10.0  ## środek znaku na wysokości środka wielkich liter w wierszu
 
 var _map: Node
 var _ground: TileMapLayer
@@ -76,5 +77,5 @@ func _add_legend() -> void:
 			for j in shapes.size():
 				var shape: Array[Vector2i] = shapes[j]
 				var x := ICON_X + (j - (shapes.size() - 1) / 2.0) * ICON_GAP
-				var center := Vector2(x, FIRST_ROW + i * ROW + 7)
+				var center := Vector2(x, FIRST_ROW + i * ROW + ICON_DROP)
 				UiStyle.draw_icon(icons, shape, (center - Vector2(MapIcons.size_of(shape) / 2)).floor(), rows[i][1]))

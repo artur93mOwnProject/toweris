@@ -10,7 +10,7 @@ signal finished
 const SCREEN := Vector2(480, 270)
 const MARGIN := 8.0 + UiStyle.FRAME_OVERHANG  ## ramka z pąkami wystaje poza okno
 const BOX_HEIGHT := 64.0
-const PADDING := Vector2(10, 6)
+const PADDING := Vector2(14, 4)  ## z boku więcej: łodyżka ramki wchodzi kilka pikseli w okno
 const NAME_TAB_SIZE := Vector2(96, 18)
 const NAME_TAB_OFFSET := Vector2(8, -14)  # zakładka z imieniem nachodzi na górną ramkę okna
 const ARROW_POINTS := [Vector2(0, 0), Vector2(8, 0), Vector2(4, 4)]  # trójkąt w dół (czcionka nie ma ▼)

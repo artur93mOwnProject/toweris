@@ -23,6 +23,7 @@ extends SceneTree
 ##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu,
 ##                                       tab_next / tab_prev = zakładki menu, map = zakładka mapy)
 ##   flag:quest_firewood                 ustaw flagę fabularną (test od środka fabuły, bez przechodzenia całości)
+##   locale:pl                           zmień język gry (np. zrzuty po polsku; domyślnie en)
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
 ##   equip:axe                           daj przedmiot z data/items/<nazwa>.tres i załóż go bohaterowi
 ##   hp:1                                ustaw HP bohatera (np. żeby sprawdzić przegraną walkę)
@@ -155,6 +156,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 						member.xp, member.xp_to_next_level(), member.hp, member.max_hp(), member.sp, member.max_sp()])
 		elif verb == "flag":
 			root.get_node("Game").call("set_flag", arg)
+		elif verb == "locale":
+			TranslationServer.set_locale(arg)
 		elif verb == "give":
 			root.get_node("Game").get("inventory").add(load("res://data/items/%s.tres" % arg))
 		elif verb == "equip":

@@ -6,8 +6,8 @@ extends Panel
 
 const TOP := 30.0  ## górna krawędź okienka (piksele ekranu)
 const MIN_WIDTH := 280.0  ## krótkie komunikaty mają stałą szerokość, żeby okienko nie skakało
-const MIN_HEIGHT := 22.0
-const PADDING := Vector2(8, 4)  ## odstęp tekstu od krawędzi okienka
+const MIN_HEIGHT := UiStyle.LINE_HEIGHT + 4.0
+const PADDING := Vector2(8, 2)  ## odstęp tekstu od krawędzi okienka
 const SCREEN_MARGIN := 10.0  ## okienko nie podchodzi bliżej krawędzi ekranu
 
 var _label: Label

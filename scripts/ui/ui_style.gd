@@ -5,8 +5,12 @@ extends RefCounted
 ## małe tylko cienką zieloną ramkę. Tekst na papierze ciemnobrązowy (COLOR_INK…), napisy na mapie
 ## i obrazach białe z ciemnym obrysem (COLOR_TEXT…). Zmiana tutaj zmienia wszystkie okienka.
 
-const FONT_SIZE := 10
-const TITLE_FONT_SIZE := 40
+## Czcionka m6x11plus (data/ui/theme.tres, domyślny motyw projektu): siatka 18, więc rozmiar tylko
+## 18 albo 36 (1 albo 2 piksele ekranu na piksel czcionki), inaczej litery się rozmazują.
+const FONT := preload("res://assets/fonts/m6x11plus.ttf")
+const FONT_SIZE := 18
+const TITLE_FONT_SIZE := FONT_SIZE * 2
+const LINE_HEIGHT := 18.0  ## wysokość linii tekstu (z miejscem na ogonki i kreski nad wielkimi literami)
 const OUTLINE_SIZE := 4
 const BORDER_WIDTH := 2
 const CORNER_RADIUS := 2

@@ -3,12 +3,13 @@ extends Panel
 ## Karta bohatera w walce (prawy dolny róg): imię, HP i SP liczbami i grubymi paskami, tarcza przy
 ## obronie. Postać, która teraz wybiera, ma złote imię.
 
-const SIZE := Vector2(156, 42)
+const SIZE := Vector2(156, 50)
 const BAR_X := 26  ## pasek z odstępem od napisu „HP”/„SP”
 const BAR_WIDTH := 66
 const BAR_HEIGHT := 4
-const HP_Y := 21
-const SP_Y := 33
+const HP_Y := 24
+const SP_Y := 38
+const LABEL_RISE := 8  ## napis tyle pikseli nad paskiem: środek wielkich liter na wysokości paska
 const VALUE_X := 98
 const LOW_HP := 0.3  ## poniżej tej części HP pasek robi się czerwony
 const COLOR_EMPTY := Color("3a2030")
@@ -33,11 +34,11 @@ static func create(battler: Battler) -> PartyCard:
 func _ready() -> void:
 	add_theme_stylebox_override("panel", UiStyle.window_style())
 	size = SIZE
-	_name = _label(Vector2(8, 3))
-	_hp = _label(Vector2(VALUE_X, HP_Y - 7))
-	_sp = _label(Vector2(VALUE_X, SP_Y - 7))
-	_label(Vector2(8, HP_Y - 7)).text = "HP"
-	_label(Vector2(8, SP_Y - 7)).text = "SP"
+	_name = _label(Vector2(8, 1))
+	_hp = _label(Vector2(VALUE_X, HP_Y - LABEL_RISE))
+	_sp = _label(Vector2(VALUE_X, SP_Y - LABEL_RISE))
+	_label(Vector2(8, HP_Y - LABEL_RISE)).text = "HP"
+	_label(Vector2(8, SP_Y - LABEL_RISE)).text = "SP"
 	_defend = TextureRect.new()
 	_defend.texture = DEFEND_ICON
 	_defend.position = Vector2(SIZE.x - 18, 4)

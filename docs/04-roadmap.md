@@ -55,7 +55,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Wnętrze domu i mama: pokój bohatera i parter z `create_room` (meble jako obiekty), nowa mama w stylu bohatera; pokój mamy i łazienka później
 - [x] Las, slime'y i King Slime: teren i kłody w nowym stylu, turkusowy skaczący slime, King Slime spada z góry w zasadzce, oddycha i lśni w pancerzu
 - [x] Efekty ciosów (cięcie, iskra, błysk, liczby, rozpad potwora) i walka na mapie jako arena z dużym kwiatem komend (Atak, Umiejętności, Obrona, Przedmioty, Ucieczka)
-- [ ] Interfejs: ramki okien, czcionka pixelowa, ikony
+- [ ] Interfejs: ramki okien, ~~czcionka pixelowa~~ (zrobione 2026-12-09: m6x11plus), ikony
 
 ## Później w etapie 1 (po prologu)
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem
