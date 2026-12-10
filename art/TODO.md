@@ -30,7 +30,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 |---|---|---|---|---|
 | Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
 | Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px | na nowo bez broni i zbroi, sam strój (decyzja 2026-12-09); później wariant z liną u pasa i animacja przeskoku na linie | `create_character` (pro), `animate_character` | do wyceny |
-| Postać w zakładce Ekwipunek | brak | duża nieruchoma postać (jedna poza) i warstwy rzeczy: hełm, zbroja, rękawice, buty, broń, tarcza, amulet | `character_equipment` | do wyceny |
+| Postać w zakładce Ekwipunek | brak | duża nieruchoma postać (jedna poza) i warstwy rzeczy: hełm, zbroja, buty, broń, tarcza, amulet | `character_equipment` | do wyceny |
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); brak oddechu | oddech w miejscu (4 kierunki) | `animate_character` | ok. 4 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
@@ -76,6 +76,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Płatki kwiatu walki | **w grze:** 5 płatków komend i środek kwiatu „Zielnik” (`assets/ui/flower/petal_*.png`, 20 gen. wydane), wybrany ze złotym obrysem (shader `petal_outline`) | zamknięty pąk w tym stylu (drugiego kwiatu nie ma, decyzja 2026-12-06); płatek Ekwipunku (`petal_equip.png` tymczasowy: dawny płatek Ucieczki z dorysowanym napierśnikiem) | `create_1_direction_object` 32 px | 10 |
 | Czcionka | **w grze:** m6x11plus (Daniel Linssen, `assets/fonts/`), rozmiar 18 = 1:1, wybrana 2026-12-09 | nic (ewentualnie własna czcionka później) | – | 0 |
 | Ikony przedmiotów | siekiera z Ninja Adventure, drewno bez ikony | ikony 16 px: siekiera, drewno (później mikstura, kamień) | `create_image_pixen` | 2 |
+| Sylwetka w zakładce Ekwipunek | **w grze:** `assets/ui/gear/silhouette.png` (PixelLab, 7 gen. wydanych), spłaszczona do jednego koloru i barwiona w kodzie; obok sylwetka liścia pod ramką Przypinki (`leaf_silhouette.png`, 1 gen.; mały kolorowy liść 1 gen. czeka w `art/pixellab/badge_leaf/`) | nic; ewentualnie zarysy w innych pustych ramkach (hełm, zbroja, ...) 16 px | `create_image_pixen` | 5 |
 | Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |
 
 ## Razem dla prologu

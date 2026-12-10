@@ -1,7 +1,7 @@
 class_name GearPage
 extends MenuPage
 ## Zakładka Ekwipunek: po lewej oddychająca postać i jej statystyki z podglądem zmiany (przed > po),
-## po prawej kontur postaci z ramkami na 7 miejsc (GearDoll). Strzałki skaczą po ramkach (GearSlotGrid),
+## po prawej sylwetka z ramkami na 6 miejsc (GearDoll). Strzałki skaczą po ramkach (GearSlotGrid),
 ## Enter otwiera okienko z pasującymi rzeczami z plecaka, Z i C zmieniają postać (PartyPicker).
 ## Zasady zakładania są w Equipment, wiersze podglądu w EquipPreview; tu tylko wyświetlanie i wejście.
 
@@ -16,7 +16,7 @@ const FIGURE_SCALE := 2.0
 const BREATH := 0.03
 const STATS_X := 114.0
 const STATS_TOP_LINE := 1
-const DESCRIPTION_Y := 156.0
+const DESCRIPTION_Y := 152.0  ## pod statystykami: miejsce i rzecz, niżej jej opis
 const LIST_WIDTH := 112.0
 const LIST_GAP := 4.0
 const PADDING := Vector2(8, 6)
@@ -264,16 +264,14 @@ func _build() -> void:
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_stat_values.append(value)
 
-	_description = _add_label(Vector2(MARGIN, DESCRIPTION_Y), UiStyle.COLOR_INK_NARRATION)
-	_description.size = Vector2(LEFT_WIDTH - MARGIN * 2, size.y - DESCRIPTION_Y)
+	_slot_title = _add_label(Vector2(MARGIN, DESCRIPTION_Y))
+	_description = _add_label(Vector2(MARGIN, DESCRIPTION_Y + LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
+	_description.size = Vector2(LEFT_WIDTH - MARGIN * 2, size.y - DESCRIPTION_Y - LINE_HEIGHT)
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	_slot_title = _add_label(Vector2(LEFT_WIDTH + MARGIN, TOP))
-	_slot_title.size.x = size.x - LEFT_WIDTH - MARGIN * 2
-	_slot_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_doll = GearDoll.new()
-	_doll.position = Vector2(LEFT_WIDTH, TOP + LINE_HEIGHT)
-	_doll.size = Vector2(size.x - LEFT_WIDTH, size.y - TOP - LINE_HEIGHT)
+	_doll.position = Vector2(LEFT_WIDTH, TOP)
+	_doll.size = Vector2(size.x - LEFT_WIDTH, size.y - TOP * 2)
 	add_child(_doll)
 
 	_list_panel = UiStyle.make_panel(Rect2(Vector2.ZERO, Vector2(LIST_WIDTH, LINE_HEIGHT)))

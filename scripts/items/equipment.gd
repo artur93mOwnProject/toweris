@@ -7,8 +7,7 @@ signal changed
 
 ## Miejsca na ciele w kolejności wyświetlania (bez Item.Slot.NONE).
 const SLOTS: Array[Item.Slot] = [
-	Item.Slot.HELMET, Item.Slot.AMULET, Item.Slot.ARMOR, Item.Slot.WEAPON,
-	Item.Slot.SHIELD, Item.Slot.GLOVES, Item.Slot.BOOTS,
+	Item.Slot.HELMET, Item.Slot.BADGE, Item.Slot.ARMOR, Item.Slot.WEAPON, Item.Slot.SHIELD, Item.Slot.BOOTS,
 ]
 
 var _worn: Dictionary[int, Item] = {}  ## Item.Slot -> założony przedmiot

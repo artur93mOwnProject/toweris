@@ -154,7 +154,7 @@ func test_unequip_one_slot_leaves_others() -> void:
 
 
 func test_has_item_checks_every_slot() -> void:
-	var amulet := _gear(Item.Slot.AMULET, 0)
+	var amulet := _gear(Item.Slot.BADGE, 0)
 	inventory.add(amulet)
 	assert_false(equipment.has_item(amulet))
 	equipment.equip(amulet, inventory)

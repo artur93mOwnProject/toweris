@@ -20,21 +20,23 @@ func test_starts_on_weapon() -> void:
 
 
 func test_straight_moves() -> void:
-	assert_eq(_moved(Item.Slot.WEAPON, Vector2i.RIGHT), Item.Slot.ARMOR)
-	assert_eq(_moved(Item.Slot.ARMOR, Vector2i.RIGHT), Item.Slot.SHIELD)
+	assert_eq(_moved(Item.Slot.WEAPON, Vector2i.RIGHT), Item.Slot.SHIELD, "z dłoni do dłoni")
+	assert_eq(_moved(Item.Slot.SHIELD, Vector2i.LEFT), Item.Slot.WEAPON)
 	assert_eq(_moved(Item.Slot.ARMOR, Vector2i.UP), Item.Slot.HELMET)
+	assert_eq(_moved(Item.Slot.BADGE, Vector2i.DOWN), Item.Slot.SHIELD)
 	assert_eq(_moved(Item.Slot.ARMOR, Vector2i.DOWN), Item.Slot.BOOTS)
-	assert_eq(_moved(Item.Slot.WEAPON, Vector2i.DOWN), Item.Slot.GLOVES)
-	assert_eq(_moved(Item.Slot.HELMET, Vector2i.RIGHT), Item.Slot.AMULET)
+	assert_eq(_moved(Item.Slot.WEAPON, Vector2i.UP), Item.Slot.ARMOR)
+	assert_eq(_moved(Item.Slot.HELMET, Vector2i.DOWN), Item.Slot.ARMOR, "prosto w dół, nie na przypinkę")
+	assert_eq(_moved(Item.Slot.HELMET, Vector2i.RIGHT), Item.Slot.BADGE)
 
 
 func test_prefers_straight_line_over_diagonal() -> void:
-	assert_eq(_moved(Item.Slot.ARMOR, Vector2i.LEFT), Item.Slot.WEAPON, "nie rękawice po skosie")
+	assert_eq(_moved(Item.Slot.BOOTS, Vector2i.UP), Item.Slot.ARMOR, "nie dłoń po skosie")
 
 
 func test_falls_back_to_diagonal_when_nothing_straight() -> void:
 	assert_eq(_moved(Item.Slot.SHIELD, Vector2i.DOWN), Item.Slot.BOOTS)
-	assert_eq(_moved(Item.Slot.WEAPON, Vector2i.UP), Item.Slot.HELMET)
+	assert_eq(_moved(Item.Slot.ARMOR, Vector2i.LEFT), Item.Slot.WEAPON)
 
 
 func test_edge_does_not_move() -> void:

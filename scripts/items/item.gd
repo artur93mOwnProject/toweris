@@ -5,7 +5,7 @@ extends Resource
 
 ## Miejsce na ciele; NONE = nie da się założyć (np. mikstura). Nowe miejsca tylko na końcu,
 ## bo pliki .tres zapisują numer (siekiera ma slot = 1).
-enum Slot { NONE, WEAPON, SHIELD, HELMET, ARMOR, GLOVES, BOOTS, AMULET }
+enum Slot { NONE, WEAPON, SHIELD, HELMET, ARMOR, BOOTS, BADGE }  ## BADGE = przypinka na szalu (Liść Hanataki, ...)
 enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sieczna (siekiera, miecz)
 
 @export var display_name := ""  ## klucz tłumaczenia, np. ITEM_AXE

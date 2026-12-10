@@ -196,11 +196,10 @@ STAT_SPEED,Speed,Szybkość
 STAT_LUCK,Luck,Szczęście
 TAB_EQUIPMENT,Gear,Ekwipunek
 SLOT_HELMET,Helmet,Hełm
-SLOT_AMULET,Amulet,Amulet
+SLOT_BADGE,Pin,Przypinka
 SLOT_ARMOR,Armor,Zbroja
 SLOT_WEAPON,Weapon,Broń
 SLOT_SHIELD,Shield,Tarcza
-SLOT_GLOVES,Gloves,Rękawice
 SLOT_BOOTS,Boots,Buty
 GEAR_SLOT_ITEM,%s: %s,%s: %s
 GEAR_EMPTY,Nothing to wear,Nic do założenia

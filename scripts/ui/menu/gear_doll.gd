@@ -1,14 +1,28 @@
 class_name GearDoll
 extends Control
-## Prawa połowa zakładki Ekwipunek: kontur postaci i ramki na rzeczy rozłożone jak w GearSlotGrid
-## (jak w Diablo). W ramce ikona założonej rzeczy; wybrana ramka ma czerwony brzeg. Tylko rysuje.
+## Prawa połowa zakładki Ekwipunek: wyblakła sylwetka człowieka z zaciśniętymi dłońmi i ramki na rzeczy
+## ułożone na częściach ciała (jak w Diablo): hełm na głowie, zbroja na klatce, broń i tarcza w dłoniach,
+## jedna ramka na obie nogi. Obok postaci po prawej wyblakły liść z ramką na przypinkę do szala (Liść
+## Hanataki, później kwiaty i odznaki). W ramce ikona założonej rzeczy; wybrana ramka ma czerwony brzeg.
+## Tylko rysuje; kolejność skoków kursora jest w GearSlotGrid.
 
-const CELL := Vector2(60, 54)  ## odstęp środków ramek
-const BOX := 28.0
+const SILHOUETTE := preload("res://assets/ui/gear/silhouette.png")
+const LEAF := preload("res://assets/ui/gear/leaf_silhouette.png")
+const SILHOUETTE_COLOR := Color(UiStyle.COLOR_INK_DISABLED, 0.6)
+const LEAF_OFFSET := Vector2i(94, 14)  ## lewy górny róg liścia względem sylwetki (obok ramienia)
+const LEAF_BLADE := Vector2i(14, 27)  ## środek najszerszej części liścia w jego pikselach
+## Ramki w pikselach sylwetki (77x196), zmierzone na grafice: środkowy piksel i rozmiar. Rozmiary
+## nieparzyste, żeby ramka miała tyle samo pikseli po obu stronach środka.
+const BOXES: Dictionary[int, Rect2i] = {
+	Item.Slot.HELMET: Rect2i(38, 13, 29, 29),
+	Item.Slot.ARMOR: Rect2i(38, 64, 29, 29),
+	Item.Slot.WEAPON: Rect2i(5, 102, 37, 37),
+	Item.Slot.SHIELD: Rect2i(71, 102, 37, 37),
+	Item.Slot.BOOTS: Rect2i(38, 180, 31, 31),  ## jedna ramka na obie stopy (dół ramki = dół sylwetki)
+	Item.Slot.BADGE: Rect2i(94 + 14, 14 + 27, 21, 21),  ## na liściu: LEAF_OFFSET + LEAF_BLADE
+}
 const ICON_ROOM := 24.0  ## ikona powiększana całkowicie, póki mieści się w tylu pikselach
-const OUTLINE_WIDTH := 3.0
-const OUTLINE_COLOR := Color(UiStyle.COLOR_INK_DISABLED, 0.6)
-const BOX_FILL := Color(UiStyle.COLOR_INK_DISABLED, 0.25)
+const BOX_FILL := Color(UiStyle.COLOR_WINDOW, 0.85)
 
 var _equipment: Equipment
 var _selected := Item.Slot.WEAPON
@@ -22,12 +36,13 @@ func show_gear(equipment: Equipment, selected: Item.Slot) -> void:
 
 ## Prostokąt ramki miejsca `slot` we współrzędnych tej kontrolki (do ustawienia okienka wyboru).
 func box_rect(slot: Item.Slot) -> Rect2:
-	var center := _cell_center(GearSlotGrid.cell_of(slot))
-	return Rect2((center - Vector2(BOX, BOX) / 2.0).floor(), Vector2(BOX, BOX))
+	var box := BOXES[slot]
+	return Rect2(Vector2(_origin() + box.position - box.size / 2), Vector2(box.size))
 
 
 func _draw() -> void:
-	_draw_outline()
+	draw_texture(SILHOUETTE, Vector2(_origin()), SILHOUETTE_COLOR)
+	draw_texture(LEAF, Vector2(_origin() + LEAF_OFFSET), SILHOUETTE_COLOR)
 	for slot in Equipment.SLOTS:
 		var rect := box_rect(slot)
 		draw_rect(rect, BOX_FILL)
@@ -40,28 +55,14 @@ func _draw() -> void:
 
 ## Ikona na środku ramki w całkowitej skali (pixel art bez rozmycia).
 func _draw_icon(icon: Texture2D, rect: Rect2) -> void:
-	var size := icon.get_size()
-	var zoom := maxf(1.0, floorf(ICON_ROOM / maxf(size.x, size.y)))
-	var drawn := size * zoom
+	var icon_size := icon.get_size()
+	var room := minf(ICON_ROOM, minf(rect.size.x, rect.size.y) - 4.0)
+	var zoom := maxf(1.0, floorf(room / maxf(icon_size.x, icon_size.y)))
+	var drawn := icon_size * zoom
 	draw_texture_rect(icon, Rect2((rect.get_center() - drawn / 2.0).floor(), drawn), false)
 
 
-## Prosty kontur człowieka pod ramkami: głowa, tułów, ręce do broni i tarczy, nogi do butów.
-func _draw_outline() -> void:
-	var head := _cell_center(Vector2i(1, 0))
-	var chest := _cell_center(Vector2i(1, 1))
-	var feet := _cell_center(Vector2i(1, 2))
-	var shoulder_y := head.y + CELL.y * 0.45
-	var hip_y := chest.y + CELL.y * 0.45
-	draw_arc(head, BOX * 0.7, 0.0, TAU, 24, OUTLINE_COLOR, OUTLINE_WIDTH)
-	draw_rect(Rect2(chest.x - 22, shoulder_y, 44, hip_y - shoulder_y), OUTLINE_COLOR, false, OUTLINE_WIDTH)
-	for side in [-1.0, 1.0]:
-		var hand := _cell_center(Vector2i(1 + int(side), 1))
-		draw_line(Vector2(chest.x + side * 22, shoulder_y + 2), hand, OUTLINE_COLOR, OUTLINE_WIDTH)
-		draw_line(Vector2(chest.x + side * 10, hip_y), Vector2(feet.x + side * 12, feet.y), OUTLINE_COLOR, OUTLINE_WIDTH)
-
-
-func _cell_center(cell: Vector2i) -> Vector2:
-	var grid := CELL * Vector2(GearSlotGrid.COLUMNS, GearSlotGrid.ROWS)
-	var origin := ((size - grid) / 2.0).floor()
-	return origin + CELL * (Vector2(cell) + Vector2(0.5, 0.5))
+## Lewy górny róg sylwetki: postać z liściem na środku kontrolki, w całych pikselach.
+func _origin() -> Vector2i:
+	var group := Vector2(LEAF_OFFSET.x + LEAF.get_width(), SILHOUETTE.get_height())
+	return Vector2i(((size - group) / 2.0).floor())

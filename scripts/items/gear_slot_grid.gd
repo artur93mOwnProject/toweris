@@ -1,20 +1,19 @@
 class_name GearSlotGrid
 extends RefCounted
 ## Ramki na ekwipunek rozłożone wokół konturu postaci (jak w Diablo) i kursor, który skacze między nimi
-## strzałkami do najbliższej ramki w danym kierunku. Siatka 3x3: kolumny lewa, środek, prawa;
-## wiersze głowa, tułów, dół (rękawice i buty w jednym rzędzie jak w Diablo).
+## strzałkami do najbliższej ramki w danym kierunku. Siatka 3x5: kolumny lewa, środek, prawa;
+## wiersze jak ramki na sylwetce (GearDoll): głowa, szal, klatka, dłonie, nogi.
 
 const COLUMNS := 3
-const ROWS := 3
+const ROWS := 5
 const ACROSS_WEIGHT := 2  ## krok w poprzek kierunku liczy się jak dwa kroki wzdłuż
 const CELLS: Dictionary[int, Vector2i] = {  ## Item.Slot -> komórka siatki
 	Item.Slot.HELMET: Vector2i(1, 0),
-	Item.Slot.AMULET: Vector2i(2, 0),
-	Item.Slot.WEAPON: Vector2i(0, 1),
-	Item.Slot.ARMOR: Vector2i(1, 1),
-	Item.Slot.SHIELD: Vector2i(2, 1),
-	Item.Slot.GLOVES: Vector2i(0, 2),
-	Item.Slot.BOOTS: Vector2i(1, 2),
+	Item.Slot.ARMOR: Vector2i(1, 2),
+	Item.Slot.BADGE: Vector2i(2, 1),
+	Item.Slot.WEAPON: Vector2i(0, 3),
+	Item.Slot.SHIELD: Vector2i(2, 3),
+	Item.Slot.BOOTS: Vector2i(1, 4),
 }
 
 var current := Item.Slot.WEAPON
