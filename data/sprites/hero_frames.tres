@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=29 format=3]
+[gd_resource type="SpriteFrames" load_steps=33 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/south.png" id="idle_south"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/walk/south_0.png" id="walk_south_0"]
@@ -28,17 +28,24 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/walk/west_3.png" id="walk_west_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/walk/west_4.png" id="walk_west_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/walk/west_5.png" id="walk_west_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/idle/south_inhale.png" id="inhale_south"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/idle/east_inhale.png" id="inhale_east"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/idle/north_inhale.png" id="inhale_north"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/idle/west_inhale.png" id="inhale_west"]
 
 [resource]
 animations = [
 {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("idle_south")
+},{
+"duration": 2.0,
+"texture": ExtResource("inhale_south")
 }],
 "loop": true,
 "name": &"idle_south",
-"speed": 5.0
+"speed": 2.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -64,12 +71,15 @@ animations = [
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("idle_east")
+},{
+"duration": 2.0,
+"texture": ExtResource("inhale_east")
 }],
 "loop": true,
 "name": &"idle_east",
-"speed": 5.0
+"speed": 2.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -95,12 +105,15 @@ animations = [
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("idle_north")
+},{
+"duration": 2.0,
+"texture": ExtResource("inhale_north")
 }],
 "loop": true,
 "name": &"idle_north",
-"speed": 5.0
+"speed": 2.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -126,12 +139,15 @@ animations = [
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("idle_west")
+},{
+"duration": 2.0,
+"texture": ExtResource("inhale_west")
 }],
 "loop": true,
 "name": &"idle_west",
-"speed": 5.0
+"speed": 2.5
 }, {
 "frames": [{
 "duration": 1.0,

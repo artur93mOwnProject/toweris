@@ -11,9 +11,8 @@ const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const LEFT_WIDTH := 248.0  ## lewa połowa: postać i statystyki
 const NAME_WIDTH := 100.0  ## imię między strzałkami
 const ARROW_GAP := 14.0
-const FIGURE_FEET := Vector2(60, 124)  ## stopy postaci (punkt, wokół którego oddycha)
+const FIGURE_FEET := Vector2(60, 124)  ## stopy postaci (środek dołu sprite'a)
 const FIGURE_SCALE := 2.0
-const BREATH := 0.03
 const STATS_X := 114.0
 const STATS_TOP_LINE := 1
 const DESCRIPTION_Y := 152.0  ## pod statystykami: miejsce i rzecz, niżej jej opis
@@ -209,9 +208,9 @@ static func _direction(event: InputEvent) -> Vector2i:
 	return Vector2i.ZERO
 
 
-## Postać przodem, stopy w FIGURE_FEET; oddycha jak potwory (Breathing skaluje węzeł wokół stóp).
+## Postać przodem, stopy w FIGURE_FEET; oddycha własną animacją (MENU_ANIMATION w menu_frames).
 static func _make_figure(stats: BattlerStats) -> Node2D:
-	var breather := Node2D.new()
+	var figure := Node2D.new()
 	var sprite: Node2D
 	if stats.menu_frames:
 		var animated := AnimatedSprite2D.new()
@@ -224,12 +223,11 @@ static func _make_figure(stats: BattlerStats) -> Node2D:
 		sprite = still
 	sprite.set("centered", false)
 	sprite.scale = Vector2(FIGURE_SCALE, FIGURE_SCALE)
-	breather.add_child(sprite)
-	breather.ready.connect(func() -> void:
+	figure.add_child(sprite)
+	figure.ready.connect(func() -> void:
 		var frame_size := _figure_size(sprite)
-		sprite.position = Vector2(-frame_size.x / 2.0, -frame_size.y).floor() * FIGURE_SCALE
-		Breathing.start(breather, BREATH))
-	return breather
+		sprite.position = Vector2(-frame_size.x / 2.0, -frame_size.y).floor() * FIGURE_SCALE)
+	return figure
 
 
 static func _figure_size(sprite: Node2D) -> Vector2:

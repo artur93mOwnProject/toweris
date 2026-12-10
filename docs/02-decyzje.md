@@ -209,6 +209,11 @@
 - Zakładka Ekwipunek (druga, zaraz po Bohaterze): lewa połowa to postać przodem (powiększona, oddycha) i statystyki z podglądem zmiany przed > po (zielone w górę, czerwone w dół), prawa to sylwetka człowieka (PixelLab) z ramkami położonymi dokładnie na częściach ciała: hełm na głowie, zbroja na klatce, broń na prawej dłoni, tarcza na lewej, jedna ramka na obie stopy (buty; sylwetka ma złączone nogi); ramki dłoni i nóg proporcjonalnie większe od ramek głowy i klatki, a przypinka obok postaci po prawej, na wyblakłym liściu; bez listy miejsc. Rękawic nie ma: 6 miejsc (projektant, 2026-12-10); strzałki skaczą po ramkach, Enter otwiera okienko z pasującymi rzeczami z plecaka i „Zdejmij”, Z/C zmieniają postać (układ: projektant; szczegóły: propozycja AI, zatwierdzona 2026-12-10). Każda postać ma po jednej rzeczy na miejsce, premie się sumują; pozycja rzeczy w ramce to tylko ikona, warstwy na postaci później.
 - Zamiast amuletu: miejsce Przypinka na szal (projektant: „dziura w szalu”), pokazane obok postaci jako wyblakły liść z ramką (projektant, 2026-12-10). Do egzaminu jest puste (brak licencji); pierwsza przypinka to Liść Hanataki, później można go podmieniać na kwiaty i odznaki z pięter z premiami. Drzwi drzewa sprawdzają, czy bohater ma Liść, a nie czy go nosi (propozycja AI, zatwierdzona 2026-12-10).
 
+## 2026-12-10
+- Bohater zostaje „Toweris Hero A”: nigdy nie miał broni (to, co przy dłoniach wyglądało jak siekiera, to końce szalika), więc nie generujemy go na nowo; w widoku z przodu końce szalika są schowane za plecy (`tools/art/tuck_scarf_tails.py`), a oddech w miejscu jest ręczny (głowa i barki 1 px w górę, 2 klatki po 0,8 s, `tools/art/breathe_frames.py`), bo szablon PixelLab `breathing-idle` zmieniał postać (projektant).
+
+## Otwarte pytania
+
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?
 - Nazwa stolicy; części 2 i 3 egzaminu.
 - Czym jest rzadki rdzeń bohatera; czy przełom etapu wymaga próby (walki/zadania).
