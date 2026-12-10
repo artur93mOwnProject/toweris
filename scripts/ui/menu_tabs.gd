@@ -3,7 +3,7 @@ extends RefCounted
 ## Która zakładka menu jest otwarta (bez węzłów): Q i E chodzą po zakładkach z zawijaniem, M prowadzi
 ## na mapę, a naciśnięte na mapie zamyka menu.
 
-enum Tab { HERO, FLOWER, BAG, MAP, SYSTEM }
+enum Tab { HERO, EQUIPMENT, FLOWER, BAG, MAP, SYSTEM }
 
 var current: Tab
 

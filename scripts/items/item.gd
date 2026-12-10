@@ -1,9 +1,11 @@
 class_name Item
 extends Resource
 ## Przedmiot (dane w data/items/*.tres): nazwa i opis jako klucze tłumaczeń, miejsce na ciele
-## (broń, …) i premie do statystyk po założeniu.
+## (broń, hełm, ...) i premie do statystyk po założeniu.
 
-enum Slot { NONE, WEAPON }  ## NONE = nie da się założyć (np. mikstura)
+## Miejsce na ciele; NONE = nie da się założyć (np. mikstura). Nowe miejsca tylko na końcu,
+## bo pliki .tres zapisują numer (siekiera ma slot = 1).
+enum Slot { NONE, WEAPON, SHIELD, HELMET, ARMOR, GLOVES, BOOTS, AMULET }
 enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sieczna (siekiera, miecz)
 
 @export var display_name := ""  ## klucz tłumaczenia, np. ITEM_AXE

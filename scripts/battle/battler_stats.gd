@@ -2,6 +2,8 @@ class_name BattlerStats
 extends Resource
 ## Statystyki uczestnika walki (bohater albo potwór). Pliki w data/battlers/.
 
+const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w zakładce Ekwipunek
+
 @export var display_name := ""  # klucz tłumaczenia, np. NAME_SLIME (locale/translations.csv)
 @export var max_hp := 10
 @export var attack := 0  ## Atak: siła ciosu, dodawana do obu końców zakresu obrażeń
@@ -16,6 +18,8 @@ extends Resource
 @export var battle_texture: Texture2D  # bohaterowie patrzą w lewo (west), potwory w prawo/przód
 ## Potwory: klatki animacji (data/sprites/, animacja `idle`); gdy są, walka gra je zamiast battle_texture.
 @export var battle_frames: SpriteFrames
+## Bohaterowie: klatki postaci w zakładce Ekwipunek (animacja MENU_ANIMATION, przodem do gracza).
+@export var menu_frames: SpriteFrames
 @export var breathing := 0.0  ## o ile potwór rozpłaszcza się przy oddechu (0 = bez oddechu), na mapie i w walce
 
 ## Bohaterowie: cios Crux, gdy pasek Crux jest pełny (null = postać nie ma ciosu Crux).

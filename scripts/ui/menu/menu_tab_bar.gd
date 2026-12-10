@@ -4,8 +4,8 @@ extends Control
 ## papieru. Nieaktywne są krótkie i wyblakłe, aktywna zjeżdża niżej w pełnym kolorze, a po niej co chwilę
 ## przelatuje błysk (ruch o całe piksele).
 
-const TITLES: Array[String] = ["TAB_HERO", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
-const COLORS: Array[Color] = [Color("b8361e"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
+const TITLES: Array[String] = ["TAB_HERO", "TAB_EQUIPMENT", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
+const COLORS: Array[Color] = [Color("b8361e"), Color("6a4a8a"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
 const SIDE := 32.0  ## miejsce na literę klawisza z każdej strony
 const KEY_INSET := 10.0
 const KEY_TOP := 2.0

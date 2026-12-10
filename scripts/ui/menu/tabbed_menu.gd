@@ -1,6 +1,6 @@
 class_name TabbedMenu
 extends CanvasLayer
-## Menu gry na mapie (Esc): zakładki Bohater, Kwiat, Plecak, Mapa, System. Q i E zmieniają zakładkę,
+## Menu gry na mapie (Esc): zakładki Bohater, Ekwipunek, Kwiat, Plecak, Mapa, System. Q i E zmieniają zakładkę,
 ## M prowadzi na mapę (na mapie zamyka), Esc zamyka. Która zakładka jest otwarta, wie MenuTabs;
 ## treść zakładek to MenuPage. Świat zatrzymuje ten, kto menu otwiera.
 
@@ -107,6 +107,8 @@ func _show_page() -> void:
 
 func _make_page() -> MenuPage:
 	match _tabs.current:
+		MenuTabs.Tab.EQUIPMENT:
+			return GearPage.new(_party, _inventory)
 		MenuTabs.Tab.FLOWER:
 			return FlowerPage.new(_party[0])
 		MenuTabs.Tab.BAG:

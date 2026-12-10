@@ -13,7 +13,7 @@ func test_can_start_on_map() -> void:
 func test_step_moves_to_neighbour() -> void:
 	var tabs := MenuTabs.new()
 	tabs.step(1)
-	assert_eq(tabs.current, MenuTabs.Tab.FLOWER)
+	assert_eq(tabs.current, MenuTabs.Tab.EQUIPMENT, "Ekwipunek zaraz po Bohaterze")
 	tabs.step(-1)
 	assert_eq(tabs.current, MenuTabs.Tab.HERO)
 

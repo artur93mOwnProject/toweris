@@ -65,7 +65,7 @@ func complete_quests() -> Array[CollectQuest]:
 
 ## Czy ktoś z drużyny ma założony ten przedmiot.
 func is_equipped(item: Item) -> bool:
-	return party.any(func(member: Battler) -> bool: return member.equipment.weapon == item)
+	return party.any(func(member: Battler) -> bool: return member.equipment.has_item(item))
 
 
 func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, walk: Array[Vector2i] = [],

@@ -58,7 +58,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Interfejs: ramki okien, ~~czcionka pixelowa~~ (zrobione 2026-12-09: m6x11plus), ikony
 - [x] Statystyki w walce: Obrona, Obrona magiczna, Moc, Szybkość, Szczęście (z testami)
 - [x] Menu, zakładka Bohater: karta postaci z pełnymi statystykami, przełączanie postaci
-- [ ] Menu, zakładka Ekwipunek (jak Diablo): postać i 7 miejsc; potem warstwy rzeczy na postaci (tylko w menu)
+- [x] Menu, zakładka Ekwipunek (jak Diablo): oddychająca postać, kontur z 7 ramkami, wybór z plecaka z podglądem statystyk
+- [ ] Warstwy rzeczy na postaci w zakładce Ekwipunek (tylko w menu); kontur postaci jako grafika zamiast linii
 
 ## Później w etapie 1 (po prologu)
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem

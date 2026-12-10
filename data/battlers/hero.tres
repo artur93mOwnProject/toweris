@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/west.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/skills/crux_strike.tres" id="3_crux"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/hero_frames.tres" id="4_menu"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ power = 2
 speed = 5
 luck = 5
 battle_texture = ExtResource("2_tex")
+menu_frames = ExtResource("4_menu")
 crux_skill = ExtResource("3_crux")
 hp_per_level = 6
 attack_per_level = 1

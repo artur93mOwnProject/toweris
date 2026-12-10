@@ -62,7 +62,7 @@ func hint() -> String:
 func _confirm() -> void:
 	if not _choosing:
 		_choosing = true
-		_choices = _battler.equipment.weapon_choices(_inventory)
+		_choices = _battler.equipment.choices(Item.Slot.WEAPON, _inventory)
 		_cursor.count = _choices.size()
 		_cursor.index = 0
 		return
@@ -72,7 +72,7 @@ func _confirm() -> void:
 	if choice:
 		_battler.equipment.equip(choice, _inventory)
 	else:
-		_battler.equipment.unequip_weapon(_inventory)
+		_battler.equipment.unequip(Item.Slot.WEAPON, _inventory)
 	_choosing = false
 
 
