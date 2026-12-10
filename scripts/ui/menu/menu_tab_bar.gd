@@ -1,19 +1,32 @@
 class_name MenuTabBar
 extends Control
-## Pasek zakładek u góry menu: Q i E po bokach, nazwy zakładek, aktywna w ramce, pod spodem linia.
+## Pasek zakładek u góry menu: Q i E po bokach, zakładki jak wstążki z książki zwisające z górnej krawędzi
+## papieru. Nieaktywne są krótkie i wyblakłe, aktywna zjeżdża niżej w pełnym kolorze, a po niej co chwilę
+## przelatuje błysk (ruch o całe piksele).
 
 const TITLES: Array[String] = ["TAB_HERO", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
+const COLORS: Array[Color] = [Color("b8361e"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
 const SIDE := 32.0  ## miejsce na literę klawisza z każdej strony
 const KEY_INSET := 10.0
-const TOP := 4.0
-const HEIGHT := 15.0
+const KEY_TOP := 2.0
+const RIBBON_PAD := 7.0  ## wstążka szersza od napisu o tyle z każdej strony
+const SHORT := 17.0  ## długość nieaktywnej wstążki
+const LONG := 22.0  ## długość aktywnej
+const NOTCH := 4.0  ## głębokość wcięcia „jaskółczego ogona” na dole wstążki
+const FADE := 0.55  ## nieaktywna wstążka: tyle koloru ustępuje papierowi
+const DROP_TIME := 0.12  ## zjazd aktywnej wstążki (sekundy)
+const GLINT_PERIOD := 2.4  ## co ile sekund przelatuje błysk
+const GLINT_TIME := 0.45  ## jak długo leci
+const GLINT_COLOR := Color(1, 1, 0.85, 0.45)
 
 var _labels: Array[Label] = []
 var _current := 0
+var _drop := 1.0  ## 0..1: jak daleko zjechała aktywna wstążka
+var _clock := 0.0
 
 
 func _init(width: float) -> void:
-	size = Vector2(width, TOP + HEIGHT + 3.0)
+	size = Vector2(width, LONG + 2.0)
 
 
 func _ready() -> void:
@@ -21,8 +34,6 @@ func _ready() -> void:
 	_add_key("E", size.x - KEY_INSET - 6.0)
 	for i in TITLES.size():
 		var label := UiStyle.make_label("")
-		label.position = _tab_rect(i).position
-		label.size.x = _tab_rect(i).size.x
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(label)
 		_labels.append(label)
@@ -30,24 +41,78 @@ func _ready() -> void:
 
 ## Zaznacza zakładkę `tab`; napisy tłumaczy od nowa (po zmianie języka).
 func show_current(tab: MenuTabs.Tab) -> void:
+	if tab != _current:
+		_drop = 0.0
+		_clock = 0.0
 	_current = tab
 	for i in _labels.size():
 		_labels[i].text = tr(TITLES[i])
-		UiStyle.paint_choice(_labels[i], i == tab)
+	_layout()
+
+
+func _process(delta: float) -> void:
+	_clock = fmod(_clock + delta, GLINT_PERIOD)
+	_drop = minf(_drop + delta / DROP_TIME, 1.0)
+	_layout()
+
+
+func _layout() -> void:
+	for i in _labels.size():
+		var rect := _ribbon(i)
+		var label := _labels[i]
+		label.position = Vector2(rect.position.x, rect.end.y - NOTCH - UiStyle.LINE_HEIGHT + 2.0)
+		label.size.x = rect.size.x
+		var color := UiStyle.COLOR_WINDOW if i == _current else UiStyle.COLOR_INK
+		label.add_theme_color_override("font_color", color)
 	queue_redraw()
 
 
 func _draw() -> void:
-	draw_rect(_tab_rect(_current).grow_individual(-6, 0, -6, 0), UiStyle.COLOR_BORDER, false, 1.0)
-	draw_rect(Rect2(8, size.y - 1, size.x - 16, 1), UiStyle.COLOR_BORDER)
+	for i in TITLES.size():
+		var rect := _ribbon(i)
+		var color: Color = COLORS[i] if i == _current else COLORS[i].lerp(UiStyle.COLOR_WINDOW, FADE)
+		var points := _ribbon_points(rect)
+		draw_colored_polygon(points, color)
+		points.append(points[0])
+		draw_polyline(points, color.darkened(0.35), 1.0)
+		if i == _current:
+			_draw_glint(rect)
 
 
-func _tab_rect(index: int) -> Rect2:
-	var width := floorf((size.x - SIDE * 2) / TITLES.size())
-	return Rect2(SIDE + index * width, TOP, width, HEIGHT)
+## Prostokąt wstążki (od górnej krawędzi papieru w dół) dopasowany do szerokości napisu.
+func _ribbon(index: int) -> Rect2:
+	var slot := floorf((size.x - SIDE * 2) / TITLES.size())
+	var text := tr(TITLES[index])
+	var width := ceilf(UiStyle.FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x) + RIBBON_PAD * 2
+	var x := SIDE + index * slot + floorf((slot - width) / 2.0)
+	var length := SHORT
+	if index == _current:
+		length = roundf(lerpf(SHORT, LONG, _drop))
+	return Rect2(x, 0, width, length)
+
+
+## Obrys wstążki z wcięciem na dole (jaskółczy ogon).
+func _ribbon_points(rect: Rect2) -> PackedVector2Array:
+	var mid := rect.position.x + floorf(rect.size.x / 2.0)
+	return PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end,
+			Vector2(mid, rect.end.y - NOTCH), Vector2(rect.position.x, rect.end.y)])
+
+
+## Ukośny pasek światła (2 px) przesuwany o całe piksele przez wstążkę, potem przerwa do następnego.
+func _draw_glint(rect: Rect2) -> void:
+	if _clock > GLINT_TIME:
+		return
+	var travel := rect.size.x + rect.size.y
+	var front := rect.position.x - rect.size.y + floorf(_clock / GLINT_TIME * travel)
+	for y in int(rect.size.y - NOTCH):
+		var x := front + y / 2
+		for dx in 2:
+			var px := x + dx
+			if px > rect.position.x and px < rect.end.x - 1:
+				draw_rect(Rect2(px, rect.position.y + y, 1, 1), GLINT_COLOR)
 
 
 func _add_key(key: String, x: float) -> void:
 	var label := UiStyle.make_label(key, UiStyle.COLOR_INK_DISABLED)
-	label.position = Vector2(x, TOP)
+	label.position = Vector2(x, KEY_TOP)
 	add_child(label)

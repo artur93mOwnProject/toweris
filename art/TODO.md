@@ -29,7 +29,8 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
-| Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px | — | `create_character` (pro) | 10 |
+| Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px | na nowo bez broni i zbroi, sam strój (decyzja 2026-12-09); później wariant z liną u pasa i animacja przeskoku na linie | `create_character` (pro), `animate_character` | do wyceny |
+| Postać w zakładce Ekwipunek | brak | duża nieruchoma postać (jedna poza) i warstwy rzeczy: hełm, zbroja, rękawice, buty, broń, tarcza, amulet | `character_equipment` | do wyceny |
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); brak oddechu | oddech w miejscu (4 kierunki) | `animate_character` | ok. 4 |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
