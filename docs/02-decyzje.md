@@ -210,7 +210,7 @@
 - Zamiast amuletu: miejsce Przypinka na szal (projektant: „dziura w szalu”), pokazane obok postaci jako wyblakły liść z ramką (projektant, 2026-12-10). Do egzaminu jest puste (brak licencji); pierwsza przypinka to Liść Hanataki, później można go podmieniać na kwiaty i odznaki z pięter z premiami. Drzwi drzewa sprawdzają, czy bohater ma Liść, a nie czy go nosi (propozycja AI, zatwierdzona 2026-12-10).
 
 ## 2026-12-10
-- Bohater zostaje „Toweris Hero A”: nigdy nie miał broni (to, co przy dłoniach wyglądało jak siekiera, to końce szalika), więc nie generujemy go na nowo; w widoku z przodu końce szalika są schowane za plecy (`tools/art/tuck_scarf_tails.py`), a oddech w miejscu jest ręczny (głowa i barki 1 px w górę, 2 klatki po 0,8 s, `tools/art/breathe_frames.py`), bo szablon PixelLab `breathing-idle` zmieniał postać (projektant).
+- Bohater zostaje „Toweris Hero A”: nigdy nie miał broni (to, co przy dłoniach wyglądało jak siekiera, to końce szalika), więc nie generujemy go na nowo; w widoku z przodu końce szalika są schowane za plecy (`tools/art/tuck_scarf_tails.py`); oddechu nie ma: szablon PixelLab `breathing-idle` zmieniał postać, a ręczny oddech projektant odrzucił, więc bohater w menu po prostu stoi (projektant).
 
 ## Otwarte pytania
 

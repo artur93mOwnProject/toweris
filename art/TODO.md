@@ -30,8 +30,8 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 |---|---|---|---|---|
 | Grafika koncepcyjna bohatera | **gotowe:** wariant A (`art/concepts/hero/hero_A1.jpeg`) | — | poza PixelLab | 0 |
 | Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px; bez broni (2026-12-10: zostaje, w widoku z przodu końce szalika schowane za plecy skryptem `tools/art/tuck_scarf_tails.py`) | później wariant z liną u pasa i animacja przeskoku na linie | `create_character` (pro), `animate_character` | 0 |
-| Postać w zakładce Ekwipunek | bohater z mapy (`idle_south` ×2) z oddechem z „Animacje bohatera” | warstwy rzeczy na postaci: hełm, zbroja, buty, broń, tarcza, przypinka | `character_equipment` | do wyceny |
-| Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); **gotowe: oddech** (4 kierunki, ręcznie `tools/art/breathe_frames.py`: głowa i barki 1 px w górę; szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane, odrzucony) | oddech na mapie, gdy bohater stoi (teraz `hero.gd` pokazuje tylko 1. klatkę idle) | `animate_character` | 4 (wydane) |
+| Postać w zakładce Ekwipunek | bohater z mapy (`idle_south` ×2), stoi bez oddechu (projektant 2026-12-10) | warstwy rzeczy na postaci: hełm, zbroja, buty, broń, tarcza, przypinka | `character_equipment` | do wyceny |
+| Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); oddech odrzucony (2026-12-10: szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane; ręczny też odrzucony, bohater stoi) | — | `animate_character` | 4 (wydane) |
 | Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 

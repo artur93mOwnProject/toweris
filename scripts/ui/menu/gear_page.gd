@@ -1,6 +1,6 @@
 class_name GearPage
 extends MenuPage
-## Zakładka Ekwipunek: po lewej oddychająca postać i jej statystyki z podglądem zmiany (przed > po),
+## Zakładka Ekwipunek: po lewej postać i jej statystyki z podglądem zmiany (przed > po),
 ## po prawej sylwetka z ramkami na 6 miejsc (GearDoll). Strzałki skaczą po ramkach (GearSlotGrid),
 ## Enter otwiera okienko z pasującymi rzeczami z plecaka, Z i C zmieniają postać (PartyPicker).
 ## Zasady zakładania są w Equipment, wiersze podglądu w EquipPreview; tu tylko wyświetlanie i wejście.
@@ -208,7 +208,7 @@ static func _direction(event: InputEvent) -> Vector2i:
 	return Vector2i.ZERO
 
 
-## Postać przodem, stopy w FIGURE_FEET; oddycha własną animacją (MENU_ANIMATION w menu_frames).
+## Postać przodem, stopy w FIGURE_FEET; stoi (MENU_ANIMATION w menu_frames).
 static func _make_figure(stats: BattlerStats) -> Node2D:
 	var figure := Node2D.new()
 	var sprite: Node2D
