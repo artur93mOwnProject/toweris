@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/village.tscn"
+spawn = Vector2i(2, 22)
+facing = Vector2i(1, 0)
+flags = Array[String](["prologue_done", "quest_firewood", "axe_taken", "interact_tutorial_seen", "battle_tutorial_seen"])

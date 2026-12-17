@@ -231,3 +231,8 @@
 
 ## 2026-12-17 (drogowskaz)
 - Drogowskaz ma same puste strzałki, bez napisów i symboli. Po podejściu i naciśnięciu akcji okno rozmowy pokazuje, co leży w którą stronę (teksty przez klucze `tr()`, np. `SIGN_VILLAGE_*`). [projektant, propozycja zaakceptowana]
+
+## 2026-12-17 (mapa wioski Erabara)
+- [?] Wioska otwiera się po prologu (flaga `prologue_done`); przed nim bohater mówi „Teraz nie mam po co tam iść”. Wyjście ze wsi na staw zamknięte do czasu mapy stawu.
+- [?] Układ: główna ulica zachód–wschód przez mostek na strumieniu, rynek ze studnią pod sklepem, chata mieszkańców (czerwony dach) i sklep starca mają wnętrza, pozostałe 3 domy tylko z zewnątrz (drzwi zamknięte).
+- [?] Portret w oknie dialogu: ramka 64×64 nad zakładką z imieniem (u góry ekranu pod oknem), ustawiana w kwestii (`DialogueLine.portrait`); na razie tylko sklepikarz.

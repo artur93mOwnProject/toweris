@@ -62,9 +62,9 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Warstwy rzeczy na postaci w zakładce Ekwipunek (tylko w menu): siekiera w dłoni; kolejne rzeczy dostaną warstwę, gdy powstaną
 
 ## Później w etapie 1 (po prologu)
-- [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem
+- [x] Mapa wioski Erabara (`build_village.gd`): rynek ze studnią, sklep i chata mieszkańców z wnętrzami (`build_village_rooms.gd`), 3 domy, strumień z mostkiem, płot, beczki, wóz, latarnie, drogowskaz; połączenie z domem (po prologu); wyjście na staw zamknięte (placeholder)
 - [ ] Mapy skałek i stawu
-- [ ] Mama i mieszkańcy wioski (NPC z dialogami)
+- [x] Mieszkańcy wioski z dialogami (sklepikarz z portretem, mieszkanka, mieszkaniec, dziecko, łowca) i drogowskaz; portrety w oknie dialogu (`DialogueLine.portrait`); portrety bohatera i mamy do podpięcia w ich dialogach
 - [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
 - [ ] Przedmioty w walce (komenda Item)
 

@@ -82,7 +82,7 @@ func place_nature(scene_name: String, cell: Vector2i, margin := 0) -> bool:
 			if Rect2i(Vector2i.ZERO, size).has_point(c) and not is_free(c):
 				obj.free()
 				return false
-	root.add_child(obj)
+	root.add_child(obj, true)
 	obj.owner = root
 	obj.position = Grid.to_position(cell)
 	obj.cell = cell
@@ -187,7 +187,7 @@ func scatter_decorations(chance: float) -> void:
 
 func _add_decoration(scene_name: String, cell: Vector2i) -> void:
 	var deco: Node2D = (load(NATURE_DIR + scene_name + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	root.add_child(deco)
+	root.add_child(deco, true)  # czytelna nazwa (zob. MapBuilder.add_object)
 	deco.owner = root
 	deco.position = Grid.to_position(cell)
 	for dy in range(-1, 2):

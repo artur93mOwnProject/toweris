@@ -216,3 +216,16 @@ GEAR_EMPTY,Nothing to wear,Nic do założenia
 GEAR_HINT,Arrows: slot   Enter: choose   Q/E: tab   Esc: close,Strzałki: miejsce   Enter: wybierz   Q/E: zakładka   Esc: zamknij
 GEAR_HINT_PARTY,Z/C: hero   Arrows: slot   Enter: choose   Q/E: tab,Z/C: postać   Strzałki: miejsce   Enter: wybierz   Q/E: zakładka
 GEAR_HINT_CHOOSE,Up/Down: item   Enter: wear   Esc: back,Góra/dół: rzecz   Enter: załóż   Esc: wróć
+NAME_SHOPKEEPER,Shopkeeper,Sklepikarz
+NAME_VILLAGER_WOMAN,Villager,Mieszkanka
+NAME_VILLAGER_MAN,Villager,Mieszkaniec
+NAME_CHILD,Child,Dziecko
+NAME_HUNTER,Hunter,Łowca
+SHOP_GREETING_1,"Welcome, welcome! The shelves are still half empty, I'm afraid.","Witaj, witaj! Półki są jeszcze w połowie puste, niestety."
+SHOP_GREETING_2,"Come back soon: axes, potions and good throwing stones are on their way.","Zajrzyj niedługo: siekiery, mikstury i dobre kamienie do rzucania już jadą."
+VILLAGER_WOMAN_1,Fresh bread is the best cure for a long day. Mind the stream when you cross the bridge!,Świeży chleb leczy każdy długi dzień. Uważaj na strumień przy mostku!
+VILLAGER_MAN_1,They say the Great Tree grows a little taller every year. I believe it.,"Mówią, że Wielkie Drzewo co roku rośnie wyżej. Wierzę w to."
+VILLAGER_CHILD_1,"Race you to the bridge! ...Not today? Fine, I'll wait.","Kto pierwszy do mostku! ...Nie dziś? Dobrze, poczekam."
+VILLAGER_HUNTER_1,"Slimes have been bolder lately. Keep your axe close, kid.","Slime'y śmielsze ostatnio. Trzymaj siekierę pod ręką, dzieciaku."
+SIGN_VILLAGE_WEST,"West: the road home, and the rocks beyond it.","Zachód: droga do domu, a za nim skały."
+SIGN_VILLAGE_EAST,East: the pond.,Wschód: staw.
