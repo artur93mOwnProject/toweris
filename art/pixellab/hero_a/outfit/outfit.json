@@ -1,0 +1,56 @@
+{
+  "character": "Toweris Hero A",
+  "canvas": {
+    "width": 48,
+    "height": 48
+  },
+  "directions": [
+    "south",
+    "south-east",
+    "east",
+    "north-east",
+    "north",
+    "north-west",
+    "west",
+    "south-west"
+  ],
+  "draw_order": [
+    "hands"
+  ],
+  "slot_order_reference": [
+    "bottoms",
+    "shoes",
+    "knees",
+    "top",
+    "dress",
+    "waist",
+    "back",
+    "hands",
+    "arms",
+    "shoulders",
+    "hair",
+    "head",
+    "held",
+    "legwear",
+    "barding",
+    "saddle",
+    "tack"
+  ],
+  "files": {
+    "dressed": "dressed/rotations/<direction>.png and dressed/animations/<animation>/<direction>/frame_NNN.png: the character wearing the worn items",
+    "bare": "bare/...: the same without any item",
+    "items": "items/<slot>-<name>-<id>/rotations/<direction>.png and .../animations/<animation>/<direction>/frame_NNN.png: one item alone, aligned with the bare pictures; stack them bottom to top in draw_order"
+  },
+  "items": [
+    {
+      "item_id": "8a86a428-dab6-4e7f-9e7f-bf477f51bc24",
+      "slot": "hands",
+      "name": "Axe",
+      "description": "a small woodcutter's axe held in the right hand, wooden handle, grey steel head",
+      "worn": true,
+      "folder": "items/hands-axe-17a268ed",
+      "covers_hair": false
+    }
+  ],
+  "animations": []
+}

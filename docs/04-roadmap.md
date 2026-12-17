@@ -59,7 +59,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Statystyki w walce: Obrona, Obrona magiczna, Moc, Szybkość, Szczęście (z testami)
 - [x] Menu, zakładka Bohater: karta postaci z pełnymi statystykami, przełączanie postaci
 - [x] Menu, zakładka Ekwipunek (jak Diablo): oddychająca postać, sylwetka (PixelLab) z 6 ramkami na częściach ciała, wybór z plecaka z podglądem statystyk
-- [ ] Warstwy rzeczy na postaci w zakładce Ekwipunek (tylko w menu)
+- [x] Warstwy rzeczy na postaci w zakładce Ekwipunek (tylko w menu): siekiera w dłoni; kolejne rzeczy dostaną warstwę, gdy powstaną
 
 ## Później w etapie 1 (po prologu)
 - [ ] Mapa wioski: rynek ze studnią, sklep, domy, strumień z mostkiem; połączenie z domem

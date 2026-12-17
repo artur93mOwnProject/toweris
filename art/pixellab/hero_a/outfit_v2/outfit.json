@@ -1,0 +1,105 @@
+{
+  "character": "Toweris Hero A",
+  "canvas": {
+    "width": 64,
+    "height": 64
+  },
+  "directions": [
+    "south",
+    "south-east",
+    "east",
+    "north-east",
+    "north",
+    "north-west",
+    "west",
+    "south-west"
+  ],
+  "draw_order": [
+    "shoes",
+    "top",
+    "hands",
+    "shoulders",
+    "head"
+  ],
+  "slot_order_reference": [
+    "bottoms",
+    "shoes",
+    "knees",
+    "top",
+    "dress",
+    "waist",
+    "back",
+    "hands",
+    "arms",
+    "shoulders",
+    "hair",
+    "head",
+    "held",
+    "legwear",
+    "barding",
+    "saddle",
+    "tack"
+  ],
+  "files": {
+    "dressed": "dressed/rotations/<direction>.png and dressed/animations/<animation>/<direction>/frame_NNN.png: the character wearing the worn items",
+    "bare": "bare/...: the same without any item",
+    "items": "items/<slot>-<name>-<id>/rotations/<direction>.png and .../animations/<animation>/<direction>/frame_NNN.png: one item alone, aligned with the bare pictures; stack them bottom to top in draw_order"
+  },
+  "items": [
+    {
+      "item_id": "8a86a428-dab6-4e7f-9e7f-bf477f51bc24",
+      "slot": "hands",
+      "name": "Axe",
+      "description": "a small woodcutter's axe held in the right hand, wooden handle, grey steel head",
+      "worn": false,
+      "folder": "items/hands-axe-17a268ed",
+      "covers_hair": false
+    },
+    {
+      "item_id": "a21d1b29-856b-4fa3-9e45-53283b79288f",
+      "slot": "head",
+      "name": "Leather Cap",
+      "description": "a simple brown leather cap with a small green leaf stitched on the side, fits over short brown hair",
+      "worn": true,
+      "folder": "items/head-leather-cap-8943af4f",
+      "covers_hair": true
+    },
+    {
+      "item_id": "cbe19b00-a781-4fd6-9394-0bac11b2f0c4",
+      "slot": "top",
+      "name": "Leather Jerkin",
+      "description": "a sturdy brown leather jerkin with metal studs and a wide belt, worn over the green tunic",
+      "worn": true,
+      "folder": "items/top-leather-jerkin-141efa0e",
+      "covers_hair": false
+    },
+    {
+      "item_id": "8d782f0d-147d-42dd-824d-0ada69664e69",
+      "slot": "shoes",
+      "name": "Leather Boots",
+      "description": "sturdy dark brown leather boots with brass buckles",
+      "worn": true,
+      "folder": "items/shoes-leather-boots-c573a418",
+      "covers_hair": false
+    },
+    {
+      "item_id": "2d6a4f1a-9e9b-46d9-bb7b-bd68bbc469a4",
+      "slot": "hands",
+      "name": "Wooden Shield",
+      "description": "a small round wooden shield with an iron rim, held on the left forearm",
+      "worn": true,
+      "folder": "items/hands-wooden-shield-96d303c3",
+      "covers_hair": false
+    },
+    {
+      "item_id": "110a1597-e1f0-471d-b052-9f5fcca5c0ed",
+      "slot": "shoulders",
+      "name": "Leaf Pin",
+      "description": "a small pale golden-green leaf shaped pin fastened on the red scarf near the neck",
+      "worn": true,
+      "folder": "items/shoulders-leaf-pin-1489b701",
+      "covers_hair": false
+    }
+  ],
+  "animations": []
+}

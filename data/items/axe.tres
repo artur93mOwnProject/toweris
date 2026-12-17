@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/items/item.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://assets/items/axe.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/gear/axe_south.png" id="3_worn"]
 
 [resource]
 script = ExtResource("1_item")
 display_name = "ITEM_AXE"
 description = "ITEM_AXE_DESC"
 icon = ExtResource("2_icon")
+worn_texture = ExtResource("3_worn")
 slot = 1
 attack_bonus = 2
 weapon_kind = 1

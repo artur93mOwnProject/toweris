@@ -78,6 +78,16 @@ MOM_FIREWOOD_REMINDER,"The axe is in the chopping log outside. Firewood from the
 EXIT_LOCKED_SEE_MOM,I should see Mom in the kitchen first.,Najpierw zajrzę do mamy w kuchni.
 ITEM_AXE,Axe,Siekiera
 ITEM_AXE_DESC,An old woodcutting axe. +2 attack.,Stara siekiera do rąbania drewna. +2 do ataku.
+ITEM_LEATHER_CAP,Leather Cap,Skórzana czapka
+ITEM_LEATHER_CAP_DESC,A simple leather cap. +1 defense.,Prosta skórzana czapka. +1 do obrony.
+ITEM_LEATHER_JERKIN,Leather Jerkin,Skórzana kurta
+ITEM_LEATHER_JERKIN_DESC,A sturdy studded jerkin. +2 defense.,Wytrzymała kurta ćwiekowana. +2 do obrony.
+ITEM_LEATHER_BOOTS,Leather Boots,Skórzane buty
+ITEM_LEATHER_BOOTS_DESC,Sturdy boots with brass buckles. +1 speed.,Mocne buty z mosiężnymi sprzączkami. +1 do szybkości.
+ITEM_WOODEN_SHIELD,Wooden Shield,Drewniana tarcza
+ITEM_WOODEN_SHIELD_DESC,"A small round shield. +1 defense, +1 magic defense.","Mała okrągła tarcza. +1 do obrony, +1 do obrony magicznej."
+ITEM_LEAF_PIN,Hanataka Leaf Pin,Przypinka z liściem Hanataki
+ITEM_LEAF_PIN_DESC,"A leaf from the great tree, pinned to a scarf. +1 luck.",Liść wielkiego drzewa przypięty do szala. +1 do szczęścia.
 LOG_AXE_1,Dad's old axe is stuck deep in the chopping log.,W pieńku tkwi głęboko wbita stara siekiera taty.
 LOG_AXE_2,Hnngh... Got it!,Hmmpf... Mam ją!
 LOG_AXE_3,You got the Axe!,Zdobyto: Siekiera!

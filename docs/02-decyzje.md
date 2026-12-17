@@ -211,6 +211,11 @@
 
 ## 2026-12-10
 - Bohater zostaje „Toweris Hero A”: nigdy nie miał broni (to, co przy dłoniach wyglądało jak siekiera, to końce szalika), więc nie generujemy go na nowo; w widoku z przodu końce szalika są schowane za plecy (`tools/art/tuck_scarf_tails.py`); oddechu nie ma: szablon PixelLab `breathing-idle` zmieniał postać, a ręczny oddech projektant odrzucił, więc bohater w menu po prostu stoi (projektant).
+- Założone rzeczy widać na postaci tylko w zakładce Ekwipunek, jako warstwy z PixelLab `character_equipment` (kierunek south, płótno 48 px, ok. 6 generacji za rzecz) nakładane od spodu: buty, zbroja, przypinka, hełm, tarcza, broń; pierwsza jest siekiera w prawej dłoni, kolejne rzeczy dostaną warstwę, gdy powstaną (podejście i kolejność: propozycja AI, zatwierdzona 2026-12-10; wygląd siekiery: projektant).
+
+## 2026-12-17
+- Pierwszy zestaw ekwipunku: Leather Cap (+1 obrona), Leather Jerkin (+2 obrona), Leather Boots (+1 szybkość), Wooden Shield (+1 obrona, +1 obrona magiczna), Hanataka Leaf Pin (+1 szczęście) i siekiera (+2 atak); to zwykły ekwipunek bez aury, sety z aurą później (propozycja AI, zatwierdzona 2026-12-17).
+- Przypinka z liściem nie ma warstwy na postaci (za mała, ok. 5×6 px), widać ją tylko jako ikonę w ramce; pozostałe rzeczy mają warstwy (projektant).
 
 ## Otwarte pytania
 

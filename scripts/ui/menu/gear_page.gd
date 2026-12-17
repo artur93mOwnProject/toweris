@@ -36,6 +36,7 @@ var _description: Label
 var _stat_names: Array[Label] = []
 var _stat_values: Array[Label] = []
 var _figure_root: Node2D
+var _gear_layers: Node2D  ## warstwy założonych rzeczy; dziecko sprite'a postaci (ta sama skala i pozycja)
 var _doll: GearDoll
 var _list_panel: Panel
 var _list_rows: Array[Label] = []
@@ -131,7 +132,10 @@ func _show_hero() -> void:
 	_level.text = tr("HERO_LEVEL") % hero.level
 	for child in _figure_root.get_children():
 		child.queue_free()
-	_figure_root.add_child(_make_figure(hero.stats))
+	var figure := _make_figure(hero.stats)
+	_gear_layers = Node2D.new()
+	figure.get_child(0).add_child(_gear_layers)
+	_figure_root.add_child(figure)
 	_refresh()
 
 
@@ -152,7 +156,19 @@ func _refresh() -> void:
 	_slot_title.text = tr("GEAR_SLOT_ITEM") % [tr(_slot_key(slot)), _item_name(worn)]
 	_description.text = tr(candidate.description) if candidate else ""
 	_doll.show_gear(hero.equipment, slot)
+	_show_gear_layers(hero.equipment)
 	_refresh_list()
+
+
+## Założone rzeczy na postaci (kolejność z GearLayers); po zdjęciu rzeczy jej warstwa znika.
+func _show_gear_layers(equipment: Equipment) -> void:
+	for child in _gear_layers.get_children():
+		child.queue_free()
+	for texture in GearLayers.layers(equipment):
+		var layer := Sprite2D.new()
+		layer.texture = texture
+		layer.centered = false
+		_gear_layers.add_child(layer)
 
 
 func _refresh_list() -> void:
