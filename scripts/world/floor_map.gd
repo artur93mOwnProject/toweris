@@ -222,7 +222,7 @@ func _open_menu(tab: MenuTabs.Tab) -> void:
 
 func _interactable_at(cell: Vector2i) -> Interactable:
 	for target: Interactable in get_tree().get_nodes_in_group("interactables"):
-		if target.blocks(cell):
+		if target.addressed_at(cell):
 			return target
 	return null
 

@@ -24,7 +24,7 @@ const ROOM_ARRIVAL := Vector2i(7, 14)  # we wnętrzach tuż za drzwiami (build_v
 const PATHS := [
 	[Vector2i(-2, 27), Vector2i(8, 27), Vector2i(15, 27), Vector2i(20, 26), Vector2i(27, 23), Vector2i(34, 25),
 		Vector2i(42, 22), Vector2i(50, 19), Vector2i(58, 17), Vector2i(66, 17)],  # główna droga
-	[Vector2i(6, 27), Vector2i(7, 22), Vector2i(8, 17)],  # do młyna
+	[Vector2i(6, 27), Vector2i(6, 22), Vector2i(6, 17)],  # do młyna
 	[Vector2i(30, 21), Vector2i(29, 19), Vector2i(28, 17)],  # z rynku do ochry
 	[Vector2i(42, 22), Vector2i(43, 19), Vector2i(44, 17)],  # do sklepu
 	[Vector2i(51, 19), Vector2i(53, 16), Vector2i(54, 14)],  # do kamiennego domu
@@ -45,7 +45,7 @@ const POND_RADIUS := Vector2i(4, 3)
 const BRIDGE_SCENE := OBJ + "bridge.tscn"
 ## Obiekty: [scena, kratka]. Domy stoją na kratce drzwi, reszta na kratce u podstawy.
 const OBJECTS := [
-	["windmill", Vector2i(8, 16)],
+	["windmill", Vector2i(6, 16)],
 	["house_red", Vector2i(19, 21)],  # chata mieszkańców
 	["house_ochre", Vector2i(28, 16)],
 	["shop", Vector2i(44, 16)],
@@ -71,9 +71,12 @@ const OBJECTS := [
 	["hay_cart", Vector2i(21, 35)],
 	["garden_plot", Vector2i(37, 34)],
 	["garden_plot", Vector2i(42, 34)],
-	["fence", Vector2i(36, 31)],
-	["fence", Vector2i(39, 31)],
-	["fence", Vector2i(42, 31)],
+	["fence", Vector2i(36, 32)],  # ogródki: płot nad grządkami i pod nimi, po bokach wejścia
+	["fence", Vector2i(39, 32)],
+	["fence", Vector2i(42, 32)],
+	["fence", Vector2i(36, 36)],
+	["fence", Vector2i(39, 36)],
+	["fence", Vector2i(42, 36)],
 ]
 ## Mieszkańcy na ulicy i rynku: [scena, kratka]; sklepikarz i mieszkanka stoją we wnętrzach (build_village_rooms.gd).
 const NPCS := [
@@ -87,7 +90,7 @@ const COTTAGE_DOOR := Vector2i(19, 21)
 const SHOP_DOOR := Vector2i(44, 16)
 const START := Vector2i(2, 27)
 const CORE := Rect2i(14, 12, 46, 27)  # środek wsi: bez losowych drzew
-const WINDMILL_CLEARING := Rect2i(3, 9, 9, 10)
+const WINDMILL_CLEARING := Rect2i(3, 9, 7, 10)  # sieci młyna nie sięgają strumienia (wierzchołek 11)
 const TREE_CHANCE := 0.8
 const SHRUB_CHANCE := 0.03
 const DECORATION_CHANCE := 0.07

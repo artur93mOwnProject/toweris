@@ -34,6 +34,6 @@ func _find_target() -> Interactable:
 		return null
 	var context := TalkContext.new(Game.has_flag, Game.is_equipped)
 	for target: Interactable in get_tree().get_nodes_in_group("interactables"):
-		if target.blocks(_hero.cell + _hero.facing) and target.has_action(context):
+		if target.addressed_at(_hero.cell + _hero.facing) and target.has_action(context):
 			return target
 	return null

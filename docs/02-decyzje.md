@@ -238,3 +238,4 @@
 - [?] Portret w oknie dialogu: ramka 64×64 nad zakładką z imieniem (u góry ekranu pod oknem), ustawiana w kwestii (`DialogueLine.portrait`); na razie tylko sklepikarz.
 - [?] Wioska urozmaicona (2026-12-17): kręta droga, owalny rynek ze studnią i dwoma straganami, domy rozrzucone na różnych głębokościach z własnymi ścieżkami, młyn nad strumieniem (znak rozpoznawczy wsi), huśtawka na wielkim dębie, tablica ogłoszeń, ogródki, staw w rogu. Nowe grafiki z PixelLab w stylu domów wioski.
 
+- [?] Bieg: przytrzymany Shift skraca krok bohatera z 0,27 s do 0,15 s (`Hero.run_step_time`); schody zawsze chodem. Sklepikarz stoi za ladą i rozmawia przez blat (`Interactable.reach_cells`).

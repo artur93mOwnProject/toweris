@@ -29,6 +29,7 @@ const HOP_TIME := 0.25
 const HOP_HEIGHT := 8.0  ## piksele w najwyższym punkcie skoku
 
 @export var step_time := 0.27  ## ok. 60 px/s: przy 60 kl./s bohater przesuwa się o 1 px na klatkę, ruch jest płynny (bez szarpania)
+@export var run_step_time := 0.15  ## czas kroku z przytrzymanym Shiftem (bieg, ok. 107 px/s)
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
@@ -37,6 +38,7 @@ var cell := Vector2i.ZERO
 var facing := Vector2i.DOWN
 
 var _moving := false
+var _duration := step_time  # czas bieżącego kroku (chód albo bieg)
 var _walk: WalkCycle
 var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na początku
 
@@ -139,6 +141,7 @@ func _current_direction() -> Vector2i:
 ## `lifts`: wysokość nad podłogą na starcie i po każdym kroku (wchodzenie po stopniach); pusta = płasko.
 func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void:
 	_moving = true
+	_duration = step_time  # schody zawsze chodem
 	release_keys()
 	for i in dirs.size():
 		facing = dirs[i]
@@ -192,7 +195,13 @@ func run_to(target: Vector2, speed: float) -> void:
 	_stand()
 
 
+## Czas jednego kroku: bieg (przytrzymany Shift) jest szybszy od chodu.
+static func step_duration(running: bool, walk_time: float, run_time: float) -> float:
+	return run_time if running else walk_time
+
+
 func _step(dir: Vector2i) -> void:
+	_duration = step_duration(Input.is_action_pressed("run"), step_time, run_step_time)
 	_moving = true
 	cell += dir
 	step_started.emit(cell)
@@ -209,8 +218,8 @@ func _step(dir: Vector2i) -> void:
 ## (równolegle można dodać inne zmiany).
 func _move_tween(lift := 0) -> Tween:
 	var tween := create_tween().set_parallel()
-	tween.tween_property(self, "position", Grid.to_position(cell) + Vector2.UP * lift, step_time)
-	tween.tween_method(_show_walk_frame, 0.0, 1.0, step_time)
+	tween.tween_property(self, "position", Grid.to_position(cell) + Vector2.UP * lift, _duration)
+	tween.tween_method(_show_walk_frame, 0.0, 1.0, _duration)
 	return tween
 
 

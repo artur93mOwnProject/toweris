@@ -7,6 +7,9 @@ extends MapObject
 ## nad obiektem sam pojawia się QuestMarkerView.
 
 @export var talk: Talk
+## Dodatkowe kratki (względem postaci), z których też da się z nią rozmawiać, choć ich nie zajmuje:
+## np. sklepikarz za ladą, do którego bohater mówi nad blatem.
+@export var reach_cells: Array[Vector2i] = []
 ## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
 ## także przy ponownym wejściu na mapę. Pusta = obiekt zostaje na zawsze.
 @export var done_flag := ""
@@ -25,6 +28,11 @@ func _ready() -> void:
 	Game.flag_set.connect(_on_flag_set)
 	if talk != null and talk.has_markers():
 		add_child(QuestMarkerView.new(talk))
+
+
+## Czy bohater patrzący na kratkę `c` zwraca się do tej postaci (jej kratki albo kratki zasięgu, np. lada).
+func addressed_at(c: Vector2i) -> bool:
+	return blocks(c) or reach_cells.has(c - cell)
 
 
 ## Strażnik, jeśli jeszcze pilnuje obiektu; inaczej null.
