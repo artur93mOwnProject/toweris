@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_obj"]
+[ext_resource type="Texture2D" path="res://assets/objects/village/notice_board.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/talks/village_notice.tres" id="3_talk"]
+
+[node name="NoticeBoard" type="Node2D"]
+script = ExtResource("1_obj")
+footprint = Rect2i(-1, 0, 2, 1)
+talk = ExtResource("3_talk")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+centered = false
+offset = Vector2(-32, -54)

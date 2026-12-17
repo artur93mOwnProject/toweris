@@ -236,3 +236,5 @@
 - [?] Wioska otwiera się po prologu (flaga `prologue_done`); przed nim bohater mówi „Teraz nie mam po co tam iść”. Wyjście ze wsi na staw zamknięte do czasu mapy stawu.
 - [?] Układ: główna ulica zachód–wschód przez mostek na strumieniu, rynek ze studnią pod sklepem, chata mieszkańców (czerwony dach) i sklep starca mają wnętrza, pozostałe 3 domy tylko z zewnątrz (drzwi zamknięte).
 - [?] Portret w oknie dialogu: ramka 64×64 nad zakładką z imieniem (u góry ekranu pod oknem), ustawiana w kwestii (`DialogueLine.portrait`); na razie tylko sklepikarz.
+- [?] Wioska urozmaicona (2026-12-17): kręta droga, owalny rynek ze studnią i dwoma straganami, domy rozrzucone na różnych głębokościach z własnymi ścieżkami, młyn nad strumieniem (znak rozpoznawczy wsi), huśtawka na wielkim dębie, tablica ogłoszeń, ogródki, staw w rogu. Nowe grafiki z PixelLab w stylu domów wioski.
+

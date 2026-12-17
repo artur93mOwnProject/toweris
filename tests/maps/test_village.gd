@@ -44,7 +44,7 @@ func test_villagers_and_signpost_have_talks() -> void:
 				talkers += 1
 				assert_true(child.talk != null and not child.talk.rules.is_empty(), "%s/%s: rozmowa" % [path.get_file(), child.name])
 		map.free()
-	assert_eq(talkers, 6, "drogowskaz, 3 mieszkańców na zewnątrz, sklepikarz i mieszkanka we wnętrzach")
+	assert_eq(talkers, 7, "drogowskaz, tablica ogłoszeń, 3 mieszkańców na zewnątrz, sklepikarz i mieszkanka we wnętrzach")
 
 
 ## Dane pierwszego przejścia z `map_path` do `target` (pusty słownik, gdy go nie ma); mapa nie zostaje w pamięci.

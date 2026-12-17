@@ -29,6 +29,24 @@ func add_stream(x_by_row: Callable, width: int) -> void:
 				_water[v] = true
 
 
+## Owalny plac (rynek) o środku `center` i półosiach `radius` (wierzchołki siatki), z ziemi jak ścieżka.
+func add_plaza(center: Vector2i, radius: Vector2i) -> void:
+	for y in range(center.y - radius.y, center.y + radius.y + 1):
+		for x in range(center.x - radius.x, center.x + radius.x + 1):
+			var d := Vector2(float(x - center.x) / radius.x, float(y - center.y) / radius.y)
+			if d.length() <= 1.0:
+				_path[Vector2i(x, y)] = true
+
+
+## Staw o środku `center` i półosiach `radius` (wierzchołki siatki): woda jak strumień, blokuje ruch.
+func add_pond(center: Vector2i, radius: Vector2i) -> void:
+	for y in range(center.y - radius.y, center.y + radius.y + 1):
+		for x in range(center.x - radius.x, center.x + radius.x + 1):
+			var d := Vector2(float(x - center.x) / radius.x, float(y - center.y) / radius.y)
+			if d.length() <= 1.0:
+				_water[Vector2i(x, y)] = true
+
+
 func is_water(cell: Vector2i) -> bool:
 	return WangTiles.mask_at(cell, _water) != 0
 

@@ -16,7 +16,7 @@ const ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village.gd: ARRIVAL_
 const ROOMS := [
 	{
 		"name": "Shop", "scene": "res://scenes/world/shop.tscn", "dir": "res://assets/rooms/shop",
-		"tileset": "res://scenes/world/shop_tileset.tres", "street": Vector2i(33, 21),
+		"tileset": "res://scenes/world/shop_tileset.tres", "street": Vector2i(44, 17),
 		"npcs": [["res://scenes/world/npcs/shopkeeper.tscn", Vector2i(10, 4)]],  # przy prawym końcu lady
 		"footprints": {
 			"counter_with_treasure_chest_and_bell": Rect2i(5, 4, 5, 2),
@@ -28,7 +28,7 @@ const ROOMS := [
 	},
 	{
 		"name": "Cottage", "scene": "res://scenes/world/cottage.tscn", "dir": "res://assets/rooms/cottage",
-		"tileset": "res://scenes/world/cottage_tileset.tres", "street": Vector2i(17, 21),
+		"tileset": "res://scenes/world/cottage_tileset.tres", "street": Vector2i(19, 22),
 		"npcs": [["res://scenes/world/npcs/woman.tscn", Vector2i(6, 6)]],
 		"footprints": {
 			"potion_shelf": Rect2i(1, 3, 4, 1),
