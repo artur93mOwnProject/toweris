@@ -32,7 +32,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px; bez broni (2026-12-10: zostaje, w widoku z przodu końce szalika schowane za plecy skryptem `tools/art/tuck_scarf_tails.py`) | później wariant z liną u pasa i animacja przeskoku na linie | `create_character` (pro), `animate_character` | 0 |
 | Postać w zakładce Ekwipunek | bohater z mapy (`idle_south` ×2), stoi bez oddechu (projektant 2026-12-10); **gotowe: warstwy w kodzie** (`GearLayers`), warstwa siekiery (`assets/sprites/hero/gear/axe_south.png`, 6 generacji, 2026-12-10) | **2026-12-17:** warstwy czapki, kurtki, butów i tarczy (24 gen.); przypinka bez warstwy na postaci (za mała), tylko ikona; kolejne warstwy dla każdej nowej rzeczy; kierunek south, slot PixelLab np. `head`, `top`, `shoes`, `hands` | `character_equipment` `make_item` | 6 za rzecz |
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); oddech odrzucony (2026-12-10: szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane; ręczny też odrzucony, bohater stoi) | — | `animate_character` | 4 (wydane) |
-| Bohater w walce | ten sam sprite (west) | poza bojowa, atak, cios Cleave, trafienie | `animate_character` / `create_character_state` | ok. 6 |
+| Bohater w walce | ten sam sprite (west); **gotowe 2026-12-17:** postawa bojowa, atak (zamach ręką), trafienie w `assets/sprites/hero/battle/` (3 gen.), jeszcze nie podpięte w walce | podpiąć w walce; cios Cleave | `animate_character` | 3 (wydane) |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 
 ## 2. Próbka stylu: okolica domu (jeden ekran) — ustala wygląd całej gry
@@ -87,7 +87,7 @@ Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `
 | Woda ↔ trawa, skała ↔ trawa | **wygenerowane** w `assets/tiles/` | przemalować trawę na paletę, złożyć na mapie wioski i skałek | `remap_to_palette.py` | 0 |
 | Mieszkańcy: starzec ze sklepu, kobieta, drwal, chłopiec, myśliwy | **wygenerowane** 8 kierunków, w grze 4 | animacja oddechu/chodu (opcjonalnie), dialogi i mapa wioski | `animate_character` | do wyceny |
 | Wnętrze sklepu starca i dom mieszkańca | **wygenerowane** `assets/rooms/shop/` (kamienna podłoga, drewniane ściany, dywan) i `assets/rooms/cottage/` (kremowe ściany, kratka) | mapy z `tools/maps` (jak parter), starzec za ladą | – | 0 |
-| Potwory regionu: dzik, grzyb, wilk, chrząszcz, nietoperz, pniak | **wygenerowane** 48 px, tylko south | animacja skoku/ataku jak slime, warianty żywiołów shaderem | `animate_image` | ok. 6 za sztukę |
+| Potwory regionu: dzik, grzyb, wilk, chrząszcz, nietoperz, pniak | **wygenerowane** 48 px, tylko south | **gotowe:** oddech/kołysanie (9 klatek, `assets/sprites/monster_*/idle/`, 6 gen.); zostaje podpiąć w walce, trafienie, warianty żywiołów shaderem | `animate_image` | 1 za animację |
 | Tło walki | niepotrzebne: walka na mapie jako arena (decyzja 2026-12-05); obraz polany z Hanataką leży w `art/pixellab/battle_bg/` (15 gen. wydane niepotrzebnie) | – | – | 0 |
 | Studnia (pierwszy loch): ściany, podłoga, przepaść | **wygenerowane** kafelki 16 px | obiekty (kolumny, kości, światło), boss piętra | `create_map_object` | do wyceny |
 
