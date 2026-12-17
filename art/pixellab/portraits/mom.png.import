@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p85g0yboi7a8"
-path="res://.godot/imported/well_pit.png-6ac639673fa2e411a43d56efeba16efe.ctex"
+uid="uid://bb456w3nvga4u"
+path="res://.godot/imported/mom.png-0d4c9cd5e58dc2013a6b58e902c76eb6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/well_pit.png"
-dest_files=["res://.godot/imported/well_pit.png-6ac639673fa2e411a43d56efeba16efe.ctex"]
+source_file="res://art/pixellab/portraits/mom.png"
+dest_files=["res://.godot/imported/mom.png-0d4c9cd5e58dc2013a6b58e902c76eb6.ctex"]
 
 [params]
 

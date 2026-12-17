@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bttjl40xeyqww"
-path="res://.godot/imported/well_wall.png-1bfd08f988d95e1c4fa3de8fe8edf486.ctex"
+uid="uid://c4ubs4eaoxh8r"
+path="res://.godot/imported/hero.png-5037055fd5090233afdebabb2d660eaa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/well_wall.png"
-dest_files=["res://.godot/imported/well_wall.png-1bfd08f988d95e1c4fa3de8fe8edf486.ctex"]
+source_file="res://art/pixellab/portraits/hero.png"
+dest_files=["res://.godot/imported/hero.png-5037055fd5090233afdebabb2d660eaa.ctex"]
 
 [params]
 

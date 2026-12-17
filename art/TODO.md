@@ -77,7 +77,6 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Czcionka | **w grze:** m6x11plus (Daniel Linssen, `assets/fonts/`), rozmiar 18 = 1:1, wybrana 2026-12-09 | nic (ewentualnie własna czcionka później) | – | 0 |
 | Ikony przedmiotów | siekiera z Ninja Adventure, drewno bez ikony | ikony 16 px: siekiera, drewno (później mikstura, kamień) | `create_image_pixen` | 2 |
 | Sylwetka w zakładce Ekwipunek | **w grze:** `assets/ui/gear/silhouette.png` (PixelLab, 7 gen. wydanych), spłaszczona do jednego koloru i barwiona w kodzie; obok sylwetka liścia pod ramką Przypinki (`leaf_silhouette.png`, 1 gen.; mały kolorowy liść 1 gen. czeka w `art/pixellab/badge_leaf/`) | nic; ewentualnie zarysy w innych pustych ramkach (hełm, zbroja, ...) 16 px | `create_image_pixen` | 5 |
-| Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |
 
 ## 7. Zestaw „wioska, potwory, Studnia” (2026-12-17, wydane ok. 270 gen.)
 Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `art/SOURCES.md`).
@@ -89,7 +88,8 @@ Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `
 | Wnętrze sklepu starca i dom mieszkańca | **wygenerowane** `assets/rooms/shop/` (kamienna podłoga, drewniane ściany, dywan) i `assets/rooms/cottage/` (kremowe ściany, kratka) | mapy z `tools/maps` (jak parter), starzec za ladą | – | 0 |
 | Potwory regionu: dzik, grzyb, wilk, chrząszcz, nietoperz, pniak | **wygenerowane** 48 px, tylko south | **gotowe:** oddech/kołysanie (9 klatek, `assets/sprites/monster_*/idle/`, 6 gen.); zostaje podpiąć w walce, trafienie, warianty żywiołów shaderem | `animate_image` | 1 za animację |
 | Tło walki | niepotrzebne: walka na mapie jako arena (decyzja 2026-12-05); obraz polany z Hanataką leży w `art/pixellab/battle_bg/` (15 gen. wydane niepotrzebnie) | – | – | 0 |
-| Studnia (pierwszy loch): ściany, podłoga, przepaść | **wygenerowane** kafelki 16 px | obiekty (kolumny, kości, światło), boss piętra | `create_map_object` | do wyceny |
+| Drzewo, poziom 1 „las w drzewie” (Studnię zastąpiło Drzewo, `docs/01-one-pager.md`) | **wygenerowane** kafelki podłoga↔kora w `assets/tiles/tree_wall.png` (30 gen.); kafelki „Studni” (45 gen.) to pomyłka, zostają w `art/pixellab/well_dungeon/` | płaska podłoga z mchem, korzenie, grzyby, światło, boss piętra (do zaprojektowania z projektantem) | `create_topdown_tileset`, `create_map_object` | do wyceny |
+| Portrety w dialogach | **wygenerowane** bohater, mama, starzec 64×64 w `assets/ui/portraits/` (45 gen.) | podpiąć w oknie dialogu; portrety pozostałych mieszkańców w razie potrzeby | `create_portrait_character` | 15 za sztukę |
 
 ## Razem dla prologu
 Ok. **200 generacji** bez poprawek, ok. **400** z poprawkami, czyli mieści się w obecnym miesiącu (1880).
