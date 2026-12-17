@@ -79,6 +79,18 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 | Sylwetka w zakładce Ekwipunek | **w grze:** `assets/ui/gear/silhouette.png` (PixelLab, 7 gen. wydanych), spłaszczona do jednego koloru i barwiona w kodzie; obok sylwetka liścia pod ramką Przypinki (`leaf_silhouette.png`, 1 gen.; mały kolorowy liść 1 gen. czeka w `art/pixellab/badge_leaf/`) | nic; ewentualnie zarysy w innych pustych ramkach (hełm, zbroja, ...) 16 px | `create_image_pixen` | 5 |
 | Portrety w dialogach | brak | opcjonalnie: bohater i mama obok okna dialogu | `create_portrait_character` | do wyceny |
 
+## 7. Zestaw „wioska, potwory, Studnia” (2026-12-17, wydane ok. 270 gen.)
+Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `art/SOURCES.md`).
+| Co | Teraz | Co zrobić | Narzędzie | Koszt |
+|---|---|---|---|---|
+| Wioska Erabara: domy, sklep, studnia, płot, beczki, wóz, latarnia | **wygenerowane** w `assets/objects/village/` | zamalować pseudonapisy na drogowskazie; ręcznie zrobić mostek (wersje z PixelLab nietrafione); złożyć mapę wioski | – | 0 |
+| Woda ↔ trawa, skała ↔ trawa | **wygenerowane** w `assets/tiles/` | przemalować trawę na paletę, złożyć na mapie wioski i skałek | `remap_to_palette.py` | 0 |
+| Mieszkańcy: starzec ze sklepu, kobieta, drwal, chłopiec, myśliwy | **wygenerowane** 8 kierunków, w grze 4 | animacja oddechu/chodu (opcjonalnie), dialogi i mapa wioski | `animate_character` | do wyceny |
+| Wnętrze sklepu starca i dom mieszkańca | **wygenerowane** `assets/rooms/shop/` (kamienna podłoga, drewniane ściany, dywan) i `assets/rooms/cottage/` (kremowe ściany, kratka) | mapy z `tools/maps` (jak parter), starzec za ladą | – | 0 |
+| Potwory regionu: dzik, grzyb, wilk, chrząszcz, nietoperz, pniak | **wygenerowane** 48 px, tylko south | animacja skoku/ataku jak slime, warianty żywiołów shaderem | `animate_image` | ok. 6 za sztukę |
+| Tło walki | niepotrzebne: walka na mapie jako arena (decyzja 2026-12-05); obraz polany z Hanataką leży w `art/pixellab/battle_bg/` (15 gen. wydane niepotrzebnie) | – | – | 0 |
+| Studnia (pierwszy loch): ściany, podłoga, przepaść | **wygenerowane** kafelki 16 px | obiekty (kolumny, kości, światło), boss piętra | `create_map_object` | do wyceny |
+
 ## Razem dla prologu
 Ok. **200 generacji** bez poprawek, ok. **400** z poprawkami, czyli mieści się w obecnym miesiącu (1880).
 Muzyka i dźwięki z PixelLab wymagają wyższego planu (Tier 2); na razie poza tym planem.

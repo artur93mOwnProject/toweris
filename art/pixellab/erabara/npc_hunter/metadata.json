@@ -1,0 +1,36 @@
+{
+  "group_id": "b1ef671a-04a6-4554-a67e-0c3f848c4d06",
+  "states": [
+    {
+      "character": {
+        "id": "6a77e849-7315-45f3-bae6-91563c00d085",
+        "name": "Idle",
+        "prompt": "village hunter, lean young man with a green hood and short cloak, brown leather vest, quiver on his back, grey trousers, sharp friendly look",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-17T10:32:21.392389+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T10:34:11.517413"
+}

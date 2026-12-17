@@ -1,0 +1,36 @@
+{
+  "group_id": "c049f8d4-b704-47c0-a008-fd51ceb6b9e5",
+  "states": [
+    {
+      "character": {
+        "id": "f58fded9-bc4f-47d7-9bc7-0707117cfed5",
+        "name": "Idle",
+        "prompt": "village child about 8 years old, messy blond hair, orange tunic and green shorts, barefoot, small and cheerful",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-17T10:32:21.070814+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T10:34:11.000788"
+}

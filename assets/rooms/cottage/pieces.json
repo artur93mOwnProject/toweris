@@ -1,0 +1,50 @@
+[
+ {
+  "name": "potion_shelf",
+  "x": 22,
+  "y": 16,
+  "foot": 63
+ },
+ {
+  "name": "barrel_cluster",
+  "x": 197,
+  "y": 41,
+  "foot": 87
+ },
+ {
+  "name": "crate_stack_of_apples_left",
+  "x": 17,
+  "y": 109,
+  "foot": 134
+ },
+ {
+  "name": "crate_of_apples_middle",
+  "x": 36,
+  "y": 123,
+  "foot": 149
+ },
+ {
+  "name": "crate_of_apples_bottom",
+  "x": 17,
+  "y": 135,
+  "foot": 159
+ },
+ {
+  "name": "grain_sacks",
+  "x": 17,
+  "y": 197,
+  "foot": 239
+ },
+ {
+  "name": "wooden_table_with_papers",
+  "x": 178,
+  "y": 122,
+  "foot": 219
+ },
+ {
+  "name": "dried_herb_bundle",
+  "x": 194,
+  "y": 12,
+  "foot": 37
+ }
+]

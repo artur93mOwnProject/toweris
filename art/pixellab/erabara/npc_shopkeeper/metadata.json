@@ -1,0 +1,36 @@
+{
+  "group_id": "f4175257-9c58-4160-80e7-c66c6f9cb9e1",
+  "states": [
+    {
+      "character": {
+        "id": "6e7fb352-4f35-4352-833a-fb80c549ceaa",
+        "name": "Idle",
+        "prompt": "kindly old shopkeeper man, white beard and bushy white eyebrows, bald with white hair at the sides, round glasses, brown apron over a cream shirt and green vest, short and slightly hunched",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-17T10:32:20.025883+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T10:34:09.406367"
+}

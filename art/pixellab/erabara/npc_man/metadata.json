@@ -1,0 +1,36 @@
+{
+  "group_id": "18705798-e6c3-497d-a0c5-128a32068bb6",
+  "states": [
+    {
+      "character": {
+        "id": "b8022de1-27a4-442e-8017-3c8d01373983",
+        "name": "Idle",
+        "prompt": "sturdy village woodcutter man with a dark brown beard, red checkered shirt, brown trousers and boots, leather belt, broad shoulders",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-17T10:32:20.828140+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T10:34:10.450342"
+}

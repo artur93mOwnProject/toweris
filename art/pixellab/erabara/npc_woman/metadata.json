@@ -1,0 +1,36 @@
+{
+  "group_id": "ffef6cbe-1ec5-4b88-a30a-2ffb4d4797d4",
+  "states": [
+    {
+      "character": {
+        "id": "9ac4c97a-343b-4453-b47b-6eab0a7a18fd",
+        "name": "Idle",
+        "prompt": "village woman farmer in her thirties, hair in a bun with a yellow headscarf, light blue dress with a white apron, basket-carrying look, friendly",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-17T10:32:20.437805+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T10:34:09.894067"
+}

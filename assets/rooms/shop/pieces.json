@@ -1,0 +1,32 @@
+[
+ {
+  "name": "counter_with_treasure_chest_and_bell",
+  "x": 79,
+  "y": 64,
+  "foot": 95
+ },
+ {
+  "name": "potion_shelf",
+  "x": 192,
+  "y": 42,
+  "foot": 80
+ },
+ {
+  "name": "barrels",
+  "x": 17,
+  "y": 113,
+  "foot": 160
+ },
+ {
+  "name": "apple_crates",
+  "x": 197,
+  "y": 125,
+  "foot": 189
+ },
+ {
+  "name": "grain_sacks",
+  "x": 18,
+  "y": 201,
+  "foot": 239
+ }
+]
