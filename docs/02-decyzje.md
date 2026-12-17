@@ -228,3 +228,6 @@
 - Skąd dołączają kolejni bohaterowie drużyny (do 4)?
 - ~~Żywioł „wiatr” a płatek „Wiatr”~~ rozstrzygnięte 2026-12-06: płatki to role. Piąty płatek: Korzeń (2026-12-06).
 - ~~Lód: osobny żywioł czy odmiana wody?~~ rozstrzygnięte 2026-12-06: żywioł pochodny (anomalia).
+
+## 2026-12-17 (drogowskaz)
+- Drogowskaz ma same puste strzałki, bez napisów i symboli. Po podejściu i naciśnięciu akcji okno rozmowy pokazuje, co leży w którą stronę (teksty przez klucze `tr()`, np. `SIGN_VILLAGE_*`). [projektant, propozycja zaakceptowana]

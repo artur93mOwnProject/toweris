@@ -45,4 +45,4 @@
 | `assets/ui/gear/leaf_silhouette.png` | PixelLab `create_image_pixflux` 48×64, 2026-12-10, sylwetka liścia z ogonkiem (job `c1503f3b-549e-4564-ba08-8bd5a179cc9b`); przycięta do 29×60 i spłaszczona do bieli (kolor nadaje `GearDoll`); surowa w `art/pixellab/badge_leaf/silhouette_raw.png` | wygenerowane |
 | `art/pixellab/badge_leaf/raw.png` (jeszcze nie w grze) | PixelLab `create_image_pixen` 16×16, 2026-12-10, kolorowy liść (job `f76a73bf-4280-4d82-9dda-ef0a3335148c`); kandydat na ikonę Liścia Hanataki | wygenerowane |
 | `assets/objects/village/bridge.png` (48×32, jeszcze nie na mapie) | narysowany ręcznie skryptem `tools/art/make_bridge.py` w palecie płotu; zastępuje nieudane mostki z PixelLab | własne |
-| `assets/objects/village/signpost.png` | napisy z PixelLab zastąpione ręcznie symbolami (dom → wioska, liść → las) | PixelLab + ręczna poprawka |
+| `assets/objects/village/signpost.png` | pseudonapisy z PixelLab zamalowane ręcznie; same puste strzałki, kierunki podaje okno dialogu po podejściu | PixelLab + ręczna poprawka |

@@ -82,7 +82,7 @@ Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero 
 Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `art/SOURCES.md`).
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
-| Wioska Erabara: domy, sklep, studnia, płot, beczki, wóz, latarnia | **wygenerowane** w `assets/objects/village/` | zamalować pseudonapisy na drogowskazie; ręcznie zrobić mostek (wersje z PixelLab nietrafione); złożyć mapę wioski | – | 0 |
+| Wioska Erabara: domy, sklep, studnia, płot, beczki, wóz, latarnia | **wygenerowane** w `assets/objects/village/` | mostek i drogowskaz (puste strzałki) gotowe; złożyć mapę wioski | – | 0 |
 | Woda ↔ trawa, skała ↔ trawa | **wygenerowane** w `assets/tiles/` | przemalować trawę na paletę, złożyć na mapie wioski i skałek | `remap_to_palette.py` | 0 |
 | Mieszkańcy: starzec ze sklepu, kobieta, drwal, chłopiec, myśliwy | **wygenerowane** 8 kierunków, w grze 4 | animacja oddechu/chodu (opcjonalnie), dialogi i mapa wioski | `animate_character` | do wyceny |
 | Wnętrze sklepu starca i dom mieszkańca | **wygenerowane** `assets/rooms/shop/` (kamienna podłoga, drewniane ściany, dywan) i `assets/rooms/cottage/` (kremowe ściany, kratka) | mapy z `tools/maps` (jak parter), starzec za ladą | – | 0 |
