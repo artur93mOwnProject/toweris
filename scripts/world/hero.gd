@@ -25,11 +25,12 @@ const DIRECTION_NAMES := {
 }
 const IDLE := "idle_"  ## animacje w `frames`: idle_south, walk_south, ...
 const WALK := "walk_"
+const RUN := "run_"  ## bieg: domyślny sposób poruszania się (Shift = chód)
 const HOP_TIME := 0.25
 const HOP_HEIGHT := 8.0  ## piksele w najwyższym punkcie skoku
 
-@export var step_time := 0.27  ## ok. 60 px/s: przy 60 kl./s bohater przesuwa się o 1 px na klatkę, ruch jest płynny (bez szarpania)
-@export var run_step_time := 0.15  ## czas kroku z przytrzymanym Shiftem (bieg, ok. 107 px/s)
+@export var step_time := 0.27  ## chód (przytrzymany Shift): ok. 60 px/s, przy 60 kl./s o 1 px na klatkę, ruch płynny (bez szarpania)
+@export var run_step_time := 0.2  ## bieg (domyślny): 80 px/s; pełny cykl biegu to 2 kroki (0,4 s), szybciej ręce i nogi machają nienaturalnie
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
@@ -38,7 +39,8 @@ var cell := Vector2i.ZERO
 var facing := Vector2i.DOWN
 
 var _moving := false
-var _duration := step_time  # czas bieżącego kroku (chód albo bieg)
+var _duration := 0.2  # czas bieżącego kroku (chód albo bieg)
+var _gait := RUN  # prefiks animacji bieżącego kroku (walk_ / run_)
 var _walk: WalkCycle
 var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na początku
 
@@ -142,6 +144,7 @@ func _current_direction() -> Vector2i:
 func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void:
 	_moving = true
 	_duration = step_time  # schody zawsze chodem
+	_gait = WALK
 	release_keys()
 	for i in dirs.size():
 		facing = dirs[i]
@@ -182,6 +185,7 @@ func run_to(target: Vector2, speed: float) -> void:
 		return
 	var delta := target - start
 	_moving = true
+	_gait = RUN
 	facing = Vector2i(signi(roundi(delta.x)), 0) if absf(delta.x) >= absf(delta.y) else Vector2i(0, signi(roundi(delta.y)))
 	var steps := maxi(1, roundi(distance / Grid.TILE_SIZE))
 	var step_duration := distance / speed / steps
@@ -195,13 +199,15 @@ func run_to(target: Vector2, speed: float) -> void:
 	_stand()
 
 
-## Czas jednego kroku: bieg (przytrzymany Shift) jest szybszy od chodu.
-static func step_duration(running: bool, walk_time: float, run_time: float) -> float:
-	return run_time if running else walk_time
+## Czas jednego kroku: bohater domyślnie biegnie, przytrzymany Shift (`walking`) zwalnia do chodu.
+static func step_duration(walking: bool, walk_time: float, run_time: float) -> float:
+	return walk_time if walking else run_time
 
 
 func _step(dir: Vector2i) -> void:
-	_duration = step_duration(Input.is_action_pressed("run"), step_time, run_step_time)
+	var walking := Input.is_action_pressed("walk_slow")
+	_duration = step_duration(walking, step_time, run_step_time)
+	_gait = WALK if walking else RUN
 	_moving = true
 	cell += dir
 	step_started.emit(cell)
@@ -224,7 +230,7 @@ func _move_tween(lift := 0) -> Tween:
 
 
 func _show_walk_frame(progress: float) -> void:
-	_sprite.texture = frames.get_frame_texture(WALK + DIRECTION_NAMES[facing], _walk.frame_at(progress))
+	_sprite.texture = frames.get_frame_texture(_gait + DIRECTION_NAMES[facing], _walk.frame_at(progress))
 
 
 ## Bohater stoi: postawa w kierunku patrzenia, chód zacznie się od pierwszej klatki.

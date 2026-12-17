@@ -3,7 +3,7 @@ extends SceneTree
 ## sklep starca (scenes/world/shop.tscn, assets/rooms/shop/, wariant A) i chata mieszkańców
 ## (scenes/world/cottage.tscn, assets/rooms/cottage/, wariant B). Oba pokoje mają ten sam układ:
 ## podłoga w środku, drzwi w dolnej ścianie (kratki 7–8) prowadzące na ulicę wioski.
-## Nowy sklep/chata = nowy wpis w ROOMS; mieszkańcy to obiekty z rozmową (`npcs`: scena, kratka, opcjonalnie kratki zasięgu rozmowy).
+## Nowy sklep/chata = nowy wpis w ROOMS; mieszkańcy to obiekty z rozmową (`npcs`: scena, kratka).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_village_rooms.gd [-- --force]
 
@@ -17,8 +17,8 @@ const ROOMS := [
 	{
 		"name": "Shop", "scene": "res://scenes/world/shop.tscn", "dir": "res://assets/rooms/shop",
 		"tileset": "res://scenes/world/shop_tileset.tres", "street": Vector2i(44, 17),
-		# za ladą; rozmowa nad blatem: kratki lady (2 rzędy niżej) w zasięgu
-		"npcs": [["res://scenes/world/npcs/shopkeeper.tscn", Vector2i(7, 3), [Vector2i(-2, 2), Vector2i(-1, 2), Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2)]]],
+		# sklepikarz za ladą: scena z zasięgiem rozmowy nad blatem i grafiką przy samym blacie
+		"npcs": [["res://scenes/world/npcs/shopkeeper_counter.tscn", Vector2i(7, 3)]],
 		"footprints": {
 			"counter_with_treasure_chest_and_bell": Rect2i(5, 4, 5, 2),
 			"potion_shelf": Rect2i(12, 3, 3, 2),
@@ -63,11 +63,7 @@ func _build(room: Dictionary) -> void:
 	painted.paint(WALKABLE_PX)
 	painted.add_pieces(room["footprints"])
 	for npc: Array in room["npcs"]:
-		var obj := map.add_object(npc[0], npc[1])
-		if npc.size() > 2:
-			var reach: Array[Vector2i] = []
-			reach.assign(npc[2])
-			obj.set("reach_cells", reach)  # set() zamiast pola: skrypt narzędzia nie zna typu Interactable
+		map.add_object(npc[0], npc[1])
 	map.add_exit("ExitDoor", DOOR, VILLAGE_MAP, room["street"], Vector2i.DOWN)
 	map.add_hero(ARRIVAL)
 	map.save(room["scene"])

@@ -24,14 +24,23 @@ const ROOM_ARRIVAL := Vector2i(7, 14)  # we wnętrzach tuż za drzwiami (build_v
 const PATHS := [
 	[Vector2i(-2, 27), Vector2i(8, 27), Vector2i(15, 27), Vector2i(20, 26), Vector2i(27, 23), Vector2i(34, 25),
 		Vector2i(42, 22), Vector2i(50, 19), Vector2i(58, 17), Vector2i(66, 17)],  # główna droga
-	[Vector2i(6, 27), Vector2i(6, 22), Vector2i(6, 17)],  # do młyna
+	[Vector2i(8, 27), Vector2i(7, 23), Vector2i(6, 20)],  # do młyna
 	[Vector2i(30, 21), Vector2i(29, 19), Vector2i(28, 17)],  # z rynku do ochry
 	[Vector2i(42, 22), Vector2i(43, 19), Vector2i(44, 17)],  # do sklepu
 	[Vector2i(51, 19), Vector2i(53, 16), Vector2i(54, 14)],  # do kamiennego domu
 	[Vector2i(31, 28), Vector2i(32, 32), Vector2i(29, 36), Vector2i(26, 37)],  # na południe do drewnianego domu
 ]
 const PATH_WIDTH := 3.0
-const WALKWAYS: Array[Rect2i] = [Rect2i(19, 22, 3, 4)]  # do chaty mieszkańców
+## Odcinki pod drzwiami: 2 wierzchołki szerokości = pełna kratka dokładnie pod drzwiami (3 rzędy w dół od drzwi),
+## żeby ścieżka była wyśrodkowana na wejściu; wyższe ścieżki kończą się na tych odcinkach.
+const WALKWAYS: Array[Rect2i] = [
+	Rect2i(6, 17, 2, 4),  # młyn (drzwi 6,16)
+	Rect2i(19, 22, 2, 4),  # chata mieszkańców (drzwi 19,21)
+	Rect2i(28, 17, 2, 3),  # ochra (drzwi 28,16)
+	Rect2i(44, 17, 2, 3),  # sklep (drzwi 44,16)
+	Rect2i(54, 14, 2, 3),  # kamienny dom (drzwi 54,13)
+	Rect2i(27, 36, 2, 3),  # drewniany dom (drzwi 27,35)
+]
 const PLAZA_CENTER := Vector2i(34, 25)
 const PLAZA_RADIUS := Vector2i(8, 4)
 ## Strumień: stały przy mostku (wierzchołki 11–12), dalej lekko meandruje.
@@ -54,8 +63,8 @@ const OBJECTS := [
 	["well", Vector2i(34, 25)],
 	["market_stall", Vector2i(28, 22)],
 	["market_stall", Vector2i(40, 22)],
-	["bench", Vector2i(31, 28)],
-	["bench", Vector2i(37, 28)],
+	["bench", Vector2i(46, 28)],  # ławki na trawie przy dębie, nie na drodze
+	["bench", Vector2i(52, 29)],
 	["notice_board", Vector2i(24, 22)],
 	["signpost", Vector2i(14, 29)],
 	["lantern", Vector2i(23, 27)],
@@ -71,12 +80,9 @@ const OBJECTS := [
 	["hay_cart", Vector2i(21, 35)],
 	["garden_plot", Vector2i(37, 34)],
 	["garden_plot", Vector2i(42, 34)],
-	["fence", Vector2i(36, 32)],  # ogródki: płot nad grządkami i pod nimi, po bokach wejścia
+	["fence", Vector2i(36, 32)],  # ogródki: jeden ciągły płot za grządkami (bez przerw)
 	["fence", Vector2i(39, 32)],
 	["fence", Vector2i(42, 32)],
-	["fence", Vector2i(36, 36)],
-	["fence", Vector2i(39, 36)],
-	["fence", Vector2i(42, 36)],
 ]
 ## Mieszkańcy na ulicy i rynku: [scena, kratka]; sklepikarz i mieszkanka stoją we wnętrzach (build_village_rooms.gd).
 const NPCS := [
