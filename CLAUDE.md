@@ -1,4 +1,4 @@
-# Toweris: jasne turowe RPG 2D (wspinaczka z dna Studni na powierzchnię)
+# Toweris: jasne turowe RPG 2D (wspinaczka na szczyt Wielkiego Drzewa)
 
 ## Git
 Projektant **sam robi commity i push**. AI nie commituje ani nie pushuje. Po pracy AI podaje gotowe komendy (git add z konkretnymi plikami, treść commita po angielsku w trybie rozkazującym) i sprawdza, czy nie ma danych wrażliwych.
