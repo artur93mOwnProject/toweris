@@ -46,3 +46,4 @@
 | `art/pixellab/badge_leaf/raw.png` (jeszcze nie w grze) | PixelLab `create_image_pixen` 16×16, 2026-12-10, kolorowy liść (job `f76a73bf-4280-4d82-9dda-ef0a3335148c`); kandydat na ikonę Liścia Hanataki | wygenerowane |
 | `assets/objects/village/bridge.png` (48×32, jeszcze nie na mapie) | narysowany ręcznie skryptem `tools/art/make_bridge.py` w palecie płotu; zastępuje nieudane mostki z PixelLab | własne |
 | `assets/objects/village/signpost.png` | pseudonapisy z PixelLab zamalowane ręcznie; same puste strzałki, kierunki podaje okno dialogu po podejściu | PixelLab + ręczna poprawka |
+| `assets/objects/village/{house_red,house_ochre}.png` (v2, 2026-12-17) | PixelLab `create_map_object` 128×160, low top-down, widok frontalny (zastąpiły ukośne wersje, żeby pasowały do domu bohatera i reszty): house_red `e59edbe9-717e-42e8-8a87-5231c7bd425d`, house_ochre `c5aaabf3-8728-4810-a2e6-9ec81334d304` (surowe: `art/pixellab/erabara/*_v2.png`) | wygenerowane |
