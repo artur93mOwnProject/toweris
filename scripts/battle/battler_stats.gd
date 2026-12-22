@@ -27,6 +27,7 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 
 @export_group("Rozwój")
 @export var xp_reward := 0  # potwory: ile PD daje za pokonanie
+@export var gold_reward := 0  # potwory: ile złota daje za pokonanie
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom
 @export var attack_per_level := 0  # bohaterowie: przyrost Ataku na poziom
 @export var sp_per_level := 0  # bohaterowie: przyrost max SP na poziom

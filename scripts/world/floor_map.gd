@@ -212,7 +212,7 @@ func _open_menu(tab: MenuTabs.Tab) -> void:
 		return
 	_hero.release_keys()
 	get_tree().paused = true
-	var menu := TabbedMenu.new(Game.party, Game.inventory, self, get_node("Ground"), _hero.cell)
+	var menu := TabbedMenu.new(Game.party, Game.inventory, Game.wallet, self, get_node("Ground"), _hero.cell)
 	menu.name = "TabbedMenu"
 	add_child(menu)
 	menu.open(tab)
@@ -260,6 +260,7 @@ func _on_encounter(monster: Monster, can_flee := true) -> bool:
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	battle.inventory = Game.inventory
 	battle.bestiary = Game.bestiary
+	battle.wallet = Game.wallet
 	add_child(battle)
 	var enemies: Array[Battler] = [Battler.new(monster.stats)]
 	var heroes: Array[Hero] = [_hero]

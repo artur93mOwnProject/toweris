@@ -4,7 +4,8 @@ extends CanvasLayer
 ## to, co dzieje się na mapie (wybiegnięcie na arenę, biegi, tło, kamera, powrót), w BattleStage, a to, co
 ## widać na ekranie (kwiat komend, karty drużyny, znaczniki potworów, kolejka tur, komunikaty), w BattleHud.
 ## Atak: postać doskakuje do celu, uderza i wraca. Po walce wszyscy wracają na swoje kratki.
-## Przedmioty otwierają ekran ekwipunku; zmiana broni zużywa turę, wyjście bez zmiany wraca do kwiatu.
+## Ekwipunek otwiera ekran zmiany broni; zmiana zużywa turę, wyjście bez zmiany wraca do kwiatu.
+## Przedmioty: użycie mikstury z plecaka (ItemUse) zużywa turę. Wygrana daje PD i złoto do portfela.
 ## Potwór z pancerzem (Guard) odbija zwykłe ataki; cios rozbijający pancerz go rozbija, a pancerz
 ## po kilku rundach odrasta. Pierwsze odbicie może nauczyć bohatera takiego ciosu (BattlerStats.guard_lesson).
 ## Użycie: add_child(battle); battle.stage_on(...); battle.start(party, enemies); var result: Result = await battle.finished
@@ -35,8 +36,11 @@ const AFFINITY_TEXT := {  ## komunikat po trafieniu w słabość albo odpornoś�
 	Element.Affinity.RESIST: "BATTLE_RESIST",
 }
 
-## Plecak drużyny (bronie do zmiany w walce); ustaw przed start(). null = Przedmioty zamknięte.
+## Plecak drużyny (mikstury i bronie do zmiany w walce); ustaw przed start(). null = Przedmioty
+## i Ekwipunek zamknięte.
 var inventory: Inventory
+## Portfel drużyny na złoto za wygraną (Game.wallet).
+var wallet := Wallet.new()
 ## Co drużyna wie o słabościach potworów (Game.bestiary); trafienie żywiołem dopisuje wiedzę.
 var bestiary := Bestiary.new()
 
@@ -132,6 +136,8 @@ func _hero_turn(member: Battler) -> bool:
 				await _hud.say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_FLEE:
 				return await _try_flee()
+			FlowerMenu.CMD_ITEMS:
+				await _use_item(member, choice[1])
 			_:
 				var skill: Skill = choice[1]
 				if skill and not skill.is_attack() and skill.target != Skill.Target.ENEMY:
@@ -153,11 +159,11 @@ func _hero_turn(member: Battler) -> bool:
 
 
 ## Gracz wybiera działanie dla `member` w kwiecie (wybór startuje na komendzie `cursor_on`); zwraca
-## [klucz komendy, umiejętność albo null]. Ekwipunek wraca tu tylko wtedy, gdy broń naprawdę
+## [klucz komendy, umiejętność, przedmiot albo null]. Ekwipunek wraca tu tylko wtedy, gdy broń naprawdę
 ## zmieniono (inaczej kwiat otwiera się znowu).
 func _choose_command(member: Battler, cursor_on := "") -> Array:
 	while true:
-		var choice := await _hud.choose(member, inventory != null, _can_flee, cursor_on)
+		var choice := await _hud.choose(member, inventory, _can_flee, cursor_on)
 		if choice[0] != FlowerMenu.CMD_EQUIP or await _change_equipment(member):
 			_refresh()
 			return choice
@@ -232,6 +238,16 @@ func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
 	elif skill.has_status:
 		await _hud.say(tr(STATUS_TEXT[skill.status]) % targets[0].display_name(), MESSAGE_TIME)
+
+
+## Przedmiot z plecaka na sobie (mikstura): znika jedna sztuka, bohater odzyskuje HP.
+func _use_item(user: Battler, item: Item) -> void:
+	_hud.say(tr("BATTLE_USES_ITEM") % [user.display_name(), tr(item.display_name)])
+	var healed := ItemUse.apply(item, user, inventory)
+	_refresh()
+	await get_tree().create_timer(MESSAGE_TIME).timeout
+	_effects.number(_stage.actor(user), healed, BattleEffects.COLOR_HEAL)
+	await _hud.say(tr("BATTLE_HEALS") % [user.display_name(), healed], MESSAGE_TIME)
 
 
 ## Koniec tury: sadzonka bije losowego wroga, potem czas efektów maleje.
@@ -316,9 +332,17 @@ func _end(result: Result) -> void:
 	queue_free()
 
 
-## PD za wygraną dla tych, którzy dotrwali (BattleRules); awanse z komunikatem.
+## Nagrody za wygraną (BattleRules): PD dla tych, którzy dotrwali, i złoto do portfela drużyny.
 func _give_rewards() -> void:
-	var xp := BattleRules.xp_reward(_enemies)
+	await _give_xp(BattleRules.xp_reward(_enemies))
+	var gold := BattleRules.gold_reward(_enemies)
+	if gold > 0:
+		wallet.add(gold)
+		await _hud.say(tr("BATTLE_GOLD_GAINED") % gold, MESSAGE_TIME)
+
+
+## PD i awanse z komunikatem.
+func _give_xp(xp: int) -> void:
 	if xp <= 0:
 		return
 	await _hud.say(tr("BATTLE_XP_GAINED") % xp, MESSAGE_TIME)

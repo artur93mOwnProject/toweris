@@ -21,6 +21,7 @@ battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")
 breathing = 0.04
 xp_reward = 20
+gold_reward = 25
 guard_regrow_turns = 3
 guard_lesson = ExtResource("3_cleave")
 guard_lesson_dialogue = ExtResource("4_lesson")

@@ -15,5 +15,6 @@ luck = 2
 battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")
 xp_reward = 4
+gold_reward = 3
 weak_to = Array[int]([1])
 resists = Array[int]([2])

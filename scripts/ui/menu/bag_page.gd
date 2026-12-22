@@ -1,6 +1,7 @@
 class_name BagPage
 extends MenuPage
-## Zakładka Plecak: lista przedmiotów (te same w jednym wierszu z liczbą sztuk) i opis wskazanego.
+## Zakładka Plecak: lista przedmiotów (te same w jednym wierszu z liczbą sztuk), opis wskazanego
+## i złoto drużyny w rogu opisu.
 
 const LIST := Rect2(12, 4, 220, 200)
 const INFO := Rect2(240, 4, 212, 200)
@@ -11,6 +12,7 @@ const TEXT_X := 22.0
 const BIG_ICON_SCALE := 3
 
 var _inventory: Inventory
+var _wallet: Wallet
 var _items: Array[Item] = []
 var _cursor := MenuCursor.new()
 var _scroll: ListScroll
@@ -23,8 +25,9 @@ var _big_icon: TextureRect
 var _info: Label
 
 
-func _init(inventory: Inventory) -> void:
+func _init(inventory: Inventory, wallet: Wallet) -> void:
 	_inventory = inventory
+	_wallet = wallet
 
 
 func _ready() -> void:
@@ -75,6 +78,8 @@ func _show_info() -> void:
 	var lines := PackedStringArray([tr(item.display_name)])
 	if item.attack_bonus > 0:
 		lines.append(tr("BAG_ATTACK_BONUS") % item.attack_bonus)
+	if item.heal_amount > 0:
+		lines.append(tr("ITEM_HEALS") % item.heal_amount)
 	lines.append("")
 	lines.append(tr(item.description))
 	_info.text = "\n".join(lines)
@@ -106,9 +111,14 @@ func _build() -> void:
 	info_panel.add_child(_big_icon)
 	_info = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
 	_info.position = Vector2(PADDING.x, 64)
-	_info.size = Vector2(INFO.size.x - PADDING.x * 2, INFO.size.y - 72)
+	_info.size = Vector2(INFO.size.x - PADDING.x * 2, INFO.size.y - 72 - LINE_HEIGHT)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info_panel.add_child(_info)
+	var gold := UiStyle.make_label(tr("BAG_GOLD") % _wallet.gold, UiStyle.COLOR_INK_HIGHLIGHT)
+	gold.position = Vector2(PADDING.x, INFO.size.y - PADDING.y - LINE_HEIGHT)
+	gold.size.x = INFO.size.x - PADDING.x * 2
+	gold.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	info_panel.add_child(gold)
 
 
 func _make_icon() -> TextureRect:

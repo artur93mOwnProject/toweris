@@ -2,19 +2,21 @@ class_name FlowerMenu
 extends Control
 ## Menu walki: duży kwiat na dole ekranu. Pięć płatków to komendy (BattleCommand): Atak, Umiejętności,
 ## Obrona, Przedmioty, Ucieczka. Umiejętności otwierają listę na papierze obok kwiatu, pogrupowaną po
-## płatkach umiejętności (Petal, listek w kolorze płatka przed nazwą). Komenda bez wyboru to przygaszony płatek.
+## płatkach umiejętności (Petal, listek w kolorze płatka przed nazwą). Przedmioty otwierają listę rzeczy do
+## użycia (BattleItemList). Komenda bez wyboru to przygaszony płatek.
 ## Płatki komend mają własne kształty i kolory (styl „Zielnik”, ikona w grafice) i stoją w równym odstępie
 ## od środka (FlowerLayout). Wybrany płatek ma złoty obrys (shader petal_outline).
 ## Strzałki obracają cały kwiat, tak że wybrany płatek jest zawsze na górze;
 ## Enter wybiera, Esc wraca poziom wyżej.
-## Wynik: sygnał `chosen` z kluczem komendy (CMD_*) i umiejętnością (tylko przy CMD_SKILL).
+## Wynik: sygnał `chosen` z kluczem komendy (CMD_*) i wyborem: umiejętność (CMD_SKILL, CMD_CRUX),
+## przedmiot (CMD_ITEMS) albo null.
 ## Co jest dostępne, liczy FlowerChoices; zasady użycia umiejętności są w Battler/SkillCheck.
 
-signal chosen(command: String, skill: Skill)
+signal chosen(command: String, pick: Resource)
 ## Kursor stanął na umiejętności z listy (null = lista zamknięta), np. żeby pokazać słabości potworów.
 signal skill_hovered(skill: Skill)
 
-enum Mode { CLOSED, COMMANDS, ACTIONS }
+enum Mode { CLOSED, COMMANDS, ACTIONS, ITEMS }
 
 const CMD_ATTACK := "CMD_ATTACK"  ## klucze z locale/translations.csv
 const CMD_SKILL := "CMD_SKILL"
@@ -60,7 +62,7 @@ const CURSOR := "> "
 const NO_CURSOR := "  "
 
 var _member: Battler
-var _can_equip := false
+var _inventory: Inventory
 var _can_flee := false
 var _mode := Mode.CLOSED
 var _command_cursor := MenuCursor.new()
@@ -87,6 +89,7 @@ var _flee := FleeHold.new()
 var _center: TextureRect
 var _crux_hint: Label
 var _card: SkillCard
+var _item_list: BattleItemList
 
 
 func _ready() -> void:
@@ -111,6 +114,8 @@ func _ready() -> void:
 	add_child(_info)
 	_card = SkillCard.new()
 	add_child(_card)
+	_item_list = BattleItemList.new()
+	add_child(_item_list)
 	_flee_hint = FleeHint.new()
 	add_child(_flee_hint)
 	_crux_hint = UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
@@ -121,9 +126,9 @@ func _ready() -> void:
 
 
 ## Pokazuje kwiat dla `member` z wyborem na komendzie `command` (pusta = Atak); wynik: sygnał `chosen`.
-func open(member: Battler, can_equip: bool, can_flee: bool, command := "") -> void:
+func open(member: Battler, inventory: Inventory, can_flee: bool, command := "") -> void:
 	_member = member
-	_can_equip = can_equip
+	_inventory = inventory
 	_can_flee = can_flee
 	var kind: Variant = COMMAND_KEYS.find_key(command)
 	_command_cursor.index = BattleCommand.ORDER.find(kind) if kind != null else 0
@@ -164,14 +169,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_finish(CMD_CRUX, _member.stats.crux_skill)
 		get_viewport().set_input_as_handled()
 		return
-	var cursor := _command_cursor if _mode == Mode.COMMANDS else _action_cursor
 	var step := MenuCursor.step_from(event)
 	if step != 0:
-		_step(cursor, step)
+		_step(step)
 	elif event.is_action_pressed("ui_accept"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel"):
-		if _mode == Mode.ACTIONS:
+		if _mode != Mode.COMMANDS:
 			_set_mode(Mode.COMMANDS)
 	else:
 		return
@@ -191,19 +195,31 @@ func _confirm() -> void:
 				_action_cursor.index = 0
 				_scroll.top = 0
 				_set_mode(Mode.ACTIONS)
+			elif command == BattleCommand.Kind.ITEMS:
+				_item_list.open(_member, _inventory)
+				_set_mode(Mode.ITEMS)
 			else:
 				_finish(COMMAND_KEYS[command], null)
 		Mode.ACTIONS:
 			var skill := _actions[_action_cursor.index]
 			if _member.can_use(skill):
 				_finish(CMD_SKILL, skill)
+		Mode.ITEMS:
+			var item := _item_list.current()
+			if ItemUse.can_use(item, _member):
+				_finish(CMD_ITEMS, item)
 
 
 ## Przesuwa wybór o `delta`; na kwiecie płynnie go obraca, aż nowy płatek stanie na górze.
-func _step(cursor: MenuCursor, delta: int) -> void:
-	cursor.move(delta)
-	if _mode == Mode.ACTIONS:
-		return
+func _step(delta: int) -> void:
+	match _mode:
+		Mode.ACTIONS:
+			_action_cursor.move(delta)
+			return
+		Mode.ITEMS:
+			_item_list.move(delta)
+			return
+	_command_cursor.move(delta)
 	if _turn_tween:
 		_turn_tween.kill()
 	_turn_tween = create_tween()
@@ -215,9 +231,9 @@ func _set_turn(value: float) -> void:
 	_layout_flower()
 
 
-func _finish(command: String, skill: Skill) -> void:
+func _finish(command: String, pick: Resource) -> void:
 	_set_mode(Mode.CLOSED)
-	chosen.emit(command, skill)
+	chosen.emit(command, pick)
 
 
 func _set_mode(mode: Mode) -> void:
@@ -228,6 +244,7 @@ func _set_mode(mode: Mode) -> void:
 func _refresh() -> void:
 	_flower.visible = _mode != Mode.CLOSED
 	_list_panel.visible = _mode == Mode.ACTIONS
+	_item_list.visible = _mode == Mode.ITEMS
 	_info.hide()
 	_card.hide()
 	_flee_hint.visible = _mode == Mode.COMMANDS
@@ -249,7 +266,7 @@ func _refresh() -> void:
 
 
 ## Płatki na pięciokącie wokół środka (zgodnie z ruchem wskazówek zegara), obrócone o `_turn`, tak że
-## wybrana komenda jest na górze (przy liście umiejętności Umiejętności zostają na górze). Niedostępny
+## wybrana komenda jest na górze (przy otwartej liście jej płatek zostaje na górze). Niedostępny
 ## płatek jest przygaszony (CLOSED), ale zawsze widać wszystkie pięć.
 func _layout_flower() -> void:
 	var selected := _command_cursor.index
@@ -261,7 +278,7 @@ func _layout_flower() -> void:
 		var count := _petals.size()
 		var from_top := wrapf(i - _turn, -count / 2.0, count / 2.0)  # 0 = na górze
 		var dir := Vector2.UP.rotated(TAU * from_top / count)
-		var pop := POP * clampf(1.0 - absf(from_top), 0.0, 1.0) if _mode != Mode.ACTIONS else 0.0
+		var pop := POP * clampf(1.0 - absf(from_top), 0.0, 1.0) if _mode == Mode.COMMANDS else 0.0
 		var at := CENTER + FlowerLayout.petal_offset(_shape(_petals[i].texture), _shape(FLOWER_CENTER), dir, GAP) + dir * pop
 		_put(_petals[i], at)
 	_name.text = tr(BattleCommand.NAMES[BattleCommand.ORDER[selected]])
@@ -315,7 +332,7 @@ func _current_command() -> BattleCommand.Kind:
 
 
 func _command_open(command: BattleCommand.Kind) -> bool:
-	return FlowerChoices.is_command_open(command, _member, _can_equip)
+	return FlowerChoices.is_command_open(command, _member, _inventory)
 
 
 ## Czy wybierająca postać może teraz użyć ciosu Crux (pełny pasek i postać ma taki cios).

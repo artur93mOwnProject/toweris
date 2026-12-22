@@ -241,3 +241,10 @@ BATTLE_SNARED,Vines wrap around %s!,Pnącza oplatają: %s!
 BATTLE_SNARE_HELD,%s can't move!,%s nie może się ruszyć!
 BATTLE_SAPLING_PLANTED,A sapling sprouts beside %s!,%s: obok wyrasta sadzonka!
 BATTLE_SAPLING_HITS,The sapling lashes at %s!,Sadzonka smaga: %s!
+ITEM_POTION,Healing Potion,Mikstura leczenia
+ITEM_POTION_DESC,A herbal draught that closes wounds.,"Ziołowy napar, który zasklepia rany."
+ITEM_HEALS,Restores %d HP,Przywraca %d HP
+ITEM_HP_FULL,HP is already full.,HP jest już pełne.
+BATTLE_USES_ITEM,%s uses %s.,%s używa: %s.
+BATTLE_GOLD_GAINED,Found %d gold,Zdobyto %d złota
+BAG_GOLD,Gold: %d,Złoto: %d

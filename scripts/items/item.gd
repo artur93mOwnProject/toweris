@@ -1,7 +1,7 @@
 class_name Item
 extends Resource
 ## Przedmiot (dane w data/items/*.tres): nazwa i opis jako klucze tłumaczeń, miejsce na ciele
-## (broń, hełm, ...) i premie do statystyk po założeniu.
+## (broń, hełm, ...) i premie do statystyk po założeniu, albo działanie po użyciu (mikstura; reguły: ItemUse).
 
 ## Miejsce na ciele; NONE = nie da się założyć (np. mikstura). Nowe miejsca tylko na końcu,
 ## bo pliki .tres zapisują numer (siekiera ma slot = 1).
@@ -22,7 +22,13 @@ enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sie
 @export var speed_bonus := 0
 @export var luck_bonus := 0
 @export var weapon_kind := WeaponKind.NONE
+@export var heal_amount := 0  ## tyle HP przywraca użycie (w walce); 0 = nie leczy
 
 
 func is_equippable() -> bool:
 	return slot != Slot.NONE
+
+
+## Czy przedmiot da się zużyć (komenda Przedmioty w walce).
+func is_usable() -> bool:
+	return heal_amount > 0

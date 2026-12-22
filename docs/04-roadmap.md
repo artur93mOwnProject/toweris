@@ -66,7 +66,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Mapy skałek i stawu
 - [x] Mieszkańcy wioski z dialogami (sklepikarz z portretem, mieszkanka, mieszkaniec, dziecko, łowca) i drogowskaz; portrety w oknie dialogu (`DialogueLine.portrait`); portrety bohatera i mamy do podpięcia w ich dialogach
 - [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
-- [ ] Przedmioty w walce (komenda Item)
+- [x] Przedmioty w walce (komenda Item)
 
 ## Etap 2: droga do stolicy
 - [ ] Mapa świata (pierwszy region) z losowymi walkami i opcją ich wyłączenia

@@ -39,6 +39,11 @@ func unique() -> Array[Item]:
 	return kinds
 
 
+## Rodzaje przedmiotów do użycia (mikstury), w kolejności zdobycia.
+func usable() -> Array[Item]:
+	return unique().filter(func(item: Item) -> bool: return item.is_usable())
+
+
 ## Przedmioty, które da się założyć w danym miejscu (np. wszystkie bronie).
 func for_slot(slot: Item.Slot) -> Array[Item]:
 	return items.filter(func(item: Item) -> bool: return item.slot == slot)

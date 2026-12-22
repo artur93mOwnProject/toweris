@@ -59,10 +59,10 @@ func show_turn(order: Array[Battler], heads: Dictionary, current: Battler) -> vo
 	refresh(current if _cards.has(current) else null)
 
 
-## Kwiat komend dla `member`; zwraca [klucz komendy, umiejętność albo null]. `cursor_on`: płatek na start.
-func choose(member: Battler, can_equip: bool, can_flee: bool, cursor_on := "") -> Array:
+## Kwiat komend dla `member`; zwraca [klucz komendy, umiejętność, przedmiot albo null]. `cursor_on`: płatek na start.
+func choose(member: Battler, inventory: Inventory, can_flee: bool, cursor_on := "") -> Array:
 	refresh(member)
-	_menu.open(member, can_equip, can_flee, cursor_on)
+	_menu.open(member, inventory, can_flee, cursor_on)
 	return await _menu.chosen
 
 

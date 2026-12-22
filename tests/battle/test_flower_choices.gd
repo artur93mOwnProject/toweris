@@ -2,6 +2,8 @@ extends TestCase
 ## Testy kwiatu walki: komendy zamknięte, gdy nie ma czego wybrać; umiejętności na liście pogrupowane po płatkach.
 
 const CLEAVE := preload("res://data/skills/cleave.tres")
+const POTION := preload("res://data/items/potion.tres")
+const FIREWOOD := preload("res://data/items/firewood.tres")
 
 
 func _hero() -> Battler:
@@ -13,21 +15,32 @@ func _hero() -> Battler:
 func test_attack_and_defend_are_always_open() -> void:
 	var hero := _hero()
 	for command in [BattleCommand.Kind.ATTACK, BattleCommand.Kind.DEFEND]:
-		assert_true(FlowerChoices.is_command_open(command, hero, false))
+		assert_true(FlowerChoices.is_command_open(command, hero, null))
 
 
 func test_skills_open_after_learning_one() -> void:
 	var hero := _hero()
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, null))
 	hero.learn(CLEAVE)
-	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
+	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, null))
 
 
-func test_equip_needs_a_bag_and_items_wait_for_shop() -> void:
+func test_equip_needs_a_bag() -> void:
 	var hero := _hero()
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, false))
-	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, true))
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, true), "brak mikstur do sklepu")
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, null))
+	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.EQUIP, hero, Inventory.new()))
+
+
+func test_items_open_with_something_to_use() -> void:
+	var hero := _hero()
+	var bag := Inventory.new()
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, null))
+	bag.add(FIREWOOD)
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, bag), "drewna nie da się użyć")
+	bag.add(POTION)
+	assert_true(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, bag))
+	bag.remove(POTION)
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.ITEMS, hero, bag), "ostatnia sztuka zużyta")
 
 
 func test_flee_has_no_petal() -> void:
@@ -62,4 +75,4 @@ func test_only_prepared_skills_are_in_battle() -> void:
 	hero.learn(CLEAVE)
 	hero.skills.place(CLEAVE.petal, 0, 0, null, 0)
 	assert_eq(FlowerChoices.skills(hero).size(), 0, "odłożona poza walką")
-	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, true))
+	assert_false(FlowerChoices.is_command_open(BattleCommand.Kind.SKILLS, hero, null))

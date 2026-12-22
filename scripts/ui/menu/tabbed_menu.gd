@@ -16,6 +16,7 @@ const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
 var _tabs: MenuTabs
 var _party: Array[Battler]
 var _inventory: Inventory
+var _wallet: Wallet
 var _map: Node
 var _ground: TileMapLayer
 var _hero_cell: Vector2i
@@ -26,11 +27,12 @@ var _page: MenuPage
 var _hint: Label
 
 
-func _init(party: Array[Battler], inventory: Inventory, map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
+func _init(party: Array[Battler], inventory: Inventory, wallet: Wallet, map: Node, ground: TileMapLayer, hero_cell: Vector2i) -> void:
 	layer = LAYER
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_party = party
 	_inventory = inventory
+	_wallet = wallet
 	_map = map
 	_ground = ground
 	_hero_cell = hero_cell
@@ -112,7 +114,7 @@ func _make_page() -> MenuPage:
 		MenuTabs.Tab.FLOWER:
 			return FlowerPage.new(_party[0])
 		MenuTabs.Tab.BAG:
-			return BagPage.new(_inventory)
+			return BagPage.new(_inventory, _wallet)
 		MenuTabs.Tab.MAP:
 			return MapPage.new(_map, _ground, _hero_cell)
 		MenuTabs.Tab.SYSTEM:

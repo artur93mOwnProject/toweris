@@ -4,7 +4,7 @@ Plan od obecnego stanu (prolog + wioska) do Liścia Hanataki. Każdy etap to oso
 oddany do przeglądu. Kolejność i wszystko z `[?]` to propozycje AI, czekają na decyzję projektanta.
 
 ## Etapy
-1. [ ] **Walka kompletna:** działania umiejętności (efekty), komenda Item, złoto z walk.
+1. [x] **Walka kompletna:** działania umiejętności (efekty), komenda Item, złoto z walk.
 2. [ ] **Ekonomia Erabary:** sklep starca (siekiera, mikstura, kamień), pierwszy nauczyciel.
 3. [ ] **Mapa świata, region 1:** losowe walki z wyłącznikiem, skałki i staw przy wiosce.
 4. [ ] **Zapis gry i miasteczko po drodze** z pierwszymi misjami.

@@ -1,7 +1,7 @@
 class_name BattleRules
 extends RefCounted
 ## Reguły walki bez sceny (do testów): kiedy walka się kończy, kogo atakuje potwór (cel bohatera wybiera
-## gracz w TargetPicker), ile PD za zwycięstwo i kto je dostaje. Battle tylko o nie pyta i pokazuje wynik;
+## gracz w TargetPicker), ile PD i złota za zwycięstwo i kto dostaje PD. Battle tylko o nie pyta i pokazuje wynik;
 ## kolejność ruchów w rundzie jest w TurnOrder, ucieczka w FleeRule, obrażenia w Battler, pancerz w Guard.
 
 enum Outcome { ONGOING, WON, LOST }
@@ -72,6 +72,14 @@ static func xp_reward(enemies: Array[Battler]) -> int:
 	for enemy in enemies:
 		xp += enemy.stats.xp_reward
 	return xp
+
+
+## Złoto za wygraną: suma nagród wszystkich potworów z walki (trafia do wspólnego portfela).
+static func gold_reward(enemies: Array[Battler]) -> int:
+	var gold := 0
+	for enemy in enemies:
+		gold += enemy.stats.gold_reward
+	return gold
 
 
 ## Kto dostaje PD: tylko bohaterowie, którzy dotrwali do końca walki (jak w FF).

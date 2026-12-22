@@ -1,19 +1,19 @@
 class_name FlowerChoices
 extends RefCounted
 ## Co można wybrać w kwiecie walki dla postaci: komendy (BattleCommand); komenda jest przygaszonym płatkiem,
-## gdy nie ma czego wybrać (brak umiejętności, przedmiotów albo plecaka z bronią). Umiejętności to lista
+## gdy nie ma czego wybrać (brak umiejętności, przedmiotów do użycia albo plecaka). Umiejętności to lista
 ## na papierze obok kwiatu, pogrupowana po płatkach (Petal).
 
 
-## Czy komenda jest dostępna: `can_equip` = jest plecak z bronią.
-static func is_command_open(command: BattleCommand.Kind, member: Battler, can_equip: bool) -> bool:
+## Czy komenda jest dostępna; `inventory` = plecak drużyny (null = Ekwipunek i Przedmioty zamknięte).
+static func is_command_open(command: BattleCommand.Kind, member: Battler, inventory: Inventory) -> bool:
 	match command:
 		BattleCommand.Kind.SKILLS:
 			return not member.skills.prepared.is_empty()
 		BattleCommand.Kind.ITEMS:
-			return false  # mikstury i kamienie dojdą ze sklepem
+			return inventory != null and not inventory.usable().is_empty()
 		BattleCommand.Kind.EQUIP:
-			return can_equip
+			return inventory != null
 	return true
 
 

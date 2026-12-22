@@ -242,3 +242,4 @@
 
 - [?] Działania umiejętności nasiona (2026-12-22, liczby w `data/skills/`): Mend leczy 34% HP najbardziej rannego; Bloom Aura +30% obrażeń drużyny na 3 tury; Weaken −30% obrażeń wroga na 3 tury; Thorn Mark +30% obrażeń w wroga na 3 tury; Guard Stance połowa obrażeń na 2 tury; Counter oddaje pierwszy cios; Snare wróg traci turę; Sapling przez 3 tury bije losowego wroga za połowę ciosu; Twin Cut to 2 ciosy. Ranga +20% siły.
 - [?] Plan do licencji Cruxera i propozycje fabularne: `docs/06-droga-do-licencji.md`.
+- [?] Przedmioty i złoto w walce (2026-12-22): mikstura leczenia przywraca 15 HP, używa jej bohater na sobie i zużywa turę, przy pełnym HP nie da się jej użyć; slime daje 3 złota, King Slime 25; kwota widoczna w zakładce Plecak. Do czasu sklepu mikstury są tylko w starcie `--boss`.

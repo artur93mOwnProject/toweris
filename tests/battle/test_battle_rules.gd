@@ -67,6 +67,13 @@ func test_xp_is_sum_of_all_enemies() -> void:
 	assert_eq(BattleRules.xp_reward(enemies), 10)
 
 
+func test_gold_is_sum_of_all_enemies() -> void:
+	var enemies: Array[Battler] = [_battler(5), _battler(5)]
+	enemies[0].stats.gold_reward = 3
+	enemies[1].stats.gold_reward = 25
+	assert_eq(BattleRules.gold_reward(enemies), 28)
+
+
 func test_only_standing_heroes_get_xp() -> void:
 	var standing := _battler(10)
 	var party: Array[Battler] = [_down(), standing]
