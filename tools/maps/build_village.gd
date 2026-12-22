@@ -88,7 +88,7 @@ const OBJECTS := [
 const NPCS := [
 	["res://scenes/world/npcs/man.tscn", Vector2i(31, 25)],  # przy studni
 	["res://scenes/world/npcs/child.tscn", Vector2i(51, 27)],  # przy huśtawce
-	["res://scenes/world/npcs/hunter.tscn", Vector2i(60, 17)],  # przy wschodnim wyjściu
+	["res://scenes/world/npcs/hunter.tscn", Vector2i(32, 35)],  # przed swoją chatą na południu
 ]
 ## Pojedyncze drzewa w środku wsi (poza losowymi).
 const TREES: Array[Vector2i] = [Vector2i(17, 31), Vector2i(46, 38), Vector2i(58, 28), Vector2i(31, 13)]

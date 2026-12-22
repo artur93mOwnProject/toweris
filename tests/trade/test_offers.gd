@@ -15,8 +15,8 @@ func _wallet(gold: int) -> Wallet:
 	return wallet
 
 
-func _item(item: Item, price: int, bag: Inventory, equipped := false) -> ItemOffer:
-	return ItemOffer.new(item, price, bag, func(_i: Item) -> bool: return equipped)
+func _item(item: Item, price: int, bag: Inventory) -> ItemOffer:
+	return ItemOffer.new(item, price, bag)
 
 
 func test_exact_gold_buys_and_empties_wallet() -> void:
@@ -37,14 +37,17 @@ func test_too_little_gold_changes_nothing() -> void:
 	assert_false(bag.has(POTION))
 
 
-func test_gear_is_sold_once() -> void:
+func test_same_gear_can_be_bought_for_every_hero() -> void:
 	var bag := Inventory.new()
-	var wallet := _wallet(100)
+	var wallet := _wallet(40)
 	var offer := _item(AXE, 20, bag)
 	assert_true(offer.buy(wallet))
-	assert_false(offer.buy(wallet))
-	assert_eq(_item(AXE, 20, Inventory.new(), true).refusal(wallet), ItemOffer.OWNED, "siekiera na bohaterze")
-	assert_eq(wallet.gold, 80)
+	assert_true(offer.buy(wallet))
+	assert_eq(bag.count(AXE), 2)
+	assert_eq(wallet.gold, 0)
+	for hero: Battler in [Battler.new(HERO_STATS), Battler.new(HERO_STATS)]:
+		assert_true(hero.equipment.equip(AXE, bag))
+	assert_false(bag.has(AXE))
 
 
 func test_lesson_teaches_skill_once() -> void:
@@ -84,9 +87,8 @@ func test_respec_without_ranks_costs_nothing() -> void:
 func test_village_traders_offer_priced_goods() -> void:
 	var hero := Battler.new(HERO_STATS)
 	hero.gain_xp(10)
-	var nothing_worn := func(_i: Item) -> bool: return false
-	var goods := SHOP.offers(hero, Inventory.new(), nothing_worn)
-	var lessons := TEACHER.offers(hero, Inventory.new(), nothing_worn)
+	var goods := SHOP.offers(hero, Inventory.new())
+	var lessons := TEACHER.offers(hero, Inventory.new())
 	assert_eq(goods.size(), 3)
 	assert_eq(lessons.size(), 4)
 	for offer: Offer in goods + lessons:
@@ -97,7 +99,7 @@ func test_village_traders_offer_priced_goods() -> void:
 
 
 func test_texts_are_translated() -> void:
-	for key in ["TRADE_PRICE", "TRADE_HINT", Offer.NO_GOLD, ItemOffer.OWNED, ItemOffer.OWNED + "_TAG",
+	for key in ["TRADE_PRICE", "TRADE_HINT", Offer.NO_GOLD,
 			"SHOP_IN_BAG", "SHOP_BOUGHT", LessonOffer.KNOWN, LessonOffer.KNOWN + "_TAG", LessonOffer.TOO_EARLY,
 			LessonOffer.TOO_EARLY + "_TAG", "TEACH_RESET", "TEACH_RESET_DESC", "TEACH_RESET_DONE",
 			RespecOffer.NOTHING, RespecOffer.NOTHING + "_TAG", "ITEM_STONE", "ITEM_STONE_DESC", "ITEM_THROWS",

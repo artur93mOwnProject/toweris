@@ -260,8 +260,6 @@ TEACH_TITLE,Hunter's lessons,Lekcje łowcy
 TRADE_PRICE,%d gold,%d zł
 TRADE_HINT,Enter: buy  Esc: leave,Enter: kup  Esc: wyjdź
 TRADE_NO_GOLD,Not enough gold.,Za mało złota.
-SHOP_OWNED,You already have one.,Już to masz.
-SHOP_OWNED_TAG,owned,masz
 SHOP_IN_BAG,In bag: %d,W plecaku: %d
 SHOP_BOUGHT,Bought: %s.,Kupione: %s.
 TEACH_KNOWN,You already know it.,Już to umiesz.

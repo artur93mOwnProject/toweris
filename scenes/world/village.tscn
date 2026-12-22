@@ -150,7 +150,7 @@ position = Vector2(504, 408)
 position = Vector2(824, 440)
 
 [node name="Hunter" parent="." unique_id=1886409384 instance=ExtResource("24_o4hsk")]
-position = Vector2(968, 280)
+position = Vector2(520, 568)
 
 [node name="TreeRound" parent="." unique_id=1423463205 instance=ExtResource("25_hbpj4")]
 position = Vector2(24, 24)

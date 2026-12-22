@@ -6,6 +6,6 @@ extends Resource
 @export var title := ""  ## klucz tytułu okna, np. SHOP_TITLE
 
 
-## Pozycje okna dla kupującego `buyer`. `is_equipped`: (przedmiot: Item) -> bool, czy ktoś go ma na sobie.
-func offers(_buyer: Battler, _inventory: Inventory, _is_equipped: Callable) -> Array[Offer]:
+## Pozycje okna dla kupującego `buyer`; kupione rzeczy trafiają do `inventory`.
+func offers(_buyer: Battler, _inventory: Inventory) -> Array[Offer]:
 	return []

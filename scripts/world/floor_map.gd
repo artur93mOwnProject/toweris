@@ -176,7 +176,7 @@ func _open_trade(trader: Trader) -> void:
 	var menu := TradeMenu.new()
 	menu.name = "TradeMenu"
 	add_child(menu)
-	menu.open(trader, trader.offers(Game.party[0], Game.inventory, Game.is_equipped), Game.wallet)
+	menu.open(trader, trader.offers(Game.party[0], Game.inventory), Game.wallet)
 	await menu.closed
 	get_tree().paused = false
 
