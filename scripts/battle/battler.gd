@@ -15,6 +15,7 @@ var skill_points := 0  ## punkty rozwoju: 1 za każdy awans, wydawane na rangi u
 var crux := CruxGauge.new()  ## pasek ciosu Crux (bohaterowie), pusty na starcie każdej walki
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
+var status := StatusSet.new()  ## wzmocnienia i osłabienia, czyszczone na początku walki
 
 const DEFEND_SP := 1  ## obrona odzyskuje tyle SP
 
@@ -164,6 +165,15 @@ func take_damage(amount: int) -> int:
 func defend() -> void:
 	defending = true
 	sp = mini(sp + DEFEND_SP, max_sp())
+
+
+## Przywraca do `amount` HP (leżącego nie podnosi); zwraca, ile naprawdę przybyło.
+func heal(amount: int) -> int:
+	if not is_alive():
+		return 0
+	var before := hp
+	hp = mini(hp + amount, max_hp())
+	return hp - before
 
 
 ## Pełne HP i SP (awans, porażka, później odpoczynek).

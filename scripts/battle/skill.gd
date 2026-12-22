@@ -3,6 +3,8 @@ extends Resource
 ## Umiejętność w walce (dane w data/skills/*.tres): kosztuje SP, mnoży obrażenia zwykłego ataku
 ## i może wymagać założonej broni danego rodzaju (np. cięcie tylko bronią sieczną).
 
+enum Target { ENEMY, SELF, PARTY, WOUNDED_ALLY }
+
 @export var display_name := ""  ## klucz tłumaczenia, np. SKILL_CLEAVE
 @export var description := ""  ## klucz tłumaczenia opisu (widać go w menu walki)
 @export var sp_cost := 0
@@ -12,3 +14,17 @@ extends Resource
 @export var element := Element.Kind.NONE  ## żywioł ciosu (słabości i odporności celu)
 @export var petal := Petal.Kind.BLADE  ## płatek kwiatu, w którym jest w menu walki (FlowerMenu)
 @export_range(0, 3) var stage := 0  ## etap bloomu potrzebny do nauki: 0 nasiono, 1 kiełek, 2 pąk, 3 rozkwit
+@export_range(1, 3) var hits := 1  ## ile ciosów (Twin Cut = 2); moc dzieli się na ciosy
+
+@export_group("Działanie bez ciosu")
+@export var target := Target.ENEMY
+@export var heal_ratio := 0.0  ## leczy taką część max HP
+@export var has_status := false
+@export var status := StatusSet.Kind.POWER_UP
+@export var status_turns := 0  ## ile tur właściciela trwa efekt
+@export var status_value := 0.0  ## siła efektu (0.3 = 30%)
+
+
+## Czy umiejętność jest ciosem (zadaje obrażenia od razu).
+func is_attack() -> bool:
+	return power > 0.0

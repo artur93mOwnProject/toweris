@@ -37,11 +37,15 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 		result.dodged = true
 		return result
 	var damage := attacker.roll_damage(skill, rng)
+	if skill and skill.hits > 1:
+		damage = maxi(roundi(float(damage) / skill.hits), 1)
 	if DamageRules.happens(DamageRules.crit_chance(attacker.luck()), rng):
 		result.critical = true
 		damage = DamageRules.critical(damage)
 	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
 	damage = Element.apply(damage, result.affinity)
+	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier()
+	damage = maxi(roundi(damage * modifiers), 1)
 	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, skill)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())

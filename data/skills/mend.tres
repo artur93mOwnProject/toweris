@@ -9,3 +9,5 @@ description = "SKILL_MEND_DESC"
 sp_cost = 3
 power = 0.0
 petal = 2
+target = 3
+heal_ratio = 0.34

@@ -21,6 +21,15 @@ const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
 const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
+const STATUS_TEXT := {  ## komunikat po nałożeniu efektu
+	StatusSet.Kind.POWER_UP: "BATTLE_POWER_UP",
+	StatusSet.Kind.WEAKENED: "BATTLE_WEAKENED",
+	StatusSet.Kind.MARKED: "BATTLE_MARKED",
+	StatusSet.Kind.PROTECTED: "BATTLE_PROTECTED",
+	StatusSet.Kind.COUNTER: "BATTLE_COUNTER_READY",
+	StatusSet.Kind.SNARED: "BATTLE_SNARED",
+	StatusSet.Kind.SAPLING: "BATTLE_SAPLING_PLANTED",
+}
 const AFFINITY_TEXT := {  ## komunikat po trafieniu w słabość albo odporność
 	Element.Affinity.WEAK: "BATTLE_WEAK",
 	Element.Affinity.RESIST: "BATTLE_RESIST",
@@ -67,6 +76,7 @@ func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue 
 	_enemies = enemies
 	for battler in party + enemies:
 		battler.crux.reset()  # Crux ładuje się od nowa w każdej walce
+		battler.status.clear()
 	_intro_hint = intro_hint
 	_victory_hint = victory_hint
 	_build()
@@ -91,11 +101,14 @@ func _run() -> void:
 			if not battler.is_alive():
 				continue  # padł wcześniej w tej rundzie
 			_show_turn(battler)
-			if not _party.has(battler):
+			if battler.status.has(StatusSet.Kind.SNARED):
+				await _hud.say(tr("BATTLE_SNARE_HELD") % battler.display_name(), MESSAGE_TIME)
+			elif not _party.has(battler):
 				await _attack(battler, BattleRules.enemy_target(_party, _rng))
 			elif await _hero_turn(battler):
 				await _end(Result.FLED)
 				return
+			await _end_turn(battler)
 			var outcome := BattleRules.outcome(_party, _enemies)
 			if outcome != BattleRules.Outcome.ONGOING:
 				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
@@ -106,6 +119,7 @@ func _run() -> void:
 ## Esc przy wyborze celu wraca do kwiatu na tę samą komendę.
 func _hero_turn(member: Battler) -> bool:
 	member.defending = false  # obrona trwa do następnej własnej tury
+	member.status.remove(StatusSet.Kind.COUNTER)  # kontra czeka tylko do następnej własnej tury
 	var cursor_on := ""
 	while true:
 		var choice := await _choose_command(member, cursor_on)
@@ -119,11 +133,18 @@ func _hero_turn(member: Battler) -> bool:
 			FlowerMenu.CMD_FLEE:
 				return await _try_flee()
 			_:
+				var skill: Skill = choice[1]
+				if skill and not skill.is_attack() and skill.target != Skill.Target.ENEMY:
+					await _use(member, skill, SkillAction.allies_of(member, skill, _party))
+					return false
 				var target := await _hud.pick_target(_enemies, _hints(choice[1]))
 				if target == null:
 					cursor_on = choice[0]
 					continue
-				await _attack(member, target, choice[1])
+				if skill and not skill.is_attack():
+					await _use(member, skill, [target] as Array[Battler])
+				else:
+					await _attack(member, target, skill)
 				if choice[0] == FlowerMenu.CMD_CRUX:
 					member.crux.spend()  # po ciosie, żeby jego trafienie nie ładowało paska od razu
 					_refresh()
@@ -176,18 +197,55 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	await _stage.run_to(attacker, victim.feet() - toward * DASH_GAP, DASH_SPEED)
-	var hit := BattleRules.strike(attacker, target, skill, _rng)
-	if skill and not hit.blocked and _party.has(attacker):
-		bestiary.reveal(target.stats, skill.element)
-	if hit.blocked:
-		await _blocked(attacker, target, toward)
-	elif hit.dodged:
-		await _dodged(target)
-	else:
-		await _strike(attacker, target, hit, skill != null, toward)
+	var landed := false
+	for i in (skill.hits if skill else 1):
+		if not target.is_alive():
+			break
+		var hit := BattleRules.strike(attacker, target, skill, _rng)
+		if skill and not hit.blocked and _party.has(attacker):
+			bestiary.reveal(target.stats, skill.element)
+		if hit.blocked:
+			await _blocked(attacker, target, toward)
+		elif hit.dodged:
+			await _dodged(target)
+		else:
+			landed = true
+			await _strike(attacker, target, hit, skill != null, toward)
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
 	_hud.hide_message()
+	if landed and target.is_alive() and target.status.has(StatusSet.Kind.COUNTER):
+		target.status.remove(StatusSet.Kind.COUNTER)
+		await _hud.say(tr("BATTLE_COUNTERS") % target.display_name(), MESSAGE_TIME)
+		await _attack(target, attacker)
+
+
+## Umiejętność bez ciosu (leczenie, wzmocnienie, klątwa, sadzonka): płaci SP, działa, mówi co zrobiła.
+func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
+	user.spend_sp(skill)
+	_hud.say(tr("BATTLE_USES_SKILL") % [user.display_name(), tr(skill.display_name)])
+	var healed := SkillAction.apply(user, skill, targets)
+	_refresh()
+	await get_tree().create_timer(MESSAGE_TIME).timeout
+	if skill.heal_ratio > 0.0:
+		_effects.number(_stage.actor(targets[0]), healed, BattleEffects.COLOR_HEAL)
+		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
+	elif skill.has_status:
+		await _hud.say(tr(STATUS_TEXT[skill.status]) % targets[0].display_name(), MESSAGE_TIME)
+
+
+## Koniec tury: sadzonka bije losowego wroga, potem czas efektów maleje.
+func _end_turn(battler: Battler) -> void:
+	if battler.is_alive() and battler.status.acts(StatusSet.Kind.SAPLING):
+		var foes := BattleRules.standing(_enemies)
+		if not foes.is_empty():
+			var foe: Battler = foes[_rng.randi() % foes.size()]
+			var damage := foe.take_damage(SkillAction.sapling_damage(battler, foe, _rng))
+			_effects.number(_stage.actor(foe), damage, BattleEffects.COLOR_SKILL)
+			await _hud.say(tr("BATTLE_SAPLING_HITS") % foe.display_name(), MESSAGE_TIME)
+			if not foe.is_alive():
+				await _knock_out(foe)
+	battler.status.end_turn()
 
 
 ## Odkryte słabości i odporności stojących potworów na żywioł umiejętności `skill` (Battler -> Element.Affinity).

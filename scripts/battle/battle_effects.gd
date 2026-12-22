@@ -15,6 +15,7 @@ const NUMBER_WIDTH := 32.0  ## napis liczby wyśrodkowany w tej szerokości
 const NUMBER_LIFT := 8.0  ## środek liczby tyle pikseli nad środkiem postaci: liczba stoi na ciele, pod znacznikiem
 const COLOR_BLOCKED := Color("b8c0d8")  ## 0 przy odbiciu od pancerza
 const COLOR_SKILL := Color("ffe066")  ## obrażenia z umiejętności
+const COLOR_HEAL := Color("8ee06a")  ## przywrócone HP
 
 var fx_root: Node2D
 var camera: CameraDirector

@@ -239,3 +239,6 @@
 - [?] Wioska urozmaicona (2026-12-17): kręta droga, owalny rynek ze studnią i dwoma straganami, domy rozrzucone na różnych głębokościach z własnymi ścieżkami, młyn nad strumieniem (znak rozpoznawczy wsi), huśtawka na wielkim dębie, tablica ogłoszeń, ogródki, staw w rogu. Nowe grafiki z PixelLab w stylu domów wioski.
 
 - [?] Bieg jest domyślnym poruszaniem się (krok 0,15 s, animacja `run_*`); przytrzymany Shift (`walk_slow`) zwalnia do chodu (0,27 s, `Hero.step_time`); schody zawsze chodem. Sklepikarz stoi za ladą i rozmawia przez blat (`Interactable.reach_cells`).
+
+- [?] Działania umiejętności nasiona (2026-12-22, liczby w `data/skills/`): Mend leczy 34% HP najbardziej rannego; Bloom Aura +30% obrażeń drużyny na 3 tury; Weaken −30% obrażeń wroga na 3 tury; Thorn Mark +30% obrażeń w wroga na 3 tury; Guard Stance połowa obrażeń na 2 tury; Counter oddaje pierwszy cios; Snare wróg traci turę; Sapling przez 3 tury bije losowego wroga za połowę ciosu; Twin Cut to 2 ciosy. Ranga +20% siły.
+- [?] Plan do licencji Cruxera i propozycje fabularne: `docs/06-droga-do-licencji.md`.

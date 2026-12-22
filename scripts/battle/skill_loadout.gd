@@ -97,4 +97,9 @@ func raise(skill: Skill) -> bool:
 
 ## Mnożnik obrażeń umiejętności z jej rangą.
 func power_of(skill: Skill) -> float:
-	return skill.power * (1.0 + RANK_POWER * rank(skill))
+	return skill.power * rank_multiplier(skill)
+
+
+## O ile ranga wzmacnia umiejętność (cios, leczenie, siłę efektu).
+func rank_multiplier(skill: Skill) -> float:
+	return 1.0 + RANK_POWER * rank(skill)
