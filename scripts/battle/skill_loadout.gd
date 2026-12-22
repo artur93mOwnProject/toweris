@@ -95,6 +95,22 @@ func raise(skill: Skill) -> bool:
 	return true
 
 
+## Punkty rozwoju wydane na rangi (tyle wraca po cofnięciu).
+func spent_points() -> int:
+	var total := 0
+	for skill: Skill in _ranks:
+		for from in rank(skill):
+			total += rank_cost(from)
+	return total
+
+
+## Zeruje wszystkie rangi i zwraca wydane na nie punkty; umiejętności zostają poznane i w kwiecie.
+func reset_ranks() -> int:
+	var points := spent_points()
+	_ranks.clear()
+	return points
+
+
 ## Mnożnik obrażeń umiejętności z jej rangą.
 func power_of(skill: Skill) -> float:
 	return skill.power * rank_multiplier(skill)

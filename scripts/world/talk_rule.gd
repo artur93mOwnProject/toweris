@@ -3,7 +3,8 @@ extends Resource
 ## Jedna możliwa rozmowa z postacią albo obiektem: dialog pokazywany, gdy stan gry pasuje do warunków
 ## (flagi fabularne, założony przedmiot). Po rozmowie może ustawić flagę (np. „zadanie przyjęte”),
 ## dać przedmiot do plecaka (np. siekierę z pieńka), zabrać przedmioty (drewno dla mamy),
-## „zakończyć” obiekt (np. porąbany kloc znika) i zamknąć rozdział planszą (koniec prologu).
+## „zakończyć” obiekt (np. porąbany kloc znika), zamknąć rozdział planszą (koniec prologu)
+## i otworzyć sklep albo naukę u nauczyciela (`trader`).
 
 ## Znacznik nad postacią, gdy to jej następna rozmowa: QUEST „!” (ma zadanie), TURN_IN „?” (czeka na zwrot),
 ## PICKUP błysk (jest tu coś do wzięcia).
@@ -19,6 +20,7 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic
 @export var takes_amount := 1
 @export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
+@export var trader: Trader  ## po rozmowie otwiera okno sklepu albo nauki; puste = nic
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 
 

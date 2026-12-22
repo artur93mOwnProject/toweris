@@ -23,6 +23,9 @@ enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sie
 @export var luck_bonus := 0
 @export var weapon_kind := WeaponKind.NONE
 @export var heal_amount := 0  ## tyle HP przywraca użycie (w walce); 0 = nie leczy
+## Obrażenia rzuconego przedmiotu (kamień): od throw_min do throw_max; throw_max 0 = nie da się rzucić.
+@export var throw_min := 0
+@export var throw_max := 0
 
 
 func is_equippable() -> bool:
@@ -31,4 +34,20 @@ func is_equippable() -> bool:
 
 ## Czy przedmiot da się zużyć (komenda Przedmioty w walce).
 func is_usable() -> bool:
-	return heal_amount > 0
+	return heal_amount > 0 or is_throwable()
+
+
+## Czy przedmiotem rzuca się w potwora (wtedy w walce wybiera się cel).
+func is_throwable() -> bool:
+	return throw_max > 0
+
+
+## Jedna linia o tym, co przedmiot daje (plecak, lista w walce, sklep); "" = nic z liczb.
+func effect_text() -> String:
+	if heal_amount > 0:
+		return tr("ITEM_HEALS") % heal_amount
+	if is_throwable():
+		return tr("ITEM_THROWS") % [throw_min, throw_max]
+	if attack_bonus > 0:
+		return tr("BAG_ATTACK_BONUS") % attack_bonus
+	return ""

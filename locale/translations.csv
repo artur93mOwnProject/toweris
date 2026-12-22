@@ -221,8 +221,8 @@ NAME_VILLAGER_WOMAN,Villager,Mieszkanka
 NAME_VILLAGER_MAN,Villager,Mieszkaniec
 NAME_CHILD,Child,Dziecko
 NAME_HUNTER,Hunter,Łowca
-SHOP_GREETING_1,"Welcome, welcome! The shelves are still half empty, I'm afraid.","Witaj, witaj! Półki są jeszcze w połowie puste, niestety."
-SHOP_GREETING_2,"Come back soon: axes, potions and good throwing stones are on their way.","Zajrzyj niedługo: siekiery, mikstury i dobre kamienie do rzucania już jadą."
+SHOP_GREETING_1,"Welcome, welcome! The shelves are full at last.","Witaj, witaj! Półki wreszcie pełne."
+SHOP_GREETING_2,"Potions, good throwing stones, a sturdy axe. Have a look.","Mikstury, dobre kamienie do rzucania, solidna siekiera. Rozejrzyj się."
 VILLAGER_WOMAN_1,Fresh bread is the best cure for a long day. Mind the stream when you cross the bridge!,Świeży chleb leczy każdy długi dzień. Uważaj na strumień przy mostku!
 VILLAGER_MAN_1,They say the Great Tree grows a little taller every year. I believe it.,"Mówią, że Wielkie Drzewo co roku rośnie wyżej. Wierzę w to."
 VILLAGER_CHILD_1,"Race you to the bridge! ...Not today? Fine, I'll wait.","Kto pierwszy do mostku! ...Nie dziś? Dobrze, poczekam."
@@ -248,3 +248,28 @@ ITEM_HP_FULL,HP is already full.,HP jest już pełne.
 BATTLE_USES_ITEM,%s uses %s.,%s używa: %s.
 BATTLE_GOLD_GAINED,Found %d gold,Zdobyto %d złota
 BAG_GOLD,Gold: %d,Złoto: %d
+SHOP_AGAIN,"What can I get you, my boy?","Czego ci trzeba, chłopcze?"
+VILLAGER_HUNTER_2,"An axe alone won't always save you. For a few coins I can teach you how I fight.","Sama siekiera nie zawsze cię uratuje. Za parę monet pokażę ci, jak walczę."
+HUNTER_AGAIN,Back for another lesson?,Wracasz po kolejną lekcję?
+ITEM_STONE,Throwing Stone,Kamień do rzucania
+ITEM_STONE_DESC,A smooth stone that sits well in the hand.,"Gładki kamień, który dobrze leży w dłoni."
+ITEM_THROWS,Deals %d-%d damage,Zadaje %d-%d obrażeń
+BATTLE_THROWS,%s throws: %s!,%s rzuca: %s!
+SHOP_TITLE,Village shop,Sklep w wiosce
+TEACH_TITLE,Hunter's lessons,Lekcje łowcy
+TRADE_PRICE,%d gold,%d zł
+TRADE_HINT,Enter: buy  Esc: leave,Enter: kup  Esc: wyjdź
+TRADE_NO_GOLD,Not enough gold.,Za mało złota.
+SHOP_OWNED,You already have one.,Już to masz.
+SHOP_OWNED_TAG,owned,masz
+SHOP_IN_BAG,In bag: %d,W plecaku: %d
+SHOP_BOUGHT,Bought: %s.,Kupione: %s.
+TEACH_KNOWN,You already know it.,Już to umiesz.
+TEACH_KNOWN_TAG,known,umiesz
+TEACH_TOO_EARLY,Your bloom is not ready for this.,Twój bloom nie jest na to gotowy.
+TEACH_TOO_EARLY_TAG,later,później
+TEACH_RESET,Reset points,Cofnij punkty
+TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi wracają na 0. Odzyskasz punktów: %d.
+TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
+TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
+TEACH_NOTHING_TAG,-,-

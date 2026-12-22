@@ -10,6 +10,7 @@ extends Node2D
 ## Przy próbie wyjścia z mapy sprawdza zasadzki (Ambush), np. King Slime po zebraniu drewna;
 ## po wygranej z zasadzki bohater wychodzi dalej, po przegranej zostaje na mapie.
 ## Rozmowa może zamknąć rozdział planszą (ChapterCard), np. koniec prologu u mamy.
+## Po rozmowie ze sklepikarzem albo nauczycielem (TalkRule.trader) otwiera się okno ofert (TradeMenu).
 ## Esc otwiera menu z zakładkami (TabbedMenu), M od razu zakładkę mapy.
 
 signal battle_started(monster: Monster)
@@ -165,6 +166,19 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		await DialogueService.play(MAP_TUTORIAL)
 	if not rule.chapter_end.is_empty():
 		await _show_chapter_end(rule.chapter_end)
+	if rule.trader:
+		await _open_trade(rule.trader)
+
+
+## Okno sklepu albo nauki; kupuje i uczy się pierwszy bohater, świat stoi do zamknięcia.
+func _open_trade(trader: Trader) -> void:
+	get_tree().paused = true
+	var menu := TradeMenu.new()
+	menu.name = "TradeMenu"
+	add_child(menu)
+	menu.open(trader, trader.offers(Game.party[0], Game.inventory, Game.is_equipped), Game.wallet)
+	await menu.closed
+	get_tree().paused = false
 
 
 ## Plansza końca rozdziału na czarnym ekranie; świat stoi, dopóki gracz jej nie zamknie.

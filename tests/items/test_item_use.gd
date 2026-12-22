@@ -2,6 +2,7 @@ extends TestCase
 ## Testy użycia mikstury i portfela drużyny.
 
 const POTION := preload("res://data/items/potion.tres")
+const STONE := preload("res://data/items/throwing_stone.tres")
 
 
 func _hero(hp: int) -> Battler:
@@ -59,6 +60,29 @@ func test_wallet_collects_gold() -> void:
 	wallet.add(25)
 	wallet.add(-5)
 	assert_eq(wallet.gold, 28)
+
+
+func test_stone_is_thrown_even_at_full_hp() -> void:
+	var bag := Inventory.new()
+	bag.add(STONE)
+	var target := _hero(40)
+	assert_true(ItemUse.can_use(STONE, _hero(40)))
+	assert_eq(ItemUse.apply(STONE, target, bag), 0, "kamienia nie wypija się")
+	var hit := ItemUse.throw_at(STONE, target, bag, RandomNumberGenerator.new())
+	assert_true(hit.damage >= STONE.throw_min and hit.damage <= STONE.throw_max)
+	assert_eq(target.hp, 40 - hit.damage)
+	assert_false(bag.has(STONE))
+	assert_eq(ItemUse.throw_at(STONE, target, bag, RandomNumberGenerator.new()), null)
+
+
+func test_armour_blocks_the_stone() -> void:
+	var bag := Inventory.new()
+	bag.add(STONE)
+	var king := Battler.new(preload("res://data/battlers/king_slime.tres"))
+	var hit := ItemUse.throw_at(STONE, king, bag, RandomNumberGenerator.new())
+	assert_true(hit.blocked)
+	assert_eq(king.hp, king.max_hp())
+	assert_false(bag.has(STONE), "odbity kamień przepada")
 
 
 func test_texts_are_translated() -> void:

@@ -53,6 +53,12 @@ func test_boss_start_is_right_before_the_ambush() -> void:
 	assert_eq(boss.equip, [AXE] as Array[Item], "Potężne cięcie wymaga broni siecznej")
 
 
+func test_village_start_can_shop_right_away() -> void:
+	var village := DevStart.from_args(PackedStringArray(["--village"]))
+	assert_eq(village.gold, 40)
+	assert_eq(village.equip, [AXE] as Array[Item], "bohater po prologu ma siekierę")
+
+
 func _start() -> DevStart:
 	var start := DevStart.new()
 	start.flags = ["firewood_collected"] as Array[String]

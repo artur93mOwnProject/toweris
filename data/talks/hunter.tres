@@ -2,12 +2,22 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/village_hunter.tres" id="3_dialogue"]
+[ext_resource type="Resource" path="res://data/dialogues/village_hunter.tres" id="3_first"]
+[ext_resource type="Resource" path="res://data/dialogues/village_hunter_again.tres" id="4_again"]
+[ext_resource type="Resource" path="res://data/traders/erabara_hunter.tres" id="5_trader"]
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
-dialogue = ExtResource("3_dialogue")
+missing_flags = Array[String](["hunter_greeted"])
+dialogue = ExtResource("3_first")
+sets_flag = "hunter_greeted"
+trader = ExtResource("5_trader")
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("4_again")
+trader = ExtResource("5_trader")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_1")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2")])

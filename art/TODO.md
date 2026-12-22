@@ -35,6 +35,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Bohater w walce | ten sam sprite (west); **gotowe 2026-12-17:** postawa bojowa, atak (zamach ręką), trafienie w `assets/sprites/hero/battle/` (3 gen.), jeszcze nie podpięte w walce | podpiąć w walce; cios Cleave | `animate_character` | 3 (wydane) |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 | Ikona mikstury leczenia | brak (w Plecaku bez obrazka) | ikona do `data/items/potion.tres` przed sklepem (etap 2) | `create_map_object` | 1 |
+| Ikona kamienia do rzucania | brak | ikona do przedmiotu „kamień” (sklep, etap 2) | `create_map_object` | 1 |
 
 ## 2. Próbka stylu: okolica domu (jeden ekran) — ustala wygląd całej gry
 Najpierw tani podgląd całego ekranu jako obrazek (jak ma wyglądać), dopiero po akceptacji kafelki i obiekty.

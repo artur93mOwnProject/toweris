@@ -90,6 +90,7 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 ## Start od środka fabuły (`-- --boss`, tylko wersja deweloperska): flagi i plecak, mapa, potem bohater.
 func _dev_start(start: DevStart) -> void:
 	start.apply_story(set_flag, inventory)
+	wallet.add(start.gold)
 	await change_map(start.map, start.spawn, start.facing)
 	start.apply_party(party, inventory)
 

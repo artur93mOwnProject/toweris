@@ -5,7 +5,7 @@ extends CanvasLayer
 ## widać na ekranie (kwiat komend, karty drużyny, znaczniki potworów, kolejka tur, komunikaty), w BattleHud.
 ## Atak: postać doskakuje do celu, uderza i wraca. Po walce wszyscy wracają na swoje kratki.
 ## Ekwipunek otwiera ekran zmiany broni; zmiana zużywa turę, wyjście bez zmiany wraca do kwiatu.
-## Przedmioty: użycie mikstury z plecaka (ItemUse) zużywa turę. Wygrana daje PD i złoto do portfela.
+## Przedmioty: mikstura albo kamień rzucany w potwora (ItemUse) zużywa turę. Wygrana daje PD i złoto do portfela.
 ## Potwór z pancerzem (Guard) odbija zwykłe ataki; cios rozbijający pancerz go rozbija, a pancerz
 ## po kilku rundach odrasta. Pierwsze odbicie może nauczyć bohatera takiego ciosu (BattlerStats.guard_lesson).
 ## Użycie: add_child(battle); battle.stage_on(...); battle.start(party, enemies); var result: Result = await battle.finished
@@ -137,7 +137,15 @@ func _hero_turn(member: Battler) -> bool:
 			FlowerMenu.CMD_FLEE:
 				return await _try_flee()
 			FlowerMenu.CMD_ITEMS:
-				await _use_item(member, choice[1])
+				var item: Item = choice[1]
+				if not item.is_throwable():
+					await _use_item(member, item)
+					return false
+				var target := await _hud.pick_target(_enemies)
+				if target == null:
+					cursor_on = choice[0]
+					continue
+				await _throw_item(member, target, item)
 			_:
 				var skill: Skill = choice[1]
 				if skill and not skill.is_attack() and skill.target != Skill.Target.ENEMY:
@@ -248,6 +256,23 @@ func _use_item(user: Battler, item: Item) -> void:
 	await get_tree().create_timer(MESSAGE_TIME).timeout
 	_effects.number(_stage.actor(user), healed, BattleEffects.COLOR_HEAL)
 	await _hud.say(tr("BATTLE_HEALS") % [user.display_name(), healed], MESSAGE_TIME)
+
+
+## Rzut przedmiotem (kamień) w wybranego potwora; pancerz go odbija (bez lekcji nowego ciosu).
+func _throw_item(user: Battler, target: Battler, item: Item) -> void:
+	_hud.say(tr("BATTLE_THROWS") % [user.display_name(), tr(item.display_name)])
+	await get_tree().create_timer(MESSAGE_TIME).timeout
+	var hit := ItemUse.throw_at(item, target, inventory, _rng)
+	var victim := _stage.actor(target)
+	var toward := (victim.feet() - _stage.actor(user).feet()).normalized()
+	if hit.blocked:
+		_effects.number(victim, 0, BattleEffects.COLOR_BLOCKED)
+		await _effects.hit(victim, toward, &"spark", false)
+		await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
+	else:
+		await _strike(user, target, hit, false, toward)
+	_refresh()
+	_hud.hide_message()
 
 
 ## Koniec tury: sadzonka bije losowego wroga, potem czas efektów maleje.

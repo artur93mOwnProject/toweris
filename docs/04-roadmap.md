@@ -35,7 +35,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Żywioły (ogień, woda, ziemia, wiatr, błyskawica), słabości i odporności; strzałki ▲/▼ przy wyborze celu i liście umiejętności, odkrywane trafieniem
 - [x] Kwiat umiejętności (Esc → Bloom): tylko znane umiejętności, miejsca w płatku rosną z etapem bloomu (2/4/6/8), Enter wkłada w miejsce umiejętność z listy albo je opróżnia, wszystko w kwiecie jest w walce, R rangi 0–3 za punkty z awansów
 - [x] System efektów w walce (wzmocnienia, osłabienia, unieruchomienie; `StatusSet`, `SkillAction`) i działanie 9 nowych umiejętności; podpalenie i ikonki efektów później
-- [ ] Pierwszy nauczyciel w Erabarze (nauka umiejętności za złoto), cofanie punktów
+- [x] Pierwszy nauczyciel w Erabarze (łowca [?]: nauka umiejętności za złoto), cofanie punktów
 - [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); pierwsze umiejętności żywiołów dla bohatera
 - [ ] Kwiaty łączone z dwóch żywiołów (np. magma), mnożniki umiejętności wzmacniających, leczenie żywiołem, nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
@@ -65,7 +65,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Mapa wioski Erabara (`build_village.gd`): rynek ze studnią, sklep i chata mieszkańców z wnętrzami (`build_village_rooms.gd`), 3 domy, strumień z mostkiem, płot, beczki, wóz, latarnie, drogowskaz; połączenie z domem (po prologu); wyjście na staw zamknięte (placeholder)
 - [ ] Mapy skałek i stawu
 - [x] Mieszkańcy wioski z dialogami (sklepikarz z portretem, mieszkanka, mieszkaniec, dziecko, łowca) i drogowskaz; portrety w oknie dialogu (`DialogueLine.portrait`); portrety bohatera i mamy do podpięcia w ich dialogach
-- [ ] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania
+- [x] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania (ikony mikstury i kamienia: `art/TODO.md`)
 - [x] Przedmioty w walce (komenda Item)
 
 ## Etap 2: droga do stolicy

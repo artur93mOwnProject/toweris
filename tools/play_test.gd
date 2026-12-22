@@ -31,6 +31,7 @@ extends SceneTree
 ##   skills:20                           naucz bohatera N próbnych umiejętności (po kolei z każdego płatka),
 ##                                       np. do sprawdzenia długiej listy w walce
 ##   see:Skill                           czekaj (bez naciskania), aż na ekranie pojawi się napis, np. menu walki
+##   gold:40                             dołóż złota do portfela (sklep, nauczyciel)
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
 ##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może;
@@ -172,6 +173,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var wounded: Array = root.get_node("Game").get("party")
 			if not wounded.is_empty():
 				wounded[0].hp = clampi(int(arg), 1, wounded[0].max_hp())
+		elif verb == "gold":
+			root.get_node("Game").get("wallet").add(int(arg))
 		elif verb == "xp":
 			var heroes: Array = root.get_node("Game").get("party")
 			if not heroes.is_empty():

@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="DevStart" format=3]
 
 [ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="2_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="3_item"]
 
 [resource]
 script = ExtResource("1_start")
@@ -8,3 +10,6 @@ map = "res://scenes/world/village.tscn"
 spawn = Vector2i(2, 27)
 facing = Vector2i(1, 0)
 flags = Array[String](["prologue_done", "quest_firewood", "axe_taken", "interact_tutorial_seen", "battle_tutorial_seen"])
+equip = Array[ExtResource("3_item")]([ExtResource("2_axe")])
+xp = 10
+gold = 40

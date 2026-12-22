@@ -14,6 +14,7 @@ const ARG_PREFIX := "--"
 @export var items: Array[Item] = []  ## do plecaka
 @export var equip: Array[Item] = []  ## do plecaka i od razu na bohatera
 @export var xp := 0  ## PD bohatera (10 = 2. poziom)
+@export var gold := 0  ## złoto w portfelu
 
 
 ## Start z argumentów gry (po `--`): pierwszy `--nazwa`, dla którego jest data/dev_starts/<nazwa>.tres.

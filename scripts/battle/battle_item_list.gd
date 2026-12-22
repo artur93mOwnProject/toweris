@@ -5,11 +5,11 @@ extends Panel
 ## przekazuje FlowerMenu, a zasady użycia są w ItemUse.
 
 const MAX_ROWS := 5  ## tyle rodzajów widać naraz, reszta po przewinięciu (ListScroll)
-const WIDTH := 160.0
+const WIDTH := 180.0  ## mieści „Kamień do rzucania” z dwucyfrową liczbą sztuk
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const INFO_LINES := 2
 const PADDING := Vector2(8, 4)
-const CENTER := Vector2(110, 228)  ## środek listy (po lewej od kwiatu)
+const CENTER := Vector2(100, 228)  ## środek listy (po lewej od kwiatu)
 const BOTTOM_MARGIN := 4.0
 const CURSOR := "> "
 const NO_CURSOR := "  "
@@ -83,7 +83,7 @@ func _refresh() -> void:
 		UiStyle.paint_choice(_counts[i], false, usable)
 	_info.position.y = PADDING.y + rows_height
 	var selected := current()
-	_info.text = tr("ITEM_HEALS") % selected.heal_amount if ItemUse.can_use(selected, _user) else tr("ITEM_HP_FULL")
+	_info.text = selected.effect_text() if ItemUse.can_use(selected, _user) else tr("ITEM_HP_FULL")
 	_more_up.visible = _scroll.more_above()
 	_more_down.visible = _scroll.more_below(_items.size())
 	_more_down.position.y = size.y

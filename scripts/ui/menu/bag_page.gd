@@ -76,10 +76,8 @@ func _show_info() -> void:
 		_big_icon.size = item.icon.get_size() * BIG_ICON_SCALE
 		_big_icon.position = Vector2(floorf((INFO.size.x - _big_icon.size.x) / 2.0), PADDING.y)
 	var lines := PackedStringArray([tr(item.display_name)])
-	if item.attack_bonus > 0:
-		lines.append(tr("BAG_ATTACK_BONUS") % item.attack_bonus)
-	if item.heal_amount > 0:
-		lines.append(tr("ITEM_HEALS") % item.heal_amount)
+	if not item.effect_text().is_empty():
+		lines.append(item.effect_text())
 	lines.append("")
 	lines.append(tr(item.description))
 	_info.text = "\n".join(lines)
