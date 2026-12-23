@@ -9,26 +9,44 @@
 [sub_resource type="Resource" id="e_slime"]
 script = ExtResource("entry")
 monster = ExtResource("slime")
-weight = 60
+weight = 45
 min_count = 1
 max_count = 2
 
 [sub_resource type="Resource" id="e_mushroom"]
 script = ExtResource("entry")
 monster = ExtResource("mushroom")
-weight = 25
+weight = 15
 min_count = 1
 max_count = 1
 
 [sub_resource type="Resource" id="e_boar"]
 script = ExtResource("entry")
 monster = ExtResource("boar")
-weight = 15
+weight = 12
 min_count = 1
 max_count = 1
+
+[sub_resource type="Resource" id="e_slime_mushroom"]
+script = ExtResource("entry")
+monster = ExtResource("slime")
+weight = 16
+companions = Array[PackedScene]([ExtResource("mushroom")])
+
+[sub_resource type="Resource" id="e_slime_boar"]
+script = ExtResource("entry")
+monster = ExtResource("slime")
+weight = 8
+companions = Array[PackedScene]([ExtResource("boar")])
+
+[sub_resource type="Resource" id="e_boar_mushroom"]
+script = ExtResource("entry")
+monster = ExtResource("boar")
+weight = 4
+companions = Array[PackedScene]([ExtResource("mushroom")])
 
 [resource]
 script = ExtResource("table")
 safe_steps = 8
 chance = 0.06
-entries = Array[ExtResource("entry")]([SubResource("e_slime"), SubResource("e_mushroom"), SubResource("e_boar")])
+entries = Array[ExtResource("entry")]([SubResource("e_slime"), SubResource("e_mushroom"), SubResource("e_boar"), SubResource("e_slime_mushroom"), SubResource("e_slime_boar"), SubResource("e_boar_mushroom")])

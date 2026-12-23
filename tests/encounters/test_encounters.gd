@@ -64,12 +64,21 @@ func test_region_table_has_monsters() -> void:
 	var table: EncounterTable = load("res://data/encounters/region_1.tres")
 	assert_eq(table.safe_steps, 8)
 	assert_true(absf(table.chance - 0.06) < 0.0001)
-	assert_eq(table.entries.size(), 3)
+	assert_eq(table.total_weight(), 100, "wagi to procenty")
+	assert_true(table.entries.any(func(e: EncounterEntry) -> bool: return not e.companions.is_empty()), "są mieszane grupy")
 	for entry in table.entries:
-		var monster: Node = entry.monster.instantiate()
-		assert_true(monster is Monster and (monster as Monster).stats != null, monster.name)
-		assert_true(entry.min_count >= 1 and entry.max_count <= Battle.MAX_PARTY)
-		monster.free()
+		for scene: PackedScene in [entry.monster] + entry.companions:
+			var monster: Node = scene.instantiate()
+			assert_true(monster is Monster and (monster as Monster).stats != null, monster.name)
+			monster.free()
+		assert_true(entry.min_count >= 1 and entry.max_count + entry.companions.size() <= Battle.MAX_PARTY)
+
+
+func test_companions_join_the_group() -> void:
+	var entry := _entry(1)
+	entry.companions = [load("res://scenes/monsters/boar.tscn")] as Array[PackedScene]
+	var group := _table([entry]).pick_group(RandomNumberGenerator.new())
+	assert_eq(group, [entry.monster, entry.companions[0]] as Array[PackedScene])
 
 
 func test_monster_spots_are_free_cells_ahead_of_the_hero() -> void:

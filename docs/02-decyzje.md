@@ -279,7 +279,8 @@
 - [?] Przełamanie daje pół paska Crux. SP wraca do pełna po każdej walce, HP nie (zastępuje „po walce nie wracają” z prologu).
 - [?] Guard Stance: −60% obrażeń przez 2 tury (lepsza od Obrony). Twin Cut: dodatkowe ×1,3 na przełamanego. Sidła zrywają szykowany cios.
 - [?] Cleave zadaje ×1,5 zamiast ×2: przy odnawianym SP podwójne cięcie zabijało potwory przed pierwszą zapowiedzią, a z Crux sam klik pokonywał króla w 40% prób (teraz 22%).
-- Otwarte: mieszane grupy potworów w losowych walkach; czy lekcja Cleave u króla ma być gwarantowana, gdy pancerz pęka od przełamań; na 3. poziomie samo klikanie z królem znów wygrywa; kara za porażkę; żywioły ataków bohatera.
+- Mieszane grupy w losowych walkach (projektant, 2026-12-23); [?] udział: slime 45%, grzybek 15%, dzik 12%, slime+grzybek 16%, slime+dzik 8%, dzik+grzybek 4% (`data/encounters/region_1.tres`).
+- Otwarte: czy lekcja Cleave u króla ma być gwarantowana, gdy pancerz pęka od przełamań; na 3. poziomie samo klikanie z królem znów wygrywa; kara za porażkę; żywioły ataków bohatera.
 
 ## 2026-12-23 (każdy potwór inny)
 - Potwory mają się różnić sposobem walki, nie tylko liczbami (projektant; tabela: propozycja AI, zatwierdzona 2026-12-23).

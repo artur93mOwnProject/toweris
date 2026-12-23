@@ -14,6 +14,7 @@ func pick_group(rng: RandomNumberGenerator) -> Array[PackedScene]:
 	if entry:
 		for i in rng.randi_range(entry.min_count, entry.max_count):
 			group.append(entry.monster)
+		group.append_array(entry.companions)
 	return group
 
 
