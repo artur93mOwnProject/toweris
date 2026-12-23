@@ -377,11 +377,7 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 				after_battle.append(monster.defeat_dialogue)
 			monster.vanish()
 			monster.queue_free()
-	elif result == Battle.Result.LOST:
-		for member in party:
-			member.heal_full()
-		_hero.place_at(_hero_start)
-	else:
+	elif result == Battle.Result.FLED:
 		for monster in monsters:
 			monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
@@ -391,6 +387,9 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	if _encounters:
 		_encounters.reset()
 	battle_finished.emit(monsters[0], result)
+	if result == Battle.Result.LOST and not Game.return_to_last_save():
+		DefeatPenalty.apply(party, Game.wallet)  # bez zapisu: początek mapy
+		_hero.place_at(_hero_start)
 	for dialogue in after_battle:
 		await DialogueService.play(dialogue)
 	return won

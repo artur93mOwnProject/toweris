@@ -52,3 +52,4 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 ## pancerz, leci ten dialog i bohater uczy się tej umiejętności (King Slime uczy cięcia).
 @export var guard_lesson: Skill
 @export var guard_lesson_dialogue: Dialogue
+@export var guard_break_dialogue: Dialogue  ## ta sama lekcja, gdy pancerz pękł od przełamania

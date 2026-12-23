@@ -328,3 +328,5 @@ HINT_BOAR_CHARGE,"Defend: the boar will crash and lose its tough hide.","Broń s
 HINT_KING_CRUSH,"Defend against the crush to break the king.","Obroń się przed zmiażdżeniem, a przełamiesz króla."
 BATTLE_POISONED,"%s is poisoned!","%s: trucizna!"
 BATTLE_POISON_HURTS,"%s takes %d poison damage.","%s traci %d HP od trucizny."
+LESSON_CLEAVE_CRACK,"Its armour cracked! A hard enough blow would do that...","Pancerz pękł! Mocny cios też by tak zrobił..."
+BATTLE_DEFEAT_PENALTY,You wake at your last save with less gold.,Budzisz się przy ostatnim zapisie z mniejszą sakiewką.

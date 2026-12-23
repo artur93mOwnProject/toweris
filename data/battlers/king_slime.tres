@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/king_slime/south.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/skills/cleave.tres" id="3_cleave"]
 [ext_resource type="Resource" path="res://data/dialogues/lesson_cleave.tres" id="4_lesson"]
+[ext_resource type="Resource" path="res://data/dialogues/lesson_cleave_break.tres" id="21_crack"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/king_slime_frames.tres" id="9_frames"]
 [ext_resource type="Resource" path="res://data/moves/king_crush.tres" id="20_move"]
 
@@ -27,3 +28,4 @@ gold_reward = 25
 guard_regrow_turns = 3
 guard_lesson = ExtResource("3_cleave")
 guard_lesson_dialogue = ExtResource("4_lesson")
+guard_break_dialogue = ExtResource("21_crack")

@@ -255,14 +255,14 @@
 - [?] W trakcie walki, dialogu i sklepu nie da się zapisać, bo menu się wtedy nie otwiera.
 - [?] „Wyjdź z gry” po potwierdzeniu najpierw zapisuje grę; gdy zapis się nie uda, gra się nie zamyka.
 - [?] Gra startuje od ekranu tytułowego (kadr z logo z intro): Kontynuuj, Nowa gra, Wyjdź. Kontynuuj bierze nowszy z dwóch zapisów (gracza i automatycznego); nowa gra pyta o potwierdzenie.
-- [?] Przegrana walka bez zmian (start mapy, pełne HP); po wczytaniu gry startem mapy jest miejsce zapisu.
+- ~~[?] Przegrana walka bez zmian (start mapy, pełne HP)~~ (zmienione niżej: porażka wczytuje zapis); po wczytaniu gry startem mapy jest miejsce zapisu.
 - [?] Język, losowe walki i tempo gry są w osobnych ustawieniach i zostają także przy nowej grze.
 - Technicznie: `scripts/save/`, pliki JSON w `user://saves` z numerem wersji i kopią poprzedniego zapisu; próby (`--boss`, mapa z edytora, testy) mają osobne katalogi. Nowy stan gry dopisuj w `SaveCodec`.
 
 ## 2026-12-23 (miasteczko Kohaku, etap 4)
 - Miasteczko za tunelem to **Kohaku** („bursztyn”), zbieracze żywicy i bursztynu pod ścianą korzenia; tunel z mapy świata prowadzi prosto do niego i z powrotem, druga kraina na mapie świata dojdzie później (propozycja AI, zatwierdzona 2026-12-23).
 - Tunel otwiera paczka od starca z Erabary dla karczmarki w Kohaku (po prologu); nagroda 15 zł (propozycja AI, zatwierdzona 2026-12-23).
-- Karczma: odpoczynek za 5 zł przywraca HP i SP (projektant zlecił krok z karczmą, 2026-12-23); [?] porażka w walce zostaje bez zmian, wnętrze tymczasowo z grafiki sklepu.
+- Karczma: odpoczynek za 5 zł przywraca HP i SP (projektant zlecił krok z karczmą, 2026-12-23); ~~[?] porażka w walce zostaje bez zmian~~ (zmienione niżej), wnętrze tymczasowo z grafiki sklepu.
 - [?] Kolejne misje: bursztyn (3 bryłki, 30 zł) i silny dzik u źródła (skórzane buty); bez dziennika zadań, linijka celu w rogu (propozycja AI).
 - [?] Przeskok czasu: nie przed tunelem; decyzja przy etapie stolicy (propozycja AI).
 - [?] Droga na wschód (do stolicy) zamknięta kwestią bohatera.
@@ -272,7 +272,7 @@
 
 ## 2026-12-23 (zamiary i przełamanie)
 - Walka dostaje zamiary wrogów i przełamanie (projektant, 2026-12-23; wariant: propozycja AI).
-- [?] Potwór z mocnym ciosem zapowiada go (traci turę, nad nim „!!”), w następnej uderza. Obrona albo Guard Stance przy tym ciosie, a Snare przed nim, przełamują (wyjątek: przed zarodnikami grzybka osłona nie przełamuje): wróg traci turę, dostaje ×1,5, pancerz pęka. Liczby w `data/moves/`.
+- [?] Potwór z mocnym ciosem zapowiada go (traci turę, nad nim ikona), w następnej uderza. Obrona albo Guard Stance przy tym ciosie, a Snare przed nim, przełamują (wyjątek: przed zarodnikami grzybka osłona nie przełamuje): wróg traci turę, dostaje ×1,5, pancerz pęka. Liczby w `data/moves/`.
 - [?] King Slime: 80 HP, na zmianę szykuje zgniecenie (19–21), uderza i atakuje zwykle. Cel balansu (test `test_balance.gd`): samym klikaniem wygrana ≤30%, z obroną ≥90%.
 - [?] Zwykłe potwory wytrzymują co najmniej 3 zwykłe ciosy; mocny cios szykują z szansą 50% (liczby potworów niżej).
 - Krok 2 zlecony przez projektanta (2026-12-23); liczby to propozycja AI:
@@ -280,7 +280,6 @@
 - [?] Guard Stance: −60% obrażeń przez 2 tury (lepsza od Obrony). Twin Cut: dodatkowe ×1,3 na przełamanego. Sidła zrywają szykowany cios.
 - [?] Cleave zadaje ×1,5 zamiast ×2: przy odnawianym SP podwójne cięcie zabijało potwory przed pierwszą zapowiedzią, a z Crux sam klik pokonywał króla w 40% prób (teraz 22%).
 - Mieszane grupy w losowych walkach (projektant, 2026-12-23); [?] udział: slime 45%, grzybek 15%, dzik 12%, slime+grzybek 16%, slime+dzik 8%, dzik+grzybek 4% (`data/encounters/region_1.tres`).
-- Otwarte: czy lekcja Cleave u króla ma być gwarantowana, gdy pancerz pęka od przełamań; na 3. poziomie samo klikanie z królem znów wygrywa; kara za porażkę; żywioły ataków bohatera.
 
 ## 2026-12-23 (każdy potwór inny)
 - Potwory mają się różnić sposobem walki, nie tylko liczbami (projektant; tabela: propozycja AI, zatwierdzona 2026-12-23).
@@ -288,6 +287,13 @@
 - [?] Grzybek: trujące zarodniki (2–4 i 4 HP trucizny przez 3 tury); Obrona tylko osłabia truciznę, Sidła zrywają. Trucizna sama nie powala (zostaje 1 HP) i znika po walce.
 - [?] Dzik: twarda skóra (Obrona 5, 26 HP), szarża 15–17; przełamany traci Obronę.
 - [?] King Slime bez zmian.
+
+## 2026-12-23 (porażka, lekcja cięcia, ikony)
+- Kolejność zlecona przez projektanta („zrób po kolei”); szczegóły: propozycja AI.
+- [?] Przegrana walka wczytuje ostatni zapis (ręczny albo autozapis), zabiera 20% złota i leczy do pełna. Zastępuje „start mapy z pełnym HP”.
+- [?] Lekcja Cleave u King Slime także wtedy, gdy pancerz pęknie od przełamania (inna pierwsza kwestia).
+- [?] Ikony zamiarów 9×9 zamiast „!!” i „*”: czerwony wykrzyknik, zielona chmura (trucizna), żółta gwiazda (przełamany).
+- Otwarte: żywioły ataków bohatera; na 3. poziomie samo klikanie z królem znów wygrywa.
 
 ## Otwarte pytania
 

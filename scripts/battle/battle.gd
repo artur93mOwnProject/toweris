@@ -252,6 +252,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 			if hit.broke_stance:
 				_refresh()
 				await _hud.say(tr("BATTLE_BREAK") % attacker.display_name(), MESSAGE_TIME)
+				await _learn_from_guard(target, attacker, attacker.stats.guard_break_dialogue)
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
 	_hud.hide_message()
@@ -274,6 +275,7 @@ func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
 	elif was_charging and targets[0].is_broken():
 		await _hud.say(tr("BATTLE_BREAK") % targets[0].display_name(), MESSAGE_TIME)
+		await _learn_from_guard(user, targets[0], targets[0].stats.guard_break_dialogue)
 	elif skill.has_status:
 		await _hud.say(tr(STATUS_TEXT[skill.status]) % targets[0].display_name(), MESSAGE_TIME)
 
@@ -363,11 +365,16 @@ func _blocked(attacker: Battler, target: Battler, toward: Vector2) -> void:
 	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
 	await _effects.hit(_stage.actor(target), toward, &"spark", false)
 	await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
-	var lesson := BattleRules.guard_lesson(attacker, target, _party)
+	await _learn_from_guard(attacker, target, target.stats.guard_lesson_dialogue)
+
+
+## Lekcja ciosu rozbijającego pancerz `enemy` (King Slime uczy cięcia), jeśli `hero` jej potrzebuje.
+func _learn_from_guard(hero: Battler, enemy: Battler, dialogue: Dialogue) -> void:
+	var lesson := BattleRules.guard_lesson(hero, enemy, _party)
 	if lesson:
-		await DialogueService.play(target.stats.guard_lesson_dialogue)
-		attacker.learn(lesson)
-		await _hud.say(tr("BATTLE_LEARNED") % [attacker.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
+		await DialogueService.play(dialogue)
+		hero.learn(lesson)
+		await _hud.say(tr("BATTLE_LEARNED") % [hero.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
 
 
 ## Początek rundy: rozbite pancerze, którym minął czas, odrastają.
@@ -383,6 +390,8 @@ func _end(result: Result) -> void:
 	_hud.hide_order()
 	if result != Result.FLED:
 		await _hud.say(tr("BATTLE_VICTORY") if result == Result.WON else tr("BATTLE_DEFEAT"), END_DELAY)
+	if result == Result.LOST:
+		await _hud.say(tr("BATTLE_DEFEAT_PENALTY"), HINT_TIME)
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)

@@ -100,8 +100,19 @@ func reset() -> void:
 	_take_state(SaveData.new())
 
 
+## Przegrana walka: wracamy do ostatniego zapisu (ręcznego albo autozapisu), z mniejszym złotem.
+## false = nie ma zapisu i nic się nie stało.
+func return_to_last_save() -> bool:
+	var data := SaveService.latest()
+	if data == null:
+		return false
+	DefeatPenalty.apply(data.party, data.wallet)
+	resume(data)
+	return true
+
+
 ## Wczytana gra: cały stan, potem mapa z zapisu (mapa przy starcie czyta flagi i drużynę).
-## Tylko z ekranu tytułowego, bo mapa trzyma odwołania do starego stanu.
+## Z ekranu tytułowego albo po przegranej: stara mapa trzyma odwołania do starego stanu, więc od razu znika.
 func resume(data: SaveData) -> void:
 	if changing_map:
 		return
