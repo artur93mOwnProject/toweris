@@ -59,8 +59,10 @@ func is_free(cell: Vector2i) -> bool:
 
 
 ## Klimat pleneru: światło dnia, cienie chmur, poświata słońca, pyłki (OutdoorAmbience).
-func add_ambience() -> void:
+func add_ambience(sun_shafts := false) -> void:
 	var ambience: Node = (load(AMBIENCE_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	if sun_shafts:
+		ambience.set("sun_shafts", true)
 	root.add_child(ambience)
 	ambience.owner = root
 

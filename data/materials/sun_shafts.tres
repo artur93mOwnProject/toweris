@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sun_shafts.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/strength = 0.2
+shader_parameter/slant = 0.6
+shader_parameter/width_px = 34.0
+shader_parameter/length_px = 330.0

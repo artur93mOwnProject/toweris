@@ -21,10 +21,13 @@ const SHELF_SCENES := ["tree_round", "tree_oak", "tree_young", "bush_round", "bu
 		"flowers_white", "flowers_yellow", "grass_tuft", "grass_tuft"]
 
 ## Kawałki wodospadu = rzędy arkusza z tools/art/build_waterfall_tiles.py.
-enum Fall { STREAM, LIP, MIDDLE, FOOT, SHORE, RIPPLES }
+enum Fall { STREAM, LIP, MIDDLE, FOOT, SHORE }
+const MIST_SCENE := "res://scenes/world/ambience/waterfall_mist.tscn"
+const RAINBOW_SCENE := "res://scenes/world/ambience/rainbow.tscn"
 const FALL_COLUMNS := 4  ## środkowe 2 kratki to woda, boczne to kamienie i bryzgi
 
 var _tiers: Array[Dictionary] = []  # wierzchołki wierzchu kolejnych pięter
+var fall_mouth := Vector2i(-1, -1)  ## lewa kratka ujścia wodospadu do wody
 var _falls := {}  # kratki wodospadu: bez roślin i pnączy
 
 
@@ -98,13 +101,34 @@ func hill_foot(x: int, max_row: int) -> int:
 ## Wodospad od górnego brzegu mapy przez wszystkie piętra do wody poniżej. `column` = lewa z 2 kratek wody.
 ## Każda ściana musi być pod nim prosta. Leży w Decor (zostaje w walce) i nad przeszkodami, które zasłaniałyby Decor.
 func add_waterfall(column: int) -> void:
+	var foot := Vector2i(column, 0)
 	for y in size.y:
 		var kind := _fall_kind(column, y)
 		_paint_fall(column, y, kind)
+		if kind == Fall.FOOT:
+			foot = Vector2i(column, y)
+			_add_effect(MIST_SCENE, foot)
 		if kind == Fall.SHORE:
-			_paint_fall(column, y + 1, Fall.RIPPLES)
+			fall_mouth = Vector2i(column, y)
+			_add_effect(RAINBOW_SCENE, foot)  # tylko przy najniższym progu
 			return
 	push_error("Wodospad w kolumnie %d nie dochodzi do wody" % column)
+
+
+## Efekt (mgiełka, tęcza) u stóp progu; `cell` = lewa z 2 kratek wody.
+func _add_effect(scene_path: String, cell: Vector2i) -> void:
+	var effect: Node2D = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	root.add_child(effect, true)
+	effect.owner = root
+	effect.position = Vector2(cell.x + 1, cell.y + 1) * Grid.TILE_SIZE
+
+
+## Żywa woda w stawie; ujście wodospadu ma własną, animowaną wodę.
+func add_pond_water(mask_path: String) -> void:
+	var skip := {}
+	for i in 2:
+		skip[fall_mouth + Vector2i.RIGHT * i] = true
+	add_living_water(mask_path, skip, Vector2(fall_mouth + Vector2i(1, 2)) * Grid.TILE_SIZE)
 
 
 func _fall_kind(column: int, y: int) -> Fall:

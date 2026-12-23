@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/outdoor_ambience.gd" id="1_ambience"]
 [ext_resource type="Shader" path="res://shaders/cloud_shadows.gdshader" id="2_clouds"]
 [ext_resource type="Shader" path="res://shaders/sun_glow.gdshader" id="3_glow"]
+[ext_resource type="Material" path="res://data/materials/sun_shafts.tres" id="4_shafts"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_clouds"]
 frequency = 0.012
@@ -49,6 +50,12 @@ color_ramp = SubResource("Gradient_pollen")
 [node name="CloudShadows" type="ColorRect" parent="."]
 z_index = 100
 material = SubResource("ShaderMaterial_clouds")
+mouse_filter = 2
+
+[node name="SunShafts" type="ColorRect" parent="."]
+visible = false
+z_index = 100
+material = ExtResource("4_shafts")
 mouse_filter = 2
 
 [node name="SunGlow" type="ColorRect" parent="."]

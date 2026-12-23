@@ -13,7 +13,7 @@ OUT = "assets/tiles/waterfall.png"
 TILE = 16
 COLUMNS = 4
 FRAMES = 8
-KINDS = ("stream", "lip", "middle", "foot", "shore", "ripples")  # kolejność jak HillMapBuilder.Fall
+KINDS = ("stream", "lip", "middle", "foot", "shore")  # kolejność jak HillMapBuilder.Fall
 WIDTH = TILE * COLUMNS
 LEFT, RIGHT = 17, 46  # skrajne kolumny wody
 FALL_PERIOD, FALL_STEP = 32, 4  # px; FALL_PERIOD = FALL_STEP * FRAMES
@@ -142,15 +142,6 @@ def draw(kind, frame):
         for y in range(TILE):
             put_stream(image, y, frame)
         put_foam(image, TILE - 5, 13, 3, frame, "shore")
-    elif kind == "ripples":
-        for ring in range(2):
-            t = (frame / FRAMES + ring / 2) % 1
-            for i in range(120):
-                angle = i / 120 * math.pi
-                x = (LEFT + RIGHT) / 2 + math.cos(angle) * (13 + 12 * t)
-                y = math.sin(angle) * (3 + 11 * t)
-                if y < TILE and (t < 0.45 or i % 6 < (4 if t < 0.75 else 2)):
-                    image.putpixel((round(x), int(y)), (*(FOAM if t < 0.45 else PALE), 255))
     return image
 
 

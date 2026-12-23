@@ -241,6 +241,8 @@
 - Klify na stawie i skałkach zastąpione piętrowymi górami (projektant, 2026-12-23): trawiaste półki ze skalną ścianą na 2 kratki, im wyżej, tym jaśniejsza trawa; na półkach drzewa i kwiaty, na ścianach mech i pnącza. Mapa świata zostaje przy szarych klifach w miniaturze.
 - Na góry nie da się wejść (brak schodów i rampy); wejście dopiero ze wspinaczką (propozycja AI, zatwierdzona 2026-12-23).
 - Wodospad spływa z gór przez oba piętra do stawu (projektant, 2026-12-23); animowane kafelki rysowane kodem, bez PixelLab.
+- Żywa woda (projektant, 2026-12-23): na stawie i w wiosce jeden shader (`living_water`): jaśniejsza płycizna, głębia, fale, piana przy brzegu, błyski; nad stawem smugi słońca, mgiełka i tęcza przy wodospadzie. Wszystko kodem.
+- [?] Woda w wiosce ma teraz ten sam mocniejszy błękit co staw (była blada).
 - [?] Później: jaskinia na skałkach, zwisające korzenie Hanataki jako miejsca do wspinania.
 
 ## Otwarte pytania

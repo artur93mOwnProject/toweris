@@ -8,6 +8,8 @@ extends WangMapBuilder
 const VILLAGE_TILESET := "res://scenes/world/village_tileset.tres"
 const WATER_WANG := preload("res://data/tiles/grass_path_wang.tres")  # ten sam układ 4×4 co trawa ↔ ścieżka
 const WATER_SOURCE := 1
+const LIVING_WATER_SCRIPT := "res://scripts/world/living_water.gd"
+const LIVING_WATER_MATERIAL := "res://data/materials/living_water.tres"
 const CLIFF_SOURCE := 2  ## klif z rock_grass.png (tylko proste, poziome kafelki)
 const CLIFF_PLATEAU := Vector2i(0, 6)
 const CLIFF_ROWS: Array[Vector2i] = [Vector2i(3, 0), Vector2i(3, 1)]  ## krawędź płaskowyżu, ściana
@@ -48,6 +50,27 @@ func add_pond(center: Vector2i, radius: Vector2i) -> void:
 			var d := Vector2(float(x - center.x) / radius.x, float(y - center.y) / radius.y)
 			if d.length() <= 1.0:
 				_water[Vector2i(x, y)] = true
+
+
+## Żywa woda (LivingWater) nad kafelkami wody: wypala maskę do `mask_path` (.res). `skip` = kratki z własną wodą,
+## `fall_px` = gdzie wpada wodospad. Wołane po namalowaniu całej wody; węzeł stoi zaraz za warstwami kafelków,
+## więc pomost, most i postacie są nad nim.
+func add_living_water(mask_path: String, skip := {}, fall_px := Vector2.INF) -> void:
+	var texture := ImageTexture.create_from_image(WaterMask.from_ground(ground, size, skip))
+	var err := ResourceSaver.save(texture, mask_path, ResourceSaver.FLAG_COMPRESS)
+	assert(err == OK, "Nie zapisano maski wody")
+	texture.take_over_path(mask_path)
+	var water := Sprite2D.new()
+	water.name = "LivingWater"
+	water.set_script(load(LIVING_WATER_SCRIPT))
+	water.texture = texture
+	water.centered = false
+	water.material = load(LIVING_WATER_MATERIAL)
+	if fall_px != Vector2.INF:
+		water.set("fall_px", fall_px)
+	root.add_child(water)
+	root.move_child(water, obstacles.get_index() + 1)
+	water.owner = root
 
 
 func is_water(cell: Vector2i) -> bool:

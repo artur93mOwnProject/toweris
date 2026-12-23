@@ -5,6 +5,7 @@ extends SceneTree
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_pond.gd [-- --force]
 
 const SCENE_PATH := "res://scenes/world/pond.tscn"
+const WATER_MASK := "res://data/water/pond_water.res"
 const SIZE := Vector2i(36, 24)
 const SEED := 13
 const NOISE_FREQUENCY := 0.16
@@ -64,6 +65,7 @@ func _initialize() -> void:
 	map.add_hills(hills)
 	map.paint_ground()
 	map.add_waterfall(WATERFALL_COLUMN)
+	map.add_pond_water(WATER_MASK)
 	_add_pier(map)
 	map.add_checked(BENCH_SCENE, BENCH)
 	for cell in BOULDERS:
@@ -80,7 +82,7 @@ func _initialize() -> void:
 	var start := MapBuilder.arrival_cell(west, Vector2i.LEFT)
 	map.report_leaks(start, [west] as Array[Rect2i])
 	print("Przybycie z wioski: ", start, " (obszar ", west, ")")
-	map.add_ambience()
+	map.add_ambience(true)
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()

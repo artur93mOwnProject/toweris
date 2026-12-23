@@ -8,6 +8,7 @@ extends SceneTree
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_village.gd [-- --force]
 
 const SCENE_PATH := "res://scenes/world/village.tscn"
+const WATER_MASK := "res://data/water/village_water.res"
 const SIZE := Vector2i(64, 42)
 const SEED := 31
 const OBJ := "res://scenes/world/objects/village/"
@@ -122,6 +123,7 @@ func _initialize() -> void:
 	map.add_stream(_stream_x, STREAM_WIDTH)
 	map.add_pond(POND_CENTER, POND_RADIUS)
 	map.paint_ground()
+	map.add_living_water(WATER_MASK)
 	map.carve_bridge(BRIDGE)
 	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
 	map.reserve(CORE)
