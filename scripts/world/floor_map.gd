@@ -309,6 +309,11 @@ func _roll_encounter() -> void:
 	var group := _encounters.step()
 	if group.is_empty():
 		return
+	await ambush(group)
+
+
+## Potwory (sceny z `group`) wyskakują obok bohatera i zaczyna się walka; po niej znikają.
+func ambush(group: Array[PackedScene]) -> void:
 	_hero.release_keys()  # inaczej trzymany klawisz zrobiłby jeszcze krok
 	var spots := EncounterSpots.find(_hero.cell, _hero.facing, group.size(), _hero.can_enter)
 	var monsters: Array[Monster] = []

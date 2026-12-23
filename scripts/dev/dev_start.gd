@@ -2,7 +2,8 @@ class_name DevStart
 extends Resource
 ## Start gry od środka fabuły, tylko w wersji deweloperskiej: `godot --path . -- --boss` wczytuje
 ## data/dev_starts/boss.tres i zaczyna od razu na mapie, z flagami fabularnymi, przedmiotami i PD,
-## jakie bohater miałby w tym miejscu gry. Gracz tego nie zobaczy (gotowa gra to nie wersja debug).
+## jakie bohater miałby w tym miejscu gry. Z niepustym `monsters` (`-- --fight`) od razu zaczyna walkę.
+## Gracz tego nie zobaczy (gotowa gra to nie wersja debug).
 
 const DIR := "res://data/dev_starts/"
 const ARG_PREFIX := "--"
@@ -15,6 +16,8 @@ const ARG_PREFIX := "--"
 @export var equip: Array[Item] = []  ## do plecaka i od razu na bohatera
 @export var xp := 0  ## PD bohatera (10 = 2. poziom)
 @export var gold := 0  ## złoto w portfelu
+@export var skills: Array[Skill] = []  ## poznane umiejętności bohatera
+@export var monsters: Array[PackedScene] = []  ## walka od razu po wejściu na mapę (sceny z scenes/monsters/)
 
 
 ## Start z argumentów gry (po `--`): pierwszy `--nazwa`, dla którego jest data/dev_starts/<nazwa>.tres.
@@ -45,7 +48,7 @@ func apply_story(set_flag: Callable, inventory: Inventory) -> void:
 		inventory.add(item)
 
 
-## Bohater po wejściu na mapę (drużynę tworzy mapa): broń z plecaka i PD.
+## Bohater po wejściu na mapę (drużynę tworzy mapa): broń z plecaka, PD i umiejętności.
 func apply_party(party: Array[Battler], inventory: Inventory) -> void:
 	if party.is_empty():
 		return
@@ -54,3 +57,5 @@ func apply_party(party: Array[Battler], inventory: Inventory) -> void:
 		hero.equipment.equip(item, inventory)
 	if xp > 0:
 		hero.gain_xp(xp)
+	for skill in skills:
+		hero.learn(skill)

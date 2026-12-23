@@ -13,6 +13,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - **Hanataka:** Wielkie Drzewo w centrum, widoczne z całego świata; pionowe jak wieża, z wielkim kwiatem na szczycie, który zawsze kryją chmury. Cel gry to dojść na szczyt.
 - Poziomy drzewa to lochy wewnątrz pnia, każdy w innym stylu i z trudnym bossem.
 - Co kilka poziomów jest mniejszy świat wyżej, po którym się lata.
+- Walka daje wyzwanie: wrogowie zapowiadają mocne ciosy, dobra odpowiedź ich przełamuje.
 - Walki: losowe na mapie świata (z możliwością wyłączenia), widoczne potwory w lokacjach.
 - Mapa świata w miniaturze jak w JRPG (mały bohater, miejsca jako ikony). W środku ogromna Hanataka z pniem w chmurach;
   jej korzenie dzielą ląd na krainy i dają wodę oraz surowce. Świat kończy się morzem.

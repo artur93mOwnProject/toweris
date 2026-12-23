@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/firewood.tres" id="2_firewood"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="3_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="4_item"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="5_potion"]
+[ext_resource type="Resource" path="res://data/skills/cleave.tres" id="s_cleave"]
+[ext_resource type="Resource" path="res://data/skills/twin_cut.tres" id="s_twin_cut"]
+[ext_resource type="Resource" path="res://data/skills/guard_stance.tres" id="s_guard_stance"]
+[ext_resource type="Resource" path="res://data/skills/counter.tres" id="s_counter"]
+[ext_resource type="Resource" path="res://data/skills/mend.tres" id="s_mend"]
+[ext_resource type="Resource" path="res://data/skills/bloom_aura.tres" id="s_bloom_aura"]
+[ext_resource type="Resource" path="res://data/skills/weaken.tres" id="s_weaken"]
+[ext_resource type="Resource" path="res://data/skills/thorn_mark.tres" id="s_thorn_mark"]
+[ext_resource type="Resource" path="res://data/skills/snare.tres" id="s_snare"]
+[ext_resource type="Resource" path="res://data/skills/sapling.tres" id="s_sapling"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="6_skill"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/boar.tscn" id="m_boar"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="m_slime"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/forest_1.tscn"
+spawn = Vector2i(21, 24)
+facing = Vector2i(0, 1)
+flags = Array[String](["prologue_done", "quest_firewood", "axe_taken", "firewood_collected", "battle_tutorial_seen", "interact_tutorial_seen"])
+items = Array[ExtResource("4_item")]([ExtResource("2_firewood"), ExtResource("2_firewood"), ExtResource("2_firewood"), ExtResource("5_potion"), ExtResource("5_potion")])
+equip = Array[ExtResource("4_item")]([ExtResource("3_axe")])
+xp = 10
+skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave"), ExtResource("s_twin_cut"), ExtResource("s_guard_stance"), ExtResource("s_counter"), ExtResource("s_mend"), ExtResource("s_bloom_aura"), ExtResource("s_weaken"), ExtResource("s_thorn_mark"), ExtResource("s_snare"), ExtResource("s_sapling")])
+monsters = Array[PackedScene]([ExtResource("m_slime"), ExtResource("m_boar")])

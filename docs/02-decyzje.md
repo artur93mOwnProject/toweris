@@ -270,6 +270,13 @@
 ## 2026-12-23 (walka do poprawy)
 - Samo zatwierdzanie w walce robi się nudne: gra ma dawać wyzwanie, trzeba dopracować umiejętności i dodać coś wyjątkowego (projektant). Do zaprojektowania w osobnym zadaniu.
 
+## 2026-12-23 (zamiary i przełamanie)
+- Walka dostaje zamiary wrogów i przełamanie (projektant, 2026-12-23; wariant: propozycja AI).
+- [?] Potwór z mocnym ciosem zapowiada go (traci turę, nad nim „!!”), w następnej uderza. Obrona albo Guard Stance przy tym ciosie, a Snare przed nim, przełamują: wróg traci turę, dostaje ×1,5, pancerz pęka. Liczby w `data/moves/`.
+- [?] King Slime: 80 HP, na zmianę szykuje zgniecenie (19–21), uderza i atakuje zwykle. Cel balansu (test `test_balance.gd`): samym klikaniem wygrana ≤30%, z obroną ≥90%.
+- [?] Zwykłe potwory wytrzymują 3 ciosy: slime 18 HP, grzybek 22, dzik 28; mocny cios szykują z szansą 50%.
+- Następne kroki [?]: Crux ładowany przełamaniem, SP odnawiane po walce, poprawki umiejętności (Guard Stance jest dziś gorsza od Obrony); osobno kara za porażkę i żywioły.
+
 ## Otwarte pytania
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

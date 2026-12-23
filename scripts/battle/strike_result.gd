@@ -8,3 +8,4 @@ var dodged := false  ## cel zrobił unik: 0 obrażeń
 var critical := false  ## cios krytyczny (× DamageRules.CRIT_MULTIPLIER)
 var damage := 0  ## obrażenia, które naprawdę weszły (po obronie)
 var affinity := Element.Affinity.NORMAL  ## cel słaby albo odporny na żywioł ciosu
+var broke_stance := false  ## cios potwora przyjęty w osłonie przełamał go

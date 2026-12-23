@@ -144,6 +144,9 @@ func _dev_start(start: DevStart) -> void:
 	await _travel(start.map, start.spawn, start.facing, [], [], false)
 	start.apply_party(party, inventory)
 	map_entered.emit(start.map, start.spawn, start.facing)
+	var map := get_tree().current_scene as FloorMap
+	if map and not start.monsters.is_empty():
+		map.ambush(start.monsters)
 
 
 func _fade_to(alpha: float) -> void:

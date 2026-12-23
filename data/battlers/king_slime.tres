@@ -5,11 +5,13 @@
 [ext_resource type="Resource" path="res://data/skills/cleave.tres" id="3_cleave"]
 [ext_resource type="Resource" path="res://data/dialogues/lesson_cleave.tres" id="4_lesson"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/king_slime_frames.tres" id="9_frames"]
+[ext_resource type="Resource" path="res://data/moves/king_crush.tres" id="20_move"]
 
 [resource]
 script = ExtResource("1_stats")
 display_name = "NAME_KING_SLIME"
-max_hp = 50
+heavy = ExtResource("20_move")
+max_hp = 80
 attack = 2
 damage_min = 1
 damage_max = 3

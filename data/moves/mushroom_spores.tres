@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+announce = "MOVE_MUSHROOM_SPORES"
+damage_min = 10
+damage_max = 12
+chance = 0.5

@@ -15,6 +15,14 @@ const COLOR_HP := Color("e8504a")
 const INTENT_ICONS := {
 	EnemyIntent.Kind.ATTACK: preload("res://assets/ui/intent_attack.png"),
 }
+const INTENT_MARKS := {  ## tymczasowe znaki zamiast ikon (art/TODO.md)
+	EnemyIntent.Kind.CHARGE: "!!",
+	EnemyIntent.Kind.BROKEN: "*",
+}
+const MARK_COLORS := {
+	EnemyIntent.Kind.CHARGE: Color("ff5a4a"),
+	EnemyIntent.Kind.BROKEN: Color("ffd75a"),
+}
 const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
@@ -30,6 +38,7 @@ var actor: BattleActor
 var _battler: Battler
 var _name: Label
 var _intent: Sprite2D
+var _mark: Label  # znak zamiaru zamiast ikony (szykowanie, przełamanie)
 var _guard: Sprite2D
 var _guard_turns: Label
 var _targeted := false
@@ -48,6 +57,9 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_name.visible = false
 	add_child(_name)
 	_intent = _icon()
+	_mark = UiStyle.make_label("", UiStyle.COLOR_TEXT)
+	UiStyle.add_outline(_mark)
+	add_child(_mark)
 	_guard = _icon()
 	_guard.texture = GUARD_ICON
 	_guard_turns = UiStyle.make_label("", UiStyle.COLOR_TEXT)
@@ -58,7 +70,12 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 
 func refresh() -> void:
 	visible = _battler.is_alive()
-	_intent.texture = INTENT_ICONS[EnemyIntent.kind(_battler)]
+	var intent := EnemyIntent.kind(_battler)
+	_intent.visible = INTENT_ICONS.has(intent)
+	_intent.texture = INTENT_ICONS.get(intent)
+	_mark.text = INTENT_MARKS.get(intent, "")
+	if MARK_COLORS.has(intent):
+		_mark.add_theme_color_override("font_color", MARK_COLORS[intent])
 	var turns := EnemyIntent.guard_returns_in(_battler)
 	_guard.visible = turns > 0
 	_guard_turns.visible = turns > 0
@@ -91,6 +108,7 @@ func _process(delta: float) -> void:
 	position = (actor.top() - Vector2(0, BAR_RISE)).round()
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
 	_intent.position = Vector2(BAR_WIDTH / 2.0 + 8, 1)
+	_mark.position = _intent.position + Vector2(-4, -10)
 	_guard.position = _intent.position + Vector2(11, 0)
 	_guard_turns.position = _guard.position + Vector2(4, -10)
 	if _flash_left > 0.0:

@@ -22,6 +22,7 @@ const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
 const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
+const WARNING_TIME := 1.8  ## zapowiedź mocnego ciosu wisi dłużej, żeby zdążyć przeczytać
 const STATUS_TEXT := {  ## komunikat po nałożeniu efektu
 	StatusSet.Kind.POWER_UP: "BATTLE_POWER_UP",
 	StatusSet.Kind.WEAKENED: "BATTLE_WEAKENED",
@@ -48,6 +49,7 @@ var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
 var _can_flee := true
 var _failed_flees := 0
+var _charge_explained := false  # podpowiedź o przełamaniu raz na walkę
 var _hud: BattleHud  # kwiat, karty, znaczniki, kolejka tur i komunikaty
 var _stage: BattleStage  # postacie, arena, tło i kamera na mapie
 var _effects: BattleEffects
@@ -108,7 +110,7 @@ func _run() -> void:
 			if battler.status.has(StatusSet.Kind.SNARED):
 				await _hud.say(tr("BATTLE_SNARE_HELD") % battler.display_name(), MESSAGE_TIME)
 			elif not _party.has(battler):
-				await _attack(battler, BattleRules.enemy_target(_party, _rng))
+				await _enemy_turn(battler)
 			elif await _hero_turn(battler):
 				await _end(Result.FLED)
 				return
@@ -117,6 +119,22 @@ func _run() -> void:
 			if outcome != BattleRules.Outcome.ONGOING:
 				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
 				return
+
+
+## Tura potwora: zwykły atak, zapowiedź mocnego ciosu, sam mocny cios albo stracona tura po przełamaniu.
+func _enemy_turn(enemy: Battler) -> void:
+	var action := enemy.charge.next(_rng) if enemy.charge else Charge.Action.ATTACK
+	_refresh()
+	match action:
+		Charge.Action.CHARGE:
+			await _hud.say(tr(enemy.charge.move.announce) % enemy.display_name(), WARNING_TIME)
+			if not _charge_explained:
+				_charge_explained = true
+				await _hud.say(tr("BATTLE_CHARGE_HINT"), WARNING_TIME)
+		Charge.Action.SKIP:
+			await _hud.say(tr("BATTLE_RECOVERS") % enemy.display_name(), MESSAGE_TIME)
+		_:
+			await _attack(enemy, BattleRules.enemy_target(_party, _rng), null, action == Charge.Action.RELEASE)
 
 
 ## Tura bohatera: wybór w kwiecie (przy ciosie także celu) i jego wykonanie; zwraca, czy drużyna uciekła.
@@ -200,7 +218,8 @@ func _try_flee() -> bool:
 
 
 ## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios): doskok, cios, powrót.
-func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
+## `heavy`: zapowiedziany mocny cios potwora.
+func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := false) -> void:
 	var victim := _stage.actor(target)
 	var spot := _stage.actor(attacker).feet()
 	var toward := (victim.feet() - spot).normalized()
@@ -215,7 +234,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 	for i in (skill.hits if skill else 1):
 		if not target.is_alive():
 			break
-		var hit := BattleRules.strike(attacker, target, skill, _rng)
+		var hit := BattleRules.heavy_strike(attacker, target, _rng) if heavy \
+				else BattleRules.strike(attacker, target, skill, _rng)
 		if skill and not hit.blocked and _party.has(attacker):
 			bestiary.reveal(target.stats, skill.element)
 		if hit.blocked:
@@ -224,7 +244,10 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 			await _dodged(target)
 		else:
 			landed = true
-			await _strike(attacker, target, hit, skill != null, toward)
+			await _strike(attacker, target, hit, skill != null or heavy, toward)
+			if hit.broke_stance:
+				_refresh()
+				await _hud.say(tr("BATTLE_BREAK") % attacker.display_name(), MESSAGE_TIME)
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
 	_hud.hide_message()
@@ -238,12 +261,15 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null) -> void:
 func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	user.spend_sp(skill)
 	_hud.say(tr("BATTLE_USES_SKILL") % [user.display_name(), tr(skill.display_name)])
+	var was_charging := targets[0].is_charging()
 	var healed := SkillAction.apply(user, skill, targets)
 	_refresh()
 	await get_tree().create_timer(MESSAGE_TIME).timeout
 	if skill.heal_ratio > 0.0:
 		_effects.number(_stage.actor(targets[0]), healed, BattleEffects.COLOR_HEAL)
 		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
+	elif was_charging and targets[0].is_broken():
+		await _hud.say(tr("BATTLE_BREAK") % targets[0].display_name(), MESSAGE_TIME)
 	elif skill.has_status:
 		await _hud.say(tr(STATUS_TEXT[skill.status]) % targets[0].display_name(), MESSAGE_TIME)
 

@@ -1,12 +1,16 @@
 class_name EnemyIntent
 extends RefCounted
-## Co potwór zrobi w tej rundzie (ikona nad nim w walce), żeby gracz mógł zaplanować ruch.
-## Na razie potwory tylko atakują; pancerz pokazuje, za ile rund odrośnie.
+## Co widać nad potworem, żeby gracz mógł zaplanować ruch: zwykły atak, szykowany mocny cios albo
+## przełamanie; pancerz pokazuje, za ile rund odrośnie.
 
-enum Kind { ATTACK }
+enum Kind { ATTACK, CHARGE, BROKEN }
 
 
-static func kind(_enemy: Battler) -> Kind:
+static func kind(enemy: Battler) -> Kind:
+	if enemy.is_broken():
+		return Kind.BROKEN
+	if enemy.is_charging():
+		return Kind.CHARGE
 	return Kind.ATTACK
 
 

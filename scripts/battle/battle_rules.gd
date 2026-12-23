@@ -44,12 +44,31 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 		damage = DamageRules.critical(damage)
 	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
 	damage = Element.apply(damage, result.affinity)
+	_land(attacker, target, damage, skill, result)
+	return result
+
+
+## Zapowiedziany mocny cios potwora: nie da się go uniknąć ani nie jest krytyczny (gracz wie, co go
+## czeka). Przyjęty w osłonie boli mniej i przełamuje atakującego.
+static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGenerator) -> StrikeResult:
+	var result := StrikeResult.new()
+	var move := attacker.charge.move
+	_land(attacker, target, rng.randi_range(move.damage_min, move.damage_max), null, result)
+	if target.is_braced() and target.is_alive():
+		attacker.break_stance()
+		result.broke_stance = true
+	return result
+
+
+## Wspólny koniec ciosu: efekty obu stron, przełamanie celu, Obrona, HP i paski Crux.
+static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill, result: StrikeResult) -> void:
 	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier()
+	if target.is_broken():
+		modifiers *= Charge.BROKEN_MULTIPLIER
 	damage = maxi(roundi(damage * modifiers), 1)
 	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, skill)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())
-	return result
 
 
 ## Cios Crux zawsze trafia (nie da się przed nim zrobić uniku).

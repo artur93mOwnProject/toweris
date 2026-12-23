@@ -53,7 +53,10 @@ const TURN_TIME := 0.15  ## obrót kwiatu o jeden płatek (sekundy)
 const NAME_RISE := 68  ## podpis wybranego płatka tyle pikseli nad środkiem kwiatu
 const CLOSED := Color(0.6, 0.6, 0.6, 0.55)  ## niedostępny płatek: przygaszony i półprzezroczysty
 const ROW_HEIGHT := 16.0
-const LIST_WIDTH := 134.0
+const LIST_WIDTH := 134.0  ## najwęższa lista; dłuższa nazwa ją poszerza (list_width)
+const LIST_MAX_WIDTH := 186.0  ## dalej lista wyszłaby za lewą krawędź ekranu
+const COST_GAP := 8.0  ## najmniejszy odstęp nazwy od kosztu SP
+const LIST_BOTTOM := 8.0  ## miejsce pod listą na strzałkę przewijania
 const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
 const MARK_SPACE := 10.0  ## miejsce na listek płatka (PetalMark) przed nazwą umiejętności
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
@@ -285,6 +288,20 @@ func _layout_flower() -> void:
 	_name.position = (CENTER + Vector2(-_name.size.x / 2.0, -NAME_RISE)).round()
 
 
+## Szerokość listy, w której żadna nazwa z `skills` nie wchodzi na koszt SP.
+static func list_width(skills: Array[Skill]) -> float:
+	var width := LIST_WIDTH
+	for skill in skills:
+		var name_width := _text_width(CURSOR + TranslationServer.translate(skill.display_name))
+		var cost_width := _text_width(TranslationServer.translate("SKILL_COST") % skill.sp_cost)
+		width = maxf(width, PADDING.x * 2 + MARK_SPACE + name_width + COST_GAP + cost_width)
+	return ceilf(width)
+
+
+static func _text_width(text: String) -> float:
+	return UiStyle.FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x
+
+
 ## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, karta wybranej (SkillCard) u góry; najwyżej MAX_ROWS wierszy,
 ## resztę przewija ListScroll, a strzałki na brzegach mówią, że jest więcej.
 func _refresh_actions() -> void:
@@ -301,9 +318,13 @@ func _refresh_actions() -> void:
 		_costs.append(_row(_costs.size(), HORIZONTAL_ALIGNMENT_RIGHT))  # koszt SP przy prawej krawędzi
 	_scroll.follow(_action_cursor.index, _actions.size())
 	var height := count * ROW_HEIGHT + PADDING.y * 2
-	var top := minf(CENTER.y - height / 2.0, get_viewport_rect().size.y - height - 4)
-	_list_panel.position = Vector2(CENTER.x - LIST_GAP - LIST_WIDTH, top).round()
-	_list_panel.size = Vector2(LIST_WIDTH, height)
+	var top := minf(CENTER.y - height / 2.0, get_viewport_rect().size.y - height - LIST_BOTTOM)
+	var width := list_width(_actions)
+	_list_panel.position = Vector2(CENTER.x - LIST_GAP - width, top).round()
+	_list_panel.size = Vector2(width, height)
+	for i in _rows.size():
+		_rows[i].size.x = width - PADDING.x * 2 - MARK_SPACE
+		_costs[i].size.x = width - PADDING.x * 2
 	_more_up.visible = _scroll.more_above()
 	_more_down.visible = _scroll.more_below(_actions.size())
 	_more_down.position.y = height

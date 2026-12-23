@@ -38,6 +38,9 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 @export var speed_per_level := 0.0
 @export var luck_per_level := 0.0
 
+@export_group("Zamiary")
+@export var heavy: EnemyMove  ## potwory: mocny cios z zapowiedzią (null = tylko zwykłe ataki)
+
 @export_group("Żywioły")
 @export var weak_to: Array[Element.Kind] = []  ## te żywioły ranią mocniej (Element.MULTIPLIER)
 @export var resists: Array[Element.Kind] = []  ## te żywioły ranią słabiej

@@ -14,6 +14,7 @@ var bloom_stage := 0  ## etap bloomu: 0 nasiono, 1 kiełek, 2 pąk, 3 rozkwit (o
 var skill_points := 0  ## punkty rozwoju: 1 za każdy awans, wydawane na rangi umiejętności
 var crux := CruxGauge.new()  ## pasek ciosu Crux (bohaterowie), pusty na starcie każdej walki
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
+var charge: Charge  ## szykowany mocny cios i przełamanie (tylko potwory z BattlerStats.heavy), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
 var status := StatusSet.new()  ## wzmocnienia i osłabienia, czyszczone na początku walki
 
@@ -26,6 +27,8 @@ func _init(s: BattlerStats) -> void:
 	sp = max_sp()
 	if stats.guard_regrow_turns > 0:
 		guard = Guard.new(stats.guard_regrow_turns)
+	if stats.heavy:
+		charge = Charge.new(stats.heavy)
 
 
 ## Łączna liczba PD potrzebna do osiągnięcia poziomu: 2 → 10, 3 → 30, 4 → 60, 5 → 100…
@@ -114,6 +117,26 @@ func roll_damage(skill: Skill, rng: RandomNumberGenerator) -> int:
 
 func has_guard_up() -> bool:
 	return guard != null and guard.is_up()
+
+
+func is_charging() -> bool:
+	return charge != null and charge.charging
+
+
+func is_broken() -> bool:
+	return charge != null and charge.broken
+
+
+## Czy postać się osłania (Obrona albo Postawa obronna): tak przetrwany mocny cios przełamuje potwora.
+func is_braced() -> bool:
+	return defending or status.has(StatusSet.Kind.PROTECTED)
+
+
+## Przełamanie potwora: traci szykowany cios i turę, pancerz pęka.
+func break_stance() -> void:
+	charge.shatter()
+	if guard and guard.is_up():
+		guard.shatter()
 
 
 ## Czy postać zna cios rozbijający pancerz.

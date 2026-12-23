@@ -3,13 +3,15 @@
 [ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_mushroom/south.png" id="2_tex"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/mushroom_frames.tres" id="9_frames"]
+[ext_resource type="Resource" path="res://data/moves/mushroom_spores.tres" id="20_move"]
 
 [resource]
 script = ExtResource("1_stats")
 display_name = "NAME_MUSHROOM"
 battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")
-max_hp = 16
+heavy = ExtResource("20_move")
+max_hp = 22
 attack = 1
 damage_min = 1
 damage_max = 3

@@ -315,3 +315,10 @@ INN_STATUS,%s: HP %d/%d  SP %d/%d,%s: HP %d/%d  SP %d/%d
 INN_SLEPT,You slept well!,Dobrze się spało!
 INN_RESTED,You are not tired.,Nie jesteś zmęczony.
 INN_RESTED_TAG,rested,wypoczęty
+MOVE_SLIME_LEAP,"%s swells up for a leap!","%s pęcznieje do skoku!"
+MOVE_MUSHROOM_SPORES,"%s gathers a cloud of spores!","%s zbiera chmurę zarodników!"
+MOVE_BOAR_CHARGE,"%s paws the ground. A charge is coming!","%s drapie ziemię. Zaraz zaszarżuje!"
+MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
+BATTLE_CHARGE_HINT,"Defend against a charged blow to break your foe.","Broń się przed mocnym ciosem, a przełamiesz wroga."
+BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
+BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."

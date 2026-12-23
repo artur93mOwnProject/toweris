@@ -34,6 +34,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); oddech odrzucony (2026-12-10: szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane; ręczny też odrzucony, bohater stoi) | — | `animate_character` | 4 (wydane) |
 | Bohater w walce | ten sam sprite (west); **gotowe 2026-12-17:** postawa bojowa, atak (zamach ręką), trafienie w `assets/sprites/hero/battle/` (3 gen.), jeszcze nie podpięte w walce | podpiąć w walce; cios Cleave | `animate_character` | 3 (wydane) |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
+| Znaki zamiarów w walce | tymczasowe „!!” i „*” z czcionki (`BattlerTag`) | ikony: szykowany cios, przełamanie | `create_map_object` | 2 |
 | Ikona mikstury leczenia | brak (w Plecaku bez obrazka) | ikona do `data/items/potion.tres` przed sklepem (etap 2) | `create_map_object` | 1 |
 | Ikona kamienia do rzucania | brak | ikona do przedmiotu „kamień” (sklep, etap 2) | `create_map_object` | 1 |
 

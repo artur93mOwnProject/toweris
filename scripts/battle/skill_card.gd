@@ -4,6 +4,7 @@ extends Panel
 ## (SkillInfo), pod spodem opis albo czerwony powód, dla którego nie da się jej teraz użyć.
 
 const TOP := 30.0  ## górna krawędź karty (jak MessageBox)
+const LEFT := 4.0  ## przy lewej krawędzi, żeby nie zasłaniać potworów i ich zamiarów (są po prawej)
 const WIDTH := 280.0
 const PADDING := Vector2(8, 4)
 const LINE := 13.0  ## wysokość wiersza tekstu
@@ -28,8 +29,8 @@ func _init() -> void:
 	_name.size.x -= MARK_SPACE
 	_cost = _line(0, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK)
 	_damage = _line(1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK)
-	_traits = _line(1, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK_NARRATION)
-	_text = _line(2, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK)
+	_traits = _line(2, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK_NARRATION)  # własny wiersz: obok obrażeń się nie mieszczą
+	_text = _line(3, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size.x = inner
 	hide()
@@ -42,12 +43,18 @@ func show_skill(skill: Skill, user: Battler, missing := "") -> void:
 	_cost.text = tr("SKILL_COST") % skill.sp_cost
 	_damage.text = SkillInfo.damage_text(user, skill)
 	_traits.text = SkillInfo.traits_text(skill)
+	var row := 1
+	for line: Label in [_damage, _traits]:  # puste wiersze się nie liczą
+		line.visible = line.text != ""
+		if line.visible:
+			line.position.y = PADDING.y + row * LINE
+			row += 1
+	_text.position.y = PADDING.y + row * LINE
 	_text.text = ""  # stary, dłuższy tekst rozepchnąłby Label przed policzeniem wysokości
 	_text.size.y = 0
 	_text.text = tr(missing) if missing != "" else tr(skill.description)
 	_text.add_theme_color_override("font_color", UiStyle.COLOR_INK_HIGHLIGHT if missing != "" else UiStyle.COLOR_INK)
-	var screen := get_viewport_rect().size.x
-	position = Vector2(roundf((screen - WIDTH) / 2.0), TOP)
+	position = Vector2(LEFT, TOP)
 	size = Vector2(WIDTH, ceilf(_text.position.y + _text.get_minimum_size().y + PADDING.y))
 	show()
 
