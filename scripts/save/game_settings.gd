@@ -1,0 +1,34 @@
+class_name GameSettings
+extends RefCounted
+## Ustawienia gracza, osobno od zapisu gry (zostają też przy nowej grze): język, losowe walki, tempo.
+## Brakujące albo złe pola dostają wartości domyślne.
+
+const FILE := "settings.json"
+
+var locale := ""  ## pusty = język systemu
+var random_battles := true
+var battle_speed := SpeedRule.NORMAL_SPEED
+var travel_speed := SpeedRule.NORMAL_SPEED
+
+
+func to_dict() -> Dictionary:
+	return {"locale": locale, "random_battles": random_battles, "battle_speed": battle_speed, "travel_speed": travel_speed}
+
+
+static func from_dict(source: Dictionary, locales: PackedStringArray) -> GameSettings:
+	var settings := GameSettings.new()
+	var saved_locale: Variant = source.get("locale")
+	if saved_locale is String and locales.has(saved_locale):
+		settings.locale = saved_locale
+	var battles: Variant = source.get("random_battles")
+	if battles is bool:
+		settings.random_battles = battles
+	settings.battle_speed = _speed(source.get("battle_speed"), SpeedRule.Context.BATTLE)
+	settings.travel_speed = _speed(source.get("travel_speed"), SpeedRule.Context.TRAVEL)
+	return settings
+
+
+static func _speed(value: Variant, context: SpeedRule.Context) -> int:
+	if not SaveFields.is_number(value):
+		return SpeedRule.NORMAL_SPEED
+	return int(clampf(value, SpeedRule.NORMAL_SPEED, SpeedRule.MAX_SPEED[context]))

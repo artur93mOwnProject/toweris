@@ -36,10 +36,9 @@ func is_exit(c: Vector2i) -> bool:
 	return _exits.any(func(e: MapExit) -> bool: return e.contains(c))
 
 
-## Czy bohater może stanąć na kratce (przejście liczy się jako wolne, nawet gdy jest zamknięte).
+## Czy bohater może stanąć na kratce (przejście liczy się jako otwarte, nawet gdy jest zamknięte,
+## ale ściana z kafelków albo obiekt blokują je tak samo jak w grze).
 func is_walkable(c: Vector2i) -> bool:
-	if is_exit(c):
-		return true
 	if _ground == null or _ground.get_cell_source_id(c) == -1:
 		return false
 	if _obstacles and _obstacles.get_cell_source_id(c) != -1:

@@ -1,11 +1,11 @@
 class_name SystemPage
 extends MenuPage
-## Zakładka System: język gry i losowe walki (Enter albo w lewo i w prawo) oraz wyjście z gry z pytaniem
-## o potwierdzenie. Wybory trwają do zamknięcia gry (zapisu jeszcze nie ma).
+## Zakładka System: zapis gry, język i losowe walki (Enter albo w lewo i w prawo; zostają w ustawieniach
+## gracza) oraz wyjście z pytaniem o potwierdzenie, które najpierw zapisuje grę.
 
 signal language_changed
 
-enum Row { LANGUAGE, BATTLES, QUIT }
+enum Row { SAVE, LANGUAGE, BATTLES, QUIT }
 
 const ORIGIN := Vector2(12, 8)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
@@ -16,6 +16,12 @@ var _cursor := MenuCursor.new()
 var _confirming := false  ## pytanie przed wyjściem z gry
 var _rows: Array[Label] = []
 var _question: Label
+var _message := ""  ## klucz wyniku ostatniego zapisu
+var _save_game: Callable  ## funkcja () -> bool
+
+
+func _init(save_game: Callable) -> void:
+	_save_game = save_game
 
 
 func _ready() -> void:
@@ -34,26 +40,31 @@ func _ready() -> void:
 func handle(event: InputEvent) -> bool:
 	if _confirming:
 		if event.is_action_pressed("ui_accept"):
-			get_tree().quit()
+			_confirming = false
+			if _save():
+				get_tree().quit()
 		elif event.is_action_pressed("ui_cancel"):
 			_confirming = false
 		else:
 			return false
 	elif event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):
-		_cursor.move(-1)
+		_move(-1)
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("ui_down"):
-		_cursor.move(1)
+		_move(1)
 	elif _cursor.index == Row.LANGUAGE and MenuCursor.step_from(event) != 0:
 		_change_language(MenuCursor.step_from(event))
 	elif _cursor.index == Row.BATTLES and MenuCursor.step_from(event) != 0:
 		_toggle_battles()
 	elif event.is_action_pressed("ui_accept"):
 		match _cursor.index:
+			Row.SAVE:
+				_save()
 			Row.LANGUAGE:
 				_change_language(1)
 			Row.BATTLES:
 				_toggle_battles()
 			Row.QUIT:
+				_message = ""
 				_confirming = true
 	else:
 		return false
@@ -69,23 +80,37 @@ func hint() -> String:
 	return tr("SYSTEM_QUIT_HINT") if _confirming else tr("MENU_HINT_CHOOSE")
 
 
+func _move(step: int) -> void:
+	_cursor.move(step)
+	_message = ""
+
+
+## Zapisuje grę i pokazuje wynik; false = nie udało się.
+func _save() -> bool:
+	var saved: bool = _save_game.call()
+	_message = "SYSTEM_SAVED" if saved else "SYSTEM_SAVE_FAILED"
+	return saved
+
+
 func _change_language(step: int) -> void:
 	var locales := TranslationServer.get_loaded_locales()
 	var current := locales.find(TranslationServer.get_locale())
 	TranslationServer.set_locale(locales[posmod(current + step, locales.size())])
+	SaveService.save_settings()
 	language_changed.emit()
 
 
 func _toggle_battles() -> void:
 	Game.random_battles = not Game.random_battles
+	SaveService.save_settings()
 
 
 func _refresh() -> void:
 	var battles := tr("SYSTEM_ON") if Game.random_battles else tr("SYSTEM_OFF")
-	var texts: Array[String] = [tr("SYSTEM_LANGUAGE") % tr("LANGUAGE_NAME"), tr("SYSTEM_BATTLES") % battles,
+	var texts: Array[String] = [tr("SYSTEM_SAVE"), tr("SYSTEM_LANGUAGE") % tr("LANGUAGE_NAME"), tr("SYSTEM_BATTLES") % battles,
 			tr("SYSTEM_QUIT")]
 	for i in _rows.size():
 		var active := i == _cursor.index
 		_rows[i].text = (CURSOR if active else NO_CURSOR) + texts[i]
 		UiStyle.paint_choice(_rows[i], active)
-	_question.text = tr("SYSTEM_QUIT_ASK") if _confirming else ""
+	_question.text = tr("SYSTEM_QUIT_ASK") if _confirming else tr(_message)

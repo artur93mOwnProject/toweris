@@ -3,7 +3,8 @@ extends TestCase
 
 const SIZE := Vector2i(20, 16)
 const LAND_ROWS := 3
-const WATER_MAPS: Array[String] = ["res://scenes/world/pond.tscn", "res://scenes/world/village.tscn"]
+const WATER_MAPS: Array[String] = ["res://scenes/world/pond.tscn", "res://scenes/world/village.tscn",
+		"res://scenes/world/kohaku.tscn"]
 
 
 func test_distance_grows_away_from_the_bank() -> void:

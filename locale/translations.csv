@@ -175,6 +175,7 @@ MAP_COTTAGE,Cottage,Chata
 MAP_WORLD,World map,Mapa świata
 MAP_POND,Pond,Staw
 MAP_ROCKS,Crags,Skałki
+MAP_KOHAKU,Kohaku,Kohaku
 MAP_LEGEND,Legend,Legenda
 MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
@@ -197,8 +198,17 @@ HUD_BATTLES,B  Battles: %s,B  Walki: %s
 SYSTEM_ON,On,wł.
 SYSTEM_OFF,Off,wył.
 SYSTEM_QUIT,Quit game,Wyjdź z gry
-SYSTEM_QUIT_ASK,Really quit? Progress is not saved yet.,Na pewno wyjść? Postęp nie jest jeszcze zapisywany.
-SYSTEM_QUIT_HINT,Enter: quit   Esc: back,Enter: wyjdź   Esc: wróć
+SYSTEM_SAVE,Save game,Zapisz grę
+SYSTEM_SAVED,Game saved.,Gra zapisana.
+SYSTEM_SAVE_FAILED,Saving failed.,Nie udało się zapisać gry.
+SYSTEM_QUIT_ASK,Save the game and quit?,Zapisać grę i wyjść?
+TITLE_CONTINUE,Continue,Kontynuuj
+TITLE_NEW_GAME,New game,Nowa gra
+TITLE_QUIT,Quit,Wyjdź
+TITLE_NEW_GAME_ASK,Your saved game will be replaced. Start over?,Nowa gra zastąpi zapisaną. Zacząć od początku?
+TITLE_NEW_GAME_HINT,Enter: new game   Esc: back,Enter: nowa gra   Esc: wróć
+TITLE_SAVE_PROBLEM,A save file could not be read.,Nie udało się odczytać pliku zapisu.
+SYSTEM_QUIT_HINT,Enter: save and quit   Esc: back,Enter: zapisz i wyjdź   Esc: wróć
 HERO_LEVEL,Level %d,Poziom %d
 HERO_XP,XP %d   next level in %d,PD %d   do awansu %d
 HERO_HINT,Left/Right: hero   Q/E: tab   Esc: close,Lewo/prawo: postać   Q/E: zakładka   Esc: zamknij
@@ -285,3 +295,15 @@ TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
 TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
 TEACH_NOTHING_TAG,-,-
 EXIT_LOCKED_ROAD,"A tunnel under the root. The road to the capital goes on from here. I'm not ready to go that far yet.",Tunel pod korzeniem. Dalej prowadzi droga do stolicy. Nie jestem jeszcze gotów iść tak daleko.
+NAME_INNKEEPER,Innkeeper,Karczmarka
+ITEM_PARCEL,Parcel,Paczka
+ITEM_PARCEL_DESC,A parcel for the innkeeper in Kohaku.,Paczka dla karczmarki w Kohaku.
+PARCEL_ASK_1,"Heading out into the world, are you? I could use a favor.",Ruszasz w świat? Przyda mi się przysługa.
+PARCEL_ASK_2,"Take this parcel to the innkeeper in Kohaku, past the tunnel under the root. She will pay you for the trouble.","Zanieś tę paczkę karczmarce w Kohaku, za tunelem pod korzeniem. Zapłaci ci za fatygę."
+PARCEL_ASK_3,Kohaku? On my way!,Kohaku? Już idę!
+INNKEEPER_PARCEL_1,A parcel from the old man in Erabara? At last!,Paczka od starca z Erabary? Nareszcie!
+INNKEEPER_PARCEL_2,"Here, 15 gold. You have walked a long way for it.","Proszę, 15 sztuk złota. Niezły kawał drogi za tobą."
+INNKEEPER_PARCEL_3,Thanks! So this is Kohaku...,Dziękuję! A więc to jest Kohaku...
+INNKEEPER_AFTER,"We gather resin and amber here. The rooms are not ready yet, but come back soon.","Zbieramy tu żywicę i bursztyn. Pokoje nie są jeszcze gotowe, ale zajrzyj niedługo."
+INNKEEPER_WELCOME,"Welcome to Kohaku, traveler.","Witaj w Kohaku, wędrowcze."
+EXIT_LOCKED_CAPITAL,The road to the capital. Not yet... I am not ready for the exam.,Droga do stolicy. Jeszcze nie teraz... Nie jestem gotów na egzamin.

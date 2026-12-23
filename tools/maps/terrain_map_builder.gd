@@ -112,6 +112,13 @@ func terrain_foot(terrain: String, x: int, rows: Vector2i) -> int:
 	return -1
 
 
+## Wylot w ścianie terenu (tunel pod korzeniem): kafelek zostaje w Ground, ale da się na niego wejść.
+func open_cell(cell: Vector2i) -> void:
+	obstacles.erase_cell(cell)
+	_blocked.erase(cell)
+	_solid.erase(cell)
+
+
 ## Obiekt tylko na wolnych kratkach; na wodzie, klifie, ścieżce albo innym obiekcie zgłasza błąd.
 func add_checked(scene_path: String, cell: Vector2i) -> void:
 	var probe: MapObject = (load(scene_path) as PackedScene).instantiate()

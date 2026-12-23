@@ -13,6 +13,7 @@ const FALL_FPS := 12.0
 const SHEETS := {
 	0: "res://assets/tiles/grass_path.png",
 	1: "res://assets/tiles/sea_grass.png",
+	2: "res://assets/tiles/root_grass.png",  # ściana korzenia (Kohaku), ten sam numer co na mapie świata
 	HillMapBuilder.HILL_SOURCE: "res://assets/tiles/cliff_tall.png",
 	HillMapBuilder.VINE_SOURCE: "res://assets/tiles/cliff_vines.png",
 }

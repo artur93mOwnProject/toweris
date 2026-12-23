@@ -1,7 +1,7 @@
 extends Node
 ## Autoload „GameSpeed”: jedyne miejsce, które zmienia Engine.time_scale. Co klatkę ustala, co się dzieje
 ## (walka, marsz po mapie świata, reszta) i nadaje tempo wybrane przez gracza (SpeedRule).
-## Klawisz F przełącza tempo tego, co właśnie trwa. Wybór trwa do zamknięcia gry (zapisu jeszcze nie ma).
+## Klawisz F przełącza tempo tego, co właśnie trwa. Wybór zostaje w ustawieniach gracza.
 
 signal changed
 
@@ -30,11 +30,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		_rule.cycle(_current_context())
 		get_viewport().set_input_as_handled()
 		changed.emit()
+		SaveService.save_settings()
 
 
 ## Tempo wybrane dla walki albo marszu (do pokazania na ekranie).
 func chosen(context: SpeedRule.Context) -> int:
 	return _rule.speed(context)
+
+
+## Tempo z ustawień gracza.
+func choose(context: SpeedRule.Context, value: int) -> void:
+	_rule.choose(context, value)
+	changed.emit()
 
 
 func _current_context() -> SpeedRule.Context:

@@ -5,6 +5,17 @@
 [ext_resource type="Resource" path="res://data/dialogues/village_shopkeeper.tres" id="3_first"]
 [ext_resource type="Resource" path="res://data/dialogues/village_shopkeeper_again.tres" id="4_again"]
 [ext_resource type="Resource" path="res://data/traders/erabara_shop.tres" id="5_trader"]
+[ext_resource type="Resource" path="res://data/dialogues/shop_parcel.tres" id="6_parcel_ask"]
+[ext_resource type="Resource" path="res://data/items/parcel.tres" id="7_parcel"]
+
+[sub_resource type="Resource" id="Rule_parcel"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["prologue_done"])
+missing_flags = Array[String](["quest_parcel"])
+dialogue = ExtResource("6_parcel_ask")
+marker = 1
+sets_flag = "quest_parcel"
+gives_item = ExtResource("7_parcel")
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
@@ -20,4 +31,4 @@ trader = ExtResource("5_trader")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_1"), SubResource("Rule_2")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_parcel"), SubResource("Rule_1"), SubResource("Rule_2")])

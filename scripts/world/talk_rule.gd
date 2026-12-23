@@ -19,6 +19,7 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
 @export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic
 @export var takes_amount := 1
+@export var gives_gold := 0  ## nagroda w złocie po rozmowie (np. za dostarczoną paczkę)
 @export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
 @export var trader: Trader  ## po rozmowie otwiera okno sklepu albo nauki; puste = nic
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
@@ -35,9 +36,16 @@ func applies(context: TalkContext) -> bool:
 	return requires_equipped == null or context.is_equipped(requires_equipped)
 
 
-## Skutki rozmowy dla plecaka i flag (bez obiektu i planszy, które obsługuje mapa).
+## Czy ta rozmowa kończy zadanie albo rozdział (wtedy gra robi autozapis).
+func ends_mission() -> bool:
+	return marker == Marker.TURN_IN or not chapter_end.is_empty()
+
+
+## Skutki rozmowy dla plecaka, sakiewki i flag (bez obiektu i planszy, które obsługuje mapa).
 ## `set_flag`: funkcja (flag: String) -> void, w grze Game.set_flag.
-func apply(inventory: Inventory, set_flag: Callable) -> void:
+func apply(inventory: Inventory, wallet: Wallet, set_flag: Callable) -> void:
+	if gives_gold > 0:
+		wallet.add(gives_gold)
 	if gives_item:
 		inventory.add(gives_item)
 	if takes_item:

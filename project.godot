@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Toweris"
-run/main_scene="res://scenes/intro/intro.tscn"
+run/main_scene="res://scenes/title/title.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
@@ -11,6 +11,7 @@ config/features=PackedStringArray("4.7")
 Game="*res://scripts/game.gd"
 DialogueService="*res://scripts/dialogue/dialogue_service.gd"
 GameSpeed="*res://scripts/speed/game_speed.gd"
+SaveService="*res://scripts/save/save_service.gd"
 
 [display]
 window/size/viewport_width=480

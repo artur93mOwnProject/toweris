@@ -1,7 +1,7 @@
 extends SceneTree
 ## Buduje mapę świata Nemoto (scenes/world/world.tscn): ląd otoczony morzem, w środku pień Hanataki znikający
 ## w chmurach, a od niego korzenie, które dzielą ląd na krainy. Gotowa do gry jest kraina 1 (południowy
-## zachód): Erabara, rzeka spod korzenia, las, klify i zamknięte przejście pod korzeniem do krainy stolicy.
+## zachód): Erabara, rzeka spod korzenia, las, klify i tunel pod korzeniem do Kohaku w krainie stolicy (otwiera go paczka od starca).
 ## Kroki mogą zacząć losową walkę (data/encounters/region_1.tres).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_world.gd [-- --force]
@@ -14,6 +14,8 @@ const ICONS := "res://scenes/world/objects/world/"
 const VILLAGE_MAP := "res://scenes/world/village.tscn"
 const VILLAGE_ARRIVAL := Vector2i(37, 1)  # północny brzeg wioski (build_village.gd wypisuje tę kratkę)
 const LOCKED_ROAD := "res://data/dialogues/locked_road.tres"
+const KOHAKU_MAP := "res://scenes/world/kohaku.tscn"
+const KOHAKU_ARRIVAL := Vector2i(8, 14)  # pod tunelem w miasteczku (build_kohaku.gd wypisuje tę kratkę)
 const BRIDGE_SCENE := "res://scenes/world/objects/village/bridge.tscn"
 
 const HANATAKA := Vector2i(80, 60)
@@ -91,6 +93,7 @@ func _initialize() -> void:
 	map.add_terrain("waste", map.blobs(WASTE, noise))
 	map.paint_ground()
 	var bridge := _add_bridge(map)
+	map.open_cell(passage)
 	map.add_object(ICONS + "hanataka.tscn", HANATAKA)
 	map.add_object(ICONS + "village.tscn", VILLAGE_DOOR)
 	map.add_object(ICONS + "root_gate.tscn", passage)
@@ -99,7 +102,8 @@ func _initialize() -> void:
 	map.scatter_icons("forest", LOOSE_TREES[0], LOOSE_TREES[1], LOOSE_TREES[2])
 	map.scatter_icons("crags", LOOSE_CRAGS[0], LOOSE_CRAGS[1], LOOSE_CRAGS[2])
 	map.add_exit("ExitVillage", Rect2i(VILLAGE_DOOR, Vector2i.ONE), VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.DOWN)
-	map.add_exit("ExitPassage", Rect2i(passage, Vector2i.ONE), "", Vector2i.ZERO, Vector2i.UP, LOCKED_ROAD)
+	map.add_exit("ExitPassage", Rect2i(passage, Vector2i.ONE), KOHAKU_MAP, KOHAKU_ARRIVAL, Vector2i.DOWN,
+			LOCKED_ROAD, "quest_parcel")
 	map.report_leaks(START, [] as Array[Rect2i])
 	print("Przybycie z wioski: ", START, "; przejście pod korzeniem: ", passage, "; most: ", bridge)
 	map.add_encounters(ENCOUNTERS)

@@ -40,6 +40,8 @@ extends SceneTree
 ##                                       przy kilku potworach kolejny Enter potwierdza cel (pierwszy od lewej)
 ##   flee                                w trwającej walce trzymaj Q+E (ucieczka), aż walka się skończy (ucieczka
 ##                                       jest losowa, więc próbuje do skutku)
+##   keep                                (tylko jako pierwsza) zostaw zapisy gry z poprzedniej próby, np. żeby
+##                                       sprawdzić „Kontynuuj” po ponownym uruchomieniu; bez tego są kasowane
 ##   dialog                              naciskaj Enter, aż trwający dialog się skończy (np. narracja na starcie
 ##                                       sceny; bez tego ruch nie działa, bo dialog zatrzymuje świat)
 ##   map:forest_1                        czekaj, aż gra przejdzie na mapę (scena, której ścieżka zawiera tekst)
@@ -70,6 +72,9 @@ func _initialize() -> void:
 		printerr("Użycie: -- <katalog_na_zrzuty> \"<scenariusz>\" [scena]")
 		quit(1)
 		return
+	# Każda próba zaczyna bez zapisów z poprzedniej; komenda `keep` na początku je zostawia (test wczytania).
+	if not args[1].begins_with("keep"):
+		_clear_saves()
 	var scene_path: String = args[2] if args.size() > 2 else ProjectSettings.get_setting("application/run/main_scene")
 	var scene: Node = (load(scene_path) as PackedScene).instantiate()
 	root.add_child(scene)
@@ -78,6 +83,13 @@ func _initialize() -> void:
 		printerr("FAIL: test przekroczył %d s" % TIMEOUT_SEC)
 		quit(1))
 	_run(scene, args[0], args[1].split(" ", false))
+
+
+## Kasuje zapisy prób (tylko katalog testowy, nigdy prawdziwe zapisy gracza).
+func _clear_saves() -> void:
+	if DirAccess.dir_exists_absolute(SaveStore.TEST_DIR):
+		for file in DirAccess.get_files_at(SaveStore.TEST_DIR):
+			DirAccess.remove_absolute(SaveStore.TEST_DIR.path_join(file))
 
 
 func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
@@ -214,6 +226,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var crew2: Array = root.get_node("Game").get("party")
 			crew2[0].skill_points = int(arg)
 			print("POINTS %s" % arg)
+		elif verb == "keep":
+			print("KEEP zapisy z poprzedniej próby")
 		elif verb == "press":
 			await _tap(arg, 2)
 		elif verb == "accept":

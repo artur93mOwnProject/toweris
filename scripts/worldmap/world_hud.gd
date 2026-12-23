@@ -45,6 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.random_battles = not Game.random_battles
 		get_viewport().set_input_as_handled()
 		_refresh_battles()
+		SaveService.save_settings()
 
 
 ## Chmury nad nieodkrytymi krainami, także dla zakładki Mapa.

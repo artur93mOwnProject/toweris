@@ -36,6 +36,12 @@ func speed(context: Context) -> int:
 	return _chosen.get(context, NORMAL_SPEED)
 
 
+## Ustawia tempo wprost (z ustawień gracza), przycięte do dozwolonego.
+func choose(context: Context, value: int) -> void:
+	if can_change(context):
+		_chosen[context] = clampi(value, NORMAL_SPEED, MAX_SPEED[context])
+
+
 ## Następne tempo; po najszybszym wraca normalne.
 func cycle(context: Context) -> void:
 	if can_change(context):

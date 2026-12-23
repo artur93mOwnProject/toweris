@@ -46,6 +46,7 @@ var _encounters: RandomEncounters  # null = na tej mapie nie ma losowych walk
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # działa też, gdy świat jest zapauzowany
+	SaveService.open()  # ustawienia gracza, gdy mapa wystartowała bez ekranu tytułowego
 	if Game.party.is_empty():
 		for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
 			Game.party.append(Battler.new(stats))
@@ -85,6 +86,9 @@ func _place_arriving_hero() -> void:
 	Game.spawn_cell = Game.NO_SPAWN
 	Game.spawn_walk = []
 	Game.spawn_lift = []
+	if Game.spawn_from_save:
+		_place_resumed_hero(spawn)
+		return
 	_hero_start = spawn
 	if walk.is_empty():
 		_hero.place_at(spawn)
@@ -97,6 +101,20 @@ func _place_arriving_hero() -> void:
 	_hero.modulate = StairWalk.HIDDEN
 	await _hero.walk(walk, false, lift)
 	_hero.face(Game.spawn_facing)
+
+
+## Bohater z wczytanej gry: na zapisanej kratce albo najbliższej bezpiecznej.
+func _place_resumed_hero(saved: Vector2i) -> void:
+	Game.spawn_from_save = false
+	var spot := ResumeSpot.find(saved, _hero.can_enter, _is_monster_at)
+	if spot != ResumeSpot.NONE:
+		_hero_start = spot
+		_hero.place_at(spot)
+	_hero.face(Game.spawn_facing)
+
+
+func _is_monster_at(cell: Vector2i) -> bool:
+	return get_tree().get_nodes_in_group("monsters").any(func(m: Monster) -> bool: return m.occupies(cell))
 
 
 func _on_hero_stepped(cell: Vector2i) -> void:
@@ -164,10 +182,13 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		return
 	_hero.release_keys()
 	await DialogueService.play(rule.dialogue)
-	rule.apply(Game.inventory, Game.set_flag)
+	rule.apply(Game.inventory, Game.wallet, Game.set_flag)
 	if rule.marks_done and not target.done_flag.is_empty():
 		Game.set_flag(target.done_flag)
-	for quest in Game.complete_quests():
+	var completed := Game.complete_quests()
+	if rule.ends_mission() or not completed.is_empty():
+		_autosave()
+	for quest in completed:
 		await DialogueService.play(quest.done_dialogue)
 	if rule.marker == TalkRule.Marker.QUEST and not Game.has_flag(MAP_TUTORIAL_FLAG):
 		Game.set_flag(MAP_TUTORIAL_FLAG)
@@ -236,10 +257,20 @@ func _open_menu(tab: MenuTabs.Tab) -> void:
 	get_tree().paused = true
 	var menu := TabbedMenu.new(Game.party, Game.inventory, Game.wallet, self, get_node("Ground"), _hero.cell)
 	menu.name = "TabbedMenu"
+	menu.save_game = save_game
 	add_child(menu)
 	menu.open(tab)
 	await menu.closed
 	get_tree().paused = false
+
+
+## Zapis gracza w miejscu, w którym stoi bohater (menu, System); false = nie udało się.
+func save_game() -> bool:
+	return SaveService.save_game(scene_file_path, _hero.cell, _hero.facing)
+
+
+func _autosave() -> void:
+	SaveService.autosave(scene_file_path, _hero.cell, _hero.facing)
 
 
 func _interactable_at(cell: Vector2i) -> Interactable:
@@ -350,6 +381,8 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 			monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
+	if won and monsters.any(func(m: Monster) -> bool: return not m.defeat_flag.is_empty()):
+		_autosave()  # strażnik albo boss
 	if _encounters:
 		_encounters.reset()
 	battle_finished.emit(monsters[0], result)

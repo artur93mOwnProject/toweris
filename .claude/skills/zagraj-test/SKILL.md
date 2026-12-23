@@ -32,8 +32,11 @@ Nie przechodź gry od początku. Test zaczyna się jak najbliżej sprawdzanej rz
    - `flag:nazwa` – ustaw flagę fabularną, `give:firewood` – daj przedmiot do plecaka, `equip:axe` – daj i załóż przedmiot z `data/items/`, `learn:cleave` – naucz bohatera umiejętności z `data/skills/`, `skills:9` – naucz 9 testowych umiejętności (bohater dostaje etap rozkwitu: 8 miejsc w płatku; same trafiają w wolne miejsca kwiatu i do walki, zmiana w kwiecie: Esc → Bloom, Enter na miejscu), `points:6` – daj bohaterowi punkty rozwoju (kwiat umiejętności: Esc → Bloom), `crux:100` – ustaw pasek Crux bohatera (tylko w trwającej walce, przed otwarciem kwiatu, np. po `see:appears`), `xp:10` – daj bohaterowi PD (10 = 2. poziom), `hp:1` – ustaw HP bohatera (test przegranej) (test od środka fabuły; flaga ustawiona już po wejściu na mapę nie usuwa potworów ani obiektów, które sprawdzają ją przy starcie mapy, np. pokonanego strażnika),
    - `accept` przed postacią (bohater obok niej, patrzy na nią, np. `start:2,2 left:1`) = rozmowa z NPC,
    - `dialog` – naciskaj Enter, aż trwający dialog się skończy (dialog zatrzymuje świat, więc bez tego ruch nie działa),
-   **Scena główna to intro** (bez bohatera; `accept` = następny kadr, komendy ruchu dają FAIL). Mapę testuj, podając ją jako 3. argument
-   (np. `res://scenes/world/home.tscn`, `res://scenes/world/hero_room.tscn`); całe intro: `accept`… → `dialog` (mama) → `map:hero_room` (bohater przy łóżku, 5,6),
+   **Scena główna to ekran tytułowy** (bez zapisu `accept` = Nowa gra → intro; z zapisem `accept` = Kontynuuj → `map:nazwa`),
+   potem intro (bez bohatera; `accept` = następny kadr, komendy ruchu dają FAIL).
+   Próby zapisują grę w `user://saves_test`, czyszczonym na starcie; `keep` jako pierwsza komenda zostawia zapis z poprzedniej
+   próby (test wczytania: dwa uruchomienia po kolei, nigdy dwa naraz, bo dzielą ten katalog). Mapę testuj, podając ją jako 3. argument
+   (np. `res://scenes/world/home.tscn`, `res://scenes/world/hero_room.tscn`); całe intro z ekranu tytułowego: `accept` (Nowa gra), potem `accept`… → `dialog` (mama) → `map:hero_room` (bohater przy łóżku, 5,6),
    - `map:forest_1` – czekaj, aż gra przejdzie na inną mapę (ścieżka sceny zawiera tekst) i ekran się rozjaśni; test sam podpina się pod nową scenę,
    - `until:tekst` – naciskaj Enter, aż na ekranie pojawi się napis z tym tekstem (np. `until:level shot:awans`; gra jest po angielsku). Do zrzutów chwil w walce używaj tego zamiast `wait`, bo klatki bez vsync lecą szybciej niż 60/s.
    - `see:tekst` – jak `until`, ale bez naciskania Enter: czekaj, aż napis się pojawi (np. `see:Attack` przed wyborem w kwiecie walki; `until` wybrałby w tym czasie Atak),

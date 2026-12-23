@@ -19,6 +19,16 @@ func knows(stats: BattlerStats, element: Element.Kind) -> bool:
 	return _known.get(_key(stats), []).has(element)
 
 
+## Rodzaje potworów, o których drużyna coś wie (klucze: ścieżki ich statystyk), do zapisu gry.
+func monsters() -> Array:
+	return _known.keys()
+
+
+## Odkryte żywioły (Element.Kind) dla klucza z monsters().
+func known_elements(monster: String) -> Array:
+	return _known.get(monster, []).duplicate()
+
+
 ## Podpowiedź przy wyborze celu: słabość albo odporność, jeśli odkryta; inaczej NORMAL (nic nie widać).
 func hint(stats: BattlerStats, element: Element.Kind) -> Element.Affinity:
 	return Element.affinity(stats, element) if knows(stats, element) else Element.Affinity.NORMAL

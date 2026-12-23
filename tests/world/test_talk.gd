@@ -88,7 +88,7 @@ func test_apply_gives_takes_items_and_sets_flag() -> void:
 	rule.takes_item = wood
 	rule.takes_amount = 3
 	rule.sets_flag = "done"
-	rule.apply(inventory, func(flag: String) -> void: flags.append(flag))
+	rule.apply(inventory, Wallet.new(), func(flag: String) -> void: flags.append(flag))
 	assert_eq(inventory.count(wood), 1, "zabrano 3 z 4")
 	assert_true(inventory.has(axe))
 	assert_eq(flags, ["done"] as Array[String])

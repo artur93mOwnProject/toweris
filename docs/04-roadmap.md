@@ -75,8 +75,12 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Mapa domu bohatera w stylu stawu (góry, oczko z żywą wodą, podwórko, nierówny las)
 - [x] Mapa lasu prologu w stylu stawu (gęste kępy, polany w słońcu, góry w rogach)
 - [x] Mapa świata (pierwszy region) w miniaturze, z losowymi walkami i opcją ich wyłączenia (`data/encounters/`)
-- [ ] Miasteczko po drodze, pierwsze misje
-- [ ] Zapis gry (karczma lub punkt zapisu)
+- [ ] Miasteczko po drodze, pierwsze misje (Kohaku)
+  - [x] Plener Kohaku, tunel w obie strony, misja z paczką (starzec → karczmarka)
+  - [ ] Wnętrze karczmy i płatny odpoczynek
+  - [ ] Misje z bursztynem i dzikiem, linijki celu w rogu
+  - [ ] Własna grafika miasteczka (`art/TODO.md`, punkt 9)
+- [x] Zapis gry: z menu w każdej chwili, autozapis (nowa mapa, koniec zadania, boss), ekran tytułowy z Kontynuuj
 - [ ] Nowe potwory w regionie (warianty żywiołów shaderem podmiany kolorów)
 - [ ] Pierwsze 1–2 sety ekwipunku (3 części, aura przy komplecie) i kowal z przekuwaniem (`docs/05-zasady-projektu.md`)
 

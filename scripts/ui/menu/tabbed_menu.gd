@@ -13,6 +13,9 @@ const HINT_Y := 234.0
 const MARGIN := 10.0
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
 
+## Zapis gry w miejscu bohatera: funkcja () -> bool; ustawia mapa przed open().
+var save_game := Callable()
+
 var _tabs: MenuTabs
 var _party: Array[Battler]
 var _inventory: Inventory
@@ -118,7 +121,7 @@ func _make_page() -> MenuPage:
 		MenuTabs.Tab.MAP:
 			return MapPage.new(_map, _ground, _hero_cell)
 		MenuTabs.Tab.SYSTEM:
-			var system := SystemPage.new()
+			var system := SystemPage.new(save_game)
 			system.language_changed.connect(_show_page, CONNECT_DEFERRED)
 			return system
 	return HeroPage.new(_party)

@@ -1,0 +1,79 @@
+extends TestCase
+## Kohaku i pierwsza misja: tunel w obie strony (otwiera go paczka od starca), paczka od przyjęcia
+## do oddania, cel na mapie prowadzący ze sklepu do karczmarki.
+
+const WORLD := "res://scenes/world/world.tscn"
+const KOHAKU := "res://scenes/world/kohaku.tscn"
+const SHOP := "res://scenes/world/shop.tscn"
+const PARCEL: Item = preload("res://data/items/parcel.tres")
+const SHOPKEEPER: Talk = preload("res://data/talks/shopkeeper.tres")
+const INNKEEPER: Talk = preload("res://data/talks/innkeeper.tres")
+
+
+func test_tunnel_opens_with_the_parcel() -> void:
+	var exit := _exit(WORLD, KOHAKU)
+	assert_true(exit != null, "mapa świata prowadzi do Kohaku")
+	assert_true(exit.is_open(func(flag: String) -> bool: return flag == "quest_parcel"))
+	assert_false(exit.is_open(func(_flag: String) -> bool: return false))
+
+
+func test_tunnel_works_both_ways() -> void:
+	var there := _exit(WORLD, KOHAKU)
+	var back := _exit(KOHAKU, WORLD)
+	assert_true(there != null and back != null, "tunel w obie strony")
+	assert_true(back.is_open(func(_flag: String) -> bool: return false), "powrót zawsze otwarty")
+	assert_eq(_spawn(KOHAKU, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod wylot na mapie świata")
+	assert_eq(_spawn(WORLD, KOHAKU), back.cells.position + Vector2i.DOWN, "przybycie pod wylot w miasteczku")
+
+
+func test_parcel_from_shop_to_inn() -> void:
+	var flags := {"prologue_done": true}
+	var inventory := Inventory.new()
+	var wallet := Wallet.new()
+	var context := TalkContext.new(func(flag: String) -> bool: return flags.has(flag))
+	var set_flag := func(flag: String) -> void: flags[flag] = true
+
+	var ask := SHOPKEEPER.pick(context)
+	assert_eq(ask.marker, TalkRule.Marker.QUEST, "starzec ma zadanie")
+	ask.apply(inventory, wallet, set_flag)
+	assert_eq(inventory.count(PARCEL), 1)
+	assert_false(SHOPKEEPER.pick(context) == ask, "paczkę daje tylko raz")
+
+	var delivery := INNKEEPER.pick(context)
+	assert_eq(delivery.marker, TalkRule.Marker.TURN_IN)
+	assert_true(delivery.ends_mission(), "oddanie robi autozapis")
+	delivery.apply(inventory, wallet, set_flag)
+	assert_eq(inventory.count(PARCEL), 0)
+	assert_eq(wallet.gold, 15)
+	assert_eq(INNKEEPER.pick(context).marker, TalkRule.Marker.NONE, "druga nagroda się nie należy")
+
+
+func test_no_parcel_before_the_prologue_ends() -> void:
+	var context := TalkContext.new(func(_flag: String) -> bool: return false)
+	assert_false(SHOPKEEPER.pick(context).gives_item == PARCEL)
+
+
+func test_goal_leads_from_the_shop_towards_the_inn() -> void:
+	var flags := {"prologue_done": true, "quest_firewood": true, "quest_parcel": true}
+	var goals := GoalFinder.find(SHOP, MapAtlas.info, TalkContext.new(func(flag: String) -> bool: return flags.has(flag)))
+	assert_eq(goals.size(), 1)
+	assert_eq(goals[0].marker, TalkRule.Marker.TURN_IN)
+	assert_eq(goals[0].cells, _exit(SHOP, "res://scenes/world/village.tscn").cells, "cel: drzwi sklepu")
+
+
+func _exit(map_path: String, target: String) -> MapInfo.Exit:
+	for exit in MapAtlas.info(map_path).exits:
+		if exit.target == target:
+			return exit
+	return null
+
+
+## Kratka pojawienia się po przejściu z `map_path` do `target` (nie ma jej w spisie mapy).
+func _spawn(map_path: String, target: String) -> Vector2i:
+	var map := (load(map_path) as PackedScene).instantiate()
+	var spawn := Vector2i(-1, -1)
+	for child in map.get_children():
+		if child is MapExit and child.target_map == target:
+			spawn = child.spawn_cell
+	map.free()
+	return spawn

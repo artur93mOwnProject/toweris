@@ -3,6 +3,7 @@ extends Node
 ## plecak, portfel, flagi fabularne) oraz przejście między mapami z wygaszeniem ekranu.
 
 signal flag_set(flag: String)
+signal map_entered(map: String, cell: Vector2i, facing: Vector2i)  ## przejście na mapę (nie wczytanie gry): czas na autozapis
 
 const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
@@ -14,8 +15,9 @@ var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN 
 var spawn_facing := Vector2i.DOWN
 var spawn_walk: Array[Vector2i] = []  # kroki bohatera po schodach na nowej mapie (MapExit.arrival_walk)
 var spawn_lift: Array[int] = []  # wysokość bohatera na tych krokach (MapExit.arrival_lift)
+var spawn_from_save := false  # bohater wraca z zapisu gry: kratkę trzeba sprawdzić (ResumeSpot)
 var changing_map := false
-var random_battles := true  # wyłącznik losowych walk (menu, System); do zamknięcia gry
+var random_battles := true  # wyłącznik losowych walk (menu, System); zostaje w ustawieniach gracza
 var world_visits: Array[Vector2i] = []  # po jednej kratce z każdej odkrytej krainy mapy świata
 var flags := {}  # flagi fabularne, np. "quest_firewood" (co już się wydarzyło)
 var inventory := Inventory.new()  # plecak drużyny
@@ -75,6 +77,50 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 		lift: Array[int] = []) -> void:
 	if changing_map:
 		return
+	await _travel(scene_path, spawn, facing, walk, lift)
+
+
+## Stan gry do zapisu; bohater stoi na mapie `map`, na kratce `cell`.
+func snapshot(map: String, cell: Vector2i, facing: Vector2i) -> SaveData:
+	var data := SaveData.new()
+	data.map = map
+	data.cell = cell
+	data.facing = facing
+	data.party = party
+	data.inventory = inventory
+	data.wallet = wallet
+	data.bestiary = bestiary
+	data.flags = flags
+	data.world_visits = world_visits
+	return data
+
+
+## Nowa gra: czysty stan (ustawienia gracza zostają).
+func reset() -> void:
+	_take_state(SaveData.new())
+
+
+## Wczytana gra: cały stan, potem mapa z zapisu (mapa przy starcie czyta flagi i drużynę).
+## Tylko z ekranu tytułowego, bo mapa trzyma odwołania do starego stanu.
+func resume(data: SaveData) -> void:
+	if changing_map:
+		return
+	_take_state(data)
+	spawn_from_save = true
+	await _travel(data.map, data.cell, data.facing, [], [], false)
+
+
+func _take_state(data: SaveData) -> void:
+	party = data.party
+	inventory = data.inventory
+	wallet = data.wallet
+	bestiary = data.bestiary
+	flags = data.flags
+	world_visits = data.world_visits
+
+
+func _travel(scene_path: String, spawn: Vector2i, facing: Vector2i, walk: Array[Vector2i], lift: Array[int],
+		announce := true) -> void:
 	changing_map = true
 	get_tree().paused = true
 	await _fade_to(1.0)
@@ -84,6 +130,8 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 	spawn_lift = lift
 	get_tree().change_scene_to_file(scene_path)
 	await get_tree().scene_changed
+	if announce:
+		map_entered.emit(scene_path, spawn, facing)
 	get_tree().paused = false
 	await _fade_to(0.0)
 	changing_map = false
@@ -93,8 +141,9 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 func _dev_start(start: DevStart) -> void:
 	start.apply_story(set_flag, inventory)
 	wallet.add(start.gold)
-	await change_map(start.map, start.spawn, start.facing)
+	await _travel(start.map, start.spawn, start.facing, [], [], false)
 	start.apply_party(party, inventory)
+	map_entered.emit(start.map, start.spawn, start.facing)
 
 
 func _fade_to(alpha: float) -> void:

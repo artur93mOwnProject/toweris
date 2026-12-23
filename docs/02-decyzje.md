@@ -224,7 +224,7 @@
 - Skałki i staw powstają z pomostem i głazami z PixelLab; wspinaczka później (projektant).
 - [?] Grupy i liczby: slime 1–2 (waga 60), grzybek 1 (25; HP 16, cios 2–4, 6 PD, 4 zł, słaby na ogień, odporny na ziemię), dzik 1 (15; HP 22, cios 3–5, 9 PD, 6 zł, słaby na wiatr).
 - [?] Układ (część o mapie świata zastąpiona 2026-12-23): wejście na mapę świata z północy wioski (droga między domem ochrowym a sklepem, z dala od łowcy); na niej Erabara, góry, lasy, jezioro, Hanataka (tylko widok) i droga na południe do miasteczka, zamknięta do etapu 4. Staw: na wschód od wioski, spokojny. Skałki: na zachód od domu, otwarte po prologu, 3 widoczne slime'y.
-- [?] Wyłącznik losowych walk w Esc → System działa do zamknięcia gry (zapisu jeszcze nie ma); potwory z losowej walki znikają po każdym jej wyniku.
+- [?] Wyłącznik losowych walk w Esc → System zostaje w ustawieniach gracza (od 2026-12-23); potwory z losowej walki znikają po każdym jej wyniku.
 
 ## 2026-12-23 (mapa świata z Hanataką w środku)
 - Hanataka stoi na samym środku mapy świata, ogromna; pień znika w chmurach, szczytu nigdy nie widać (projektant).
@@ -248,6 +248,24 @@
 - Mapa wioski przebudowana według szkicu (propozycja AI, zatwierdzona 2026-12-23): gęsty las za domami od północy, piętrowe góry w obu górnych rogach, na południu nierówny pas drzew, smugi słońca. Strumień prosty tylko przy młynie i mostku, dalej wije się i rozlewa; stawek z zatoką; brzegi piaszczyste jak na innych plenerach. Bez wodospadu. Budynki, drogi, wyjścia, mostek i mieszkańcy na swoich kratkach.
 - Korony drzew nie zasłaniają drzwi, wyjść, rzeczy ani mieszkańców wioski: pilnuje tego generator (`keep_in_view`) i test (część zatwierdzonego szkicu, 2026-12-23).
 - [?] Później: jaskinia na skałkach, zwisające korzenie Hanataki jako miejsca do wspinania.
+
+## 2026-12-23 (zapis gry)
+- Grę można zapisać w każdej chwili z menu (Esc → System → Zapisz grę), bez punktów zapisu: gracz musi móc szybko wyjść (projektant).
+- Autozapis przy przejściu na inną mapę, po zakończeniu zadania i po pokonaniu bossa (projektant); [?] także po strażnikach w lesie.
+- [?] W trakcie walki, dialogu i sklepu nie da się zapisać, bo menu się wtedy nie otwiera.
+- [?] „Wyjdź z gry” po potwierdzeniu najpierw zapisuje grę; gdy zapis się nie uda, gra się nie zamyka.
+- [?] Gra startuje od ekranu tytułowego (kadr z logo z intro): Kontynuuj, Nowa gra, Wyjdź. Kontynuuj bierze nowszy z dwóch zapisów (gracza i automatycznego); nowa gra pyta o potwierdzenie.
+- [?] Przegrana walka bez zmian (start mapy, pełne HP); po wczytaniu gry startem mapy jest miejsce zapisu.
+- [?] Język, losowe walki i tempo gry są w osobnych ustawieniach i zostają także przy nowej grze.
+- Technicznie: `scripts/save/`, pliki JSON w `user://saves` z numerem wersji i kopią poprzedniego zapisu; próby (`--boss`, mapa z edytora, testy) mają osobne katalogi. Nowy stan gry dopisuj w `SaveCodec`.
+
+## 2026-12-23 (miasteczko Kohaku, etap 4)
+- Miasteczko za tunelem to **Kohaku** („bursztyn”), zbieracze żywicy i bursztynu pod ścianą korzenia; tunel z mapy świata prowadzi prosto do niego i z powrotem, druga kraina na mapie świata dojdzie później (propozycja AI, zatwierdzona 2026-12-23).
+- Tunel otwiera paczka od starca z Erabary dla karczmarki w Kohaku (po prologu); nagroda 15 zł (propozycja AI, zatwierdzona 2026-12-23).
+- [?] Karczma: odpoczynek za 5 zł przywraca HP i SP; porażka w walce zostaje bez zmian (propozycja AI).
+- [?] Kolejne misje: bursztyn (3 bryłki, 30 zł) i silny dzik u źródła (skórzane buty); bez dziennika zadań, linijka celu w rogu (propozycja AI).
+- [?] Przeskok czasu: nie przed tunelem; decyzja przy etapie stolicy (propozycja AI).
+- [?] Droga na wschód (do stolicy) zamknięta kwestią bohatera; do kroku 2 karczmarka stoi przed karczmą, a drzwi są zamknięte.
 
 ## Otwarte pytania
 
