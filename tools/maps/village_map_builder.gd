@@ -25,10 +25,10 @@ func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
 	obstacles.tile_set = tileset
 
 
-## Strumień: dla każdego rzędu wierzchołków `x_by_row(y)` to lewy wierzchołek, woda ma `width` wierzchołków szerokości.
-func add_stream(x_by_row: Callable, width: int) -> void:
+## Strumień: w rzędzie wierzchołków `y` lewy wierzchołek to `x_by_row(y)`, a woda ma `width_by_row(y)` wierzchołków.
+func add_stream(x_by_row: Callable, width_by_row: Callable) -> void:
 	for y in size.y + 1:
-		for dx in width:
+		for dx in width_by_row.call(y):
 			var v := Vector2i(x_by_row.call(y) + dx, y)
 			if v.x >= 0 and v.x <= size.x:
 				_water[v] = true
@@ -41,15 +41,6 @@ func add_plaza(center: Vector2i, radius: Vector2i) -> void:
 			var d := Vector2(float(x - center.x) / radius.x, float(y - center.y) / radius.y)
 			if d.length() <= 1.0:
 				_path[Vector2i(x, y)] = true
-
-
-## Staw o środku `center` i półosiach `radius` (wierzchołki siatki): woda jak strumień, blokuje ruch.
-func add_pond(center: Vector2i, radius: Vector2i) -> void:
-	for y in range(center.y - radius.y, center.y + radius.y + 1):
-		for x in range(center.x - radius.x, center.x + radius.x + 1):
-			var d := Vector2(float(x - center.x) / radius.x, float(y - center.y) / radius.y)
-			if d.length() <= 1.0:
-				_water[Vector2i(x, y)] = true
 
 
 ## Żywa woda (LivingWater) nad kafelkami wody: wypala maskę do `mask_path` (.res). `skip` = kratki z własną wodą,

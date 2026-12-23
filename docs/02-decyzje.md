@@ -245,6 +245,8 @@
 - [?] Woda w wiosce ma teraz ten sam mocniejszy błękit co staw (była blada).
 - Mapa domu bohatera przebudowana według szkicu (propozycja AI, zatwierdzona 2026-12-23): piętrowe góry po bokach i niski grzbiet za domem, oczko z żywą wodą w lewym dolnym rogu, ogródek, ławka i dąb z huśtawką, nierówny las, smugi słońca. Góry i woda sięgają w głąb mapy, bo pierwszy kadr gry nie pokazuje jej brzegów. Bez wodospadu (zostaje wyjątkowy dla stawu) i bez strumyka przecinającego drogi. Dom, wyjścia i ich blokady bez zmian.
 - Mapa lasu prologu przebudowana według szkicu (propozycja AI, zatwierdzona 2026-12-23): gęste kępy drzew z podszytem wchodzą między ścieżki, nieregularne polany z głazami, góry w obu górnych rogach zamykają las, smugi słońca. Bez wody (projektant), bo oczko jest już przy domu. Ścieżki, wyjście, kłody, strażnicy, slime'y i King Slime na swoich kratkach; korony nie zasłaniają kłód ani potworów.
+- Mapa wioski przebudowana według szkicu (propozycja AI, zatwierdzona 2026-12-23): gęsty las za domami od północy, piętrowe góry w obu górnych rogach, na południu nierówny pas drzew, smugi słońca. Strumień prosty tylko przy młynie i mostku, dalej wije się i rozlewa; stawek z zatoką; brzegi piaszczyste jak na innych plenerach. Bez wodospadu. Budynki, drogi, wyjścia, mostek i mieszkańcy na swoich kratkach.
+- Korony drzew nie zasłaniają drzwi, wyjść, rzeczy ani mieszkańców wioski: pilnuje tego generator (`keep_in_view`) i test (część zatwierdzonego szkicu, 2026-12-23).
 - [?] Później: jaskinia na skałkach, zwisające korzenie Hanataki jako miejsca do wspinania.
 
 ## Otwarte pytania

@@ -22,6 +22,7 @@ const SEAL_SCENE := "bush_round"  # krzak 1×1 zatyka dziury między drzewami na
 const SCATTER_STEP := 3  # siatka losowania drzew w środku mapy
 
 var _decorated := {}  # kratki z kwiatkami i kępkami trawy (nie blokują, ale się nie nakładają)
+var _in_view: Array[Vector2i] = []  # kratki, których korony drzew nie mogą zasłonić
 var _solid := {}  # kratki, na które bohater naprawdę nie wejdzie (obiekty), bez miejsc tylko zarezerwowanych
 
 
@@ -74,6 +75,11 @@ func reserve(rect: Rect2i) -> void:
 	super(rect.intersection(inner))
 
 
+## Pilnuje, żeby drzewa posadzone później nie zasłoniły tych kratek koronami (drzwi, postacie, wyjścia).
+func keep_in_view(cells: Array[Vector2i]) -> void:
+	_in_view.append_array(cells)
+
+
 ## Stawia obiekt natury, jeśli jego footprint (z zapasem `margin` kratek) jest wolny.
 func place_nature(scene_name: String, cell: Vector2i, margin := 0) -> bool:
 	var obj: MapObject = (load(NATURE_DIR + scene_name + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
@@ -84,9 +90,12 @@ func place_nature(scene_name: String, cell: Vector2i, margin := 0) -> bool:
 			if Rect2i(Vector2i.ZERO, size).has_point(c) and not is_free(c):
 				obj.free()
 				return false
+	obj.position = Grid.to_position(cell)
+	if TreeCrown.is_tree(obj) and _in_view.any(func(c: Vector2i) -> bool: return TreeCrown.hides(obj, c)):
+		obj.free()
+		return false
 	root.add_child(obj, true)
 	obj.owner = root
-	obj.position = Grid.to_position(cell)
 	obj.cell = cell
 	for c in obj.covered_cells():
 		_blocked[c] = true

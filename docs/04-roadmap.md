@@ -63,6 +63,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 ## Później w etapie 1 (po prologu)
 - [x] Mapa wioski Erabara (`build_village.gd`): rynek ze studnią, sklep i chata mieszkańców z wnętrzami (`build_village_rooms.gd`), 3 domy, strumień z mostkiem, płot, beczki, wóz, latarnie, drogowskaz; połączenie z domem (po prologu); wyjście na staw zamknięte (placeholder)
+- [x] Wioska na poziomie domu, lasu i stawu: gęsty las, góry, wijący się strumień, stawek z zatoką, smugi słońca (ostatni plener ze starym lasem)
 - [x] Mapy skałek i stawu (klif, skały do wspinaczki, pomost)
 - [x] Mieszkańcy wioski z dialogami (sklepikarz z portretem, mieszkanka, mieszkaniec, dziecko, łowca) i drogowskaz; portrety w oknie dialogu (`DialogueLine.portrait`); portrety bohatera i mamy do podpięcia w ich dialogach
 - [x] Złoto i sklep starca: siekiera, mikstura, kamień do rzucania (ikony mikstury i kamienia: `art/TODO.md`)

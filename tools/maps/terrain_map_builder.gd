@@ -60,6 +60,12 @@ func settle_paths() -> void:
 	_taken.merge(_path)
 
 
+## Strumień może przecinać drogi (tam stawia się mostek), a tereny i góry dodane później go omijają.
+func add_stream(x_by_row: Callable, width_by_row: Callable) -> void:
+	super(x_by_row, width_by_row)
+	_taken.merge(_water)
+
+
 ## Trzyma miejsce (np. dom z przejściem dookoła) z dala od terenów i gór dodanych później.
 func keep_clear(cells: Rect2i) -> void:
 	for y in range(cells.position.y, cells.end.y + 1):  # wierzchołków jest o 1 więcej niż kratek

@@ -3,7 +3,8 @@ extends SceneTree
 ## na strumieniu, owalny rynek ze studnią i straganami, młyn nad strumieniem, sklep starca, chata
 ## mieszkańców i trzy domy rozrzucone na różnych głębokościach, każdy z własną ścieżką do drzwi;
 ## ogródki z płotami, huśtawka na wielkim dębie, tablica ogłoszeń, ławki, rabaty, beczki, wóz z sianem,
-## latarnie i drogowskaz. Wokół las; wyjścia: zachód = dom bohatera, wschód = staw, północ = mapa świata.
+## latarnie i drogowskaz. Za domami gęsty las i piętrowe góry w górnych rogach, na południu nierówny pas drzew;
+## drzewa nie zasłaniają drzwi, wyjść ani mieszkańców. Wyjścia: zachód = dom bohatera, wschód = staw, północ = mapa świata.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_village.gd [-- --force]
 
@@ -11,6 +12,8 @@ const SCENE_PATH := "res://scenes/world/village.tscn"
 const WATER_MASK := "res://data/water/village_water.res"
 const SIZE := Vector2i(64, 42)
 const SEED := 31
+const NOISE_FREQUENCY := 0.16
+const OVERSCAN := 8
 const OBJ := "res://scenes/world/objects/village/"
 
 const HOME_MAP := "res://scenes/world/home.tscn"
@@ -48,13 +51,36 @@ const WALKWAYS: Array[Rect2i] = [
 ]
 const PLAZA_CENTER := Vector2i(34, 25)
 const PLAZA_RADIUS := Vector2i(8, 4)
-## Strumień: stały przy mostku (wierzchołki 11–12), dalej lekko meandruje.
+## Strumień: prosty przy mostku i młynie (wierzchołki 11–12), dalej na północ i południe wije się i rozlewa.
 const STREAM_X := 11
-const STREAM_STRAIGHT := Vector2i(16, 36)
+const STREAM_STRAIGHT := Vector2i(17, 32)
+const STREAM_BENDS := Vector2(3.0, 0.24)  ## wychylenie w wierzchołkach, tempo zakrętów na rząd
 const STREAM_WIDTH := 2
+const STREAM_WIDE := 2  ## o tyle wierzchołków szerszy w rozlewiskach
+const STREAM_POOLS := 0.45  ## tempo zmian szerokości na rząd
 const BRIDGE := Rect2i(10, 26, 3, 2)
-const POND_CENTER := Vector2i(56, 33)  # mały staw w południowo-wschodnim rogu
-const POND_RADIUS := Vector2i(4, 3)
+## Kępy terenu: [środek, półosie]. Stawek z zatoką w południowo-wschodnim rogu.
+const POND := [[Vector2(56, 33.5), Vector2(4.4, 2.8)], [Vector2(52.5, 35), Vector2(2.6, 1.6)]]
+## Piętra gór od najniższego, każde z kęp jak wyżej
+const HILLS := [
+	[[Vector2(-1, 2), Vector2(3.8, 5)], [Vector2(4, 0), Vector2(3, 3.2)], [Vector2(7, -1), Vector2(3, 2.4)], [Vector2(58, -1), Vector2(9, 4.6)], [Vector2(63, 2), Vector2(4, 5)]],
+	[[Vector2(-2, -2), Vector2(5, 5)], [Vector2(62, -2), Vector2(6, 4.6)]],
+]
+const WOODS := [
+	[Vector2(20, 3), Vector2(5, 3.4)], [Vector2(24, 7.5), Vector2(4, 2.2)], [Vector2(31, 3), Vector2(3.6, 3.4)],  # północ
+	[Vector2(43.5, 3), Vector2(4.6, 3.4)], [Vector2(49, 7), Vector2(2, 3)], [Vector2(62, 10.5), Vector2(2.6, 2.6)],
+	[Vector2(0.5, 13), Vector2(2.2, 4)], [Vector2(1, 21), Vector2(2.4, 2.6)],  # zachód
+	[Vector2(2, 39), Vector2(5, 4)], [Vector2(19, 32.5), Vector2(2, 1.6)],  # południowy zachód
+	[Vector2(18, 39.5), Vector2(4.5, 2.6)], [Vector2(44, 39.5), Vector2(6, 2.4)],  # południe
+	[Vector2(61, 40), Vector2(5, 3.4)], [Vector2(63, 27), Vector2(2.6, 4)],  # wschód
+]
+## Bez gór i wody: młyn, kamienny dom i ławka przy stawku, każdy z przejściem dookoła.
+const OPEN_AREAS: Array[Rect2i] = [Rect2i(2, 9, 8, 9), Rect2i(50, 7, 9, 9), Rect2i(50, 25, 5, 6)]
+## Tuż nad dachami bez drzew i kwiatków: wyglądałyby, jakby rosły na dachu.
+const ROOF_BACKS: Array[Rect2i] = [
+	Rect2i(16, 13, 7, 4), Rect2i(25, 9, 6, 4), Rect2i(39, 7, 10, 5), Rect2i(51, 5, 6, 5), Rect2i(24, 28, 7, 4),
+	Rect2i(3, 5, 7, 8),  # skrzydła młyna
+]
 
 const BRIDGE_SCENE := OBJ + "bridge.tscn"
 ## Obiekty: [scena, kratka]. Domy stoją na kratce drzwi, reszta na kratce u podstawy.
@@ -95,16 +121,13 @@ const NPCS := [
 	["res://scenes/world/npcs/child.tscn", Vector2i(51, 27)],  # przy huśtawce
 	["res://scenes/world/npcs/hunter.tscn", Vector2i(32, 35)],  # przed swoją chatą na południu
 ]
-## Pojedyncze drzewa w środku wsi (poza losowymi).
-const TREES: Array[Vector2i] = [Vector2i(17, 31), Vector2i(46, 38), Vector2i(58, 28), Vector2i(31, 13)]
 const COTTAGE_DOOR := Vector2i(19, 21)
 const SHOP_DOOR := Vector2i(44, 16)
 const START := Vector2i(2, 27)
-const CORE := Rect2i(14, 12, 46, 27)  # środek wsi: bez losowych drzew
-const WINDMILL_CLEARING := Rect2i(3, 9, 7, 10)  # sieci młyna nie sięgają strumienia (wierzchołek 11)
-const TREE_CHANCE := 0.8
+const VINES := 0.2  ## szansa na pnącze na kratce ściany
+const PLANTS := 0.25  ## szansa na roślinę na kratce półki
 const SHRUB_CHANCE := 0.03
-const DECORATION_CHANCE := 0.07
+const DECORATION_CHANCE := 0.1
 
 
 func _initialize() -> void:
@@ -112,7 +135,34 @@ func _initialize() -> void:
 		push_error("Mapa %s już istnieje. Użyj -- --force, żeby ją nadpisać." % SCENE_PATH)
 		quit(1)
 		return
-	var map := VillageMapBuilder.new("Village", SIZE, SEED)
+	var map := HillMapBuilder.new("Village", SIZE, SEED)
+	map.overscan = OVERSCAN
+	var noise := FastNoiseLite.new()
+	noise.seed = SEED
+	noise.frequency = NOISE_FREQUENCY
+	_shape_terrain(map, noise)
+	map.paint_ground()
+	map.add_living_water(WATER_MASK)
+	map.carve_bridge(BRIDGE)
+	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
+	_add_objects(map)
+	var exits := _add_exits(map)
+	map.plant_south_edge()  # przed gęstwiną, bo jej podszyt zająłby miejsce i został prosty żywopłot
+	map.fill_thicket(map.blobs(WOODS, noise))
+	map.seal_border(1)
+	map.hang_vines(VINES)
+	map.plant_shelves(PLANTS)
+	map.scatter_shrubs(SHRUB_CHANCE)
+	map.scatter_decorations(DECORATION_CHANCE)
+	map.report_leaks(START, exits)
+	map.add_ambience(true)
+	map.add_hero(START)
+	map.save(SCENE_PATH)
+	quit()
+
+
+## Drogi, woda i góry; kolejność = ważność (późniejsze omijają wcześniejsze, tylko strumień przecina drogę).
+func _shape_terrain(map: HillMapBuilder, noise: FastNoiseLite) -> void:
 	for points: Array in PATHS:
 		var typed: Array[Vector2i] = []
 		typed.assign(points)
@@ -120,47 +170,57 @@ func _initialize() -> void:
 	for walkway in WALKWAYS:
 		map.add_walkway(walkway)
 	map.add_plaza(PLAZA_CENTER, PLAZA_RADIUS)
-	map.add_stream(_stream_x, STREAM_WIDTH)
-	map.add_pond(POND_CENTER, POND_RADIUS)
-	map.paint_ground()
-	map.add_living_water(WATER_MASK)
-	map.carve_bridge(BRIDGE)
-	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
-	map.reserve(CORE)
-	map.reserve(WINDMILL_CLEARING)
+	map.settle_paths()
+	map.add_stream(_stream_x, _stream_width)
+	for area in OPEN_AREAS:
+		map.keep_clear(area)
+	map.add_terrain("sea", map.blobs(POND, noise))
+	map.add_hills(map.tiers(HILLS, noise))
+
+
+## Budynki, rzeczy i mieszkańcy; korony drzew ich nie zasłonią.
+func _add_objects(map: HillMapBuilder) -> void:
+	for area in ROOF_BACKS:
+		map.reserve(area)
 	for entry: Array in OBJECTS:
-		map.add_object(OBJ + (entry[0] as String) + ".tscn", entry[1])
+		var cell: Vector2i = entry[1]
+		var object := map.add_object(OBJ + (entry[0] as String) + ".tscn", cell)
+		map.keep_in_view(object.covered_cells())
+		map.keep_in_view([cell, cell + Vector2i.DOWN] as Array[Vector2i])
 	for npc: Array in NPCS:
 		map.add_object(npc[0], npc[1])
-	for tree_cell in TREES:
-		map.place_nature("tree_oak", tree_cell)
-	map.forest_border()
-	map.scatter_nature_trees(Rect2i(3, 3, SIZE.x - 6, SIZE.y - 6), TREE_CHANCE)
-	map.seal_border()
-	map.scatter_shrubs(SHRUB_CHANCE)
-	map.scatter_decorations(DECORATION_CHANCE)
+		map.keep_in_view([npc[1]] as Array[Vector2i])
+
+
+## Dodaje przejścia; zwraca obszary przejść na brzegu mapy (do sprawdzenia dziur w brzegu).
+func _add_exits(map: HillMapBuilder) -> Array[Rect2i]:
 	var west := map.edge_area(Vector2i.LEFT)
 	var east := map.edge_area(Vector2i.RIGHT)
-	map.add_exit("ExitHome", west, HOME_MAP, HOME_ARRIVAL, Vector2i.LEFT)
 	var north := map.edge_area(Vector2i.UP)
+	map.add_exit("ExitHome", west, HOME_MAP, HOME_ARRIVAL, Vector2i.LEFT)
 	map.add_exit("ExitPond", east, POND_MAP, POND_ARRIVAL, Vector2i.RIGHT)
 	map.add_exit("ExitWorld", north, WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitCottage", Rect2i(COTTAGE_DOOR, Vector2i.ONE), COTTAGE_MAP, ROOM_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitShop", Rect2i(SHOP_DOOR, Vector2i.ONE), SHOP_MAP, ROOM_ARRIVAL, Vector2i.UP)
-	map.report_leaks(START, [west, east, north] as Array[Rect2i])
-	print("Przybycie z domu: ", MapBuilder.arrival_cell(west, Vector2i.LEFT), " (obszar ", west, ")")
-	print("Przybycie ze stawu: ", MapBuilder.arrival_cell(east, Vector2i.RIGHT), " (obszar ", east, ")")
-	print("Przybycie ze świata: ", MapBuilder.arrival_cell(north, Vector2i.UP), " (obszar ", north, ")")
-	map.add_ambience()
-	map.add_hero(START)
-	map.save(SCENE_PATH)
-	quit()
+	for exit: Array in [["z domu", west, Vector2i.LEFT], ["znad stawu", east, Vector2i.RIGHT], ["ze świata", north, Vector2i.UP]]:
+		var arrival := MapBuilder.arrival_cell(exit[1], exit[2])
+		var in_view: Array[Vector2i] = [arrival]
+		for i in maxi(exit[1].size.x, exit[1].size.y):
+			in_view.append(exit[1].position + (Vector2i(i, 0) if exit[1].size.x > 1 else Vector2i(0, i)))
+		map.keep_in_view(in_view)
+		print("Przybycie ", exit[0], ": ", arrival, " (obszar ", exit[1], ")")
+	return [west, east, north]
 
 
-## Lewy wierzchołek strumienia w rzędzie `y`: prosty przy mostku, meandruje na końcach mapy.
+## Lewy wierzchołek strumienia w rzędzie `y`: prosty przy mostku, zakręty na końcach mapy.
 func _stream_x(y: int) -> int:
-	if y < STREAM_STRAIGHT.x:
-		return STREAM_X + roundi(2.0 * sin((STREAM_STRAIGHT.x - y) * 0.22))
-	if y > STREAM_STRAIGHT.y:
-		return STREAM_X - roundi(2.0 * sin((y - STREAM_STRAIGHT.y) * 0.22))
-	return STREAM_X
+	return STREAM_X + signi(STREAM_STRAIGHT.x - y) * roundi(STREAM_BENDS.x * sin(_past_straight(y) * STREAM_BENDS.y))
+
+
+func _stream_width(y: int) -> int:
+	return STREAM_WIDTH + roundi(STREAM_WIDE * absf(sin(_past_straight(y) * STREAM_POOLS)))
+
+
+## Ile rzędów za prostym odcinkiem strumienia leży rząd `y` (0 = na nim).
+func _past_straight(y: int) -> int:
+	return maxi(maxi(STREAM_STRAIGHT.x - y, y - STREAM_STRAIGHT.y), 0)

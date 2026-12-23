@@ -85,12 +85,8 @@ func test_tree_crowns_do_not_hide_logs_and_monsters() -> void:
 	var cells: Array[Vector2i] = []
 	cells.append_array(LOG_CELLS + GUARD_CELLS + WANDER_CELLS)
 	for cell in cells:
-		var middle := (Vector2(cell) + Vector2.ONE / 2.0) * Grid.TILE_SIZE
 		for tree in _trees():
-			var sprite: Sprite2D = tree.get_node("Sprite")
-			var crown := Rect2(tree.position + sprite.position + sprite.get_rect().position, sprite.get_rect().size)
-			assert_false(Grid.to_cell(tree.position).y > cell.y and crown.has_point(middle),
-					"%s zasłania kratkę %s" % [tree.name, cell])
+			assert_false(TreeCrown.hides(tree, cell), "%s zasłania kratkę %s" % [tree.name, cell])
 
 
 func test_first_view_is_deep_forest_with_light() -> void:
