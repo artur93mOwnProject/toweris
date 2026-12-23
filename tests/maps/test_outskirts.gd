@@ -66,3 +66,16 @@ func test_rocks_have_reachable_slimes_and_climbing_rocks() -> void:
 
 func _reach(collision: MapCollision) -> Dictionary:
 	return MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
+
+
+func test_bay_is_wider_than_the_waterfall() -> void:
+	var map := (load(POND) as PackedScene).instantiate()
+	var decor: TileMapLayer = map.get_node("Decor")
+	var mask: Image = (map.get_node("LivingWater") as LivingWater).texture.get_image()
+	var mouth := Vector2i.ZERO  # lewa kratka wody w ujściu
+	for cell in decor.get_used_cells_by_id(HillMapBuilder.FALL_SOURCE, Vector2i(1, HillMapBuilder.Fall.SHORE)):
+		mouth = cell
+	var row := (mouth.y + 1) * Grid.TILE_SIZE + Grid.TILE_SIZE / 2
+	for x: int in [mouth.x - 1, mouth.x + 2]:
+		assert_true(mask.get_pixel(x * Grid.TILE_SIZE + Grid.TILE_SIZE / 2, row).r > 0.5, "woda obok wodospadu w kolumnie %d" % x)
+	map.free()

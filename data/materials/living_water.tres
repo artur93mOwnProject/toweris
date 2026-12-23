@@ -7,4 +7,5 @@ shader = ExtResource("1_shader")
 shader_parameter/deep_from_px = 26.0
 shader_parameter/reflection_px = 8.0
 shader_parameter/steps_per_second = 8.0
-shader_parameter/rings_px = 64.0
+shader_parameter/rings_px = 78.0
+shader_parameter/churn_px = 34.0

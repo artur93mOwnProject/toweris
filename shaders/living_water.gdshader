@@ -14,7 +14,8 @@ uniform float deep_from_px = 26.0;  // od tylu pikseli od brzegu jest najgłębi
 uniform float reflection_px = 8.0;  // jak daleko sięga odbicie brzegu
 uniform float steps_per_second = 8.0;
 uniform vec2 fall_px = vec2(-1000.0);  // gdzie wodospad wpada do wody (piksele mapy)
-uniform float rings_px = 64.0;  // zasięg kręgów pod wodospadem
+uniform float rings_px = 78.0;  // zasięg kręgów pod wodospadem
+uniform float churn_px = 34.0;  // zasięg kipieli: piany, która rozpływa się od wodospadu
 
 const float MASK_RANGE = 63.75;
 
@@ -63,6 +64,25 @@ float sparkle(vec2 px, float t) {
 	return step(min(d.x, d.y), 0.5) * step(max(d.x, d.y), arm);
 }
 
+// Kipiel pod wodospadem: smugi piany płynące promieniście na zewnątrz, przy samej wodzie gęste, dalej rzadkie.
+// 0 = nic, 1 = jasna woda, 2 = cień piany, 3 = piana.
+float churn(vec2 px, float t) {
+	vec2 q = (px - fall_px) * vec2(0.8, 1.35);
+	float r = length(q);
+	if (r > churn_px) {
+		return 0.0;
+	}
+	float angle = atan(q.x, q.y);
+	float streaks = noise(vec2(angle * 5.0, r / 5.0 - t * 2.6));
+	float bubbles = noise(px / 2.5 + vec2(0.0, -t * 3.0));
+	float foam = 0.6 * streaks + 0.4 * bubbles - 0.12 - 0.62 * r / churn_px;
+	if (foam < 0.0) {
+		return 0.0;
+	}
+	float curls = noise(px / vec2(3.5, 2.5) - vec2(0.0, t * 2.2));  // kłęby: jasny grzbiet, niebieskawy cień
+	return foam < 0.07 ? 1.0 : (curls < 0.46 ? 2.0 : 3.0);
+}
+
 void fragment() {
 	vec4 mask = texture(TEXTURE, UV);
 	vec2 px = floor(UV / TEXTURE_PIXEL_SIZE);
@@ -99,6 +119,10 @@ void fragment() {
 	float wave = fract(ring / 12.0 - t * 0.75);
 	if (ring < rings_px && wave < 0.14 && dither < 1.1 - ring / rings_px) {
 		color = ring < rings_px * 0.4 ? foam_color.rgb : light_color.rgb;
+	}
+	float boil = churn(px, t);
+	if (boil > 0.5) {
+		color = mix(light_color.rgb, foam_color.rgb, (boil - 1.0) * 0.5);
 	}
 	if (shore > 4.0 && sparkle(px, t) > 0.5) {
 		color = foam_color.rgb;

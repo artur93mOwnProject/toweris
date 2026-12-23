@@ -23,6 +23,7 @@ const SHELF_SCENES := ["tree_round", "tree_oak", "tree_young", "bush_round", "bu
 ## Kawałki wodospadu = rzędy arkusza z tools/art/build_waterfall_tiles.py.
 enum Fall { STREAM, LIP, MIDDLE, FOOT, SHORE }
 const MIST_SCENE := "res://scenes/world/ambience/waterfall_mist.tscn"
+const SPLASH_SCENE := "res://scenes/world/ambience/waterfall_splash.tscn"  ## krople tam, gdzie woda wpada do stawu
 const RAINBOW_SCENE := "res://scenes/world/ambience/rainbow.tscn"
 const FALL_COLUMNS := 4  ## środkowe 2 kratki to woda, boczne to kamienie i bryzgi
 
@@ -110,6 +111,8 @@ func add_waterfall(column: int) -> void:
 			_add_effect(MIST_SCENE, foot)
 		if kind == Fall.SHORE:
 			fall_mouth = Vector2i(column, y)
+			for scene: String in [MIST_SCENE, SPLASH_SCENE]:
+				_add_effect(scene, fall_mouth)
 			_add_effect(RAINBOW_SCENE, foot)  # tylko przy najniższym progu
 			return
 	push_error("Wodospad w kolumnie %d nie dochodzi do wody" % column)
@@ -128,7 +131,7 @@ func add_pond_water(mask_path: String) -> void:
 	var skip := {}
 	for i in 2:
 		skip[fall_mouth + Vector2i.RIGHT * i] = true
-	add_living_water(mask_path, skip, Vector2(fall_mouth + Vector2i(1, 2)) * Grid.TILE_SIZE)
+	add_living_water(mask_path, skip, Vector2(fall_mouth + Vector2i.ONE) * Grid.TILE_SIZE)
 
 
 func _fall_kind(column: int, y: int) -> Fall:

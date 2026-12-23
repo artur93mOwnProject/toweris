@@ -24,6 +24,10 @@ const WATER := [
 	[Vector2(20, 13), Vector2(6, 4.5)], [Vector2(28, 14), Vector2(5, 5)], [Vector2(25, 19), Vector2(4, 2.5)],
 	[Vector2(14, 16), Vector2(4, 2.5)],
 ]
+## Zatoka pod wodospadem: szersza niż spadająca woda, żeby miała gdzie się rozlać (bez falowania brzegu).
+const FALL_BAY := [
+	[Vector2(27.6, 10.8), Vector2(2.6, 2)], [Vector2(30, 11), Vector2(5, 2.2)], [Vector2(32.4, 10.8), Vector2(2.6, 2)],
+]
 const ISLAND := [Vector2(25, 14), Vector2(2.2, 1.7)]
 const ISLAND_BUSH := Vector2i(24, 14)
 ## Piętra gór od najniższego, każde z kęp jak wyżej
@@ -90,6 +94,7 @@ func _initialize() -> void:
 
 func _water(map: HillMapBuilder, noise: FastNoiseLite) -> Dictionary:
 	var water := map.blobs(WATER, noise)
+	water.merge(map.blobs(FALL_BAY, noise, 0.0))
 	for v: Vector2i in map.blobs([ISLAND], noise, 0.0):
 		water.erase(v)
 	return water
