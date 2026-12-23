@@ -7,8 +7,12 @@ const SAMPLES_PER_CELL := 4  # gęstość próbkowania krzywej, żeby nie było 
 
 
 static func cells_along(points: Array[Vector2i], width: float) -> Dictionary:
+	return cells_tapered(points, width, width)
+
+
+## Jak cells_along, ale szerokość płynnie przechodzi od `start_width` do `end_width` (np. korzeń).
+static func cells_tapered(points: Array[Vector2i], start_width: float, end_width: float) -> Dictionary:
 	var cells := {}
-	var radius := width / 2.0
 	for i in points.size() - 1:
 		var p0 := Vector2(points[maxi(i - 1, 0)])
 		var p1 := Vector2(points[i])
@@ -17,7 +21,8 @@ static func cells_along(points: Array[Vector2i], width: float) -> Dictionary:
 		var steps := maxi(1, int(p1.distance_to(p2) * SAMPLES_PER_CELL))
 		for s in steps + 1:
 			var t := float(s) / steps
-			_stamp(cells, _catmull_rom(p0, p1, p2, p3, t), radius)
+			var width := lerpf(start_width, end_width, (i + t) / (points.size() - 1))
+			_stamp(cells, _catmull_rom(p0, p1, p2, p3, t), width / 2.0)
 	return cells
 
 

@@ -10,6 +10,7 @@ signal skill_hovered(skill: Skill)
 
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
+const SPEED_POS := Vector2(440, 4)  ## tempo walki: prawy górny róg
 const CARD_GAP := 2.0  ## odstęp między kartami jedna nad drugą
 
 var _tags := {}  # Battler (potwór) -> BattlerTag
@@ -18,6 +19,7 @@ var _menu: FlowerMenu
 var _target_select: TargetSelect
 var _order_bar: TurnOrderBar
 var _message: MessageBox
+var _speed: SpeedBadge
 
 
 ## Tworzy karty drużyny, znaczniki potworów (na warstwie efektów sceny), kolejkę tur, kwiat i okno komunikatów.
@@ -43,6 +45,9 @@ func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -
 	add_child(_target_select)
 	_message = MessageBox.new()
 	add_child(_message)
+	_speed = SpeedBadge.new(SpeedRule.Context.BATTLE)
+	_speed.position = SPEED_POS
+	add_child(_speed)
 
 
 ## Odświeża karty drużyny (`current` wybiera teraz komendę) i znaczniki potworów.
@@ -115,6 +120,7 @@ func close() -> void:
 	_message.hide()
 	_order_bar.hide()
 	_menu.hide()
+	_speed.hide()
 	for card: PartyCard in _cards.values():
 		card.hide()
 	for tag: BattlerTag in _tags.values():

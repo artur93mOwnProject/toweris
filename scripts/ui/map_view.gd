@@ -18,7 +18,7 @@ var _marks: Control
 
 
 func _init(snapshot: MapSnapshot, hero_cell: Vector2i, exits: Array[Rect2i], goals: Array[MapGoal],
-		box: Vector2) -> void:
+		box: Vector2, cover: Texture2D = null) -> void:
 	_world = Vector2(snapshot.world_size)
 	_hero_cell = hero_cell
 	_exits = exits
@@ -32,6 +32,12 @@ func _init(snapshot: MapSnapshot, hero_cell: Vector2i, exits: Array[Rect2i], goa
 	paint.set_shader_parameter("spread", maxf(MIN_SPREAD, _world.x / size.x * SPREAD_PER_SCALE))
 	picture.material = paint
 	add_child(picture)
+	if cover:  # chmury nad nieodkrytymi krainami mapy świata
+		var clouds := TextureRect.new()
+		clouds.texture = cover
+		clouds.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		clouds.size = size
+		add_child(clouds)
 	_marks = Control.new()
 	_marks.draw.connect(_draw_marks)
 	add_child(_marks)

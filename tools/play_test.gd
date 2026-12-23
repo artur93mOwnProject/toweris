@@ -244,7 +244,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				if _choosing_command(root):
 					_action("flee_left", true)
 					_action("flee_right", true)
-					await create_timer(FleeHold.TIME + 0.5).timeout
+					await create_timer(FleeHold.TIME + 0.5, true, false, true).timeout  # prawdziwy czas, też przy ×3
 					_action("flee_left", false)
 					_action("flee_right", false)
 					tries += 1

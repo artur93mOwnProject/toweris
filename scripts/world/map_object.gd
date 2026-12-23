@@ -8,6 +8,8 @@ extends Node2D
 @export var footprint := Rect2i(0, 0, 1, 1)
 ## Kratki wewnątrz footprintu, które nie blokują (np. drzwi, przez które przechodzi MapExit).
 @export var openings: Array[Vector2i] = []
+## Obiekt nie znika na czas walki obok niego (np. pień Hanataki).
+@export var stays_in_battle := false
 
 var cell := Vector2i.ZERO
 

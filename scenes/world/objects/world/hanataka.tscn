@@ -2,18 +2,53 @@
 
 [ext_resource type="Script" path="res://scripts/world/map_object.gd" id="1_obj"]
 [ext_resource type="Texture2D" path="res://assets/objects/world/hanataka.png" id="2_tex"]
-[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="3_shadow"]
+[ext_resource type="Script" path="res://scripts/world/cloud_drift.gd" id="3_drift"]
+[ext_resource type="Texture2D" path="res://assets/objects/world/cloud.png" id="4_cloud"]
 
 [node name="Hanataka" type="Node2D"]
 script = ExtResource("1_obj")
-footprint = Rect2i(-1, -1, 4, 2)
-
-[node name="Shadow" type="Node2D" parent="."]
-position = Vector2(0, 5)
-script = ExtResource("3_shadow")
-size = Vector2i(56, 8)
+footprint = Rect2i(-8, -4, 17, 5)
+stays_in_battle = true
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
 centered = false
-offset = Vector2(-40, -144)
+offset = Vector2(-158, -292)
+
+[node name="Clouds" type="Node2D" parent="."]
+script = ExtResource("3_drift")
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(-70.5, -306)
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(56.5, -310)
+flip_h = true
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(-6.5, -318)
+
+[node name="Cloud4" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(-118.5, -284)
+flip_h = true
+
+[node name="Cloud5" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(104.5, -288)
+
+[node name="Cloud6" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(-44.5, -276)
+
+[node name="Cloud7" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(34.5, -278)
+flip_h = true
+
+[node name="Cloud8" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("4_cloud")
+position = Vector2(-4.5, -262)

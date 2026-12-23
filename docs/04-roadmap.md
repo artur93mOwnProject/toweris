@@ -44,7 +44,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 ## Domknięcie prologu (projektant, 2026-12-08)
 - [x] Znacznik zadania nad postacią: „!” gdy ma zadanie, „?” gdy czeka na zwrot (pole `marker` w regule rozmowy)
 - [x] Podpowiedź przy przedmiocie do wzięcia: błysk nad przedmiotem (`marker = Pickup`) i złoty obrys tego, na co bohater patrzy, wspólny dla wszystkich interakcji
-- [x] Mapa lokacji pod M: pomniejszony obraz świata z bohaterem, przejściami, celem i legendą (bez mini-mapy w rogu)
+- [x] Mapa lokacji pod M: pomniejszony obraz świata z bohaterem, przejściami, celem i legendą (bez mini-mapy w rogu; wyjątek: mapa świata)
 - [x] Przegląd prologu: przejście od intro do King Slime'a, poprawki błędów i wydajności, `/code-review`
 - [x] Menu z zakładkami pod Esc: Bohater, Kwiat, Plecak, Mapa, System (szkielet; zakładki dopracujemy osobno)
 
@@ -69,6 +69,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Przedmioty w walce (komenda Item)
 
 ## Etap 2: droga do stolicy
+- [x] Mapa świata od nowa: Hanataka w środku, korzenie i krainy, morze, minimapa, przyspieszenie (F) i skrót losowych walk (B)
+- [x] Staw i skałki mniej „pudełkowate” (nieregularne brzegi, wysokości), jak mapa świata
 - [x] Mapa świata (pierwszy region) w miniaturze, z losowymi walkami i opcją ich wyłączenia (`data/encounters/`)
 - [ ] Miasteczko po drodze, pierwsze misje
 - [ ] Zapis gry (karczma lub punkt zapisu)

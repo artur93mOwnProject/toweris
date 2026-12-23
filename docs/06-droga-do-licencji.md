@@ -7,7 +7,7 @@ oddany do przeglądu. Kolejność i wszystko z `[?]` to propozycje AI, czekają 
 1. [x] **Walka kompletna:** działania umiejętności (efekty), komenda Item, złoto z walk.
 2. [x] **Ekonomia Erabary:** sklep starca (siekiera, mikstura, kamień), pierwszy nauczyciel.
 3. [x] **Mapa świata, region 1:** losowe walki z wyłącznikiem, skałki i staw przy wiosce.
-4. [ ] **Zapis gry i miasteczko po drodze** z pierwszymi misjami.
+4. [ ] **Zapis gry i miasteczko po drodze** z pierwszymi misjami (zaraz za tunelem pod korzeniem, w krainie stolicy).
 5. [ ] **Potwory regionu:** kilka bazowych, warianty żywiołów shaderem (bez generowania każdego).
 6. [ ] **Stolica, Gildia, egzamin część 1:** pomiar siły i walki kandydatów; przyjaciel i wróg.
 7. [ ] **Egzamin części 2 i 3, licencja:** Liść w miejscu Przypinka, Karta Cruxera.

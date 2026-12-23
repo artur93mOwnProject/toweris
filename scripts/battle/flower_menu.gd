@@ -155,7 +155,7 @@ func _process(delta: float) -> void:
 		if held and not _info.visible:
 			_show_info(tr("CMD_FLEE_BLOCKED"))
 		return
-	var done := _flee.update(held, delta)
+	var done := _flee.update(held, SpeedRule.real_delta(delta))  # tempo gry nie skraca trzymania
 	_flee_hint.progress = _flee.progress
 	if done:
 		_finish(CMD_FLEE, null)

@@ -27,7 +27,7 @@ func _ready() -> void:
 	var snapshot := MapSnapshot.new(_map, _ground)
 	add_child(snapshot)
 	var goals := GoalFinder.find(_map.scene_file_path, MapAtlas.info, TalkContext.new(Game.has_flag, Game.is_equipped))
-	var view := MapView.new(snapshot, _hero_cell, _ways(), goals, MAP_BOX.size)
+	var view := MapView.new(snapshot, _hero_cell, _ways(), goals, MAP_BOX.size, _cloud_cover())
 	view.position = MAP_BOX.position + ((MAP_BOX.size - view.size) / 2.0).floor()
 	add_child(UiStyle.make_border(Rect2(view.position, view.size)))
 	add_child(view)
@@ -41,6 +41,12 @@ func _ready() -> void:
 
 func hint() -> String:
 	return tr("MENU_HINT_MAP")
+
+
+## Chmury mapy świata; zwykłe mapy widać całe.
+func _cloud_cover() -> Texture2D:
+	var hud := _map.get_node_or_null("WorldHud") as WorldHud
+	return hud.cover_texture() if hud else null
 
 
 ## Kratki przejść, które dokądś prowadzą.

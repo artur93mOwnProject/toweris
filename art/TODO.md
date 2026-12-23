@@ -112,7 +112,9 @@ Muzyka i dźwięki z PixelLab wymagają wyższego planu (Tier 2); na razie poza 
 ## Gotowe
 - Kadry intro i logo TOWERIS (`assets/intro/`): malowane, zatwierdzone.
 
-## 8. Mapa świata, staw, skałki (2026-12-22, wydane ok. 15 gen.)
+## 8. Mapa świata, staw, skałki (2026-12-22, wydane ok. 15 gen.; 2026-12-23 teren i pień, ok. 97 gen.)
+**2026-12-23 w grze:** kafelki morza, korzeni, lasu, klifów, śniegu i pustkowia (`assets/tiles/*_grass.png`), nowy pień
+Hanataki, chmury, tunel pod korzeniem, źródło. Zostało: bagno jako osobny teren, ikona stolicy, animacja morza.
 **W grze:** mały bohater z chodem, ikony wioski, lasu i gór, Hanataka, pomost, głazy i skała do wspinaczki.
 Zostało: przemalowanie nowych obiektów na paletę gry (różowego i szarości trzeba do niej dopisać) [?],
 ikona miasteczka (etap 4), narożniki klifu (dziś tylko prosta ściana na skałkach), animacja wody.

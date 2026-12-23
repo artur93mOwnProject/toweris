@@ -105,6 +105,8 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Mieszkańcy:** mama i kilku zwykłych mieszkańców, w tym starzec ze sklepu. Nikogo więcej ważnego.
 - **Mama** martwi się o syna, ale rozumie, że każdy marzy o zostaniu Cruxerem.
 - **King Slime** to boss lasu przy wiosce. W prologu atakuje bohatera.
+- **Korzenie Hanataki (2026-12-23):** jak pasma górskie dzielą Nemoto na krainy. Spod nich biją źródła, więc osady leżą
+  przy korzeniach i rzekach; ludzie zbierają żywicę, korę i bursztyn [?].
 - **Układ (projektant, 2026-12-04):** wioska wzdłuż strumienia płynącego od strony Hanataki, kręta droga
   zamiast placu, mały rynek ze studnią i sklepem starca na zakręcie, mostek, domy rozrzucone nierówno.
   Dom bohatera stoi osobno, w lasku. Szkic: `art/concepts/erabara/` (plan_01 to pierwsza wersja z placem, odrzucona).

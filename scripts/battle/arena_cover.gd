@@ -5,6 +5,8 @@ extends RefCounted
 ## z warstw przeszkód przechodzą na czas walki do osobnej kopii warstwy, która znika; uncover() je pokazuje,
 ## put_back() oddaje kafelki na miejsce (kolizje w walce i tak stoją, bo świat jest w pauzie).
 
+const MAX_TILE_CELLS := 8  ## kafelek z przesunięciem sięga najwyżej tyle kratek od swojej kratki
+
 var _objects: Array[Node2D] = []
 var _ghosts := {}  # TileMapLayer (warstwa mapy) -> TileMapLayer (półprzezroczysta kopia)
 var _moved := {}  # TileMapLayer -> Array[Vector2i] kratki przeniesione do kopii
@@ -15,7 +17,7 @@ var _moved := {}  # TileMapLayer -> Array[Vector2i] kratki przeniesione do kopii
 func cover(tree: SceneTree, layers: Array[TileMapLayer], stage: Rect2, tween: Tween) -> void:
 	for node in tree.get_nodes_in_group("blockers"):
 		var sprite := (node as Node).get_node_or_null("Sprite") as Sprite2D
-		if node is MapObject and sprite and (sprite.get_global_transform() * sprite.get_rect()).intersects(stage):
+		if node is MapObject and not node.stays_in_battle and sprite and (sprite.get_global_transform() * sprite.get_rect()).intersects(stage):
 			tween.tween_property(node, "modulate:a", 0.0, BattleBackdrop.FADE_TIME)
 			_objects.append(node)
 	for layer in layers:
@@ -61,7 +63,10 @@ func put_back() -> void:
 ## Kratki warstwy, których narysowany kafelek (z przesunięciem texture_origin) nachodzi na `stage`.
 static func _covering_cells(layer: TileMapLayer, stage: Rect2) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
+	var near := Rect2i(Grid.to_cell(stage.position), Vector2i(stage.size / Grid.TILE_SIZE) + Vector2i.ONE).grow(MAX_TILE_CELLS)
 	for cell in layer.get_used_cells():
+		if not near.has_point(cell):  # duża mapa świata ma tysiące kafelków daleko od walki
+			continue
 		var source := layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
 		if source == null:
 			continue

@@ -223,8 +223,22 @@
 - W losowych walkach regionu 1: slime, grzybek, dzik (projektant).
 - Skałki i staw powstają z pomostem i głazami z PixelLab; wspinaczka później (projektant).
 - [?] Grupy i liczby: slime 1–2 (waga 60), grzybek 1 (25; HP 16, cios 2–4, 6 PD, 4 zł, słaby na ogień, odporny na ziemię), dzik 1 (15; HP 22, cios 3–5, 9 PD, 6 zł, słaby na wiatr).
-- [?] Układ: wejście na mapę świata z północy wioski (droga między domem ochrowym a sklepem, z dala od łowcy); na niej Erabara, góry, lasy, jezioro, Hanataka (tylko widok) i droga na południe do miasteczka, zamknięta do etapu 4. Staw: na wschód od wioski, spokojny. Skałki: na zachód od domu, otwarte po prologu, 3 widoczne slime'y.
+- [?] Układ (część o mapie świata zastąpiona 2026-12-23): wejście na mapę świata z północy wioski (droga między domem ochrowym a sklepem, z dala od łowcy); na niej Erabara, góry, lasy, jezioro, Hanataka (tylko widok) i droga na południe do miasteczka, zamknięta do etapu 4. Staw: na wschód od wioski, spokojny. Skałki: na zachód od domu, otwarte po prologu, 3 widoczne slime'y.
 - [?] Wyłącznik losowych walk w Esc → System działa do zamknięcia gry (zapisu jeszcze nie ma); potwory z losowej walki znikają po każdym jej wyniku.
+
+## 2026-12-23 (mapa świata z Hanataką w środku)
+- Hanataka stoi na samym środku mapy świata, ogromna; pień znika w chmurach, szczytu nigdy nie widać (projektant).
+- Od pnia rozchodzą się korzenie i dzielą ląd na krainy; życie toczy się wokół nich: źródła dają wodę, są też surowce (projektant; szczegóły AI, zaakceptowane). Między krainami przechodzi się pod korzeniami, przejścia otwiera fabuła.
+- Mapy mają być nieregularne i różnorodne, bez uczucia chodzenia po kwadracie (projektant).
+- Świat kończy się morzem, bez murów i bez zawijania krawędzi; później na statku zawraca mgła (zaakceptowane).
+- Przyspieszenie klawiszem F: walka ×1/×2/×3, marsz po mapie świata ×1/×2; dialogi i menu zawsze normalnie (zaakceptowane). Klawisz B: losowe walki wł./wył. na mapie świata.
+- Minimapa w rogu tylko na mapie świata (wyjątek od „bez mini-mapy w rogu”); nieodwiedzone krainy pod chmurami, także pod M (zaakceptowane).
+- [?] Mapa 160×120 kratek; gotowa kraina 1 (Erabara, południowy zachód). Stolica na południowym wschodzie; za korzeniami mokradła (północny zachód), śniegi (północ), pustkowie (północny wschód).
+- [?] Przejście do stolicy to tunel pod korzeniem na wschodzie krainy 1 (zamiast drogi na południe), zamknięty do etapu 4.
+- Miasteczko z etapu 4 stoi zaraz za tunelem pod korzeniem, po drodze do stolicy (projektant).
+- [?] Blisko drzewa kamera unosi się i pokazuje pień z wrotami; do samych wrót z krainy 1 nie da się dojść.
+- Staw i skałki przebudowane według szkicu (propozycja AI, zatwierdzona 2026-12-23): staw ma zatoki, wysepkę i piaszczysty brzeg, skałki to kręta dolina między klifami z uskokami. Las to zwykłe duże drzewa w nierównych kępach (`forest_grass.png` tylko na mapie świata, bo to miniatury).
+- Na wierzch klifów nie da się wejść (brak schodów i rampy); wejście dopiero ze wspinaczką (propozycja AI, zatwierdzona 2026-12-23).
 
 ## Otwarte pytania
 

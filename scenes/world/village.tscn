@@ -909,7 +909,7 @@ area = Rect2i(0, 0, 1, 4)
 position = Vector2(568, 8)
 script = ExtResource("34_162jh")
 target_map = "res://scenes/world/world.tscn"
-spawn_cell = Vector2i(18, 13)
+spawn_cell = Vector2i(40, 83)
 area = Rect2i(0, 0, 4, 1)
 
 [node name="ExitCottage" type="Node2D" parent="." unique_id=879218956]

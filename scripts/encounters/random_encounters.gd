@@ -3,6 +3,8 @@ extends Node
 ## Losowe walki na mapie (mapa świata): dziecko mapy z tabelą spotkań. FloorMap pyta po każdym kroku
 ## bohatera; wyłącznik w menu (System) to `enabled`, czytany przez `is_enabled`.
 
+const GROUP := "random_encounters"  ## po tej grupie poznajemy mapę świata
+
 @export var table: EncounterTable
 
 ## Czy losowe walki są włączone; w grze Game.random_battles, w testach podmiana.
@@ -14,6 +16,7 @@ var _forced := false
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_rng.randomize()
 	reset()
 

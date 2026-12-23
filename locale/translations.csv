@@ -193,6 +193,7 @@ BAG_ATTACK_BONUS,ATK +%d,Atak +%d
 LANGUAGE_NAME,English,Polski
 SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
 SYSTEM_BATTLES,Random battles: < %s >,Losowe walki: < %s >
+HUD_BATTLES,B  Battles: %s,B  Walki: %s
 SYSTEM_ON,On,wł.
 SYSTEM_OFF,Off,wył.
 SYSTEM_QUIT,Quit game,Wyjdź z gry
@@ -283,4 +284,4 @@ TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi w
 TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
 TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
 TEACH_NOTHING_TAG,-,-
-EXIT_LOCKED_ROAD,"The road to town is long. I'm not ready to leave yet.",Droga do miasteczka jest daleka. Jeszcze nie jestem gotów wyruszyć.
+EXIT_LOCKED_ROAD,"A tunnel under the root. The road to the capital goes on from here. I'm not ready to go that far yet.",Tunel pod korzeniem. Dalej prowadzi droga do stolicy. Nie jestem jeszcze gotów iść tak daleko.
