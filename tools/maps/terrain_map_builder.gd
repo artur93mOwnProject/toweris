@@ -13,6 +13,7 @@ const WALKABLE: Array[String] = ["snow", "waste"]
 const MIN_PATH := 6  ## krótsze skrawki drogi (np. odcięte przez rzekę) znikają
 const BLOB_WAVES := 0.4  ## jak mocno falują brzegi kęp (część promienia)
 const MIN_PATCH := 10  ## mniejsze skrawki terenu (wierzchołki) znikają
+const EDGE_GAP := Vector2i(3, 4)  ## odstęp drzew na dole mapy (od, do)
 const WOODS_STEP := Vector2i(2, 2)  ## co ile kratek drzewo w kępie lasu
 
 var _terrain := {}  # nazwa terenu -> zbiór wierzchołków
@@ -54,6 +55,13 @@ func settle_paths() -> void:
 	TerrainShape.keep_away(_path, _taken)
 	TerrainShape.drop_specks(_path, MIN_PATH)
 	_taken.merge(_path)
+
+
+## Trzyma miejsce (np. dom z przejściem dookoła) z dala od terenów i gór dodanych później.
+func keep_clear(cells: Rect2i) -> void:
+	for y in range(cells.position.y, cells.end.y + 1):  # wierzchołków jest o 1 więcej niż kratek
+		for x in range(cells.position.x, cells.end.x + 1):
+			_taken[Vector2i(x, y)] = true
 
 
 func paint_ground() -> void:
@@ -113,6 +121,14 @@ func fill_woods(cells: Dictionary) -> void:
 			var c := Vector2i(x + rng.randi() % 2, y + rng.randi() % 2)
 			if cells.has(c):
 				place_nature(BORDER_TREE_SCENES[rng.randi() % BORDER_TREE_SCENES.size()], c)
+
+
+## Drzewa na samym dole mapy w nierównych odstępach, żeby `seal_border` nie zrobił tam prostego żywopłotu.
+func plant_south_edge() -> void:
+	var x := 0
+	while x < size.x:
+		place_nature(BORDER_TREE_SCENES[rng.randi() % BORDER_TREE_SCENES.size()], Vector2i(x, size.y - 1))
+		x += rng.randi_range(EDGE_GAP.x, EDGE_GAP.y)
 
 
 func _paint(cell: Vector2i, terrain: String, source: int, tile: Vector2i) -> void:
