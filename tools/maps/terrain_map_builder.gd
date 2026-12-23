@@ -15,6 +15,9 @@ const BLOB_WAVES := 0.4  ## jak mocno falują brzegi kęp (część promienia)
 const MIN_PATCH := 10  ## mniejsze skrawki terenu (wierzchołki) znikają
 const EDGE_GAP := Vector2i(3, 4)  ## odstęp drzew na dole mapy (od, do)
 const WOODS_STEP := Vector2i(2, 2)  ## co ile kratek drzewo w kępie lasu
+const UNDERGROWTH_SCENES: Array[String] = ["bush_round", "bush_round", "bush_wide"]
+const THICKET_TREES := 0.6  ## szansa na drzewo na wolnej kratce gęstwiny (mniej niż 1, żeby pnie nie stały w rzędach)
+const THICKET_UNDERGROWTH := 0.4  ## szansa na krzak między pniami gęstwiny
 
 var _terrain := {}  # nazwa terenu -> zbiór wierzchołków
 var _taken := {}  # wierzchołki zajęte przez wszystkie dotychczasowe tereny i drogi
@@ -121,6 +124,17 @@ func fill_woods(cells: Dictionary) -> void:
 			var c := Vector2i(x + rng.randi() % 2, y + rng.randi() % 2)
 			if cells.has(c):
 				place_nature(BORDER_TREE_SCENES[rng.randi() % BORDER_TREE_SCENES.size()], c)
+
+
+## Gęstwina: drzewa tak ciasno, jak pozwalają pnie, a w lukach między nimi krzaki (podszyt).
+func fill_thicket(cells: Dictionary) -> void:
+	for scenes: Array in [BORDER_TREE_SCENES, UNDERGROWTH_SCENES]:
+		var chance := THICKET_TREES if scenes == BORDER_TREE_SCENES else THICKET_UNDERGROWTH
+		for y in size.y:
+			for x in size.x:
+				var c := Vector2i(x, y)
+				if cells.has(c) and rng.randf() < chance:
+					place_nature(scenes[rng.randi() % scenes.size()], c)
 
 
 ## Drzewa na samym dole mapy w nierównych odstępach, żeby `seal_border` nie zrobił tam prostego żywopłotu.

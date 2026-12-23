@@ -1,6 +1,7 @@
 extends SceneTree
-## Buduje mapę lasu prologu (scenes/world/forest_1.tscn) w nowym stylu: gęsty las z kafelków Wang
-## i obiektów natury, kręta ścieżka od wyjścia do domu (dół mapy) w głąb lasu i boczne dróżki na polany.
+## Buduje mapę lasu prologu (scenes/world/forest_1.tscn): kręta ścieżka od wyjścia do domu (dół mapy) w głąb
+## gęstego lasu i boczne dróżki na nieregularne polany w słońcu; w górnych rogach piętrowe góry zamykają las.
+## Pierwszy kadr po przyjściu z domu pokazuje kratki ok. 6–36 × 9–25, więc kępy drzew wchodzą między ścieżki.
 ## Fabuła prologu:
 ## - kłody do porąbania (zadanie mamy), każda z własną flagą `done_flag` (porąbana znika na zawsze),
 ## - slime'y-strażnicy przy kłodach (stoją w miejscu; dopóki żyją, kłody nie da się porąbać),
@@ -13,6 +14,8 @@ extends SceneTree
 const SCENE_PATH := "res://scenes/world/forest_1.tscn"
 const SIZE := Vector2i(40, 26)
 const SEED := 11
+const NOISE_FREQUENCY := 0.16
+const OVERSCAN := 8
 
 const HOME_MAP := "res://scenes/world/home.tscn"
 const HOME_ARRIVAL := Vector2i(26, 1)  # na mapie domu: górna ścieżka (build_home.gd wypisuje tę kratkę)
@@ -43,14 +46,33 @@ const LOG_CELLS: Array[Vector2i] = [Vector2i(7, 9), Vector2i(29, 7), Vector2i(9,
 const GUARD_CELLS: Array[Vector2i] = [Vector2i(8, 9), Vector2i(28, 7), Vector2i(9, 18)]
 ## Slime'y krążące przy ścieżce.
 const WANDER_CELLS: Array[Vector2i] = [Vector2i(20, 16), Vector2i(31, 17)]
-## Polany bez drzew: wokół kłód, na końcu ścieżki i przy slime krążącym na wschodzie (drugi krąży po ścieżce).
-const CLEARINGS: Array[Rect2i] = [
-	Rect2i(4, 7, 7, 5), Rect2i(26, 5, 7, 5), Rect2i(6, 17, 7, 5),
-	Rect2i(17, 5, 7, 4), Rect2i(28, 15, 7, 6),
+## Kępy lasu: [środek, półosie]. Drzewa rosną gęsto, polany to miejsca między kępami.
+const WOODS := [
+	[Vector2(20, 1), Vector2(10, 3.4)], [Vector2(12, 5), Vector2(4, 2.4)], [Vector2(25, 3), Vector2(3, 2.4)],  # północ
+	[Vector2(14, 15.5), Vector2(4.5, 2.6)],  # między ścieżkami do kłód 1 i 3
+	[Vector2(26, 13.5), Vector2(3.6, 3.2)], [Vector2(25, 16.5), Vector2(2, 2)],  # na wschód od głównej ścieżki
+	[Vector2(1, 14), Vector2(3, 6)], [Vector2(2, 23.5), Vector2(5, 3.4)], [Vector2(13, 25), Vector2(6, 2.6)],  # zachód i południe
+	[Vector2(28, 23.5), Vector2(5, 2.8)], [Vector2(35, 24.5), Vector2(6, 3.4)],
+	[Vector2(39, 18), Vector2(3, 7)], [Vector2(35.5, 11), Vector2(4, 2)],  # wschód
 ]
-const TREE_CHANCE := 0.95
-const SHRUB_CHANCE := 0.05
-const DECORATION_CHANCE := 0.07
+## Piętra gór od najniższego, każde z kęp jak wyżej
+const HILLS := [
+	[[Vector2(3, 0), Vector2(8, 3.6)], [Vector2(0, 3), Vector2(3, 3)], [Vector2(38, 1), Vector2(5, 6)], [Vector2(35, -1), Vector2(5, 4)]],
+	[[Vector2(1, -2), Vector2(6, 4)], [Vector2(39, -2), Vector2(4, 5)]],
+]
+## Bez pni: kłody z miejscem pod nimi (korony zasłoniłyby kłodę i strażnika), miejsce,
+## gdzie spada King Slime, i polana slime'a krążącego na wschodzie.
+const OPEN_AREAS: Array[Rect2i] = [
+	Rect2i(5, 8, 6, 6), Rect2i(26, 6, 6, 6), Rect2i(7, 17, 6, 7), Rect2i(17, 18, 8, 6),
+	Rect2i(28, 14, 7, 9),
+]
+const LOG_ROOM := Vector2i.ONE  ## tyle kratek wokół kłody bez krzaków i kwiatków
+const BOULDER_SCENE := "res://scenes/world/objects/world/boulder.tscn"
+const BOULDERS: Array[Vector2i] = [Vector2i(32, 13), Vector2i(5, 17), Vector2i(16, 7)]
+const VINES := 0.2  ## szansa na pnącze na kratce ściany
+const PLANTS := 0.25  ## szansa na roślinę na kratce półki
+const SHRUB_CHANCE := 0.06
+const DECORATION_CHANCE := 0.12
 
 
 func _initialize() -> void:
@@ -58,18 +80,28 @@ func _initialize() -> void:
 		push_error("Mapa %s już istnieje. Użyj -- --force, żeby ją nadpisać." % SCENE_PATH)
 		quit(1)
 		return
-	var map := WangMapBuilder.new("Forest1", SIZE, SEED)
+	var map := HillMapBuilder.new("Forest1", SIZE, SEED)
+	map.overscan = OVERSCAN
+	var noise := FastNoiseLite.new()
+	noise.seed = SEED
+	noise.frequency = NOISE_FREQUENCY
 	for points: Array in PATHS:
 		var typed: Array[Vector2i] = []
 		typed.assign(points)
 		map.add_path(typed, PATH_WIDTH)
+	map.settle_paths()
+	for area in OPEN_AREAS:
+		map.keep_clear(area)
+	map.add_hills(map.tiers(HILLS, noise))
 	map.paint_ground()
-	for clearing in CLEARINGS:
-		map.reserve(clearing)
 	_add_logs_and_guards(map)
-	map.forest_border()
-	map.scatter_nature_trees(Rect2i(2, 2, SIZE.x - 4, SIZE.y - 4), TREE_CHANCE, 0)
-	map.seal_border()
+	for cell in BOULDERS:
+		map.add_checked(BOULDER_SCENE, cell)
+	map.plant_south_edge()  # przed gęstwiną, bo jej podszyt zająłby miejsce i został prosty żywopłot
+	map.fill_thicket(_woods(map, noise))
+	map.seal_border(1)
+	map.hang_vines(VINES)
+	map.plant_shelves(PLANTS)
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)
 	var exit_area := map.edge_area(Vector2i.DOWN)
@@ -79,17 +111,28 @@ func _initialize() -> void:
 	for i in WANDER_CELLS.size():
 		map.add_monster(SLIME_SCENE, "SlimeWander%d" % (i + 1), WANDER_CELLS[i])
 	_add_king_slime(map)
-	map.add_ambience()
+	map.add_ambience(true)
 	map.add_hero(arrival)
 	print("Przybycie z domu: ", arrival, " (wpisz jako FOREST_ARRIVAL w build_home.gd)")
 	map.save(SCENE_PATH)
 	quit()
 
 
-func _add_logs_and_guards(map: WangMapBuilder) -> void:
+## Kratki pni: kępy bez OPEN_AREAS. Pień ma 3×2 kratki (w bok i w górę od swojej), stąd zapas wokół polany.
+func _woods(map: HillMapBuilder, noise: FastNoiseLite) -> Dictionary:
+	var cells := map.blobs(WOODS, noise)
+	for area in OPEN_AREAS:
+		for y in range(area.position.y, area.end.y + 1):
+			for x in range(area.position.x - 1, area.end.x + 1):
+				cells.erase(Vector2i(x, y))
+	return cells
+
+
+func _add_logs_and_guards(map: HillMapBuilder) -> void:
 	for i in LOG_CELLS.size():
 		# set() zamiast pól: skrypt narzędzia nie zna typów zależnych od autoloadów (Interactable, Monster)
 		var log_node: Node2D = map.add_object(LOG_SCENE, LOG_CELLS[i])
+		map.reserve(Rect2i(LOG_CELLS[i] - LOG_ROOM, LOG_ROOM * 2 + Vector2i.ONE))
 		log_node.name = "FallenLog%d" % (i + 1)
 		log_node.set("done_flag", "forest_log_%d_chopped" % (i + 1))
 		var guard := map.add_monster(SLIME_SCENE, "SlimeGuard%d" % (i + 1), GUARD_CELLS[i])
@@ -99,7 +142,7 @@ func _add_logs_and_guards(map: WangMapBuilder) -> void:
 		log_node.set("guarded_dialogue", load(GUARDED_DIALOGUE))
 
 
-func _add_king_slime(map: WangMapBuilder) -> void:
+func _add_king_slime(map: HillMapBuilder) -> void:
 	var king := map.add_monster(KING_SCENE, "KingSlime", KING_CELL)
 	king.set("ambush_only", true)
 	king.set("defeat_flag", KING_DEFEAT_FLAG)
