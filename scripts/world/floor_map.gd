@@ -12,6 +12,8 @@ extends Node2D
 ## Rozmowa może zamknąć rozdział planszą (ChapterCard), np. koniec prologu u mamy.
 ## Po rozmowie ze sklepikarzem albo nauczycielem (TalkRule.trader) otwiera się okno ofert (TradeMenu).
 ## Esc otwiera menu z zakładkami (TabbedMenu), M od razu zakładkę mapy.
+## Mapa z dzieckiem RandomEncounters (mapa świata) ma losowe walki: potwory pojawiają się tylko na czas
+## walki i po każdym jej wyniku znikają.
 
 signal battle_started(monster: Monster)
 signal battle_finished(monster: Monster, result: Battle.Result)
@@ -39,6 +41,7 @@ var party: Array[Battler]:
 
 var _hero: Hero
 var _hero_start := Vector2i.ZERO
+var _encounters: RandomEncounters  # null = na tej mapie nie ma losowych walk
 
 
 func _ready() -> void:
@@ -60,6 +63,8 @@ func _ready() -> void:
 			child.map_requested.connect(_on_map_requested)
 		elif child is Monster:
 			child.encountered.connect(_on_encounter)
+		elif child is RandomEncounters:
+			_encounters = child
 	if _hero:
 		var hud := QuestHud.new()
 		hud.name = "QuestHud"
@@ -96,7 +101,10 @@ func _place_arriving_hero() -> void:
 
 func _on_hero_stepped(cell: Vector2i) -> void:
 	var exit := _exit_at(cell)
-	if exit == null or exit.is_locked():
+	if exit == null:
+		_roll_encounter()
+		return
+	if exit.is_locked():
 		return
 	_hero.release_keys()
 	var door := _door_at(cell)
@@ -263,43 +271,88 @@ func _exit_at(cell: Vector2i) -> MapExit:
 	return null
 
 
-## Walka z potworem; zwraca, czy bohater wygrał.
+## Losowa walka po kroku (mapa świata); potwory wyskakują obok bohatera.
+func _roll_encounter() -> void:
+	if _encounters == null or in_battle or Game.changing_map:
+		return
+	var group := _encounters.step()
+	if group.is_empty():
+		return
+	_hero.release_keys()  # inaczej trzymany klawisz zrobiłby jeszcze krok
+	var spots := EncounterSpots.find(_hero.cell, _hero.facing, group.size(), _hero.can_enter)
+	var monsters: Array[Monster] = []
+	for i in group.size():
+		monsters.append(_spawn_monster(group[i], spots[i]))
+	await _fight(monsters, true)
+	for monster in monsters:
+		if is_instance_valid(monster):  # po ucieczce i przegranej nie mogą zostać na mapie
+			monster.vanish()
+			monster.queue_free()
+
+
+## Potwór z losowej walki: stoi w miejscu i żyje tylko do jej końca.
+func _spawn_monster(scene: PackedScene, cell: Vector2i) -> Monster:
+	var monster: Monster = scene.instantiate()
+	monster.name = "Encounter" + monster.name
+	monster.wander = false
+	monster.position = Grid.to_position(cell)
+	monster.ground = get_node("Ground")
+	monster.obstacles = get_node("Obstacles")
+	monster.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(monster, true)
+	return monster
+
+
+## Walka z potworem z mapy; zwraca, czy bohater wygrał.
 ## `can_flee` = false przy zasadzce (i później przy bossach): z takiej walki nie da się uciec.
 func _on_encounter(monster: Monster, can_flee := true) -> bool:
+	var monsters: Array[Monster] = [monster]
+	return await _fight(monsters, can_flee)
+
+
+## Walka z grupą potworów stojących na mapie; zwraca, czy bohater wygrał.
+func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	if in_battle or Game.changing_map:
 		return false
 	in_battle = true
 	get_tree().paused = true
-	battle_started.emit(monster)
+	battle_started.emit(monsters[0])
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	battle.inventory = Game.inventory
 	battle.bestiary = Game.bestiary
 	battle.wallet = Game.wallet
 	add_child(battle)
-	var enemies: Array[Battler] = [Battler.new(monster.stats)]
+	var enemies: Array[Battler] = []
+	for monster in monsters:
+		enemies.append(Battler.new(monster.stats))
 	var heroes: Array[Hero] = [_hero]
-	var monsters: Array[Monster] = [monster]
 	battle.stage_on(self, heroes, monsters, _hero.can_enter, can_flee)
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
 	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var result: Battle.Result = await battle.finished
 	var won := result == Battle.Result.WON
-	var after_battle: Dialogue = null
+	var after_battle: Array[Dialogue] = []
 	if won:
 		Game.set_flag(BATTLE_TUTORIAL_FLAG)
-		if not monster.defeat_flag.is_empty():
-			Game.set_flag(monster.defeat_flag)
-		after_battle = monster.defeat_dialogue
-		monster.queue_free()
+		for monster in monsters:
+			if not monster.defeat_flag.is_empty():
+				Game.set_flag(monster.defeat_flag)
+			if monster.defeat_dialogue:
+				after_battle.append(monster.defeat_dialogue)
+			monster.vanish()
+			monster.queue_free()
 	elif result == Battle.Result.LOST:
 		for member in party:
 			member.heal_full()
 		_hero.place_at(_hero_start)
 	else:
-		monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
+		for monster in monsters:
+			monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
-	battle_finished.emit(monster, result)
-	await DialogueService.play(after_battle)  # pusty = nic
+	if _encounters:
+		_encounters.reset()
+	battle_finished.emit(monsters[0], result)
+	for dialogue in after_battle:
+		await DialogueService.play(dialogue)
 	return won
-

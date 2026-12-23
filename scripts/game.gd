@@ -15,6 +15,7 @@ var spawn_facing := Vector2i.DOWN
 var spawn_walk: Array[Vector2i] = []  # kroki bohatera po schodach na nowej mapie (MapExit.arrival_walk)
 var spawn_lift: Array[int] = []  # wysokość bohatera na tych krokach (MapExit.arrival_lift)
 var changing_map := false
+var random_battles := true  # wyłącznik losowych walk (menu, System); do zamknięcia gry
 var flags := {}  # flagi fabularne, np. "quest_firewood" (co już się wydarzyło)
 var inventory := Inventory.new()  # plecak drużyny
 var wallet := Wallet.new()  # złoto drużyny

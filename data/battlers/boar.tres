@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_boar/south.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/boar_frames.tres" id="9_frames"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "NAME_BOAR"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
+max_hp = 22
+attack = 1
+damage_min = 2
+damage_max = 4
+speed = 4
+luck = 2
+xp_reward = 9
+gold_reward = 6
+weak_to = Array[int]([4])

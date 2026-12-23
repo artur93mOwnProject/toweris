@@ -415,8 +415,12 @@ open_flag = "quest_firewood"
 [node name="ExitRocks" type="Node2D" parent="." unique_id=10251945]
 position = Vector2(8, 136)
 script = ExtResource("14_jxxfb")
+target_map = "res://scenes/world/rocks.tscn"
+spawn_cell = Vector2i(34, 14)
+spawn_facing = Vector2i(-1, 0)
 area = Rect2i(0, 0, 1, 4)
 locked_dialogue = ExtResource("16_qrfjf")
+open_flag = "prologue_done"
 
 [node name="ExitVillage" type="Node2D" parent="." unique_id=1302206096]
 position = Vector2(568, 248)

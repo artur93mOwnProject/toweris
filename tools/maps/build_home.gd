@@ -2,7 +2,7 @@ extends SceneTree
 ## Buduje mapę „dom bohatera i okolica” (pierwszy ekran gry) w nowym stylu: polana w lasku,
 ## miejsce pod dom i trzy ścieżki do wyjść: do lasu (północ), na skałki (zachód), do wioski (wschód).
 ## Przejścia: drzwi domu otwarte; do lasu dopiero po rozmowie z mamą (flaga quest_firewood);
-## na skałki zamknięte; do wioski dopiero po prologu (flaga prologue_done).
+## na skałki i do wioski dopiero po prologu (flaga prologue_done).
 ## Narracja jest w intro (scenes/intro/intro.tscn), które przenosi bohatera tutaj.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_home.gd [-- --force]
@@ -26,7 +26,9 @@ const LOCKED_SEE_MOM := "res://data/dialogues/locked_see_mom.tres"
 const QUEST_FIREWOOD := "quest_firewood"  # mama zleciła drewno: las się otwiera
 const VILLAGE_MAP := "res://scenes/world/village.tscn"
 const VILLAGE_ARRIVAL := Vector2i(1, 27)  # zachodni brzeg wioski (build_village.gd wypisuje tę kratkę)
-const QUEST_PROLOGUE := "prologue_done"  # po prologu wioska się otwiera
+const QUEST_PROLOGUE := "prologue_done"  # po prologu wioska i skałki się otwierają
+const ROCKS_MAP := "res://scenes/world/rocks.tscn"
+const ROCKS_ARRIVAL := Vector2i(34, 14)  # wschodni brzeg skałek (build_rocks.gd wypisuje tę kratkę)
 const HOUSE_MAP := "res://scenes/world/house_ground.tscn"
 const HOUSE_ARRIVAL := Vector2i(7, 14)  # na parterze tuż za drzwiami (build_house_ground.gd)
 
@@ -80,7 +82,7 @@ func _add_exits(map: WangMapBuilder) -> Array[Rect2i]:
 	var west := map.edge_area(Vector2i.LEFT)
 	var east := map.edge_area(Vector2i.RIGHT)
 	map.add_exit("ExitForest", north, FOREST_MAP, FOREST_ARRIVAL, Vector2i.UP, LOCKED_SEE_MOM, QUEST_FIREWOOD)
-	map.add_exit("ExitRocks", west, "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	map.add_exit("ExitRocks", west, ROCKS_MAP, ROCKS_ARRIVAL, Vector2i.LEFT, LOCKED_CHORES, QUEST_PROLOGUE)
 	map.add_exit("ExitVillage", east, VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.RIGHT, LOCKED_CHORES, QUEST_PROLOGUE)
 	map.add_exit("ExitDoor", Rect2i(HOUSE_DOOR, Vector2i.ONE), HOUSE_MAP, HOUSE_ARRIVAL, Vector2i.UP)
 	# Las wraca tutaj: tę kratkę wpisz w ExitHome w forest_1.tscn (spawn_cell).

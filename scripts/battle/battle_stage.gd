@@ -39,6 +39,8 @@ func place(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_sta
 	_heroes = heroes
 	_monsters = monsters
 	_can_stand = can_stand
+	for hero in _heroes:
+		hero.set_battle_look(true)
 	camera = CameraDirector.new(get_viewport().get_camera_2d())
 	_backdrop = BattleBackdrop.new()
 	_backdrop.name = "BattleBackdrop"  # węzły na mapie zawsze z nazwą (zob. tests/maps/test_scene_names.gd)
@@ -122,6 +124,8 @@ func leave() -> void:
 		if returns_home(b, _party):
 			a.visual.modulate = Color.WHITE
 			a.visual.material = null
+	for hero in _heroes:
+		hero.set_battle_look(false)
 	_heroes[0].face(facing_after(_homes[_party[0]], _homes[_enemies[0]]))
 	camera.release()
 	for node in _hidden:

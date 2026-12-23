@@ -6,7 +6,7 @@ oddany do przeglądu. Kolejność i wszystko z `[?]` to propozycje AI, czekają 
 ## Etapy
 1. [x] **Walka kompletna:** działania umiejętności (efekty), komenda Item, złoto z walk.
 2. [x] **Ekonomia Erabary:** sklep starca (siekiera, mikstura, kamień), pierwszy nauczyciel.
-3. [ ] **Mapa świata, region 1:** losowe walki z wyłącznikiem, skałki i staw przy wiosce.
+3. [x] **Mapa świata, region 1:** losowe walki z wyłącznikiem, skałki i staw przy wiosce.
 4. [ ] **Zapis gry i miasteczko po drodze** z pierwszymi misjami.
 5. [ ] **Potwory regionu:** kilka bazowych, warianty żywiołów shaderem (bez generowania każdego).
 6. [ ] **Stolica, Gildia, egzamin część 1:** pomiar siły i walki kandydatów; przyjaciel i wróg.

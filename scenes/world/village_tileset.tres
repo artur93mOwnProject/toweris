@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/tiles/grass_path.png" id="1_tex"]
 [ext_resource type="Texture2D" path="res://assets/tiles/water_grass.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/tiles/rock_grass.png" id="3_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="Src_grass_path"]
 texture = ExtResource("1_tex")
@@ -41,6 +42,13 @@ texture = ExtResource("2_tex")
 3:2/0 = 0
 3:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="Src_rock_grass"]
+texture = ExtResource("3_tex")
+0:6/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+
 [resource]
 sources/0 = SubResource("Src_grass_path")
 sources/1 = SubResource("Src_water_grass")
+sources/2 = SubResource("Src_rock_grass")

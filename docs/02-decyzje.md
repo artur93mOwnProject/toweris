@@ -217,6 +217,15 @@
 - Pierwszy zestaw ekwipunku: Leather Cap (+1 obrona), Leather Jerkin (+2 obrona), Leather Boots (+1 szybkość), Wooden Shield (+1 obrona, +1 obrona magiczna), Hanataka Leaf Pin (+1 szczęście) i siekiera (+2 atak); to zwykły ekwipunek bez aury, sety z aurą później (propozycja AI, zatwierdzona 2026-12-17).
 - Przypinka z liściem nie ma warstwy na postaci (za mała, ok. 5×6 px), widać ją tylko jako ikonę w ramce; pozostałe rzeczy mają warstwy (projektant).
 
+## 2026-12-22 (mapa świata, region 1)
+- Mapa świata w miniaturze jak w JRPG: mały bohater, wioska i las jako ikony (projektant).
+- Losowe walki umiarkowanie: 8 bezpiecznych kroków po wejściu i po walce, potem 6% na krok (projektant); liczby w `data/encounters/region_1.tres`.
+- W losowych walkach regionu 1: slime, grzybek, dzik (projektant).
+- Skałki i staw powstają z pomostem i głazami z PixelLab; wspinaczka później (projektant).
+- [?] Grupy i liczby: slime 1–2 (waga 60), grzybek 1 (25; HP 16, cios 2–4, 6 PD, 4 zł, słaby na ogień, odporny na ziemię), dzik 1 (15; HP 22, cios 3–5, 9 PD, 6 zł, słaby na wiatr).
+- [?] Układ: wejście na mapę świata z północy wioski (droga między domem ochrowym a sklepem, z dala od łowcy); na niej Erabara, góry, lasy, jezioro, Hanataka (tylko widok) i droga na południe do miasteczka, zamknięta do etapu 4. Staw: na wschód od wioski, spokojny. Skałki: na zachód od domu, otwarte po prologu, 3 widoczne slime'y.
+- [?] Wyłącznik losowych walk w Esc → System działa do zamknięcia gry (zapisu jeszcze nie ma); potwory z losowej walki znikają po każdym jej wyniku.
+
 ## Otwarte pytania
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

@@ -1,6 +1,8 @@
 keys,en,pl
 NAME_HERO,Hero,Bohater
 NAME_SLIME,Slime,Slime
+NAME_MUSHROOM,Mushroom,Grzybek
+NAME_BOAR,Wild Boar,Dzik
 CMD_ATTACK,Attack,Atak
 CMD_SKILL,Skills,Umiejętności
 CMD_EQUIP,Equip,Ekwipunek
@@ -167,6 +169,12 @@ MAP_HOME,Outside home,Przed domem
 MAP_FOREST_1,Forest,Las
 MAP_HERO_ROOM,Your room,Twój pokój
 MAP_HOUSE_GROUND,Ground floor,Parter
+MAP_VILLAGE,Erabara,Erabara
+MAP_SHOP,Shop,Sklep
+MAP_COTTAGE,Cottage,Chata
+MAP_WORLD,World map,Mapa świata
+MAP_POND,Pond,Staw
+MAP_ROCKS,Crags,Skałki
 MAP_LEGEND,Legend,Legenda
 MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
@@ -184,6 +192,9 @@ BAG_EMPTY,Your bag is empty.,Plecak jest pusty.
 BAG_ATTACK_BONUS,ATK +%d,Atak +%d
 LANGUAGE_NAME,English,Polski
 SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
+SYSTEM_BATTLES,Random battles: < %s >,Losowe walki: < %s >
+SYSTEM_ON,On,wł.
+SYSTEM_OFF,Off,wył.
 SYSTEM_QUIT,Quit game,Wyjdź z gry
 SYSTEM_QUIT_ASK,Really quit? Progress is not saved yet.,Na pewno wyjść? Postęp nie jest jeszcze zapisywany.
 SYSTEM_QUIT_HINT,Enter: quit   Esc: back,Enter: wyjdź   Esc: wróć
@@ -229,6 +240,7 @@ VILLAGER_CHILD_1,"Race you to the bridge! ...Not today? Fine, I'll wait.","Kto p
 VILLAGER_HUNTER_1,"Slimes have been bolder lately. Keep your axe close, kid.","Slime'y śmielsze ostatnio. Trzymaj siekierę pod ręką, dzieciaku."
 SIGN_VILLAGE_WEST,"West: the road home, and the rocks beyond it.","Zachód: droga do domu, a za nim skały."
 SIGN_VILLAGE_EAST,East: the pond.,Wschód: staw.
+SIGN_VILLAGE_NORTH,North: the road out into the world.,Północ: droga w szeroki świat.
 NOTICE_VILLAGE_1,"The notices mention a missing hen, a harvest fair soon, and an old poster about the Cruxer Guild exam.","Na ogłoszeniach: zaginiona kura, wkrótce jarmark żniwny i stary plakat o egzaminie Gildii Cruxerów."
 BATTLE_HEALS,%s recovers %d HP.,%s odzyskuje %d HP.
 BATTLE_POWER_UP,%s feels stronger!,%s czuje przypływ siły!
@@ -271,3 +283,4 @@ TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi w
 TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
 TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
 TEACH_NOTHING_TAG,-,-
+EXIT_LOCKED_ROAD,"The road to town is long. I'm not ready to leave yet.",Droga do miasteczka jest daleka. Jeszcze nie jestem gotów wyruszyć.

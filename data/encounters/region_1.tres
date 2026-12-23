@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/encounter_table.gd" id="table"]
+[ext_resource type="Script" path="res://scripts/encounters/encounter_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="slime"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/mushroom.tscn" id="mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/boar.tscn" id="boar"]
+
+[sub_resource type="Resource" id="e_slime"]
+script = ExtResource("entry")
+monster = ExtResource("slime")
+weight = 60
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_mushroom"]
+script = ExtResource("entry")
+monster = ExtResource("mushroom")
+weight = 25
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_boar"]
+script = ExtResource("entry")
+monster = ExtResource("boar")
+weight = 15
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("table")
+safe_steps = 8
+chance = 0.06
+entries = Array[ExtResource("entry")]([SubResource("e_slime"), SubResource("e_mushroom"), SubResource("e_boar")])

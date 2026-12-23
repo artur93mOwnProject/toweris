@@ -8,6 +8,9 @@ extends WangMapBuilder
 const VILLAGE_TILESET := "res://scenes/world/village_tileset.tres"
 const WATER_WANG := preload("res://data/tiles/grass_path_wang.tres")  # ten sam układ 4×4 co trawa ↔ ścieżka
 const WATER_SOURCE := 1
+const CLIFF_SOURCE := 2  ## klif z rock_grass.png (tylko proste, poziome kafelki)
+const CLIFF_PLATEAU := Vector2i(0, 6)
+const CLIFF_ROWS: Array[Vector2i] = [Vector2i(3, 0), Vector2i(3, 1)]  ## krawędź płaskowyżu, ściana
 
 var _water := {}  # wierzchołki wody
 
@@ -76,11 +79,29 @@ func carve_bridge(area: Rect2i) -> void:
 
 ## Grafika mostku (zwykły obiekt bez kolizji) wyrównana do `area`; stoi o rząd wyżej, więc bohater zawsze jest nad nią.
 func add_bridge_sprite(scene_path: String, area: Rect2i) -> void:
-	var bridge: Node2D = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	root.add_child(bridge)
-	bridge.owner = root
-	bridge.position = Grid.to_position(area.position + Vector2i(area.size.x / 2, -1))
+	add_bridge_sprite_at(scene_path, area.position + Vector2i(area.size.x / 2, -1))
+
+
+## Grafika bez kolizji (np. pomost) z węzłem na kratce `cell`; jak daleko sięga, ustawia jej scena.
+func add_bridge_sprite_at(scene_path: String, cell: Vector2i) -> void:
+	var sprite: Node2D = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	root.add_child(sprite)
+	sprite.owner = root
+	sprite.position = Grid.to_position(cell)
 
 
 func is_free(cell: Vector2i) -> bool:
 	return super(cell) and not is_water(cell)
+
+
+## Pozioma ściana skalna u góry mapy: `plateau` rzędów płaskowyżu, pod nim rząd krawędzi i rząd ściany.
+## Wszystkie te rzędy blokują ruch (kafelki w warstwie Obstacles), więc nie trzeba na nich brzegu lasu.
+func add_cliff(plateau: int) -> void:
+	for y in plateau + CLIFF_ROWS.size():
+		var tile: Vector2i = CLIFF_ROWS[y - plateau] if y >= plateau else CLIFF_PLATEAU
+		for x in size.x:
+			var c := Vector2i(x, y)
+			ground.set_cell(c, CLIFF_SOURCE, tile)
+			obstacles.set_cell(c, CLIFF_SOURCE, tile)
+			_blocked[c] = true
+			_solid[c] = true

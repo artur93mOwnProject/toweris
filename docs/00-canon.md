@@ -14,6 +14,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - Poziomy drzewa to lochy wewnątrz pnia, każdy w innym stylu i z trudnym bossem.
 - Co kilka poziomów jest mniejszy świat wyżej, po którym się lata.
 - Walki: losowe na mapie świata (z możliwością wyłączenia), widoczne potwory w lokacjach.
+- Mapa świata w miniaturze jak w JRPG (mały bohater, miejsca jako ikony).
 
 ## Fabuła
 - **Cruxerzy** to wojownicy, którzy wspinają się na Hanatakę. Potrzebna jest licencja z egzaminu Gildii Cruxerów: Liść Hanataki (odznaka na szalu, klucz do drzwi drzewa) i Karta Cruxera. Szale to tradycja Cruxerów.

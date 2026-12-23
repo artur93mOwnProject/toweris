@@ -3,7 +3,7 @@ extends SceneTree
 ## na strumieniu, owalny rynek ze studnią i straganami, młyn nad strumieniem, sklep starca, chata
 ## mieszkańców i trzy domy rozrzucone na różnych głębokościach, każdy z własną ścieżką do drzwi;
 ## ogródki z płotami, huśtawka na wielkim dębie, tablica ogłoszeń, ławki, rabaty, beczki, wóz z sianem,
-## latarnie i drogowskaz. Wokół las; wyjścia: zachód = dom bohatera, wschód = staw (na razie zamknięte).
+## latarnie i drogowskaz. Wokół las; wyjścia: zachód = dom bohatera, wschód = staw, północ = mapa świata.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_village.gd [-- --force]
 
@@ -14,7 +14,10 @@ const OBJ := "res://scenes/world/objects/village/"
 
 const HOME_MAP := "res://scenes/world/home.tscn"
 const HOME_ARRIVAL := Vector2i(34, 16)  # na mapie domu: wschodni brzeg, ścieżka do wioski (build_home.gd: kratki przejścia 35,15–18)
-const LOCKED_CHORES := "res://data/dialogues/locked_chores.tres"
+const POND_MAP := "res://scenes/world/pond.tscn"
+const POND_ARRIVAL := Vector2i(1, 11)  # zachodni brzeg stawu (build_pond.gd wypisuje tę kratkę)
+const WORLD_MAP := "res://scenes/world/world.tscn"
+const WORLD_ARRIVAL := Vector2i(18, 13)  # pod ikoną wioski na mapie świata (build_world.gd)
 const SHOP_MAP := "res://scenes/world/shop.tscn"
 const COTTAGE_MAP := "res://scenes/world/cottage.tscn"
 const ROOM_ARRIVAL := Vector2i(7, 14)  # we wnętrzach tuż za drzwiami (build_village_rooms.gd); ulica przed drzwiami: kratka pod drzwiami w ROOMS
@@ -29,6 +32,7 @@ const PATHS := [
 	[Vector2i(42, 22), Vector2i(43, 19), Vector2i(44, 17)],  # do sklepu
 	[Vector2i(51, 19), Vector2i(53, 16), Vector2i(54, 14)],  # do kamiennego domu
 	[Vector2i(31, 28), Vector2i(32, 32), Vector2i(29, 36), Vector2i(26, 37)],  # na południe do drewnianego domu
+	[Vector2i(38, 24), Vector2i(36, 18), Vector2i(37, 9), Vector2i(37, -2)],  # w świat (północ)
 ]
 const PATH_WIDTH := 3.0
 ## Odcinki pod drzwiami: 2 wierzchołki szerokości = pełna kratka dokładnie pod drzwiami (3 rzędy w dół od drzwi),
@@ -136,11 +140,15 @@ func _initialize() -> void:
 	var west := map.edge_area(Vector2i.LEFT)
 	var east := map.edge_area(Vector2i.RIGHT)
 	map.add_exit("ExitHome", west, HOME_MAP, HOME_ARRIVAL, Vector2i.LEFT)
-	map.add_exit("ExitPond", east, "", Vector2i.ZERO, Vector2i.DOWN, LOCKED_CHORES)
+	var north := map.edge_area(Vector2i.UP)
+	map.add_exit("ExitPond", east, POND_MAP, POND_ARRIVAL, Vector2i.RIGHT)
+	map.add_exit("ExitWorld", north, WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitCottage", Rect2i(COTTAGE_DOOR, Vector2i.ONE), COTTAGE_MAP, ROOM_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitShop", Rect2i(SHOP_DOOR, Vector2i.ONE), SHOP_MAP, ROOM_ARRIVAL, Vector2i.UP)
-	map.report_leaks(START, [west, east] as Array[Rect2i])
+	map.report_leaks(START, [west, east, north] as Array[Rect2i])
 	print("Przybycie z domu: ", MapBuilder.arrival_cell(west, Vector2i.LEFT), " (obszar ", west, ")")
+	print("Przybycie ze stawu: ", MapBuilder.arrival_cell(east, Vector2i.RIGHT), " (obszar ", east, ")")
+	print("Przybycie ze świata: ", MapBuilder.arrival_cell(north, Vector2i.UP), " (obszar ", north, ")")
 	map.add_ambience()
 	map.add_hero(START)
 	map.save(SCENE_PATH)

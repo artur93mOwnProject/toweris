@@ -17,6 +17,8 @@ extends SceneTree
 ##                                       do oglądania płynności ruchu i animacji
 ##   cell:21,16                          sprawdź, czy bohater stoi na tej kratce (inaczej FAIL)
 ##   still                               potwory przestają krążyć (test jest powtarzalny)
+##   encounter                           następny krok zacznie losową walkę (mapa świata)
+##   battles:off / battles:on            wyłącz / włącz losowe walki
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
 ##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
@@ -49,7 +51,7 @@ extends SceneTree
 ## Kod wyjścia: 0 = wszystko OK, 1 = jakiś FAIL.
 
 const MOVES := {"up": "move_up", "down": "move_down", "left": "move_left", "right": "move_right"}
-const STUCK_FRAMES := 30  # tyle klatek bez kroku = bohater utknął
+const STUCK_MSEC := 600  # tyle bez kroku = bohater utknął (czas, bo bez vsync klatki lecą szybciej niż 60/s)
 const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
 ## Nazwy wyników walki w logu, w kolejności Battle.Result (WON, LOST, FLED).
 const BATTLE_RESULT_NAMES: Array[String] = ["wygrana", "przegrana", "ucieczka"]
@@ -101,15 +103,16 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			_steps = 0
 			var before: Vector2i = _hero.cell
 			_held_action = MOVES[verb]
-			var idle := 0
 			var last := 0
-			while _steps < _want and idle < STUCK_FRAMES and is_instance_valid(_hero):
+			var last_step := Time.get_ticks_msec()
+			while _steps < _want and Time.get_ticks_msec() - last_step < STUCK_MSEC and is_instance_valid(_hero):
 				# Ponawiaj wciśnięcie: utrata fokusu okna kasuje wciśnięte klawisze.
 				if _held_action != "" and not Input.is_action_pressed(_held_action):
 					_action(_held_action, true)
 				await process_frame
-				idle = idle + 1 if _steps == last else 0
-				last = _steps
+				if _steps != last:
+					last = _steps
+					last_step = Time.get_ticks_msec()
 			_release()
 			if not is_instance_valid(_hero):
 				print("%s: bohater zniknął ze sceny (zmiana mapy?)" % command)
@@ -143,6 +146,12 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			for m in get_nodes_in_group("monsters"):
 				m.set("wander", false)
 			print("STILL potwory stoją")
+		elif verb == "encounter":
+			(_scene.find_children("*", "RandomEncounters", false, false)[0] as Node).call("force_next")
+			print("ENCOUNTER następny krok zacznie walkę")
+		elif verb == "battles":
+			root.get_node("Game").set("random_battles", arg == "on")
+			print("BATTLES losowe walki: ", arg)
 		elif verb == "monsters":
 			await _frames(2)  # queue_free usuwa potwora dopiero w kolejnej klatce
 			var count := get_nodes_in_group("monsters").size()
@@ -235,7 +244,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				if _choosing_command(root):
 					_action("flee_left", true)
 					_action("flee_right", true)
-					await _frames(int(FleeHold.TIME * 60) + 30)
+					await create_timer(FleeHold.TIME + 0.5).timeout
 					_action("flee_left", false)
 					_action("flee_right", false)
 					tries += 1

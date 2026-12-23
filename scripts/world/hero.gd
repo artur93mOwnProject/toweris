@@ -34,6 +34,10 @@ const HOP_HEIGHT := 8.0  ## piksele w najwyższym punkcie skoku
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
+@export_group("Mapa świata")
+@export var map_frames: SpriteFrames  ## mały bohater na mapie świata; puste = `frames` także na mapie
+@export var map_offset := Vector2.ZERO  ## przesunięcie sprite'a dla `map_frames` (stopy na pozycji węzła)
+@export var map_shadow := Vector2i.ZERO  ## cień pod małym bohaterem
 
 var cell := Vector2i.ZERO
 var facing := Vector2i.DOWN
@@ -42,15 +46,21 @@ var _moving := false
 var _duration := 0.2  # czas bieżącego kroku (chód albo bieg)
 var _gait := RUN  # prefiks animacji bieżącego kroku (walk_ / run_)
 var _walk: WalkCycle
+var _look: SpriteFrames  # klatki rysowane teraz: map_frames na mapie świata, w walce zawsze frames
+var _full_offset := Vector2.ZERO
+var _full_shadow := Vector2i.ZERO
 var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na początku
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _camera: Camera2D = $Camera
+@onready var _shadow: DropShadow = $Shadow
 
 
 func _ready() -> void:
 	add_to_group("hero")
-	_walk = WalkCycle.new(frames.get_frame_count(WALK + DIRECTION_NAMES[Vector2i.DOWN]))
+	_full_offset = _sprite.offset
+	_full_shadow = _shadow.size
+	set_battle_look(false)
 	cell = Grid.to_cell(position)
 	position = Grid.to_position(cell)
 	_set_facing(facing)
@@ -230,13 +240,23 @@ func _move_tween(lift := 0) -> Tween:
 
 
 func _show_walk_frame(progress: float) -> void:
-	_sprite.texture = frames.get_frame_texture(_gait + DIRECTION_NAMES[facing], _walk.frame_at(progress))
+	_sprite.texture = _look.get_frame_texture(_gait + DIRECTION_NAMES[facing], _walk.frame_at(progress))
+
+
+## W walce mały bohater z mapy świata zmienia się w pełnowymiarowego (i z powrotem po walce).
+func set_battle_look(in_battle: bool) -> void:
+	var small := map_frames != null and not in_battle
+	_look = map_frames if small else frames
+	_sprite.offset = map_offset if small else _full_offset
+	_shadow.size = map_shadow if small else _full_shadow
+	_walk = WalkCycle.new(_look.get_frame_count(WALK + DIRECTION_NAMES[Vector2i.DOWN]))
+	_stand()
 
 
 ## Bohater stoi: postawa w kierunku patrzenia, chód zacznie się od pierwszej klatki.
 func _stand() -> void:
 	_walk.reset()
-	_sprite.texture = frames.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
+	_sprite.texture = _look.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
 
 
 func _set_facing(dir: Vector2i) -> void:

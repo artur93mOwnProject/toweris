@@ -1,11 +1,11 @@
 class_name SystemPage
 extends MenuPage
-## Zakładka System: język gry (Enter albo w lewo i w prawo) i wyjście z gry z pytaniem o potwierdzenie.
-## Wybór języka trwa do zamknięcia gry (zapisu jeszcze nie ma).
+## Zakładka System: język gry i losowe walki (Enter albo w lewo i w prawo) oraz wyjście z gry z pytaniem
+## o potwierdzenie. Wybory trwają do zamknięcia gry (zapisu jeszcze nie ma).
 
 signal language_changed
 
-enum Row { LANGUAGE, QUIT }
+enum Row { LANGUAGE, BATTLES, QUIT }
 
 const ORIGIN := Vector2(12, 8)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
@@ -45,11 +45,16 @@ func handle(event: InputEvent) -> bool:
 		_cursor.move(1)
 	elif _cursor.index == Row.LANGUAGE and MenuCursor.step_from(event) != 0:
 		_change_language(MenuCursor.step_from(event))
+	elif _cursor.index == Row.BATTLES and MenuCursor.step_from(event) != 0:
+		_toggle_battles()
 	elif event.is_action_pressed("ui_accept"):
-		if _cursor.index == Row.LANGUAGE:
-			_change_language(1)
-		else:
-			_confirming = true
+		match _cursor.index:
+			Row.LANGUAGE:
+				_change_language(1)
+			Row.BATTLES:
+				_toggle_battles()
+			Row.QUIT:
+				_confirming = true
 	else:
 		return false
 	_refresh()
@@ -71,8 +76,14 @@ func _change_language(step: int) -> void:
 	language_changed.emit()
 
 
+func _toggle_battles() -> void:
+	Game.random_battles = not Game.random_battles
+
+
 func _refresh() -> void:
-	var texts: Array[String] = [tr("SYSTEM_LANGUAGE") % tr("LANGUAGE_NAME"), tr("SYSTEM_QUIT")]
+	var battles := tr("SYSTEM_ON") if Game.random_battles else tr("SYSTEM_OFF")
+	var texts: Array[String] = [tr("SYSTEM_LANGUAGE") % tr("LANGUAGE_NAME"), tr("SYSTEM_BATTLES") % battles,
+			tr("SYSTEM_QUIT")]
 	for i in _rows.size():
 		var active := i == _cursor.index
 		_rows[i].text = (CURSOR if active else NO_CURSOR) + texts[i]

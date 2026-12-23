@@ -6,6 +6,9 @@ const HOME := "res://scenes/world/home.tscn"
 const VILLAGE := "res://scenes/world/village.tscn"
 const SHOP := "res://scenes/world/shop.tscn"
 const COTTAGE := "res://scenes/world/cottage.tscn"
+const POND := "res://scenes/world/pond.tscn"
+const ROCKS := "res://scenes/world/rocks.tscn"
+const WORLD := "res://scenes/world/world.tscn"
 
 
 func test_home_leads_to_village_after_prologue() -> void:
@@ -17,6 +20,25 @@ func test_home_leads_to_village_after_prologue() -> void:
 
 func test_village_leads_back_home() -> void:
 	assert_false(_exit_to(VILLAGE, HOME).is_empty(), "wioska ma przejście do domu")
+
+
+func test_region_exits_work_both_ways() -> void:
+	for pair: Array in [[VILLAGE, POND], [VILLAGE, WORLD], [HOME, ROCKS]]:
+		var there := _exit_to(pair[0], pair[1])
+		var back := _exit_to(pair[1], pair[0])
+		assert_false(there.is_empty() or back.is_empty(), "%s ↔ %s" % [(pair[0] as String).get_file(), (pair[1] as String).get_file()])
+
+
+func test_rocks_open_after_prologue() -> void:
+	assert_eq(_exit_to(HOME, ROCKS)["flag"], "prologue_done")
+
+
+func test_only_the_world_map_has_random_battles() -> void:
+	for path: String in [HOME, VILLAGE, POND, ROCKS, WORLD]:
+		var map := (load(path) as PackedScene).instantiate()
+		var found := map.get_children().any(func(n: Node) -> bool: return n is RandomEncounters)
+		assert_eq(found, path == WORLD, path.get_file())
+		map.free()
 
 
 func test_village_has_shop_and_cottage_doors_both_ways() -> void:
