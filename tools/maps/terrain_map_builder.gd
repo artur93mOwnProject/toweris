@@ -13,7 +13,6 @@ const WALKABLE: Array[String] = ["snow", "waste"]
 const MIN_PATH := 6  ## krótsze skrawki drogi (np. odcięte przez rzekę) znikają
 const BLOB_WAVES := 0.4  ## jak mocno falują brzegi kęp (część promienia)
 const MIN_PATCH := 10  ## mniejsze skrawki terenu (wierzchołki) znikają
-const TOP_SCENES := ["rock", "grass_tuft", "grass_tuft", "bush_round"]  ## co rośnie na wierzchu klifów
 const WOODS_STEP := Vector2i(2, 2)  ## co ile kratek drzewo w kępie lasu
 
 var _terrain := {}  # nazwa terenu -> zbiór wierzchołków
@@ -105,18 +104,6 @@ func add_checked(scene_path: String, cell: Vector2i) -> void:
 	if not taken.is_empty():
 		push_error("%s na %s: zajęte kratki %s" % [scene_path.get_file(), cell, taken])
 	add_object(scene_path, cell)
-
-
-## Kamienie i kępki na wierzchu wysokiego terenu (np. klifu), żeby nie był pustą szarą plamą; wierzch i tak blokuje.
-func scatter_on_top(terrain: String, scenes: Array, chance: float) -> void:
-	var cells: Dictionary = _terrain[terrain]
-	for y in size.y:
-		for x in size.x:
-			var c := Vector2i(x, y)
-			var on_top := [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE].all(
-					func(d: Vector2i) -> bool: return cells.has(c + d))
-			if on_top and not _decorated.has(c) and rng.randf() < chance:
-				_add_decoration(scenes[rng.randi() % scenes.size()], c)
 
 
 ## Gęste kępy drzew na kratkach `cells` (kształt z TerrainShape), z rzędami przesuniętymi, żeby nie było siatki.

@@ -38,12 +38,31 @@ static func keep_away(cells: Dictionary, other: Dictionary, distance := 2) -> vo
 			cells.erase(v)
 
 
-## Wierzchołki wysokiego terenu razem ze ścianą rząd niżej.
-static func with_wall(high: Dictionary) -> Dictionary:
+## Wierzchołki wysokiego terenu razem ze ścianą wysoką na `rows` rzędów poniżej.
+static func with_wall(high: Dictionary, rows := 1) -> Dictionary:
 	var result := high.duplicate()
 	for v: Vector2i in high:
-		result[v + Vector2i.DOWN] = true
+		for row in range(1, rows + 1):
+			result[v + Vector2i.DOWN * row] = true
 	return result
+
+
+## Wyższe piętro góry przycięte do niższego (`below`): razem ze ścianą (`rows` rzędów) i kratką zapasu mieści się
+## na jego wierzchu, więc żadna kratka nie łączy dwóch ścian.
+static func stacked(cells: Dictionary, below: Dictionary, rows: int) -> Dictionary:
+	var result := {}
+	for v: Vector2i in cells:
+		if _fits(Rect2i(v - Vector2i.ONE, Vector2i(3, rows + 3)), below):
+			result[v] = true
+	return result
+
+
+static func _fits(area: Rect2i, cells: Dictionary) -> bool:
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			if not cells.has(Vector2i(x, y)):
+				return false
+	return true
 
 
 ## Poprawia kształt, żeby każda kratka miała kafelek: usuwa pojedyncze wypustki, a wąskie przerwy zasypuje.

@@ -16,6 +16,8 @@ const NONE := Vector2i(-1, -1)
 @export var atlas: Array[Vector2i] = []
 ## Czy zestaw ma wysoką ścianę (wzorce z WALL).
 @export var tall := false
+## Ile rzędów wierzchołków pod wysokim terenem zajmuje ściana.
+@export var wall_rows := 1
 ## Zbiór wierzchołków opisuje teren niski (np. morze, śnieg), a reszta jest wysoka (trawa).
 @export var describes_low := false
 
@@ -26,7 +28,11 @@ func terrain_at(v: Vector2i, cells: Dictionary) -> int:
 		return LOW if cells.has(v) else HIGH
 	if cells.has(v):
 		return HIGH
-	return WALL if tall and cells.has(v + Vector2i.UP) else LOW
+	if tall:
+		for row in range(1, wall_rows + 1):
+			if cells.has(v + Vector2i.UP * row):
+				return WALL
+	return LOW
 
 
 ## Kafelek atlasu dla kratki `cell`; NONE, gdy zestaw nie ma takiego kształtu.

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje mapę stawu (scenes/world/pond.tscn): kręta ścieżka od wioski dochodzi do stawu z zatokami, wysepką
-## i pomostem; od północy klify, wokół las o nierównym brzegu. Spokojne miejsce (bez potworów). Wyjście: zachód = wioska.
+## i pomostem; od północy piętrowe góry, wokół las o nierównym brzegu. Spokojne miejsce (bez potworów). Wyjście: zachód = wioska.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_pond.gd [-- --force]
 
@@ -8,7 +8,7 @@ const SCENE_PATH := "res://scenes/world/pond.tscn"
 const SIZE := Vector2i(36, 24)
 const SEED := 13
 const NOISE_FREQUENCY := 0.16
-const OVERSCAN := 4
+const OVERSCAN := 8
 const PIER_SCENE := "res://scenes/world/objects/world/pier.tscn"
 const BOULDER_SCENE := "res://scenes/world/objects/world/boulder.tscn"
 const BENCH_SCENE := "res://scenes/world/objects/village/bench.tscn"
@@ -25,19 +25,23 @@ const WATER := [
 ]
 const ISLAND := [Vector2(25, 14), Vector2(2.2, 1.7)]
 const ISLAND_BUSH := Vector2i(24, 14)
-const CLIFFS := [
-	[Vector2(12, 0), Vector2(5, 3)], [Vector2(28, 0), Vector2(6, 4)], [Vector2(35, 4), Vector2(3, 4)],
+## Piętra gór od najniższego, każde z kęp jak wyżej
+const HILLS := [
+	[[Vector2(11, -1), Vector2(7, 4)], [Vector2(30, 0), Vector2(8, 5)]],
+	[[Vector2(31, -2), Vector2(6, 4)], [Vector2(10, -3), Vector2(4, 3)]],
 ]
 const WOODS := [
 	[Vector2(3, 3), Vector2(5, 4)], [Vector2(20, 0), Vector2(4, 3)], [Vector2(2, 20), Vector2(6, 5)],
 	[Vector2(12, 23), Vector2(6, 3)], [Vector2(22, 24), Vector2(7, 2)], [Vector2(33, 21), Vector2(5, 4)], [Vector2(36, 12), Vector2(2.5, 6)],
 	[Vector2(18, 25), Vector2(22, 2.4)],
 ]
+const VINES := 0.2  ## szansa na pnącze na kratce ściany
+const PLANTS := 0.2  ## szansa na roślinę na kratce półki
 const PIER_X := 18  ## kolumna pomostu; rząd wynika z brzegu wody
 const PIER_ROWS := Vector2i(6, 14)
 const PIER_LENGTH := 4  ## kratki pomostu, po których się chodzi
-const BENCH := Vector2i(16, 3)
-const BOULDERS: Array[Vector2i] = [Vector2i(23, 6), Vector2i(6, 16)]
+const BENCH := Vector2i(21, 5)
+const BOULDERS: Array[Vector2i] = [Vector2i(23, 7), Vector2i(6, 16)]
 
 
 func _initialize() -> void:
@@ -45,7 +49,7 @@ func _initialize() -> void:
 		push_error("Mapa %s już istnieje. Użyj -- --force, żeby ją nadpisać." % SCENE_PATH)
 		quit(1)
 		return
-	var map := TerrainMapBuilder.new("Pond", SIZE, SEED)
+	var map := HillMapBuilder.new("Pond", SIZE, SEED)
 	map.overscan = OVERSCAN
 	var noise := FastNoiseLite.new()
 	noise.seed = SEED
@@ -53,7 +57,7 @@ func _initialize() -> void:
 	map.add_path(PATH, PATH_WIDTH)
 	map.settle_paths()
 	map.add_terrain("sea", _water(map, noise))
-	map.add_terrain("cliff", map.blobs(CLIFFS, noise))
+	map.add_hills(map.tiers(HILLS, noise))
 	map.paint_ground()
 	_add_pier(map)
 	map.add_checked(BENCH_SCENE, BENCH)
@@ -62,7 +66,8 @@ func _initialize() -> void:
 	map.place_nature("bush_round", ISLAND_BUSH)
 	map.fill_woods(map.blobs(WOODS, noise))
 	map.seal_border(1)
-	map.scatter_on_top("cliff", TerrainMapBuilder.TOP_SCENES, 0.08)
+	map.hang_vines(VINES)
+	map.plant_shelves(PLANTS)
 	map.scatter_shrubs(0.05)
 	map.scatter_decorations(0.1)
 	var west := map.edge_area(Vector2i.LEFT)
@@ -76,7 +81,7 @@ func _initialize() -> void:
 	quit()
 
 
-func _water(map: TerrainMapBuilder, noise: FastNoiseLite) -> Dictionary:
+func _water(map: HillMapBuilder, noise: FastNoiseLite) -> Dictionary:
 	var water := map.blobs(WATER, noise)
 	for v: Vector2i in map.blobs([ISLAND], noise, 0.0):
 		water.erase(v)
@@ -84,7 +89,7 @@ func _water(map: TerrainMapBuilder, noise: FastNoiseLite) -> Dictionary:
 
 
 ## Pomost zaczyna się na brzegu (najwyższa kratka wody w kolumnie PIER_X) i wchodzi w głąb stawu.
-func _add_pier(map: TerrainMapBuilder) -> void:
+func _add_pier(map: HillMapBuilder) -> void:
 	var pier := Rect2i(PIER_X, map.terrain_top("sea", PIER_X, PIER_ROWS), 1, PIER_LENGTH)
 	map.carve_bridge(pier)
 	map.add_bridge_sprite_at(PIER_SCENE, pier.position)

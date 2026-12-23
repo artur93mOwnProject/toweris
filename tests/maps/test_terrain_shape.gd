@@ -61,3 +61,39 @@ func test_clouds_drift_by_whole_pixels() -> void:
 	for i in 20:
 		var offset := CloudDrift.offset_at(i * 0.77)
 		assert_eq(offset, roundf(offset))
+
+
+func test_wall_can_be_two_rows_high() -> void:
+	var patterns := WangPatterns.new()
+	patterns.tall = true
+	patterns.wall_rows = 2
+	var high := {Vector2i(3, 3): true}
+	assert_eq(patterns.terrain_at(Vector2i(3, 5), high), WangPatterns.WALL)
+	assert_eq(patterns.terrain_at(Vector2i(3, 6), high), WangPatterns.LOW)
+	assert_true(TerrainShape.with_wall(high, 2).has(Vector2i(3, 5)))
+
+
+func test_hill_tiers_have_all_tiles_and_never_share_a_cell() -> void:
+	var patterns: WangPatterns = load(HillMapBuilder.HILL_PATTERNS)
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.16
+	for seed_value in 5:
+		noise.seed = seed_value
+		var lower := TerrainShape.blob(Vector2(15, 11), Vector2(12, 9), noise, 0.25, BOUNDS)
+		TerrainShape.smooth(lower, BOUNDS)
+		var upper := TerrainShape.stacked(TerrainShape.blob(Vector2(15, 8), Vector2(9, 7), noise, 0.25, BOUNDS), lower, HillMapBuilder.WALL_ROWS)
+		TerrainShape.smooth(upper, BOUNDS)
+		assert_false(upper.is_empty(), "wyższe piętro się mieści, ziarno %d" % seed_value)
+		var missing := 0
+		var shared := 0
+		for y in BOUNDS.size.y:
+			for x in BOUNDS.size.x:
+				var c := Vector2i(x, y)
+				if patterns.tile_for(c, lower) == WangPatterns.NONE or patterns.tile_for(c, upper) == WangPatterns.NONE:
+					missing += 1
+				var inside := [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE].all(
+						func(d: Vector2i) -> bool: return lower.has(c + d))
+				if patterns.covers(c, upper) and not inside:
+					shared += 1
+		assert_eq(missing, 0, "brakujące kafelki, ziarno %d" % seed_value)
+		assert_eq(shared, 0, "kratki z dwiema ścianami, ziarno %d" % seed_value)
