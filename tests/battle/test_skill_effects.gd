@@ -63,7 +63,7 @@ func test_weaken_mark_protect_and_aura_change_damage() -> void:
 	assert_eq(_hit(_battler(), marked), roundi(plain * 1.3), "oznaczony dostaje więcej")
 	var guarded := _battler(100)
 	SkillAction.apply(guarded, _skill("guard_stance"), [guarded] as Array[Battler])
-	assert_eq(_hit(_battler(), guarded), roundi(plain * 0.5), "postawa obronna")
+	assert_eq(_hit(_battler(), guarded), roundi(plain * 0.4), "postawa obronna")
 	var cheered := _battler()
 	SkillAction.apply(cheered, _skill("bloom_aura"), [cheered] as Array[Battler])
 	assert_eq(_hit(cheered, _battler(100)), roundi(plain * 1.3), "aura")

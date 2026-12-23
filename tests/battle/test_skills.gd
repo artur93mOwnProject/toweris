@@ -70,7 +70,7 @@ func test_spend_sp() -> void:
 func test_skill_multiplies_damage() -> void:
 	var rng := RandomNumberGenerator.new()
 	assert_eq(hero.roll_damage(null, rng), 5, "zwykły atak")
-	assert_eq(hero.roll_damage(CLEAVE, rng), 10, "cięcie x2")
+	assert_eq(hero.roll_damage(CLEAVE, rng), 8, "cięcie x1,5 (5 → 7,5 w górę)")
 
 
 func test_skill_data_is_complete() -> void:

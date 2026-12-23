@@ -49,13 +49,19 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 
 
 ## Zapowiedziany mocny cios potwora: nie da się go uniknąć ani nie jest krytyczny (gracz wie, co go
-## czeka). Przyjęty w osłonie boli mniej i przełamuje atakującego.
+## czeka). Przyjęty w osłonie boli mniej i przełamuje atakującego (nie każdy cios na to pozwala);
+## trujący zostawia truciznę, w osłonie o połowę słabszą.
 static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGenerator) -> StrikeResult:
 	var result := StrikeResult.new()
 	var move := attacker.charge.move
+	var braced := target.is_braced()
 	_land(attacker, target, rng.randi_range(move.damage_min, move.damage_max), null, result)
-	if target.is_braced() and target.is_alive():
-		attacker.break_stance()
+	if move.poison > 0 and target.is_alive():
+		var dose := ceili(move.poison / 2.0) if braced else move.poison
+		target.status.add(StatusSet.Kind.POISONED, move.poison_turns, dose)
+		result.poisoned = true
+	if braced and move.breaks_on_brace and target.is_alive():
+		attacker.break_stance(target)
 		result.broke_stance = true
 	return result
 
@@ -64,7 +70,7 @@ static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGe
 static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill, result: StrikeResult) -> void:
 	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier()
 	if target.is_broken():
-		modifiers *= Charge.BROKEN_MULTIPLIER
+		modifiers *= Charge.BROKEN_MULTIPLIER * (skill.broken_bonus if skill else 1.0)
 	damage = maxi(roundi(damage * modifiers), 1)
 	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, skill)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
@@ -104,6 +110,21 @@ static func gold_reward(enemies: Array[Battler]) -> int:
 ## Kto dostaje PD: tylko bohaterowie, którzy dotrwali do końca walki (jak w FF).
 static func rewarded(party: Array[Battler]) -> Array[Battler]:
 	return standing(party)
+
+
+## Trucizna na końcu tury otrutego; zwraca, ile HP zabrała. Sama nie powala: zostawia 1 HP.
+static func poison_tick(battler: Battler) -> int:
+	if not battler.is_alive() or not battler.status.acts(StatusSet.Kind.POISONED):
+		return 0
+	var damage := mini(int(battler.status.value(StatusSet.Kind.POISONED)), battler.hp - 1)
+	battler.hp -= damage
+	return damage
+
+
+## Po każdej walce drużyna łapie oddech: SP wraca do pełna (HP nie, to robi karczma albo mikstura).
+static func restore_sp(party: Array[Battler]) -> void:
+	for member in party:
+		member.sp = member.max_sp()
 
 
 ## Stojący (żywi) walczący, w tej samej kolejności.

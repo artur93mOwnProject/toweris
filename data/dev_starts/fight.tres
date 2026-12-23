@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="6_skill"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/boar.tscn" id="m_boar"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/slime.tscn" id="m_slime"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/mushroom.tscn" id="m_mushroom"]
 
 [resource]
 script = ExtResource("1_start")
@@ -29,4 +30,4 @@ items = Array[ExtResource("4_item")]([ExtResource("2_firewood"), ExtResource("2_
 equip = Array[ExtResource("4_item")]([ExtResource("3_axe")])
 xp = 10
 skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave"), ExtResource("s_twin_cut"), ExtResource("s_guard_stance"), ExtResource("s_counter"), ExtResource("s_mend"), ExtResource("s_bloom_aura"), ExtResource("s_weaken"), ExtResource("s_thorn_mark"), ExtResource("s_snare"), ExtResource("s_sapling")])
-monsters = Array[PackedScene]([ExtResource("m_slime"), ExtResource("m_boar")])
+monsters = Array[PackedScene]([ExtResource("m_slime"), ExtResource("m_mushroom"), ExtResource("m_boar")])

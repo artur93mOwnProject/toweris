@@ -13,7 +13,7 @@ static func apply(user: Battler, skill: Skill, targets: Array[Battler]) -> int:
 		if skill.heal_ratio > 0.0:
 			healed += target.heal(ceili(target.max_hp() * skill.heal_ratio * strength))
 		if skill.has_status and skill.status == StatusSet.Kind.SNARED and target.is_charging():
-			target.break_stance()  # sidła zrywają szykowany cios i przełamują
+			target.break_stance(user)  # sidła zrywają szykowany cios i przełamują
 		elif skill.has_status:
 			target.status.add(skill.status, skill.status_turns, skill.status_value * strength, target == user)
 	return healed

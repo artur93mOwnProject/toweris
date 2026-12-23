@@ -7,6 +7,7 @@ extends RefCounted
 const FULL := 100
 const TAKEN_RATE := 100.0  ## otrzymane obrażenia równe całemu max HP postaci napełniają cały pasek
 const DEALT_RATE := 50.0  ## zadane obrażenia równe całemu max HP celu napełniają pół paska
+const BREAK_BONUS := 50  ## tyle daje przełamanie wroga
 
 var value := 0  ## 0–FULL
 
@@ -28,6 +29,11 @@ func on_taken(damage: int, max_hp: int) -> void:
 ## Postać zadała `damage` obrażeń celowi o max HP `target_max_hp`.
 func on_dealt(damage: int, target_max_hp: int) -> void:
 	_add(damage, target_max_hp, DEALT_RATE)
+
+
+## Postać przełamała wroga (dobra odpowiedź na jego zamiar): pół paska naraz.
+func on_break() -> void:
+	value = mini(value + BREAK_BONUS, FULL)
 
 
 ## Cios Crux zużywa cały pasek.

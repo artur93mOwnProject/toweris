@@ -23,6 +23,7 @@ const MARK_COLORS := {
 	EnemyIntent.Kind.CHARGE: Color("ff5a4a"),
 	EnemyIntent.Kind.BROKEN: Color("ffd75a"),
 }
+const COLOR_SPORES := Color("8fe05a")  ## „!!” przed trującą chmurą
 const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
@@ -75,7 +76,8 @@ func refresh() -> void:
 	_intent.texture = INTENT_ICONS.get(intent)
 	_mark.text = INTENT_MARKS.get(intent, "")
 	if MARK_COLORS.has(intent):
-		_mark.add_theme_color_override("font_color", MARK_COLORS[intent])
+		var spores := intent == EnemyIntent.Kind.CHARGE and _battler.charge.move.poison > 0
+		_mark.add_theme_color_override("font_color", COLOR_SPORES if spores else MARK_COLORS[intent])
 	var turns := EnemyIntent.guard_returns_in(_battler)
 	_guard.visible = turns > 0
 	_guard_turns.visible = turns > 0

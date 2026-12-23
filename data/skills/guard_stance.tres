@@ -13,4 +13,4 @@ target = 1
 has_status = true
 status = 3
 status_turns = 2
-status_value = 0.5
+status_value = 0.6

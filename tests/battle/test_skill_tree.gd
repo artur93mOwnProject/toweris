@@ -64,10 +64,10 @@ func test_cannot_raise_without_points_or_unknown() -> void:
 
 func test_rank_raises_damage_range() -> void:
 	hero.learn(CLEAVE)
-	assert_eq(SkillInfo.damage_range(hero, CLEAVE), Vector2i(20, 20))
+	assert_eq(SkillInfo.damage_range(hero, CLEAVE), Vector2i(15, 15))
 	hero.skill_points = 1
 	SkillTreeRules.raise(hero, CLEAVE)
-	assert_eq(SkillInfo.damage_range(hero, CLEAVE), Vector2i(24, 24), "ranga 1: +20%")
+	assert_eq(SkillInfo.damage_range(hero, CLEAVE), Vector2i(18, 18), "ranga 1: +20%")
 
 
 func test_level_up_gives_a_point() -> void:

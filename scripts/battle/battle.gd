@@ -23,6 +23,7 @@ const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
 const WARNING_TIME := 1.8  ## zapowiedź mocnego ciosu wisi dłużej, żeby zdążyć przeczytać
+const HINT_TIME := 3.0  ## podpowiedź, jak na niego odpowiedzieć, jest najdłuższa
 const STATUS_TEXT := {  ## komunikat po nałożeniu efektu
 	StatusSet.Kind.POWER_UP: "BATTLE_POWER_UP",
 	StatusSet.Kind.WEAKENED: "BATTLE_WEAKENED",
@@ -49,7 +50,7 @@ var _party: Array[Battler] = []
 var _enemies: Array[Battler] = []
 var _can_flee := true
 var _failed_flees := 0
-var _charge_explained := false  # podpowiedź o przełamaniu raz na walkę
+var _explained: Array[EnemyMove] = []  # podpowiedź do każdego mocnego ciosu raz na walkę
 var _hud: BattleHud  # kwiat, karty, znaczniki, kolejka tur i komunikaty
 var _stage: BattleStage  # postacie, arena, tło i kamera na mapie
 var _effects: BattleEffects
@@ -128,9 +129,9 @@ func _enemy_turn(enemy: Battler) -> void:
 	match action:
 		Charge.Action.CHARGE:
 			await _hud.say(tr(enemy.charge.move.announce) % enemy.display_name(), WARNING_TIME)
-			if not _charge_explained:
-				_charge_explained = true
-				await _hud.say(tr("BATTLE_CHARGE_HINT"), WARNING_TIME)
+			if not _explained.has(enemy.charge.move):
+				_explained.append(enemy.charge.move)
+				await _hud.say(tr(enemy.charge.move.hint), HINT_TIME)
 		Charge.Action.SKIP:
 			await _hud.say(tr("BATTLE_RECOVERS") % enemy.display_name(), MESSAGE_TIME)
 		_:
@@ -245,6 +246,9 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		else:
 			landed = true
 			await _strike(attacker, target, hit, skill != null or heavy, toward)
+			if hit.poisoned:
+				_refresh()
+				await _hud.say(tr("BATTLE_POISONED") % target.display_name(), MESSAGE_TIME)
 			if hit.broke_stance:
 				_refresh()
 				await _hud.say(tr("BATTLE_BREAK") % attacker.display_name(), MESSAGE_TIME)
@@ -301,8 +305,13 @@ func _throw_item(user: Battler, target: Battler, item: Item) -> void:
 	_hud.hide_message()
 
 
-## Koniec tury: sadzonka bije losowego wroga, potem czas efektów maleje.
+## Koniec tury: trucizna boli, sadzonka bije losowego wroga, potem czas efektów maleje.
 func _end_turn(battler: Battler) -> void:
+	var poisoned := BattleRules.poison_tick(battler)
+	if poisoned > 0:
+		_effects.number(_stage.actor(battler), poisoned, BattleEffects.COLOR_BLOCKED)
+		_refresh()
+		await _hud.say(tr("BATTLE_POISON_HURTS") % [battler.display_name(), poisoned], MESSAGE_TIME)
 	if battler.is_alive() and battler.status.acts(StatusSet.Kind.SAPLING):
 		var foes := BattleRules.standing(_enemies)
 		if not foes.is_empty():
@@ -377,6 +386,7 @@ func _end(result: Result) -> void:
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
+	BattleRules.restore_sp(_party)  # po nagrodach, żeby awans nie miał czego nadpisywać
 	_hud.close()
 	await _stage.leave()
 	finished.emit(result)

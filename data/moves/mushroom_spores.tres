@@ -5,6 +5,10 @@
 [resource]
 script = ExtResource("1_move")
 announce = "MOVE_MUSHROOM_SPORES"
-damage_min = 10
-damage_max = 12
+damage_min = 2
+damage_max = 4
 chance = 0.5
+hint = "HINT_MUSHROOM_SPORES"
+breaks_on_brace = false
+poison = 4
+poison_turns = 3

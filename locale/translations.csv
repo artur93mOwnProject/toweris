@@ -21,7 +21,7 @@ BATTLE_CRUX_HINT,C: Crux,C: Crux
 SKILL_TWIN_CUT,Twin Cut,Podwójne cięcie
 SKILL_TWIN_CUT_DESC,Two quick strikes in one turn.,Dwa szybkie ciosy w jednej turze.
 SKILL_GUARD_STANCE,Guard Stance,Postawa obronna
-SKILL_GUARD_STANCE_DESC,Halves damage taken for two turns.,Przez dwie tury dostajesz połowę obrażeń.
+SKILL_GUARD_STANCE_DESC,"Blocks most damage for two turns. Breaks a charging foe.","Przez dwie tury mniej obrażeń. Przełamuje mocny cios."
 SKILL_COUNTER,Counter,Kontra
 SKILL_COUNTER_DESC,Strikes back at whoever hits you next.,Oddajesz cios temu, kto trafi cię następny.
 SKILL_MEND,Mend,Opatrzenie
@@ -33,7 +33,7 @@ SKILL_WEAKEN_DESC,The enemy hits softer for three turns.,Wróg bije słabiej prz
 SKILL_THORN_MARK,Thorn Mark,Znak ciernia
 SKILL_THORN_MARK_DESC,The marked enemy takes more damage.,Oznaczony wróg dostaje więcej obrażeń.
 SKILL_SNARE,Snare,Sidła z pnączy
-SKILL_SNARE_DESC,Vines hold an enemy in place for a turn.,Pnącza trzymają wroga w miejscu przez turę.
+SKILL_SNARE_DESC,Holds a foe for a turn. Breaks its charge.,Trzyma wroga przez turę. Zrywa szykowany cios.
 SKILL_SAPLING,Sapling,Sadzonka
 SKILL_SAPLING_DESC,A sapling fights at your side for three turns.,Sadzonka walczy u twojego boku przez trzy tury.
 SKILL_CLEAVE,Cleave,Potężne cięcie
@@ -319,6 +319,12 @@ MOVE_SLIME_LEAP,"%s swells up for a leap!","%s pęcznieje do skoku!"
 MOVE_MUSHROOM_SPORES,"%s gathers a cloud of spores!","%s zbiera chmurę zarodników!"
 MOVE_BOAR_CHARGE,"%s paws the ground. A charge is coming!","%s drapie ziemię. Zaraz zaszarżuje!"
 MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
-BATTLE_CHARGE_HINT,"Defend against a charged blow to break your foe.","Broń się przed mocnym ciosem, a przełamiesz wroga."
 BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
 BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."
+SKILL_TRAIT_FINISHER,Strong vs broken,Mocne na przełamanego
+HINT_SLIME_LEAP,"Defend to break its leap.","Obroń się, a przełamiesz skok."
+HINT_MUSHROOM_SPORES,"Cut it down or snare it. Defending only weakens the poison.","Dobij go albo zwiąż. Obrona tylko osłabi truciznę."
+HINT_BOAR_CHARGE,"Defend: the boar will crash and lose its tough hide.","Broń się: dzik się rozbije i straci twardą skórę."
+HINT_KING_CRUSH,"Defend against the crush to break the king.","Obroń się przed zmiażdżeniem, a przełamiesz króla."
+BATTLE_POISONED,"%s is poisoned!","%s: trucizna!"
+BATTLE_POISON_HURTS,"%s takes %d poison damage.","%s traci %d HP od trucizny."

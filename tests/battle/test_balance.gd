@@ -34,7 +34,7 @@ func test_single_random_fights_are_not_deadly_at_full_hp() -> void:
 
 
 func test_reading_intents_saves_hp_in_common_fights() -> void:
-	for group: Array in [[SLIME], [SLIME, SLIME], [MUSHROOM], [BOAR]]:
+	for group: Array in [[SLIME], [SLIME, SLIME], [BOAR]]:  # grzybka się nie przeczekuje, tylko dobija
 		var mash := _average_lost(group, false)
 		var read := _average_lost(group, true)
 		assert_true(read <= mash * 0.85, "%s x%d: klikanie %.1f, czytanie %.1f" % [group[0].display_name, group.size(), mash, read])
@@ -81,6 +81,8 @@ func _fight(monsters: Array, reads: bool, level := 2) -> Dictionary:
 				_hero_turn(hero, enemies, reads)
 			else:
 				releases += 1 if _enemy_turn(battler, hero) else 0
+			BattleRules.poison_tick(battler)
+			battler.status.end_turn()
 	return {
 		won = BattleRules.outcome(party, enemies) == BattleRules.Outcome.WON,
 		lost = hero.max_hp() - hero.hp,
@@ -92,10 +94,14 @@ func _hero_turn(hero: Battler, enemies: Array[Battler], reads: bool) -> void:
 	hero.defending = false
 	var alive := BattleRules.standing(enemies)
 	var finishes: bool = alive.size() == 1 and alive[0].hp <= DamageRules.mitigate(hero.damage_min(), alive[0].defense())
-	if reads and not finishes and alive.any(func(e: Battler) -> bool: return e.is_charging()):
+	if reads and not finishes and alive.any(func(e: Battler) -> bool: return e.is_charging() and e.charge.move.breaks_on_brace):
 		hero.defend()
 		return
 	var target: Battler = alive[0]
+	if hero.crux.is_full():  # oba style gry używają pełnego paska od razu
+		BattleRules.strike(hero, target, hero.stats.crux_skill, rng)
+		hero.crux.spend()
+		return
 	var skill: Skill = CLEAVE if target.has_guard_up() and hero.sp >= CLEAVE.sp_cost else null
 	if skill:
 		hero.spend_sp(skill)

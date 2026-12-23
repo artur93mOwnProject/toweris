@@ -8,3 +8,4 @@ announce = "MOVE_KING_CRUSH"
 damage_min = 19
 damage_max = 21
 chance = 1.0
+hint = "HINT_KING_CRUSH"

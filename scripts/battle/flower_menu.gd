@@ -38,7 +38,7 @@ const MISSING_TEXT := {
 const FLOWER_CENTER := preload("res://assets/ui/flower/flower_center.png")
 const SELECTED := preload("res://data/materials/petal_selected.tres")
 const CRUX_FILL := preload("res://data/materials/crux_fill.tres")  ## złoty środek: pasek Crux
-const CRUX_HINT_SPOT := Vector2(8, 236)  ## napis „C: Crux” nad podpowiedzią ucieczki
+const CRUX_HINT_SPOT := Vector2(8, 224)  ## napis „C: Crux” nad podpowiedzią ucieczki (FleeHint.SPOT), bez nachodzenia
 const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.ATTACK: preload("res://assets/ui/flower/petal_attack.png"),
 	BattleCommand.Kind.SKILLS: preload("res://assets/ui/flower/petal_skills.png"),

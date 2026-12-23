@@ -64,6 +64,8 @@ func damage_max() -> int:
 
 
 func defense() -> int:
+	if stats.soft_when_broken and is_broken():
+		return 0
 	return _grown(stats.defense, stats.defense_per_level) + equipment.stat_bonus(&"defense_bonus")
 
 
@@ -132,8 +134,9 @@ func is_braced() -> bool:
 	return defending or status.has(StatusSet.Kind.PROTECTED)
 
 
-## Przełamanie potwora: traci szykowany cios i turę, pancerz pęka.
-func break_stance() -> void:
+## Przełamanie potwora przez `by`: traci szykowany cios i turę, pancerz pęka, a `by` ładuje Crux.
+func break_stance(by: Battler) -> void:
+	by.crux.on_break()
 	charge.shatter()
 	if guard and guard.is_up():
 		guard.shatter()

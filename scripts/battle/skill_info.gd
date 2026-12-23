@@ -5,6 +5,7 @@ extends RefCounted
 
 const TRAIT_SEPARATOR := ", "  ## czcionka nie ma „·”
 const TRAIT_BREAKS_GUARD := "SKILL_TRAIT_BREAKS_GUARD"
+const TRAIT_FINISHER := "SKILL_TRAIT_FINISHER"  ## mocniejsza na przełamanego
 const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 	Item.WeaponKind.BLADE: "SKILL_TRAIT_NEEDS_BLADE",
 }
@@ -12,7 +13,7 @@ const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 
 ## Najmniejsze i największe obrażenia, jakie `user` zada umiejętnością `skill` (jak Battler.roll_damage).
 static func damage_range(user: Battler, skill: Skill) -> Vector2i:
-	var power := user.skills.power_of(skill)
+	var power := user.skills.power_of(skill) * DamageRules.power_multiplier(user.power())
 	return Vector2i(roundi(user.damage_min() * power), roundi(user.damage_max() * power))
 
 
@@ -28,6 +29,8 @@ static func traits(skill: Skill) -> Array[String]:
 		result.append(Element.NAMES[skill.element])
 	if skill.breaks_guard:
 		result.append(TRAIT_BREAKS_GUARD)
+	if skill.broken_bonus > 1.0:
+		result.append(TRAIT_FINISHER)
 	if TRAIT_WEAPON.has(skill.required_weapon):
 		result.append(TRAIT_WEAPON[skill.required_weapon])
 	return result

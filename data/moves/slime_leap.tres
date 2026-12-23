@@ -8,3 +8,4 @@ announce = "MOVE_SLIME_LEAP"
 damage_min = 11
 damage_max = 13
 chance = 0.5
+hint = "HINT_SLIME_LEAP"

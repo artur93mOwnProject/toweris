@@ -11,6 +11,7 @@ enum Kind {
 	COUNTER,  ## oddaje pierwszy otrzymany cios (Counter)
 	SNARED,  ## traci turę (Snare)
 	SAPLING,  ## sadzonka bije wroga na końcu tury właściciela (Sapling)
+	POISONED,  ## traci HP na końcu swojej tury (zarodniki grzybka)
 }
 
 var _turns := {}  ## Kind -> ile tur zostało

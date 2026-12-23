@@ -11,6 +11,7 @@ const HP_Y := 24
 const SP_Y := 38
 const LABEL_RISE := 8  ## napis tyle pikseli nad paskiem: środek wielkich liter na wysokości paska
 const VALUE_X := 98
+const COLOR_POISON := Color("9b5fc0")  ## pasek HP otrutego
 const DEFEND_ICON := preload("res://assets/ui/flower/icon_shield.png")
 
 var _battler: Battler
@@ -53,7 +54,8 @@ func refresh(current: bool) -> void:
 
 func _draw() -> void:
 	var hp_part := float(_battler.hp) / _battler.max_hp()
-	_bar(HP_Y, hp_part, UiStyle.hp_bar_color(hp_part))
+	var poisoned := _battler.status.has(StatusSet.Kind.POISONED)
+	_bar(HP_Y, hp_part, COLOR_POISON if poisoned else UiStyle.hp_bar_color(hp_part))
 	if _battler.max_sp() > 0:
 		_bar(SP_Y, float(_battler.sp) / _battler.max_sp(), UiStyle.COLOR_BAR_SP)
 
