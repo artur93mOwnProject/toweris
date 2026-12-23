@@ -6,7 +6,8 @@ extends Trader
 @export var respec_price_per_level := 0
 
 
-func offers(buyer: Battler, _inventory: Inventory) -> Array[Offer]:
+func offers(party: Array[Battler], _inventory: Inventory) -> Array[Offer]:
+	var buyer := party[0]
 	var result: Array[Offer] = []
 	for lesson in lessons:
 		result.append(LessonOffer.new(lesson.skill, lesson.price, buyer))

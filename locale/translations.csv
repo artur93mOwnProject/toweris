@@ -176,6 +176,7 @@ MAP_WORLD,World map,Mapa świata
 MAP_POND,Pond,Staw
 MAP_ROCKS,Crags,Skałki
 MAP_KOHAKU,Kohaku,Kohaku
+MAP_INN,Inn,Karczma
 MAP_LEGEND,Legend,Legenda
 MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
@@ -304,6 +305,13 @@ PARCEL_ASK_3,Kohaku? On my way!,Kohaku? Już idę!
 INNKEEPER_PARCEL_1,A parcel from the old man in Erabara? At last!,Paczka od starca z Erabary? Nareszcie!
 INNKEEPER_PARCEL_2,"Here, 15 gold. You have walked a long way for it.","Proszę, 15 sztuk złota. Niezły kawał drogi za tobą."
 INNKEEPER_PARCEL_3,Thanks! So this is Kohaku...,Dziękuję! A więc to jest Kohaku...
-INNKEEPER_AFTER,"We gather resin and amber here. The rooms are not ready yet, but come back soon.","Zbieramy tu żywicę i bursztyn. Pokoje nie są jeszcze gotowe, ale zajrzyj niedługo."
+INNKEEPER_AFTER,"We gather resin and amber here. Tired? A bed is 5 gold.","Zbieramy tu żywicę i bursztyn. Zmęczony? Łóżko kosztuje 5 sztuk złota."
 INNKEEPER_WELCOME,"Welcome to Kohaku, traveler.","Witaj w Kohaku, wędrowcze."
 EXIT_LOCKED_CAPITAL,The road to the capital. Not yet... I am not ready for the exam.,Droga do stolicy. Jeszcze nie teraz... Nie jestem gotów na egzamin.
+INN_TITLE,Kohaku inn,Karczma w Kohaku
+INN_REST,Rest for the night,Nocleg
+INN_REST_DESC,Full HP and SP.,Pełne HP i SP.
+INN_STATUS,%s: HP %d/%d  SP %d/%d,%s: HP %d/%d  SP %d/%d
+INN_SLEPT,You slept well!,Dobrze się spało!
+INN_RESTED,You are not tired.,Nie jesteś zmęczony.
+INN_RESTED_TAG,rested,wypoczęty

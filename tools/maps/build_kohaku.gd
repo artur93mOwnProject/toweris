@@ -2,7 +2,7 @@ extends SceneTree
 ## Buduje mapę miasteczka Kohaku (scenes/world/kohaku.tscn) za tunelem pod korzeniem: ściana korzenia
 ## w północno-zachodnim rogu i wzdłuż zachodu, wylot tunelu, droga przez owalny rynek z karczmą,
 ## strumień ze źródeł spod korzenia z mostkiem i domy na różnych głębokościach. Wyjścia: tunel = mapa świata,
-## wschód = droga do stolicy (na razie zamknięta). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
+## wschód = droga do stolicy (na razie zamknięta), drzwi karczmy = wnętrze (build_village_rooms.gd). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_kohaku.gd [-- --force]
 
@@ -17,6 +17,9 @@ const ROOT_GATE := "res://scenes/world/objects/world/root_gate.tscn"
 
 const WORLD_MAP := "res://scenes/world/world.tscn"
 const WORLD_ARRIVAL := Vector2i(94, 81)  # pod przejściem na mapie świata (build_world.gd)
+const INN_MAP := "res://scenes/world/inn.tscn"
+const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd)
+const INN_DOOR := Vector2i(27, 17)
 const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 
 const GATE_COLUMN := 8
@@ -66,14 +69,14 @@ const ROOF_BACKS: Array[Rect2i] = [
 const BRIDGE_SCENE := OBJ + "bridge.tscn"
 ## Obiekty: [scena, kratka]. Domy stoją na kratce drzwi, reszta na kratce u podstawy.
 const OBJECTS := [
-	["house_ochre", Vector2i(27, 17)],  # karczma
+	["inn_house", Vector2i(27, 17)],  # karczma (drzwi w INN_DOOR)
 	["house_wood", Vector2i(18, 29)],
 	["house_stone", Vector2i(46, 12)],
 	["house_red", Vector2i(46, 31)],
 	["well", Vector2i(23, 21)],
 	["market_stall", Vector2i(32, 19)],  # przyszłe suszarnie bursztynu
 	["market_stall", Vector2i(16, 18)],
-	["barrels", Vector2i(22, 16)],
+	["barrels", Vector2i(21, 16)],
 	["lantern", Vector2i(24, 18)],
 	["lantern", Vector2i(33, 26)],
 	["lantern", Vector2i(12, 18)],
@@ -83,7 +86,6 @@ const OBJECTS := [
 	["flower_bed", Vector2i(43, 17)],
 	["fence", Vector2i(12, 29)],
 ]
-const NPCS := [["res://scenes/world/npcs/innkeeper.tscn", Vector2i(29, 18)]]  # przed drzwiami karczmy
 const VINES := 0.2
 const PLANTS := 0.25
 const SHRUB_CHANCE := 0.03
@@ -155,15 +157,13 @@ func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
 		var object := map.add_object(OBJ + (entry[0] as String) + ".tscn", cell)
 		map.keep_in_view(object.covered_cells())
 		map.keep_in_view([cell, cell + Vector2i.DOWN] as Array[Vector2i])
-	for npc: Array in NPCS:
-		map.add_object(npc[0], npc[1])
-		map.keep_in_view([npc[1], npc[1] + Vector2i.DOWN] as Array[Vector2i])
 
 
 ## Dodaje przejścia; zwraca obszary przejść na brzegu mapy (do sprawdzenia dziur w brzegu).
 func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
 	var east := map.edge_area(Vector2i.RIGHT)
 	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitCapital", east, "", Vector2i.ZERO, Vector2i.LEFT, LOCKED_CAPITAL)
 	return [east]
 

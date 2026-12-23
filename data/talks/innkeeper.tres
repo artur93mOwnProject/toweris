@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/innkeeper_after.tres" id="4_after"]
 [ext_resource type="Resource" path="res://data/dialogues/innkeeper_welcome.tres" id="5_welcome"]
 [ext_resource type="Resource" path="res://data/items/parcel.tres" id="6_parcel"]
+[ext_resource type="Resource" path="res://data/traders/kohaku_inn.tres" id="7_inn"]
 
 [sub_resource type="Resource" id="Rule_delivery"]
 script = ExtResource("2_rule")
@@ -21,10 +22,12 @@ gives_gold = 15
 script = ExtResource("2_rule")
 requires_flags = Array[String](["parcel_delivered"])
 dialogue = ExtResource("4_after")
+trader = ExtResource("7_inn")
 
 [sub_resource type="Resource" id="Rule_welcome"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("5_welcome")
+trader = ExtResource("7_inn")
 
 [resource]
 script = ExtResource("1_talk")

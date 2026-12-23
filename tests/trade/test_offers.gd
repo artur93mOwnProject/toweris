@@ -87,8 +87,8 @@ func test_respec_without_ranks_costs_nothing() -> void:
 func test_village_traders_offer_priced_goods() -> void:
 	var hero := Battler.new(HERO_STATS)
 	hero.gain_xp(10)
-	var goods := SHOP.offers(hero, Inventory.new())
-	var lessons := TEACHER.offers(hero, Inventory.new())
+	var goods := SHOP.offers([hero] as Array[Battler], Inventory.new())
+	var lessons := TEACHER.offers([hero] as Array[Battler], Inventory.new())
 	assert_eq(goods.size(), 3)
 	assert_eq(lessons.size(), 4)
 	for offer: Offer in goods + lessons:

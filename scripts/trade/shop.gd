@@ -5,7 +5,7 @@ extends Trader
 @export var entries: Array[ShopEntry] = []
 
 
-func offers(_buyer: Battler, inventory: Inventory) -> Array[Offer]:
+func offers(_party: Array[Battler], inventory: Inventory) -> Array[Offer]:
 	var result: Array[Offer] = []
 	for entry in entries:
 		result.append(ItemOffer.new(entry.item, entry.price, inventory))

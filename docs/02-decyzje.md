@@ -262,10 +262,13 @@
 ## 2026-12-23 (miasteczko Kohaku, etap 4)
 - Miasteczko za tunelem to **Kohaku** („bursztyn”), zbieracze żywicy i bursztynu pod ścianą korzenia; tunel z mapy świata prowadzi prosto do niego i z powrotem, druga kraina na mapie świata dojdzie później (propozycja AI, zatwierdzona 2026-12-23).
 - Tunel otwiera paczka od starca z Erabary dla karczmarki w Kohaku (po prologu); nagroda 15 zł (propozycja AI, zatwierdzona 2026-12-23).
-- [?] Karczma: odpoczynek za 5 zł przywraca HP i SP; porażka w walce zostaje bez zmian (propozycja AI).
+- Karczma: odpoczynek za 5 zł przywraca HP i SP (projektant zlecił krok z karczmą, 2026-12-23); [?] porażka w walce zostaje bez zmian, wnętrze tymczasowo z grafiki sklepu.
 - [?] Kolejne misje: bursztyn (3 bryłki, 30 zł) i silny dzik u źródła (skórzane buty); bez dziennika zadań, linijka celu w rogu (propozycja AI).
 - [?] Przeskok czasu: nie przed tunelem; decyzja przy etapie stolicy (propozycja AI).
-- [?] Droga na wschód (do stolicy) zamknięta kwestią bohatera; do kroku 2 karczmarka stoi przed karczmą, a drzwi są zamknięte.
+- [?] Droga na wschód (do stolicy) zamknięta kwestią bohatera.
+
+## 2026-12-23 (walka do poprawy)
+- Samo zatwierdzanie w walce robi się nudne: gra ma dawać wyzwanie, trzeba dopracować umiejętności i dodać coś wyjątkowego (projektant). Do zaprojektowania w osobnym zadaniu.
 
 ## Otwarte pytania
 

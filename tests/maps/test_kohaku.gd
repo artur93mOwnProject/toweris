@@ -5,6 +5,7 @@ extends TestCase
 const WORLD := "res://scenes/world/world.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const SHOP := "res://scenes/world/shop.tscn"
+const INN := "res://scenes/world/inn.tscn"
 const PARCEL: Item = preload("res://data/items/parcel.tres")
 const SHOPKEEPER: Talk = preload("res://data/talks/shopkeeper.tres")
 const INNKEEPER: Talk = preload("res://data/talks/innkeeper.tres")
@@ -24,6 +25,20 @@ func test_tunnel_works_both_ways() -> void:
 	assert_true(back.is_open(func(_flag: String) -> bool: return false), "powrót zawsze otwarty")
 	assert_eq(_spawn(KOHAKU, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod wylot na mapie świata")
 	assert_eq(_spawn(WORLD, KOHAKU), back.cells.position + Vector2i.DOWN, "przybycie pod wylot w miasteczku")
+
+
+func test_inn_door_works_both_ways() -> void:
+	var door := _exit(KOHAKU, INN)
+	var back := _exit(INN, KOHAKU)
+	assert_true(door != null and back != null, "drzwi karczmy w obie strony")
+	assert_eq(_spawn(INN, KOHAKU), door.cells.position + Vector2i.DOWN, "wyjście pod drzwi karczmy")
+
+
+func test_goal_leads_into_the_inn() -> void:
+	var flags := {"prologue_done": true, "quest_firewood": true, "quest_parcel": true}
+	var goals := GoalFinder.find(KOHAKU, MapAtlas.info, TalkContext.new(func(flag: String) -> bool: return flags.has(flag)))
+	assert_eq(goals.size(), 1)
+	assert_eq(goals[0].cells, _exit(KOHAKU, INN).cells)
 
 
 func test_parcel_from_shop_to_inn() -> void:

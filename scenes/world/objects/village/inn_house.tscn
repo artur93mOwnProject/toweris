@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/objects/village/house_ochre.tscn" id="1_base"]
+
+[node name="InnHouse" instance=ExtResource("1_base")]
+openings = Array[Vector2i]([Vector2i(0, 0)])

@@ -120,7 +120,7 @@ Zostało: przemalowanie nowych obiektów na paletę gry (różowego i szarości 
 ikona miasteczka (etap 4), narożniki klifu (dziś tylko prosta ściana na skałkach), animacja wody.
 
 ## 9. Kohaku (tymczasowa grafika od 2026-12-23)
-W grze stoją domy i sprzęty z Erabary, a korzeń to kafelki z mapy świata. Koszty to szacunek; każda generacja po zgodzie.
+W grze stoją domy, sprzęty i wnętrze sklepu z Erabary, a korzeń to kafelki z mapy świata. Koszty to szacunek; każda generacja po zgodzie.
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Karczmarka | sprite mieszkanki (`npc_woman`) | postać w stylu bohatera | `create_character` (pro) | 10 |
@@ -128,5 +128,5 @@ W grze stoją domy i sprzęty z Erabary, a korzeń to kafelki z mapy świata. Ko
 | Korzeń w skali miasteczka i wylot tunelu | `root_grass.png` i `root_gate.png` z mapy świata | ściana kory i duży wylot | `create_topdown_tileset`, `create_map_object` | ok. 17 |
 | Karczma z zewnątrz | `house_ochre` | dom z szyldem | `create_map_object` | 1–3 |
 | Suszarnie bursztynu, drzewo żywiczne | stragany (`market_stall`) | 2 obiekty | `create_map_object` | 2 |
-| Wnętrze karczmy | brak (krok 2) | pokój z meblami | `create_room` | 30 |
+| Wnętrze karczmy | grafika sklepu starca (`assets/rooms/shop`) | pokój z meblami | `create_room` | 30 |
 | Ikony paczki i bursztynu | brak | 2 ikony 16 px | `create_image_pixen` | 2 |
