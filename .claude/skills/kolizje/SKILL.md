@@ -20,11 +20,14 @@ description: Pilnuje kolizji na mapach Toweris – footprinty obiektów dopasowa
 - Test `tests/maps/test_map_collisions.gd` (w `/godot-check` i `/testy`) sprawdza zasady 1 i 3 dla **każdej**
   mapy `scenes/world/*.tscn` z bohaterem. Czerwony test = mapa łamie zasadę; napraw mapę, nie test.
 - Logika: `MapCollision` (`tools/maps/map_collision.gd`, odczyt kolizji ze sceny) i `MapReach` (zasięg, dziury w brzegu).
-- Generator `WangMapBuilder`: `seal_border()` zatyka brzeg krzakami, `report_leaks()` wypisuje dziury już przy budowie.
+- Generatory plenerów (`WangMapBuilder` i pochodne): `seal_border()` zatyka brzeg krzakami, `report_leaks()` wypisuje dziury już przy budowie.
 
 ## Kroki przy zmianie mapy
 1. Zmień mapę przez jej builder w `tools/maps/build_*.gd` (nie ręcznie w `.tscn`, jeśli mapa ma builder), przebuduj z `-- --force`.
-   Nowa mapa plenerowa: `WangMapBuilder` + `forest_border()` + `seal_border()` + `report_leaks()`.
+   Nowa mapa plenerowa: `HillMapBuilder` (wzór: `build_forest.gd`): ścieżki, `settle_paths()`, `keep_clear()`, góry,
+   `paint_ground()`, obiekty, `plant_south_edge()`, potem `fill_thicket()` albo `fill_woods()`, `seal_border(1)`, `report_leaks()`.
+   Bez `forest_border()`, bo robi równą ramkę z drzew. Korona ma ok. 5 kratek wysokości: drzewo tuż pod kłodą,
+   potworem albo drzwiami je zasłania, więc zostaw tam wolne miejsce (`OPEN_AREAS` w `build_forest.gd`).
 2. Nowy obiekt: footprint tylko pod częścią stojącą na ziemi; otwory (`openings`) np. na drzwi z `MapExit`.
 3. Wyrenderuj mapę kolizji (z oknem, wynik do scratchpadu; nakładka leży na grafice mapy, więc zwykły podgląd jest zbędny):
    ```bash
