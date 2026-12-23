@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje mapę stawu (scenes/world/pond.tscn): kręta ścieżka od wioski dochodzi do stawu z zatokami, wysepką
-## i pomostem; od północy piętrowe góry, wokół las o nierównym brzegu. Spokojne miejsce (bez potworów). Wyjście: zachód = wioska.
+## i pomostem; od północy piętrowe góry z wodospadem, wokół las o nierównym brzegu. Spokojne miejsce (bez potworów). Wyjście: zachód = wioska.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_pond.gd [-- --force]
 
@@ -37,11 +37,12 @@ const WOODS := [
 ]
 const VINES := 0.2  ## szansa na pnącze na kratce ściany
 const PLANTS := 0.2  ## szansa na roślinę na kratce półki
+const WATERFALL_COLUMN := 29  ## lewa z 2 kratek wody
 const PIER_X := 18  ## kolumna pomostu; rząd wynika z brzegu wody
 const PIER_ROWS := Vector2i(6, 14)
 const PIER_LENGTH := 4  ## kratki pomostu, po których się chodzi
 const BENCH := Vector2i(21, 5)
-const BOULDERS: Array[Vector2i] = [Vector2i(23, 7), Vector2i(6, 16)]
+const BOULDERS: Array[Vector2i] = [Vector2i(23, 7), Vector2i(4, 7)]
 
 
 func _initialize() -> void:
@@ -57,8 +58,12 @@ func _initialize() -> void:
 	map.add_path(PATH, PATH_WIDTH)
 	map.settle_paths()
 	map.add_terrain("sea", _water(map, noise))
-	map.add_hills(map.tiers(HILLS, noise))
+	var hills := map.tiers(HILLS, noise)
+	for tier in hills:
+		TerrainShape.level_bottom(tier, WATERFALL_COLUMN - 1, WATERFALL_COLUMN + HillMapBuilder.FALL_COLUMNS - 1)
+	map.add_hills(hills)
 	map.paint_ground()
+	map.add_waterfall(WATERFALL_COLUMN)
 	_add_pier(map)
 	map.add_checked(BENCH_SCENE, BENCH)
 	for cell in BOULDERS:

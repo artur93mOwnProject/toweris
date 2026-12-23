@@ -32,6 +32,21 @@ func test_pier_leads_over_water() -> void:
 	map.free()
 
 
+func test_waterfall_reaches_the_pond_and_blocks_the_way() -> void:
+	var map := (load(POND) as PackedScene).instantiate()
+	var decor: TileMapLayer = map.get_node("Decor")
+	var collision := MapCollision.new(map)
+	var kinds := {}
+	for cell in decor.get_used_cells_by_id(HillMapBuilder.FALL_SOURCE):
+		var tile := decor.get_cell_atlas_coords(cell)
+		kinds[tile.y] = true
+		if tile.x == 1 or tile.x == 2:
+			assert_false(collision.is_walkable(cell), "woda na %s blokuje" % cell)
+	for kind: int in HillMapBuilder.Fall.values():
+		assert_true(kinds.has(kind), "wodospad ma kawałek %s" % HillMapBuilder.Fall.find_key(kind))
+	map.free()
+
+
 func test_rocks_have_reachable_slimes_and_climbing_rocks() -> void:
 	var map := (load(ROCKS) as PackedScene).instantiate()
 	var reach := _reach(MapCollision.new(map))

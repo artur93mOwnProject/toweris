@@ -57,6 +57,20 @@ static func stacked(cells: Dictionary, below: Dictionary, rows: int) -> Dictiona
 	return result
 
 
+## Prostuje dolny brzeg kształtu w kolumnach `from_x`..`to_x` (do najwyżej położonego z nich), np. ścianę pod wodospadem.
+static func level_bottom(cells: Dictionary, from_x: int, to_x: int) -> void:
+	var lowest := {}  # kolumna -> najniższy wierzchołek
+	for v: Vector2i in cells:
+		if v.x >= from_x and v.x <= to_x:
+			lowest[v.x] = maxi(lowest.get(v.x, v.y), v.y)
+	if lowest.is_empty():
+		return
+	var bottom: int = lowest.values().min()
+	for v: Vector2i in cells.keys():
+		if v.x >= from_x and v.x <= to_x and v.y > bottom:
+			cells.erase(v)
+
+
 static func _fits(area: Rect2i, cells: Dictionary) -> bool:
 	for y in range(area.position.y, area.end.y):
 		for x in range(area.position.x, area.end.x):

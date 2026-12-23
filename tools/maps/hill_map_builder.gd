@@ -8,6 +8,7 @@ const HILL_TILESET := "res://scenes/world/hill_tileset.tres"
 const HILL_PATTERNS := "res://data/tiles/cliff_tall_patterns.tres"
 const HILL_SOURCE := 10
 const VINE_SOURCE := 11
+const FALL_SOURCE := 12
 const WALL_ROWS := 2
 ## Układ arkusza z tools/art/build_cliff_tiles.py: bloki [piętro][wariant] obok siebie.
 const HILL_WAVES := 0.25  ## góry falują łagodniej niż inne tereny
@@ -19,7 +20,12 @@ const SETTLE_PASSES := 6  ## przycinanie i wygładzanie piętra na zmianę
 const SHELF_SCENES := ["tree_round", "tree_oak", "tree_young", "bush_round", "bush_round", "bush_wide", "rock",
 		"flowers_white", "flowers_yellow", "grass_tuft", "grass_tuft"]
 
+## Kawałki wodospadu = rzędy arkusza z tools/art/build_waterfall_tiles.py.
+enum Fall { STREAM, LIP, MIDDLE, FOOT, SHORE, RIPPLES }
+const FALL_COLUMNS := 4  ## środkowe 2 kratki to woda, boczne to kamienie i bryzgi
+
 var _tiers: Array[Dictionary] = []  # wierzchołki wierzchu kolejnych pięter
+var _falls := {}  # kratki wodospadu: bez roślin i pnączy
 
 
 func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
@@ -89,6 +95,47 @@ func hill_foot(x: int, max_row: int) -> int:
 	return -1
 
 
+## Wodospad od górnego brzegu mapy przez wszystkie piętra do wody poniżej. `column` = lewa z 2 kratek wody.
+## Każda ściana musi być pod nim prosta. Leży w Decor (zostaje w walce) i nad przeszkodami, które zasłaniałyby Decor.
+func add_waterfall(column: int) -> void:
+	for y in size.y:
+		var kind := _fall_kind(column, y)
+		_paint_fall(column, y, kind)
+		if kind == Fall.SHORE:
+			_paint_fall(column, y + 1, Fall.RIPPLES)
+			return
+	push_error("Wodospad w kolumnie %d nie dochodzi do wody" % column)
+
+
+func _fall_kind(column: int, y: int) -> Fall:
+	if _is_sea(Vector2i(column, y)) or _is_sea(Vector2i(column + 1, y)):
+		return Fall.SHORE
+	for cells in _tiers:
+		for row in WALL_ROWS + 1:  # próg, środek ściany, stopa
+			var left := _is_wall_top(Vector2i(column, y - row), cells)
+			if left != _is_wall_top(Vector2i(column + 1, y - row), cells):
+				push_error("Krzywa ściana pod wodospadem: kolumna %d, rząd %d" % [column, y - row])
+			if left:
+				return [Fall.LIP, Fall.MIDDLE, Fall.FOOT][row]
+	return Fall.STREAM
+
+
+func _is_sea(cell: Vector2i) -> bool:
+	return _terrain.has("sea") and _patterns("sea").covers(cell, _terrain["sea"])
+
+
+func _paint_fall(column: int, y: int, kind: Fall) -> void:
+	for i in FALL_COLUMNS:
+		var c := Vector2i(column - 1 + i, y)
+		var is_water := i > 0 and i < FALL_COLUMNS - 1
+		decor.set_cell(c, FALL_SOURCE, Vector2i(i, kind))
+		if is_water or _solid.has(c):
+			obstacles.set_cell(c, FALL_SOURCE, Vector2i(i, kind))
+			_solid[c] = true
+		_blocked[c] = true
+		_falls[c] = true
+
+
 ## Pnącza (1×2 kratki) na prostych kawałkach ścian. Leżą w warstwie przeszkód, bo ta jest nad podłożem,
 ## a grafika ściany zostaje pod nimi w Ground.
 func hang_vines(chance: float) -> void:
@@ -96,7 +143,7 @@ func hang_vines(chance: float) -> void:
 		for y in size.y - 1:
 			for x in size.x:
 				var c := Vector2i(x, y)
-				if _is_wall_top(c, cells) and rng.randf() < chance:
+				if _is_wall_top(c, cells) and not _falls.has(c) and rng.randf() < chance:
 					var vine := rng.randi() % VINES
 					obstacles.set_cell(c, VINE_SOURCE, Vector2i(vine, 0))
 					obstacles.set_cell(c + Vector2i.DOWN, VINE_SOURCE, Vector2i(vine, 1))
@@ -136,7 +183,7 @@ func _shelf_cells() -> Dictionary:
 		for y in size.y:
 			for x in size.x:
 				var c := Vector2i(x, y)
-				if _all_corners(c, _tiers[tier]) and not _any_corner(c, higher):
+				if not _falls.has(c) and _all_corners(c, _tiers[tier]) and not _any_corner(c, higher):
 					result[c] = true
 	return result
 

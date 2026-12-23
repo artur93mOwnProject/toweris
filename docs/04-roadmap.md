@@ -70,7 +70,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 ## Etap 2: droga do stolicy
 - [x] Mapa świata od nowa: Hanataka w środku, korzenie i krainy, morze, minimapa, przyspieszenie (F) i skrót losowych walk (B)
-- [x] Staw i skałki mniej „pudełkowate” (nieregularne brzegi, piętrowe góry), jak mapa świata
+- [x] Staw i skałki mniej „pudełkowate” (nieregularne brzegi, piętrowe góry, wodospad), jak mapa świata
 - [x] Mapa świata (pierwszy region) w miniaturze, z losowymi walkami i opcją ich wyłączenia (`data/encounters/`)
 - [ ] Miasteczko po drodze, pierwsze misje
 - [ ] Zapis gry (karczma lub punkt zapisu)

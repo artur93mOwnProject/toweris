@@ -97,3 +97,14 @@ func test_hill_tiers_have_all_tiles_and_never_share_a_cell() -> void:
 					shared += 1
 		assert_eq(missing, 0, "brakujące kafelki, ziarno %d" % seed_value)
 		assert_eq(shared, 0, "kratki z dwiema ścianami, ziarno %d" % seed_value)
+
+
+func test_level_bottom_makes_a_straight_wall() -> void:
+	var cells := {}
+	for x in 6:
+		for y in 3 + x % 3:
+			cells[Vector2i(x, y)] = true
+	TerrainShape.level_bottom(cells, 1, 4)
+	for x in range(1, 5):
+		assert_true(cells.has(Vector2i(x, 2)) and not cells.has(Vector2i(x, 3)), "kolumna %d kończy się w rzędzie 2" % x)
+	assert_true(cells.has(Vector2i(5, 4)), "kolumny obok zostają")
