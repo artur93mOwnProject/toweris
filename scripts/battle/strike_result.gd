@@ -7,6 +7,7 @@ var broke_guard := false  ## cios rozbił pancerz
 var dodged := false  ## cel zrobił unik: 0 obrażeń
 var critical := false  ## cios krytyczny (× DamageRules.CRIT_MULTIPLIER)
 var damage := 0  ## obrażenia, które naprawdę weszły (po obronie)
+var element := Element.Kind.NONE  ## żywioł ciosu
 var affinity := Element.Affinity.NORMAL  ## cel słaby albo odporny na żywioł ciosu
 var broke_stance := false  ## cios potwora przyjęty w osłonie przełamał go
 var poisoned := false  ## cios zostawił truciznę

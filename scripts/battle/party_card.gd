@@ -1,7 +1,7 @@
 class_name PartyCard
 extends Panel
 ## Karta bohatera w walce (prawy dolny róg): imię, HP i SP liczbami i grubymi paskami, tarcza przy
-## obronie. Postać, która teraz wybiera, ma złote imię.
+## obronie, przy truciźnie jej ikona i liczba tur do końca. Postać, która teraz wybiera, ma złote imię.
 
 const SIZE := Vector2(156, 50)
 const BAR_X := 26  ## pasek z odstępem od napisu „HP”/„SP”
@@ -14,11 +14,16 @@ const VALUE_X := 98
 const COLOR_POISON := Color("9b5fc0")  ## pasek HP otrutego
 const DEFEND_ICON := preload("res://assets/ui/flower/icon_shield.png")
 
+const POISON_ICON := preload("res://assets/ui/intent_spores.png")
+const POISON_X := 108  ## ikona trucizny, za nią liczba tur
+
 var _battler: Battler
 var _name: Label
 var _hp: Label
 var _sp: Label
 var _defend: TextureRect
+var _poison: TextureRect
+var _poison_turns: Label
 
 
 static func create(battler: Battler) -> PartyCard:
@@ -39,7 +44,18 @@ func _ready() -> void:
 	_defend.texture = DEFEND_ICON
 	_defend.position = Vector2(SIZE.x - 18, 4)
 	add_child(_defend)
+	_poison = TextureRect.new()
+	_poison.texture = POISON_ICON
+	_poison.position = Vector2(POISON_X, 5)
+	add_child(_poison)
+	_poison_turns = _label(Vector2(POISON_X + 13, 1))
 	refresh(false)
+
+
+## Ile tur jeszcze zadziała trucizna (pusty = nie jest otruty).
+static func poison_text(battler: Battler) -> String:
+	var turns := battler.status.turns_left(StatusSet.Kind.POISONED)
+	return str(turns) if turns > 0 else ""
 
 
 func refresh(current: bool) -> void:
@@ -48,6 +64,8 @@ func refresh(current: bool) -> void:
 	_hp.text = "%d/%d" % [_battler.hp, _battler.max_hp()]
 	_sp.text = "%d/%d" % [_battler.sp, _battler.max_sp()]
 	_defend.visible = _battler.defending and _battler.is_alive()
+	_poison_turns.text = poison_text(_battler)
+	_poison.visible = not _poison_turns.text.is_empty()
 	modulate = Color.WHITE if _battler.is_alive() else UiStyle.COLOR_DISABLED
 	queue_redraw()
 

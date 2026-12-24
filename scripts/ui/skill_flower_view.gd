@@ -98,6 +98,7 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 	if skill:
 		draw_circle(at, NODE_RADIUS + 1, UiStyle.COLOR_INK)
 		draw_circle(at, NODE_RADIUS, color)
+		ElementMark.paint(self, at - (ElementMark.SIZE / 2.0).ceil(), skill.element)
 		var rank := user.skills.rank(skill)
 		for r in SkillLoadout.MAX_RANK:
 			var dot := Rect2(at + Vector2(-5 + r * 4, NODE_RADIUS + 2), Vector2(2, 2))

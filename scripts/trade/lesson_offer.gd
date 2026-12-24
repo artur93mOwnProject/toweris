@@ -4,6 +4,7 @@ extends Offer
 
 const KNOWN := "TEACH_KNOWN"
 const TOO_EARLY := "TEACH_TOO_EARLY"
+const OTHER_BLOOM := "TEACH_OTHER_BLOOM"  ## umiejętność żywiołu, którego bloom ucznia nie ma
 
 var skill: Skill
 var _student: Battler
@@ -30,6 +31,8 @@ func done_text() -> String:
 func _blocked() -> String:
 	if _student.skills.known.has(skill):
 		return KNOWN
+	if not _student.suits_bloom(skill):
+		return OTHER_BLOOM
 	return "" if _student.can_learn(skill) else TOO_EARLY
 
 

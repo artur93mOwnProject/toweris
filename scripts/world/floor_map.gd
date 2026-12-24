@@ -2,7 +2,7 @@ class_name FloorMap
 extends Node2D
 ## Mapa w grze (okolica domu, las, wioska, piętro drzewa): łączy bohatera z potworami i przejściami.
 ## Spotkanie otwiera ekran walki; wygrana usuwa potwora z mapy,
-## przegrana przenosi bohatera na start mapy z pełnym HP.
+## przegrana wczytuje ostatni zapis (DefeatPenalty), a bez zapisu przenosi bohatera na start mapy.
 ## Wejście na przejście (MapExit) przenosi na inną mapę; zamknięte przejście pokazuje dialog z powodem.
 ## Drzwi (Door) na kratce przejścia otwierają się, gdy bohater rusza w ich stronę, i zamykają za bohaterem, który z nich wyszedł.
 ## Klawisz akcji przed postacią albo obiektem (Interactable) zaczyna rozmowę dobraną do flag fabularnych.
@@ -49,7 +49,7 @@ func _ready() -> void:
 	SaveService.open()  # ustawienia gracza, gdy mapa wystartowała bez ekranu tytułowego
 	if Game.party.is_empty():
 		for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
-			Game.party.append(Battler.new(stats))
+			Game.party.append(Battler.newcomer(stats))
 	for child in get_children():
 		if child is Hero or child is Monster:
 			child.process_mode = Node.PROCESS_MODE_PAUSABLE

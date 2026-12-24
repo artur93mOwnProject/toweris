@@ -14,6 +14,12 @@ const NAMES := {  ## klucze tłumaczeń
 	Kind.WIND: "ELEMENT_WIND",
 	Kind.LIGHTNING: "ELEMENT_LIGHTNING",
 }
+const COLORS := {  ## kolor liczby obrażeń, ikony i błysku trafienia [?]; brak wpisu = bez własnego wyglądu
+	Kind.FIRE: Color("ff7a2a"),
+}
+const INK_COLORS := {  ## kolor nazwy żywiołu na papierze (ciemniejszy, żeby dało się czytać) [?]
+	Kind.FIRE: Color("c4500f"),
+}
 const MULTIPLIER := {  ## mnożnik obrażeń [?]
 	Affinity.NORMAL: 1.0,
 	Affinity.WEAK: 1.5,

@@ -13,6 +13,7 @@ battle_frames = ExtResource("9_frames")
 heavy = ExtResource("20_move")
 max_hp = 26
 defense = 5
+magic_defense = 3
 soft_when_broken = true
 attack = 1
 damage_min = 2

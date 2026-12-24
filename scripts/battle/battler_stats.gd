@@ -25,6 +25,11 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 ## Bohaterowie: cios Crux, gdy pasek Crux jest pełny (null = postać nie ma ciosu Crux).
 @export var crux_skill: Skill
 
+## Bohaterowie: umiejętności, z którymi się rodzą (Battler.newcomer), np. pierwszy cios w żywiole bloomu.
+@export var innate_skills: Array[Skill] = []
+## Bohaterowie: żywioły bloomu; umiejętności innych żywiołów postać się nie nauczy (ogólnych tak).
+@export var bloom_elements: Array[Element.Kind] = []
+
 @export_group("Rozwój")
 @export var xp_reward := 0  # potwory: ile PD daje za pokonanie
 @export var gold_reward := 0  # potwory: ile złota daje za pokonanie
@@ -40,7 +45,7 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 
 @export_group("Zamiary")
 @export var heavy: EnemyMove  ## potwory: mocny cios z zapowiedzią (null = tylko zwykłe ataki)
-@export var soft_when_broken := false  ## twarda skóra: przełamany traci Obronę (dzik)
+@export var soft_when_broken := false  ## twarda skóra: przełamany traci Obronę i Obronę magiczną (dzik)
 
 @export_group("Żywioły")
 @export var weak_to: Array[Element.Kind] = []  ## te żywioły ranią mocniej (Element.MULTIPLIER)

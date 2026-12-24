@@ -20,7 +20,7 @@ static func full() -> SaveData:
 	return data
 
 
-## Bohater na 2. poziomie, ranny, z siekierą; Cleave (ranga 2) w drugim miejscu, Mend poza kwiatem.
+## Bohater na 2. poziomie, ranny, z siekierą; Cleave (ranga 2) w drugim miejscu, Mend i Ember Slash poza kwiatem.
 static func hero() -> Battler:
 	var hero := Battler.new(SaveAssets.battler("hero"))
 	hero.gain_xp(12)
@@ -32,6 +32,9 @@ static func hero() -> Battler:
 	hero.learn(cleave)
 	hero.skills.place(mend.petal, 0, 0, null, 1)
 	hero.skills.place(cleave.petal, 1, 1, cleave, 1)
+	var ember := SaveAssets.skill("ember_slash")
+	hero.learn(ember)
+	hero.skills.place(ember.petal, 0, 0, null, 1)
 	hero.skills.raise(cleave)
 	hero.skills.raise(cleave)
 	var hands := Inventory.new()

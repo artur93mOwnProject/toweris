@@ -84,7 +84,7 @@ func test_twin_cut_splits_power_into_two_hits() -> void:
 	var skill := _skill("twin_cut")
 	assert_eq(skill.hits, 2)
 	var result := BattleRules.strike(_battler(), _battler(100), skill, _rng())
-	assert_eq(result.damage, 7, "moc 1.4 na dwa ciosy: po 7 z 10")
+	assert_eq(result.damage, 6, "moc 1.1 na dwa ciosy: po 5,5 z 10, w górę")
 
 
 func test_every_non_attack_skill_does_something() -> void:

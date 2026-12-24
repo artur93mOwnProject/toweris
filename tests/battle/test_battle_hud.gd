@@ -24,3 +24,17 @@ func test_targets_read_left_to_right_then_top_down() -> void:
 	assert_true(BattleHud._reads_before(Vector2(10, 50), Vector2(20, 0)), "najpierw lewy")
 	assert_true(BattleHud._reads_before(Vector2(20, 0), Vector2(20, 50)), "w tej samej kolumnie wyższy")
 	assert_false(BattleHud._reads_before(Vector2(20, 50), Vector2(20, 0)))
+
+
+func test_intent_icon_sits_over_its_monster_when_the_name_is_hidden() -> void:
+	assert_eq(BattlerTag.intent_offset(false).x, 0.0, "nad głową, nie obok sąsiada")
+	assert_true(BattlerTag.intent_offset(true).x > BattlerTag.BAR_WIDTH / 2.0, "przy wyborze celu za paskiem HP")
+
+
+func test_party_card_counts_poison_turns() -> void:
+	var hero := Battler.new(load("res://data/battlers/hero.tres"))
+	assert_eq(PartyCard.poison_text(hero), "", "zdrowy: bez licznika")
+	hero.status.add(StatusSet.Kind.POISONED, 3, 4)
+	assert_eq(PartyCard.poison_text(hero), "3")
+	hero.status.end_turn()
+	assert_eq(PartyCard.poison_text(hero), "2")

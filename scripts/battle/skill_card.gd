@@ -11,6 +11,7 @@ const LINE := 13.0  ## wysokość wiersza tekstu
 const MARK_SPACE := 10.0  ## miejsce na listek płatka przed nazwą
 
 var _mark: PetalMark
+var _element: ElementMark  # za nazwą
 var _name: Label
 var _cost: Label
 var _damage: Label
@@ -27,6 +28,9 @@ func _init() -> void:
 	_name = _line(0, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK_HIGHLIGHT)
 	_name.position.x += MARK_SPACE
 	_name.size.x -= MARK_SPACE
+	_element = ElementMark.new()
+	_element.position.y = PADDING.y + (LINE - ElementMark.SIZE.y) / 2.0
+	add_child(_element)
 	_cost = _line(0, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK)
 	_damage = _line(1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK)
 	_traits = _line(2, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK_NARRATION)  # własny wiersz: obok obrażeń się nie mieszczą
@@ -40,9 +44,12 @@ func _init() -> void:
 func show_skill(skill: Skill, user: Battler, missing := "") -> void:
 	_mark.petal = skill.petal
 	_name.text = tr(skill.display_name)
+	_element.element = skill.element
+	_element.position.x = ceilf(_name.position.x + _name.get_minimum_size().x + FlowerMenu.ELEMENT_GAP)
 	_cost.text = tr("SKILL_COST") % skill.sp_cost
 	_damage.text = SkillInfo.damage_text(user, skill)
 	_traits.text = SkillInfo.traits_text(skill)
+	_traits.add_theme_color_override("font_color", Element.INK_COLORS.get(skill.element, UiStyle.COLOR_INK_NARRATION))
 	var row := 1
 	for line: Label in [_damage, _traits]:  # puste wiersze się nie liczą
 		line.visible = line.text != ""

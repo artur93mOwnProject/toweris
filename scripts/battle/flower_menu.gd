@@ -59,6 +59,7 @@ const COST_GAP := 8.0  ## najmniejszy odstęp nazwy od kosztu SP
 const LIST_BOTTOM := 8.0  ## miejsce pod listą na strzałkę przewijania
 const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
 const MARK_SPACE := 10.0  ## miejsce na listek płatka (PetalMark) przed nazwą umiejętności
+const ELEMENT_GAP := 3.0  ## odstęp ikony żywiołu (ElementMark) od nazwy
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
 const CURSOR := "> "
@@ -83,6 +84,7 @@ var _list_panel: Panel
 var _rows: Array[Label] = []
 var _costs: Array[Label] = []
 var _marks: Array[PetalMark] = []
+var _elements: Array[ElementMark] = []  # ikony żywiołu za nazwami
 var _scroll := ListScroll.new(MAX_ROWS)
 var _more_up: Polygon2D
 var _more_down: Polygon2D
@@ -144,9 +146,13 @@ func is_choosing_command() -> bool:
 	return _mode == Mode.COMMANDS
 
 
-## Czy wybierająca postać może teraz użyć którejś umiejętności.
-func has_usable_skill() -> bool:
-	return _member != null and _member.skills.prepared.any(_member.can_use)
+## Miejsce na liście umiejętności pierwszego ciosu rozbijającego pancerz, którego wybierająca postać może
+## teraz użyć (-1 = brak); dla automatycznego testu gry.
+func guard_breaker_index() -> int:
+	if _member == null:
+		return -1
+	return FlowerChoices.skills(_member).find_custom(
+			func(skill: Skill) -> bool: return skill.breaks_guard and _member.can_use(skill))
 
 
 ## Ucieczka: oba przyciski ucieczki trzymane przez FleeHold.TIME, gdy kwiat czeka na komendę.
@@ -294,8 +300,13 @@ static func list_width(skills: Array[Skill]) -> float:
 	for skill in skills:
 		var name_width := _text_width(CURSOR + TranslationServer.translate(skill.display_name))
 		var cost_width := _text_width(TranslationServer.translate("SKILL_COST") % skill.sp_cost)
-		width = maxf(width, PADDING.x * 2 + MARK_SPACE + name_width + COST_GAP + cost_width)
+		width = maxf(width, PADDING.x * 2 + MARK_SPACE + name_width + element_space(skill) + COST_GAP + cost_width)
 	return ceilf(width)
+
+
+## Miejsce na ikonę żywiołu za nazwą umiejętności (0 = bez ikony).
+static func element_space(skill: Skill) -> float:
+	return ELEMENT_GAP + ElementMark.SIZE.x if ElementMark.SHAPES.has(skill.element) else 0.0
 
 
 static func _text_width(text: String) -> float:
@@ -311,6 +322,10 @@ func _refresh_actions() -> void:
 		mark.position = PADDING + Vector2(0, _rows.size() * ROW_HEIGHT + (ROW_HEIGHT - PetalMark.SIZE.y) / 2.0 - 2)
 		_list_panel.add_child(mark)
 		_marks.append(mark)
+		var element := ElementMark.new()
+		element.position.y = mark.position.y - 1.0
+		_list_panel.add_child(element)
+		_elements.append(element)
 		var row := _row(_rows.size(), HORIZONTAL_ALIGNMENT_LEFT)
 		row.position.x += MARK_SPACE
 		row.size.x -= MARK_SPACE
@@ -334,6 +349,7 @@ func _refresh_actions() -> void:
 		_marks[i].visible = shown
 		_costs[i].visible = shown
 		if not shown:
+			_elements[i].hide()
 			continue
 		var index := _scroll.top + i
 		var skill := _actions[index]
@@ -341,6 +357,8 @@ func _refresh_actions() -> void:
 		var usable := _member.can_use(skill)
 		_rows[i].text = (CURSOR if index == _action_cursor.index else NO_CURSOR) + tr(skill.display_name)
 		UiStyle.paint_choice(_rows[i], index == _action_cursor.index, usable)
+		_elements[i].element = skill.element
+		_elements[i].position.x = ceilf(_rows[i].position.x + _text_width(_rows[i].text) + ELEMENT_GAP)
 		_costs[i].text = tr("SKILL_COST") % skill.sp_cost
 		UiStyle.paint_choice(_costs[i], false, usable)
 	var current := _actions[_action_cursor.index]

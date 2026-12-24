@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/hero/west.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/skills/crux_strike.tres" id="3_crux"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/hero_frames.tres" id="4_menu"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="5_skill"]
+[ext_resource type="Resource" path="res://data/skills/ember_slash.tres" id="6_ember"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -21,6 +23,8 @@ luck = 5
 battle_texture = ExtResource("2_tex")
 menu_frames = ExtResource("4_menu")
 crux_skill = ExtResource("3_crux")
+innate_skills = Array[ExtResource("5_skill")]([ExtResource("6_ember")])
+bloom_elements = Array[int]([1])
 hp_per_level = 6
 attack_per_level = 1
 sp_per_level = 2

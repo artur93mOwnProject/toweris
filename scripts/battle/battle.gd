@@ -238,7 +238,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		var hit := BattleRules.heavy_strike(attacker, target, _rng) if heavy \
 				else BattleRules.strike(attacker, target, skill, _rng)
 		if skill and not hit.blocked and _party.has(attacker):
-			bestiary.reveal(target.stats, skill.element)
+			bestiary.reveal(target.stats, hit.element)
 		if hit.blocked:
 			await _blocked(attacker, target, toward)
 		elif hit.dodged:
@@ -326,7 +326,8 @@ func _end_turn(battler: Battler) -> void:
 	battler.status.end_turn()
 
 
-## Odkryte słabości i odporności stojących potworów na żywioł umiejętności `skill` (Battler -> Element.Affinity).
+## Odkryte słabości i odporności stojących potworów na żywioł umiejętności `skill`
+## (Battler -> Element.Affinity); zwykły atak (null) żywiołu nie ma.
 func _hints(skill: Skill) -> Dictionary:
 	var hints := {}
 	for enemy in BattleRules.standing(_enemies):
@@ -345,13 +346,18 @@ func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool
 		_hud.say(tr(AFFINITY_TEXT[hit.affinity]) % target.display_name())
 	if strong:
 		_effects.shake(SKILL_SHAKE)
-	_effects.number(victim, hit.damage, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
+	_effects.number(victim, hit.damage, _damage_color(hit, strong))
 	_hud.flash_hp(target)
-	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong)
+	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong, hit.element)
 	_refresh()
 	if not target.is_alive():
 		await _knock_out(target)
 	await get_tree().create_timer(AFTER_HIT).timeout
+
+
+## Kolor liczby obrażeń: żywioł, umiejętność albo zwykły cios.
+static func _damage_color(hit: StrikeResult, strong: bool) -> Color:
+	return Element.COLORS.get(hit.element, BattleEffects.COLOR_SKILL if strong else UiStyle.COLOR_TEXT)
 
 
 ## Cel zrobił unik (Szczęście): 0 obrażeń i napis.

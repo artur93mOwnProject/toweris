@@ -31,6 +31,19 @@ func _init(s: BattlerStats) -> void:
 		charge = Charge.new(stats.heavy)
 
 
+## Nowy bohater na początku drogi: zna już to, z czym się urodził.
+static func newcomer(s: BattlerStats) -> Battler:
+	var hero := Battler.new(s)
+	hero.learn_innate()
+	return hero
+
+
+## Uczy wrodzonych umiejętności, których postać jeszcze nie zna (nowa gra i zapis sprzed ich dodania).
+func learn_innate() -> void:
+	for skill in stats.innate_skills:
+		learn(skill)
+
+
 ## Łączna liczba PD potrzebna do osiągnięcia poziomu: 2 → 10, 3 → 30, 4 → 60, 5 → 100…
 static func xp_for_level(lvl: int) -> int:
 	return 5 * (lvl - 1) * lvl
@@ -70,6 +83,8 @@ func defense() -> int:
 
 
 func magic_defense() -> int:
+	if stats.soft_when_broken and is_broken():
+		return 0
 	return _grown(stats.magic_defense, stats.magic_defense_per_level) + equipment.stat_bonus(&"magic_defense_bonus")
 
 
@@ -147,9 +162,15 @@ func knows_guard_breaker() -> bool:
 	return skills.known.any(func(skill: Skill) -> bool: return skill.breaks_guard)
 
 
-## Czy postać może się nauczyć umiejętności: jeszcze jej nie zna, a jej bloom doszedł do etapu umiejętności.
+## Czy postać może się nauczyć umiejętności: jeszcze jej nie zna, jej bloom ma ten żywioł i doszedł do etapu
+## umiejętności.
 func can_learn(skill: Skill) -> bool:
-	return not skills.known.has(skill) and skill.stage <= bloom_stage
+	return not skills.known.has(skill) and suits_bloom(skill) and skill.stage <= bloom_stage
+
+
+## Czy umiejętność pasuje do bloomu: ogólna (bez żywiołu) do każdego, żywiołowa tylko do bloomu z tym żywiołem.
+func suits_bloom(skill: Skill) -> bool:
+	return skill.element == Element.Kind.NONE or stats.bloom_elements.has(skill.element)
 
 
 ## Uczy umiejętności (sama trafia w wolne miejsce kwiatu, jeśli jest); false, gdy się nie da.

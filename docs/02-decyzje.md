@@ -164,13 +164,13 @@
 - Kwiat walki: zawsze widać wszystkie 5 płatków, niedostępny jest przygaszony zamiast zamieniać się w pąk (projektant, 2026-12-06). Płatki: Atak, Umiejętności, Obrona, Przedmioty (mikstury, kamienie) i Ekwipunek (zmiana broni); ucieczka bez płatka: przytrzymanie Q+E (pad: L+R) ok. 1 s z wypełniającym się kółkiem i napisem w rogu; Esc zostaje dla menu i pauzy (projektant; klawisze: propozycja AI, zatwierdzone 2026-12-06).
 - Środek kwiatu walki napełnia się złotem od zadanych i otrzymanych ciosów; pełny pozwala osobnym przyciskiem wywołać cios Crux (projektant).
 - Crux: środek kwiatu napełnia się złotem od dołu; obrażenia otrzymane równe całemu HP postaci dają pełny pasek, zadane równe całemu HP celu pół paska; pasek pusty na starcie każdej walki; przycisk C (pad Y), napis „C: Crux” nad podpowiedzią ucieczki; Cios Cruxa: potrójne obrażenia, rozbija pancerz, bez SP [?] (propozycja AI).
-- Postacie uczą się tylko umiejętności żywiołu swojego bloomu (bloom ognia: tylko ogniste wersje umiejętności we wszystkich płatkach); bohater nie ma tego ograniczenia. Na którymś poziomie drzewa okazuje się, że jego bloom to słońce; wcześniej wszyscy biorą go za bloom ognia (projektant, 2026-12-06).
+- Postacie uczą się tylko umiejętności żywiołu swojego bloomu ~~(bloom ognia: tylko ogniste wersje umiejętności we wszystkich płatkach)~~ (zmienione 2026-12-24: umiejętności ogólnych uczy się każdy); bohater nie ma tego ograniczenia. Na którymś poziomie drzewa okazuje się, że jego bloom to słońce; wcześniej wszyscy biorą go za bloom ognia (projektant, 2026-12-06).
 - Rangi umiejętności: nauczona umiejętność ma rangę 0, punkty rozwoju podnoszą ją do 1, 2 i 3, każda kolejna ranga droższa (np. 1, 2, 3 punkty) [?]; nie da się rozwinąć wszystkiego, trzeba wybierać (projektant; koszty: propozycja AI).
 - W każdym płatku 2 umiejętności na etap bloomu (40 w kwiecie), zaczynamy od pierścienia nasiona; liczby do poprawiania w trakcie (propozycja AI, zatwierdzona 2026-12-06).
 - Cofnięcie punktów u nauczyciela albo w Gildii za złoto, cena rośnie z poziomem (propozycja AI, zatwierdzona 2026-12-06).
 - Umiejętności można znać dużo, ale do walki ustawia się ~~najwyżej 2 w każdym płatku~~ tyle, ile miejsc w kwiecie (2/4/6/8 na płatek, zmienione 2026-12-07) (projektant, 2026-12-06).
 - Żywioł zmienia typ obrażeń (słabości i odporności), a niektóre umiejętności działają z nim inaczej, bez przekombinowania: np. tarcza z ognia rani atakującego, tarcza z wiatru daje szansę na unik (projektant). Efekt żywiołu jest wpisany w daną umiejętność, nie w każdą (propozycja AI).
-- Bohater ustawia żywioł osobno dla każdej umiejętności z tych, które zna (np. atak wodny i obrona ognista naraz); inni mają wszystkie umiejętności w żywiole swojego bloomu (projektant, 2026-12-06).
+- ~~Bohater ustawia żywioł osobno dla każdej umiejętności z tych, które zna (np. atak wodny i obrona ognista naraz); inni mają wszystkie umiejętności w żywiole swojego bloomu (projektant, 2026-12-06).~~ (zmienione 2026-12-24: żywioł jest wpisany w umiejętność).
 - Podstawowe żywioły to tylko te 5 (ogień, woda, ziemia, wiatr, błyskawica); lód, lawa i podobne to rzadkie żywioły pochodne (anomalie), które mają tylko niektóre postacie jako wyjątkowe umiejętności (projektant, 2026-12-06).
 - Ekran kwiatu umiejętności według szkicu A (kwiat od środka, pierścienie = etapy), wejście z ekwipunku (Esc → Bloom) (projektant, 2026-12-06).
 - Pierścień nasiona bohatera: Ostrze: Cleave, Twin Cut; Tarcza: Guard Stance, Counter; Źródło: Mend, Bloom Aura; Cierń: Weaken, Thorn Mark; Korzeń: Snare, Sapling; każda ranga +20% mocy [?] (propozycja AI; działania poza obrażeniami dojdą z systemem efektów).
@@ -293,7 +293,22 @@
 - [?] Przegrana walka wczytuje ostatni zapis (ręczny albo autozapis), zabiera 20% złota i leczy do pełna. Zastępuje „start mapy z pełnym HP”.
 - [?] Lekcja Cleave u King Slime także wtedy, gdy pancerz pęknie od przełamania (inna pierwsza kwestia).
 - [?] Ikony zamiarów 9×9 zamiast „!!” i „*”: czerwony wykrzyknik, zielona chmura (trucizna), żółta gwiazda (przełamany).
-- Otwarte: żywioły ataków bohatera; na 3. poziomie samo klikanie z królem znów wygrywa.
+- ~~Otwarte: żywioły ataków bohatera; na 3. poziomie samo klikanie z królem znów wygrywa~~ (propozycje z 2026-12-24 niżej).
+
+## 2026-12-24 (nocna praca AI: balans i ogień)
+- Praca zlecona przez projektanta („zrób jak najwięcej”); wszystkie szczegóły to propozycje AI do sprawdzenia rano. Raport: `docs/07-nocna-praca.md`.
+- [?] Cleave kosztuje 5 SP zamiast 4: samo klikanie pokonuje króla na 3. poziomie w 36% prób (było 96%), czytanie zamiarów nadal w 100%.
+- [?] Twin Cut to wykończenie przełamanego: moc 1,1 (było 1,4), premia ×1,6 (było ×1,3). Inaczej byłby tańszym spamem niż Cleave.
+- [?] Ikona zamiaru stoi nad głową potwora, nie obok; karta bohatera liczy tury trucizny.
+- ~~Bohater ma ogień po walce z King Slime, klawisz T zmienia żywioł ciosu~~ (odrzucone tego samego dnia, niżej).
+- [?] Słabości rozdzielone: grzybek słaby na ogień, slime odporny na ogień i wodę, a słaby na błyskawicę (zastępuje „slime słaby na ogień”). Dzik ma Obronę magiczną 3, która znika po przełamaniu.
+
+## 2026-12-24 (ogień od początku, umiejętności ogólne i żywiołowe)
+- Bohater ma ogień od początku gry, bo z bloomem się rodzi (projektant).
+- Umiejętności dzielą się na ogólne (bez żywiołu, może się ich nauczyć każdy) i żywiołowe (tylko dla bloomu z tym żywiołem) (projektant). Zwykły atak i umiejętności ogólne nie mają żywiołu, żeby ogień był wyborem (propozycja AI, zatwierdzona). Klawisz T usunięty.
+- Pierwsza umiejętność ognia: **Ember Slash** / Żarowe cięcie, wrodzona; stare zapisy też ją dostają. [?] Nazwa, moc 1,4, koszt 5 SP, bez wymaganej broni.
+- Ogień widać w walce: płomień przy nazwie na liście, karcie i w kwiecie, pomarańczowy błysk, iskry i liczba (projektant chciał, żeby było widać; [?] wygląd rysowany w kodzie).
+- [?] King Slime nie jest odporny na ogień, choć zwykły slime jest: inaczej w prologu ogień nie przydałby się nigdzie.
 
 ## Otwarte pytania
 

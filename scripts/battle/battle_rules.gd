@@ -42,7 +42,8 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	if DamageRules.happens(DamageRules.crit_chance(attacker.luck()), rng):
 		result.critical = true
 		damage = DamageRules.critical(damage)
-	result.affinity = Element.affinity(target.stats, skill.element if skill else Element.Kind.NONE)
+	result.element = skill.element if skill else Element.Kind.NONE
+	result.affinity = Element.affinity(target.stats, result.element)
 	damage = Element.apply(damage, result.affinity)
 	_land(attacker, target, damage, skill, result)
 	return result
@@ -72,7 +73,7 @@ static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill,
 	if target.is_broken():
 		modifiers *= Charge.BROKEN_MULTIPLIER * (skill.broken_bonus if skill else 1.0)
 	damage = maxi(roundi(damage * modifiers), 1)
-	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, skill)))
+	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, result.element)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())
 

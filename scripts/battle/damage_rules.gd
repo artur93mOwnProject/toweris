@@ -27,9 +27,9 @@ static func mitigate(damage: int, defense: int) -> int:
 	return maxi(roundi(damage * DEFENSE_SCALE / (DEFENSE_SCALE + maxi(defense, 0))), 1)
 
 
-## Obrona celu, która działa na cios: umiejętność z żywiołem zatrzymuje Obrona magiczna, resztę zwykła.
-static func defense_against(target: Battler, skill: Skill) -> int:
-	if skill and skill.element != Element.Kind.NONE:
+## Obrona celu, która działa na cios: cios z żywiołem zatrzymuje Obrona magiczna, resztę zwykła.
+static func defense_against(target: Battler, element: Element.Kind) -> int:
+	if element != Element.Kind.NONE:
 		return target.magic_defense()
 	return target.defense()
 

@@ -44,6 +44,7 @@ static func decode(source: Variant) -> Battler:
 	for entry: Variant in fields.list("skills"):
 		if not _add_skill(hero, SaveFields.new(entry)):
 			return null
+	hero.learn_innate()  # zapis sprzed ich dodania
 	for id in fields.texts("worn"):
 		_wear(hero, SaveAssets.item(id))
 	hero.hp = fields.whole("hp", 0, hero.max_hp())

@@ -19,6 +19,7 @@ const INTENT_ICONS := {
 }
 const SPORES_ICON := preload("res://assets/ui/intent_spores.png")  ## szykowany cios trujący
 const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
+const INTENT_GAP := 8  ## środek ikony zamiaru tyle pikseli za paskiem HP
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
 const FLASH_TIME := 1.0  ## tyle sekund widać pasek HP po trafieniu
@@ -92,10 +93,15 @@ func set_targeted(on: bool) -> void:
 	queue_redraw()
 
 
+## Miejsce ikony zamiaru względem znacznika: nad głową potwora, a gdy widać nazwę i pasek HP, za paskiem.
+static func intent_offset(beside_bar: bool) -> Vector2:
+	return Vector2(BAR_WIDTH / 2.0 + INTENT_GAP, 1) if beside_bar else Vector2(0, 1)
+
+
 func _process(delta: float) -> void:
 	position = (actor.top() - Vector2(0, BAR_RISE)).round()
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
-	_intent.position = Vector2(BAR_WIDTH / 2.0 + 8, 1)
+	_intent.position = intent_offset(_details or _flash_left > 0.0)
 	_guard.position = _intent.position + Vector2(11, 0)
 	_guard_turns.position = _guard.position + Vector2(4, -10)
 	if _flash_left > 0.0:

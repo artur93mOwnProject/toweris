@@ -20,7 +20,7 @@ extends SceneTree
 ##   encounter                           następny krok zacznie losową walkę (mapa świata)
 ##   battles:off / battles:on            wyłącz / włącz losowe walki
 ##   monsters:4                          sprawdź, ile potworów zostało na mapie (inaczej FAIL)
-##   log                                 wypisz, gdzie stoją potwory i ile HP ma drużyna
+##   log                                 wypisz, gdzie stoją potwory, ile jest złota i ile HP ma drużyna
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
 ##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu,
 ##                                       tab_next / tab_prev = zakładki menu, map = zakładka mapy)
@@ -36,8 +36,12 @@ extends SceneTree
 ##   gold:40                             dołóż złota do portfela (sklep, nauczyciel)
 ##   xp:10                               daj bohaterowi PD (np. 10 = 2. poziom, jak po strażnikach w lesie)
 ##   fight                               w trwającej walce naciskaj Enter (płatek Ataku), aż walka się skończy;
-##                                       na potwora w pancerzu używa pierwszej umiejętności, jeśli może;
+##                                       na potwora w pancerzu używa ciosu rozbijającego pancerz, jeśli może;
 ##                                       przy kilku potworach kolejny Enter potwierdza cel (pierwszy od lewej)
+##   duel                                jak fight, ale czyta zamiary (Obrona, gdy ktoś szykuje cios do przełamania)
+##                                       i używa pełnego paska Crux; wypisuje HP przy każdym wyborze
+##   intents                             pokaż w trwającej walce ikony zamiarów: wszyscy szykują cios, ostatni przełamany, bohater otruty
+##   limit:180                           podnieś bezpiecznik testu do tylu sekund (długa walka z bossem)
 ##   flee                                w trwającej walce trzymaj Q+E (ucieczka), aż walka się skończy (ucieczka
 ##                                       jest losowa, więc próbuje do skutku)
 ##   keep                                (tylko jako pierwsza) zostaw zapisy gry z poprzedniej próby, np. żeby
@@ -54,7 +58,7 @@ extends SceneTree
 
 const MOVES := {"up": "move_up", "down": "move_down", "left": "move_left", "right": "move_right"}
 const STUCK_MSEC := 600  # tyle bez kroku = bohater utknął (czas, bo bez vsync klatki lecą szybciej niż 60/s)
-const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej
+const TIMEOUT_SEC := 60.0  # bezpiecznik: test nigdy nie wisi dłużej (dłuższy ustawia komenda limit)
 ## Nazwy wyników walki w logu, w kolejności Battle.Result (WON, LOST, FLED).
 const BATTLE_RESULT_NAMES: Array[String] = ["wygrana", "przegrana", "ucieczka"]
 
@@ -64,6 +68,7 @@ var _hero: Node
 var _held_action := ""
 var _steps := 0
 var _want := 0
+var _deadline_msec := 0
 
 
 func _initialize() -> void:
@@ -79,10 +84,16 @@ func _initialize() -> void:
 	var scene: Node = (load(scene_path) as PackedScene).instantiate()
 	root.add_child(scene)
 	current_scene = scene  # żeby zmiana piętra (change_scene_to_file) działała jak w grze
-	create_timer(TIMEOUT_SEC).timeout.connect(func() -> void:
-		printerr("FAIL: test przekroczył %d s" % TIMEOUT_SEC)
-		quit(1))
+	_deadline_msec = Time.get_ticks_msec() + int(TIMEOUT_SEC * 1000)
 	_run(scene, args[0], args[1].split(" ", false))
+
+
+func _process(_delta: float) -> bool:
+	if _deadline_msec > 0 and Time.get_ticks_msec() > _deadline_msec:
+		_deadline_msec = 0
+		printerr("FAIL: test przekroczył limit czasu")
+		quit(1)
+	return false
 
 
 ## Kasuje zapisy prób (tylko katalog testowy, nigdy prawdziwe zapisy gracza).
@@ -147,6 +158,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			var game := root.get_node_or_null("Game")
 			while game and game.get("changing_map"):  # koniec rozjaśniania ekranu
 				await process_frame
+			if current_scene != _scene and current_scene != null:
+				_bind(current_scene)  # start `--fight` wczytuje tę samą mapę jeszcze raz
 			_failed = _failed or not ok_f
 			print("%s map: %s" % ["OK" if ok_f else "FAIL", _scene.scene_file_path])
 		elif verb == "start":
@@ -173,6 +186,7 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 		elif verb == "log":
 			for m in get_nodes_in_group("monsters"):
 				print("  %s cell=%s" % [m.name, m.get("cell")])
+			print("  złoto %d" % root.get_node("Game").get("wallet").gold)
 			for member in _scene.get("party") if _scene.get("party") != null else []:
 				print("  %s poz. %d, PD %d (do awansu %d), HP %d/%d, SP %d/%d" % [member.display_name(), member.level,
 						member.xp, member.xp_to_next_level(), member.hp, member.max_hp(), member.sp, member.max_sp()])
@@ -217,11 +231,19 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				skill.sp_cost = i % 6
 				skill.petal = Petal.ORDER[i % Petal.ORDER.size()]
 				skill.element = i % Element.Kind.size() as Element.Kind  # 1. bez żywiołu, 2. ogień, 3. woda…
-				party[0].learn(skill)
+				party[0].skills.learn(skill, party[0].bloom_stage)  # także obce żywioły
 		elif verb == "crux":
 			var crew: Array = root.get_node("Game").get("party")
 			crew[0].crux.value = int(arg)  # w trwającej walce: walka zeruje pasek na starcie
 			print("CRUX pasek %s" % arg)
+		elif verb == "intents":
+			for battle in get_nodes_in_group("battles"):
+				var enemies: Array = battle.get("_enemies")
+				for enemy: Battler in enemies:
+					enemy.charge.charging = true
+				enemies.back().charge.shatter()
+				battle.get("_party")[0].status.add(StatusSet.Kind.POISONED, 3, 4)
+				battle.call("_refresh")
 		elif verb == "points":
 			var crew2: Array = root.get_node("Game").get("party")
 			crew2[0].skill_points = int(arg)
@@ -232,18 +254,32 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			await _tap(arg, 2)
 		elif verb == "accept":
 			await _tap("ui_accept", 2)
-		elif verb == "fight":
+		elif verb == "limit":
+			_deadline_msec = Time.get_ticks_msec() + int(arg) * 1000
+		elif verb == "fight" or verb == "duel":
 			if not _scene.get("in_battle"):
-				printerr("FAIL: fight bez trwającej walki")
+				printerr("FAIL: %s bez trwającej walki" % verb)
 				_failed = true
 			var presses := 0
 			while _scene.get("in_battle"):
-				# Potwór w pancerzu: Umiejętności → pierwsza umiejętność z listy (cios rozbijający), inaczej Enter = Atak.
+				# Potwór w pancerzu: Umiejętności → cios rozbijający z listy, inaczej Enter = Atak.
 				# Przy wyborze celu kwiat nie czeka na komendę, więc ten sam Enter potwierdza wskazany cel.
-				if _should_use_skill(root):
-					for step: String in ["move_right", "ui_accept", "ui_accept"]:
+				if verb == "duel" and _choosing_command(root):
+					_log_duel(root)
+				if verb == "duel" and _should_defend(root):
+					for step: String in ["move_right", "move_right", "ui_accept"]:
 						await _tap(step, 4)
-				else:
+				elif verb == "duel" and _crux_ready(root):
+					for step: String in ["crux", "ui_accept"]:
+						await _tap(step, 4)
+				elif _guard_breaker(root) >= 0:
+					var steps: Array[String] = ["move_right", "ui_accept"]
+					for i in _guard_breaker(root):
+						steps.append("move_down")
+					steps.append("ui_accept")
+					for step in steps:
+						await _tap(step, 4)
+				elif verb == "fight" or _choosing_command(root) or _waits_for_enter(root):
 					await _tap("ui_accept")
 				presses += 1
 				await _frames(10)
@@ -412,8 +448,7 @@ func _frames(n: int) -> void:
 		await process_frame
 
 
-## Czy w walce warto użyć umiejętności: menu czeka na komendę, potwór ma cały pancerz, a postać
-## może użyć umiejętności (pierwsza na liście to cios rozbijający pancerz).
+## Czy kwiat walki czeka teraz na komendę.
 func _choosing_command(root: Node) -> bool:
 	for node in root.find_children("*", "", true, false):
 		if node is FlowerMenu:
@@ -421,7 +456,44 @@ func _choosing_command(root: Node) -> bool:
 	return false
 
 
-func _should_use_skill(root: Node) -> bool:
+## Czy menu czeka na komendę, a któryś potwór szykuje cios, który Obrona przełamuje.
+func _should_defend(root: Node) -> bool:
+	if not _choosing_command(root):
+		return false
+	return _battle_node(root).get("_enemies").any(func(e: Battler) -> bool:
+		return e.is_alive() and e.is_charging() and e.charge.move.breaks_on_brace)
+
+
+## Czy gra czeka na Enter poza kwiatem: wybór celu albo dialog. `duel` nie naciska go na ślepo, bo Enter
+## trafiłby w otwierający się kwiat i wybrał Atak zamiast Obrony.
+func _waits_for_enter(root: Node) -> bool:
+	return root.get_node("DialogueService").get("is_playing") or _visible_text(root, TranslationServer.translate("BATTLE_PICK_TARGET"))
+
+
+func _battle_node(root: Node) -> Node:
+	for node in root.find_children("*", "", true, false):
+		if node.has_method("enemy_guard_up"):
+			return node
+	return null
+
+
+func _crux_ready(root: Node) -> bool:
+	return _choosing_command(root) and _battle_node(root).get("_party")[0].crux.is_full()
+
+
+func _log_duel(root: Node) -> void:
+	var battle := _battle_node(root)
+	var line := ""
+	for battler: Battler in battle.get("_party") + battle.get("_enemies"):
+		line += "%s HP %d SP %d%s%s%s  " % [battler.display_name(), battler.hp, battler.sp,
+				" szykuje" if battler.is_charging() else "", " przełamany" if battler.is_broken() else "",
+				" pancerz" if battler.has_guard_up() else ""]
+	print("  DUEL ", line)
+
+
+## Które miejsce listy umiejętności wybrać, gdy menu czeka na komendę, a potwór ma cały pancerz: cios
+## rozbijający pancerz, którego postać może użyć (-1 = nie teraz).
+func _guard_breaker(root: Node) -> int:
 	# Bez typu Battle: ten skrypt startuje przed autoloadami, a battle.gd używa DialogueService.
 	var menu: FlowerMenu = null
 	var battle: Node = null
@@ -430,9 +502,9 @@ func _should_use_skill(root: Node) -> bool:
 			menu = node
 		elif node.has_method("enemy_guard_up"):
 			battle = node
-	if menu == null or battle == null:
-		return false
-	return menu.is_choosing_command() and menu.has_usable_skill() and battle.call("enemy_guard_up")
+	if menu == null or battle == null or not menu.is_choosing_command() or not battle.call("enemy_guard_up"):
+		return -1
+	return menu.guard_breaker_index()
 
 
 ## Nagrywa ekran przez `ms` milisekund w tempie 60 klatek na sekundę (gra bez vsync liczy klatki szybciej,

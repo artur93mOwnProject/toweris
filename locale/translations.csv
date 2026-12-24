@@ -18,6 +18,8 @@ SKILL_CRUX_STRIKE,Crux Strike,Cios Cruxa
 SKILL_CRUX_STRIKE_DESC,"Everything the fight gave you, in one blow: triple damage, breaks armour.","Wszystko, co dała ci walka, w jednym ciosie: potrójne obrażenia, rozbija pancerz."
 CMD_CRUX,Crux,Crux
 BATTLE_CRUX_HINT,C: Crux,C: Crux
+SKILL_EMBER_SLASH,Ember Slash,Żarowe cięcie
+SKILL_EMBER_SLASH_DESC,Your bloom flares into a fiery slash. Needs no weapon.,Twój bloom rozpala się i tnie ogniem. Nie wymaga broni.
 SKILL_TWIN_CUT,Twin Cut,Podwójne cięcie
 SKILL_TWIN_CUT_DESC,Two quick strikes in one turn.,Dwa szybkie ciosy w jednej turze.
 SKILL_GUARD_STANCE,Guard Stance,Postawa obronna
@@ -132,7 +134,7 @@ FIREWOOD_DONE,That's enough firewood. Time to head home!,Tyle drewna wystarczy. 
 TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monsters act.","Walka jest turowa: najpierw wybierasz komendę, potem ruszają się potwory."
 TUTORIAL_BATTLE_2,"Turn the flower at the bottom with the arrows and pick a petal with Enter. Attack is on top. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat na dole, Enter wybiera płatek. Atak jest na górze. Założona broń wzmacnia ciosy!"
 TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
-TUTORIAL_BATTLE_4,"If you lose, you wake up at the start of the map with full HP.",Po porażce budzisz się na początku mapy z pełnym HP.
+TUTORIAL_BATTLE_4,"If you lose, you wake at your last save with full HP, but some gold is gone.","Po porażce budzisz się przy ostatnim zapisie z pełnym HP, ale tracisz część złota."
 LOG_GUARDED,A slime is lurking by the log! It won't let me near it.,Przy kłodzie czai się slime! Nie da mi podejść.
 AMBUSH_KING_SLIME_1,The ground trembles...,Ziemia drży...
 AMBUSH_KING_SLIME_2,What was that?!,Co to było?!
@@ -289,6 +291,7 @@ SHOP_BOUGHT,Bought: %s.,Kupione: %s.
 TEACH_KNOWN,You already know it.,Już to umiesz.
 TEACH_KNOWN_TAG,known,umiesz
 TEACH_TOO_EARLY,Your bloom is not ready for this.,Twój bloom nie jest na to gotowy.
+TEACH_OTHER_BLOOM,Only a bloom of this element can learn it.,Tego nauczy się tylko bloom tego żywiołu.
 TEACH_TOO_EARLY_TAG,later,później
 TEACH_RESET,Reset points,Cofnij punkty
 TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi wracają na 0. Odzyskasz punktów: %d.

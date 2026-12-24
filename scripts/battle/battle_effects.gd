@@ -22,10 +22,17 @@ var camera: CameraDirector
 
 
 ## Trafienie: cięcie (bohater) albo iskra (potwór i odbicie), błysk i odrzut w kierunku ciosu `toward`.
-func hit(target: BattleActor, toward: Vector2, kind: StringName, strong: bool) -> void:
-	_play_frames(target, kind, toward)
+## Cios z żywiołem ma cięcie i błysk w jego kolorze i sypie iskrami (ElementBurst).
+func hit(target: BattleActor, toward: Vector2, kind: StringName, strong: bool,
+		element := Element.Kind.NONE) -> void:
+	var color: Color = Element.COLORS.get(element, Color.WHITE)
+	_play_frames(target, kind, toward, color)
+	if Element.COLORS.has(element):
+		var burst := ElementBurst.new(element)
+		burst.position = target.center().round()
+		fx_root.add_child(burst)
 	_recoil(target, toward, strong)
-	await _flash(target)
+	await _flash(target, color)
 
 
 ## Wstrząs kamery (np. umiejętność); `strength` w pikselach, kamera wraca na swoje miejsce.
@@ -66,9 +73,10 @@ func dissolve(target: BattleActor) -> void:
 	target.node.hide()
 
 
-func _flash(target: BattleActor) -> void:
+func _flash(target: BattleActor, color := Color.WHITE) -> void:
 	var previous := target.visual.material  # np. połysk pancerza; wraca po błysku
 	var material := _hit_material(target)
+	material.set_shader_parameter("flash_color", color)
 	var tween := create_tween()
 	tween.tween_property(material, "shader_parameter/flash", 1.0, 0.0)
 	tween.tween_interval(FLASH_TIME)
@@ -91,9 +99,10 @@ func _recoil(target: BattleActor, toward: Vector2, strong: bool) -> void:
 
 
 ## Animacja efektu na środku postaci; znika sama po ostatniej klatce. Cięcie odbite w stronę ciosu.
-func _play_frames(target: BattleActor, kind: StringName, toward: Vector2) -> void:
+func _play_frames(target: BattleActor, kind: StringName, toward: Vector2, color: Color) -> void:
 	var fx := AnimatedSprite2D.new()
 	fx.sprite_frames = FRAMES
+	fx.modulate = color
 	fx.position = target.center().round()
 	fx.flip_h = kind == &"slash" and toward.x > 0.0
 	fx_root.add_child(fx)

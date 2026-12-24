@@ -140,7 +140,6 @@ func _info_text() -> String:
 	lines.append(tr("TREE_STAGE") % tr(STAGE_NAMES[skill.stage]))
 	var cost := SkillTreeRules.next_cost(_user, skill)
 	lines.append(tr("TREE_NEXT_RANK") % cost if cost > 0 else tr("TREE_MAX_RANK"))
-	lines.append("")
 	lines.append(_message if _message != "" else tr(skill.description))
 	return "\n".join(lines)
 

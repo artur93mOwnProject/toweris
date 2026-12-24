@@ -36,7 +36,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Kwiat umiejętności (Esc → Bloom): tylko znane umiejętności, miejsca w płatku rosną z etapem bloomu (2/4/6/8), Enter wkłada w miejsce umiejętność z listy albo je opróżnia, wszystko w kwiecie jest w walce, R rangi 0–3 za punkty z awansów
 - [x] System efektów w walce (wzmocnienia, osłabienia, unieruchomienie; `StatusSet`, `SkillAction`) i działanie 9 nowych umiejętności; podpalenie i ikonki efektów później
 - [x] Pierwszy nauczyciel w Erabarze (łowca: nauka umiejętności za złoto), cofanie punktów
-- [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); pierwsze umiejętności żywiołów dla bohatera
+- [x] Pierwszy żywioł bohatera: ogień od początku gry (Ember Slash), umiejętności ogólne i żywiołowe; tabela balansu `tools/sim_battle.gd`
+- [ ] Bestiariusz na Karcie Cruxera (odkrywa słabości bez próbowania); następne żywioły bohatera ze szczepów
 - [ ] Kwiaty łączone z dwóch żywiołów (np. magma), mnożniki umiejętności wzmacniających, leczenie żywiołem, nasycanie broni kwiatem/kamieniem (może po prologu)
 - [x] Powrót z drewnem, rozmowa z mamą (drewno trafia do niej, nawiązanie do ojca-Cruxera), plansza „End of Prologue” z logo; gra trwa dalej w domu
 - [x] Grafiki intro (projektant generuje wg `art/concepts/intro/PROMPTS.md`, wspólnie wybieramy)

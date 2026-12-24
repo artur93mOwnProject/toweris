@@ -6,7 +6,7 @@
 script = ExtResource("1_skill")
 display_name = "SKILL_CLEAVE"
 description = "SKILL_CLEAVE_DESC"
-sp_cost = 4
+sp_cost = 5
 power = 1.5
 required_weapon = 1
 breaks_guard = true

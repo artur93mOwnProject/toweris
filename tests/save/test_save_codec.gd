@@ -46,11 +46,24 @@ func test_skills_ranks_and_empty_places_come_back() -> void:
 	var skills := _through_json(SaveSamples.full()).party[0].skills
 	var cleave := SaveAssets.skill("cleave")
 	var mend := SaveAssets.skill("mend")
-	assert_eq(skills.known, [mend, cleave] as Array[Skill], "kolejność nauki")
+	assert_eq(skills.known, [mend, cleave, SaveAssets.skill("ember_slash")] as Array[Skill], "kolejność nauki")
 	assert_eq(skills.rank(cleave), 2)
 	assert_eq(skills.at(cleave.petal, 1, 1), cleave)
 	assert_eq(skills.at(cleave.petal, 0, 0), null)
 	assert_false(skills.is_prepared(mend), "miejsce opróżnione przez gracza zostaje puste")
+
+
+func test_innate_skill_put_aside_stays_aside() -> void:
+	assert_false(_through_json(SaveSamples.full()).party[0].skills.is_prepared(SaveAssets.skill("ember_slash")))
+
+
+func test_old_save_gains_the_innate_fire_skill() -> void:
+	var source := SaveCodec.encode(SaveSamples.full())
+	var skills: Array = source.party[0].skills
+	source.party[0].skills = skills.filter(func(entry: Dictionary) -> bool: return entry.id != "ember_slash")
+	var hero := SaveCodec.decode(JSON.parse_string(JSON.stringify(source))).party[0]
+	assert_true(hero.skills.is_prepared(SaveAssets.skill("ember_slash")))
+	assert_eq(hero.skills.rank(SaveAssets.skill("cleave")), 2, "reszta bez zmian")
 
 
 func test_worn_gear_comes_back_outside_the_bag() -> void:
