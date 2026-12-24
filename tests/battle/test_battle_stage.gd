@@ -45,3 +45,10 @@ func test_monster_with_full_guard_looks_cooler() -> void:
 	assert_eq(BattleStage.guard_tint(king), BattleStage.GUARD_TINT, "cały pancerz: chłodny odcień")
 	king.guard.shatter()
 	assert_eq(BattleStage.guard_tint(king), Color.WHITE, "rozbity pancerz: zwykły kolor")
+
+
+func test_big_monster_stops_further_from_its_target() -> void:
+	var side := Battle.dash_gap(Vector2.RIGHT, 1)
+	assert_eq(side, Battle.DASH_GAP)
+	assert_eq(Battle.dash_gap(Vector2.LEFT, 3), side + Grid.TILE_SIZE, "szeroki na 3 kratki: kratka dalej")
+	assert_eq(Battle.dash_gap(Vector2.UP, 3), Battle.DASH_GAP_VERTICAL, "w pionie szerokość nie zasłania")

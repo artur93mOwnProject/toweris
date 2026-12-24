@@ -51,3 +51,17 @@ func test_king_lands_from_ambush_into_idle_pose() -> void:
 func test_slime_has_no_landing() -> void:
 	assert_false(MonsterLook.can_land(_sprite_frames(SLIME)))
 	assert_false(MonsterLook.can_land(null))
+
+
+func test_attack_plays_once_and_reaches_before_it_ends() -> void:
+	for monster in ["bat", "beetle", "boar", "king_slime", "mushroom", "slime", "old_boar", "stump",
+			"wolf"]:
+		var frames: SpriteFrames = load("res://data/sprites/%s_frames.tres" % monster)
+		assert_true(MonsterLook.can_attack(frames), "%s ma animację ciosu" % monster)
+		var length := frames.get_frame_count(MonsterLook.ATTACK) / frames.get_animation_speed(MonsterLook.ATTACK)
+		assert_true(MonsterLook.reach_time(frames) < length, "%s trafia w trakcie animacji" % monster)
+
+
+func test_monster_without_attack_frames_is_fine() -> void:
+	assert_false(MonsterLook.can_attack(null))
+	assert_false(MonsterLook.can_attack(SpriteFrames.new()))

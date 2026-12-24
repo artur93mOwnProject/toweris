@@ -1,0 +1,80 @@
+[
+ {
+  "name": "stacked_firewood_logs",
+  "x": 63,
+  "y": 58,
+  "foot": 78
+ },
+ {
+  "name": "golden_kettle",
+  "x": 47,
+  "y": 66,
+  "foot": 80
+ },
+ {
+  "name": "barrel_with_tap",
+  "x": 112,
+  "y": 44,
+  "foot": 78
+ },
+ {
+  "name": "mug_shelf_with_mugs",
+  "x": 112,
+  "y": 58,
+  "foot": 78
+ },
+ {
+  "name": "stack_of_three_barrels",
+  "x": 198,
+  "y": 47,
+  "foot": 97
+ },
+ {
+  "name": "l_shaped_bar_counter",
+  "x": 91,
+  "y": 54,
+  "foot": 127
+ },
+ {
+  "name": "side_cabinet",
+  "x": 214,
+  "y": 98,
+  "foot": 127
+ },
+ {
+  "name": "bread_crate",
+  "x": 221,
+  "y": 121,
+  "foot": 142
+ },
+ {
+  "name": "round_wooden_table_with_pitcher",
+  "x": 53,
+  "y": 150,
+  "foot": 189
+ },
+ {
+  "name": "wooden_stool_by_left_table",
+  "x": 34,
+  "y": 158,
+  "foot": 181
+ },
+ {
+  "name": "wooden_stool_by_center_table",
+  "x": 98,
+  "y": 174,
+  "foot": 197
+ },
+ {
+  "name": "small_round_table_with_candle",
+  "x": 180,
+  "y": 175,
+  "foot": 214
+ },
+ {
+  "name": "wooden_stool_by_small_table",
+  "x": 215,
+  "y": 191,
+  "foot": 214
+ }
+]

@@ -47,6 +47,11 @@ func has_action(context: TalkContext) -> bool:
 	return active_guard() != null or (talk != null and talk.pick(context) != null)
 
 
+## Bohater z kratki `_from` zaczyna rozmowę (postacie odwracają się do niego).
+func attend(_from: Vector2i) -> void:
+	pass
+
+
 func _on_flag_set(_flag: String) -> void:
 	if _is_done():
 		_remove()

@@ -119,16 +119,23 @@ Hanataki, chmury, tunel pod korzeniem, źródło. Zostało: bagno jako osobny te
 Zostało: przemalowanie nowych obiektów na paletę gry (różowego i szarości trzeba do niej dopisać) [?],
 ikona miasteczka (etap 4), narożniki klifu (dziś tylko prosta ściana na skałkach), animacja wody.
 
-## 9. Kohaku (tymczasowa grafika od 2026-12-23)
-W grze stoją domy, sprzęty i wnętrze sklepu z Erabary, a korzeń to kafelki z mapy świata. Koszty to szacunek; każda generacja po zgodzie.
-| Co | Teraz | Co zrobić | Narzędzie | Koszt |
-|---|---|---|---|---|
-| Karczmarka | sprite mieszkanki (`npc_woman`) | postać w stylu bohatera | `create_character` (pro) | 10 |
-| Bursztyniarka i drwal | przebarwieni mieszkańcy (`npc_amber_keeper`, `npc_woodcutter`) | 2 postacie | `create_character` (pro) | 20 |
-| Korzeń w skali miasteczka i wylot tunelu | `root_grass.png` i `root_gate.png` z mapy świata | ściana kory i duży wylot | `create_topdown_tileset`, `create_map_object` | ok. 17 |
-| Karczma z zewnątrz | `house_ochre` | dom z szyldem | `create_map_object` | 1–3 |
-| Suszarnie bursztynu, drzewo żywiczne | stragany (`market_stall`) | 2 obiekty | `create_map_object` | 2 |
-| Wnętrze karczmy | grafika sklepu starca (`assets/rooms/shop`) | pokój z meblami | `create_room` | 30 |
-| Ikony paczki i bursztynu | paczka: brak, bursztyn: narysowany w kodzie | 2 ikony 16 px | `create_image_pixen` | 2 |
-| Sztolnia: ściany, podłoga, żyły bursztynu | przemalowane kafelki i kryształy z `build_hollow_art.py` | zestaw jaskini, 2–3 rekwizyty | `create_topdown_tileset`, `create_map_object` | ok. 20 |
-| Stary Odyniec | przebarwiony dzik, ten sam rozmiar | większy sprite bossa | `create_character` (pro) | 10 |
+## 9. Kohaku (2026-12-24)
+**W grze, nowa grafika:** 15 mieszkańców i zwierzęta z chodem, Sztygar, karczmarka, Bursztyniarka, karczma z zewnątrz
+i w środku, plac przed sztolnią, kafelki sztolni, żyły, Stary Odyniec z oddechem, ciosy 7 potworów, 10 portretów w rozmowach.
+Do tego 3 własne domy, drzewa żywiczne i ikona paczki.
+Zostało: korzeń w skali miasteczka i wylot tunelu (dziś kafelki z mapy świata).
+
+## 10. Plan wydania generacji do zera (reset 2027-01-01)
+Projektant 2026-12-24: wolno wydawać bez osobnych pytań, do 1 stycznia ma zostać 0. Kolejność [?]: najpierw to,
+co widać w grze najczęściej, na koniec tanie rzeczy po 1 generacji. Rezerwa na powtórki jest w każdym dniu.
+| Dzień | Co | Gen. (z poprawkami) |
+|---|---|---|
+| 25.12 | Korzeń i wylot tunelu w skali Kohaku, ikony mikstury, kamienia i drewna | ok. 30 |
+| 26.12 | Trafienie i pokonanie 9 potworów (ciosy są już w grze) | ok. 60 |
+| 27.12 | Bohater w walce: kierunki ciosu, Cleave, umiejętności ognia, obrona; portret bohatera z 3 minami | ok. 90 |
+| 28.12 | Portrety reszty mieszkańców (po 15): kobieta, mężczyzna, chłopiec, babcia, wędrowny kupiec, bard | ok. 100 |
+| 29.12 | Droga do stolicy: brama, mury, kafelki bruku, 4 domy | ok. 110 |
+| 30.12 | Gildia Cruxerów: wnętrze z meblami, egzaminator i 4 kandydatów z chodem i portretami | ok. 140 |
+| 31.12 | Reszta: potwory następnego regionu, rekwizyty po 1 gen. aż do zera | reszta |
+
+Stolica i gildia zależą od decyzji o fabule (nazwa, wygląd, egzamin). Bez nich te dni zajmą potwory i tła następnego regionu.

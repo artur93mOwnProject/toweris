@@ -3,12 +3,14 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/0.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/1.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/2.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/3.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/4.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/5.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/6.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/7.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/idle/8.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/0.png" id="a0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/1.png" id="a1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/2.png" id="a2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/3.png" id="a3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/4.png" id="a4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/5.png" id="a5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/6.png" id="a6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_old_boar/attack/7.png" id="a7"]
 
 [resource]
 animations = [{
@@ -23,24 +25,38 @@ animations = [{
 "texture": ExtResource("3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9")
+"texture": ExtResource("2")
 }],
 "loop": true,
 "name": &"idle",
-"speed": 8.0
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("a0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a7")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 14.0
 }]

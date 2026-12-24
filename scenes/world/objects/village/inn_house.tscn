@@ -1,6 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/world/objects/village/house_ochre.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/world/map_object.gd" id="1_obj"]
+[ext_resource type="Texture2D" path="res://assets/objects/village/tavern.png" id="2_tex"]
 
-[node name="InnHouse" instance=ExtResource("1_base")]
+[node name="InnHouse" type="Node2D"]
+script = ExtResource("1_obj")
+footprint = Rect2i(-4, -2, 8, 3)
 openings = Array[Vector2i]([Vector2i(0, 0)])
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+centered = false
+offset = Vector2(-78, -129)

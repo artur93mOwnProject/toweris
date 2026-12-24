@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PortraitBook" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/portrait_book.gd" id="1_book"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hero.png" id="p_hero"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/mom.png" id="p_mom"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/shopkeeper.png" id="p_shopkeeper"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/foreman.png" id="p_foreman"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/innkeeper.png" id="p_innkeeper"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/amber_keeper.png" id="p_amber_keeper"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hunter.png" id="p_hunter"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/swordsman.png" id="p_swordsman"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hooded.png" id="p_hooded"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/resin_collector.png" id="p_resin_collector"]
+
+[resource]
+script = ExtResource("1_book")
+portraits = Dictionary[String, Texture2D]({
+"NAME_HERO": ExtResource("p_hero"),
+"NAME_MOM": ExtResource("p_mom"),
+"NAME_SHOPKEEPER": ExtResource("p_shopkeeper"),
+"NAME_FOREMAN": ExtResource("p_foreman"),
+"NAME_INNKEEPER": ExtResource("p_innkeeper"),
+"NAME_AMBER_KEEPER": ExtResource("p_amber_keeper"),
+"NAME_HUNTER": ExtResource("p_hunter"),
+"NAME_CANDIDATE": ExtResource("p_swordsman"),
+"NAME_CANDIDATE_HOODED": ExtResource("p_hooded"),
+"NAME_RESIN": ExtResource("p_resin_collector")
+})

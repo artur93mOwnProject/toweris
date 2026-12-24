@@ -312,9 +312,9 @@
 
 ## 2026-12-24 (rozdział Kohaku: sztolnia bursztynu)
 - Praca zlecona przez projektanta („sam popracuj, więcej niż w nocy”); wszystkie szczegóły to propozycje AI do sprawdzenia w grze (`godot --path . -- --hollow`).
-- [?] **Sztolnia bursztynu** (`hollow.tscn`): jaskinia w korzeniu nad Kohaku, wejście drugim tunelem, otwiera je zadanie. Pętla czterech komór, widoczne potwory, źródło na końcu. Bohater niesie krąg światła (bloom ognia).
+- [?] **Sztolnia bursztynu** (`hollow.tscn`): jaskinia w korzeniu nad Kohaku, ~~wejście drugim tunelem~~ (zmienione tego samego dnia: plac przed sztolnią, zob. niżej), otwiera je zadanie. Pętla czterech komór, widoczne potwory, źródło na końcu. Bohater niesie krąg światła (bloom ognia).
 - [?] Misja z bursztynem: Bursztyniarka (dopiero po oddaniu paczki), 3 bryłki z żył w ścianach, 30 zł. Dwóch żył pilnują potwory.
-- [?] Misja z dzikiem: Drwal, **Stary Odyniec** przy źródle (120 HP, pancerz), nagroda: skórzane buty. Źródło jest w sztolni, nie w miasteczku. Na 4. poziomie samo klikanie przegrywa, czytanie zapowiedzi wygrywa w ponad 90% prób.
+- [?] Misja z dzikiem: ~~Drwal~~ Sztygar (zmienione tego samego dnia, zob. niżej), **Stary Odyniec** przy źródle (120 HP, pancerz), nagroda: skórzane buty. Źródło jest w sztolni, nie w miasteczku. Na 4. poziomie samo klikanie przegrywa, czytanie zapowiedzi wygrywa w ponad 90% prób.
 - [?] Cztery potwory, każdy z inną odpowiedzią: nietoperz wysysa HP (Obrona), chrząszcz ma pancerz (Obrona albo Cleave), pniak unieruchamia korzeniami (ogień albo Obrona), wilk wyciem wzmacnia stado (jeden mocny cios przerywa).
 - [?] Nowa zasada: cios w słabość przerywa szykowanie i przełamuje. Dotyczy też grzybka: ogień rozprasza zarodniki.
 - [?] Bursztyniarka po zadaniu uczy dwóch umiejętności ognia, po 30 zł i 4 SP: **Tarcza z ognia** (3 tury parzy atakujących) i **Tlący żar** (3 tury obrażeń, także pod pancerzem).
@@ -322,6 +322,17 @@
 - **Walka nigdy nie dzieje się na ścianie**: bohater i wrogowie ustawiają się na obszarze gry, a walka może być też w pionie (projektant). [?] Szczegóły: kilka ustawień (`BattleFormation`), wygrywa najbliższe, w którym nikt nie zachodzi na ścianę; pilnuje tego test na wszystkich mapach z potworami (`test_battle_room.gd`).
 - [?] Gdy obie strony padną naraz (np. od ognia), to przegrana.
 - [?] Bestiariusz odłożony: według kanonu jest częścią Karty Cruxera, a tę bohater dostaje z licencją.
+
+## 2026-12-24 (wejście do sztolni i życie w miasteczku)
+- Wejście do sztolni nie może być po prostu w mieście, ktoś ma dać zadanie; w mieście ma być ruch i tłum statystów (projektant).
+- Generacje PixelLab wolno wydawać bez pytania o każdą, do 1 stycznia ma zostać 0 (projektant). Plan: `art/TODO.md`, punkt 10.
+- [?] Sztolnia ma własną mapę: **plac przed sztolnią** (`mine_yard.tscn`) na północ od Kohaku. Wejście jest zabite deskami, bo stary odyniec przebił ścianę i za nim weszły potwory. Górnicy siedzą bez pracy.
+- [?] Kolejność: paczka → karczmarka wysyła do **Sztygara** → Sztygar zdejmuje barykadę i zleca wygnanie odyńca (skórzane buty, 25 zł, „Kohaku za ciebie poręczy”) → Bursztyniarka dokłada 3 bryłki. Sztygar zastąpił Drwala.
+- [?] Po pokonaniu odyńca górnicy wracają do pracy i do miasta, a mieszkańcy mówią co innego.
+- [?] Tłum chodzi między przystankami, staje na czas rozmowy i odwraca się do bohatera. Kto daje zadania, stoi w miejscu, żeby znacznik na mapie był prawdziwy. Mieszkańcy Erabary też chodzą.
+- [?] W tłumie stoi dwoje kandydatów na egzamin (szermierka i zakapturzona): zaczepka pod dalszą fabułę.
+- [?] Portrety w rozmowach dobierane po imieniu (`data/portraits.tres`), także dla bohatera i mamy.
+- [?] Potwory mają animację ciosu; obrażenia i balans bez zmian.
 
 ## Otwarte pytania
 

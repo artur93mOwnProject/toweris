@@ -7,6 +7,7 @@ extends CanvasLayer
 
 signal finished
 
+const PORTRAITS: PortraitBook = preload("res://data/portraits.tres")
 const SCREEN := Vector2(480, 270)
 const MARGIN := 8.0 + UiStyle.FRAME_OVERHANG  ## ramka z pąkami wystaje poza okno
 const BOX_HEIGHT := 64.0
@@ -80,8 +81,8 @@ func _show_line(line: DialogueLine) -> void:
 			UiStyle.COLOR_INK_NARRATION if line.is_narration() else UiStyle.COLOR_INK)
 	_arrow.hide()
 	_blink = 0.0
-	_portrait_panel.visible = line.portrait != null
-	_portrait.texture = line.portrait
+	_portrait.texture = PORTRAITS.portrait_for(line)
+	_portrait_panel.visible = _portrait.texture != null
 
 
 func _on_finished() -> void:

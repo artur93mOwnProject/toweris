@@ -10,6 +10,7 @@ const WANG_TILESET := "res://scenes/world/grass_path_tileset.tres"
 const WANG_TILES := preload("res://data/tiles/grass_path_wang.tres")
 const WANG_SOURCE := 0
 
+const NPC_DIR := "res://scenes/world/npcs/"
 const NATURE_DIR := "res://scenes/world/objects/nature/"
 const AMBIENCE_SCENE := "res://scenes/world/ambience/outdoor_ambience.tscn"
 const TREE_SCENES := ["tree_oak", "tree_round", "tree_young"]
@@ -109,6 +110,32 @@ func add_object(scene_path: String, cell: Vector2i) -> MapObject:
 		if obj.blocks(c):
 			_solid[c] = true
 	return obj
+
+
+## Mieszkaniec z trasą: [scena w npcs/, przystanki, spojrzenia, od flagi, do flagi] (Townsperson).
+## Stoi na pierwszym przystanku; trasy pilnuje tests/maps/test_townspeople.gd.
+func add_person(entry: Array) -> void:
+	var stops: Array[Vector2i] = []
+	stops.assign(entry[1])
+	var looks: Array[Vector2i] = []
+	looks.assign(entry[2])
+	var person: Node2D = (load(NPC_DIR + (entry[0] as String) + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	person.name = (entry[0] as String).to_pascal_case()
+	root.add_child(person, true)
+	person.owner = root
+	person.position = Grid.to_position(stops[0])
+	if stops.size() > 1:
+		person.set("stops", stops)
+	person.set("looks", looks)
+	person.set("appears_with", entry[3])
+	person.set("leaves_with", entry[4])
+	reserve(Rect2i(stops[0], Vector2i.ONE))
+	var seen: Array[Vector2i] = []
+	for stop in stops:
+		_reserved[stop] = true
+		_blocked[stop] = true
+		seen.append_array([stop, stop + Vector2i.DOWN])
+	keep_in_view(seen)
 
 
 ## Kratki przejścia na krawędzi `side`: kratki brzegu, na których jest choć kawałek ścieżki

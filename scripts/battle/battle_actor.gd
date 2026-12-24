@@ -35,6 +35,11 @@ func top() -> Vector2:
 	return center() - Vector2(0, texture().get_height() / 2.0)
 
 
+## Ile kratek szerokości zajmuje na mapie (duży potwór więcej niż jedną).
+func width_cells() -> int:
+	return (node as Monster).footprint.x if node is Monster else 1
+
+
 ## Miniatura do kolejki tur: górne HEAD_SIZE pikseli widocznej części grafiki.
 func head() -> Texture2D:
 	var tex := texture()

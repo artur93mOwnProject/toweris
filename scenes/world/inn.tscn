@@ -1,93 +1,180 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/world/floor_map.gd" id="1_0ihia"]
-[ext_resource type="TileSet" path="res://scenes/world/inn_tileset.tres" id="2_70348"]
-[ext_resource type="Script" path="res://scripts/world/map_object.gd" id="3_sa5kc"]
-[ext_resource type="Texture2D" path="res://assets/rooms/shop/pieces/counter_with_treasure_chest_and_bell.png" id="4_57v0o"]
-[ext_resource type="Texture2D" path="res://assets/rooms/shop/pieces/potion_shelf.png" id="5_340kn"]
-[ext_resource type="Texture2D" path="res://assets/rooms/shop/pieces/barrels.png" id="6_2his3"]
-[ext_resource type="Texture2D" path="res://assets/rooms/shop/pieces/apple_crates.png" id="7_tq0ti"]
-[ext_resource type="Texture2D" path="res://assets/rooms/shop/pieces/grain_sacks.png" id="8_3gpnp"]
-[ext_resource type="PackedScene" path="res://scenes/world/npcs/innkeeper_counter.tscn" id="9_gf664"]
-[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="10_s8icc"]
-[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="11_o5n6r"]
+[ext_resource type="Script" path="res://scripts/world/floor_map.gd" id="1_gf664"]
+[ext_resource type="TileSet" path="res://scenes/world/inn_tileset.tres" id="2_s8icc"]
+[ext_resource type="Script" path="res://scripts/world/map_object.gd" id="3_o5n6r"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/stacked_firewood_logs.png" id="4_xebrh"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/golden_kettle.png" id="5_khesq"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/barrel_with_tap.png" id="6_ks0t4"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/mug_shelf_with_mugs.png" id="7_oac8k"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/stack_of_three_barrels.png" id="8_11sw1"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/l_shaped_bar_counter.png" id="9_rdcb4"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/side_cabinet.png" id="10_mklpn"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/bread_crate.png" id="11_xg3ui"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/round_wooden_table_with_pitcher.png" id="12_s1crj"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/wooden_stool_by_left_table.png" id="13_ol33y"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/wooden_stool_by_center_table.png" id="14_ucc7p"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/small_round_table_with_candle.png" id="15_o7lon"]
+[ext_resource type="Texture2D" path="res://assets/rooms/inn/pieces/wooden_stool_by_small_table.png" id="16_05tc8"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/innkeeper_counter.tscn" id="17_3dawh"]
+[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="18_fs20d"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="19_roo6s"]
 
-[node name="Inn" type="Node2D" unique_id=2033911057]
+[node name="Inn" type="Node2D" unique_id=401513941]
 y_sort_enabled = true
-script = ExtResource("1_0ihia")
+script = ExtResource("1_gf664")
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=600626598]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1905310101]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAACAAEAAAADAAEAAAADAAEAAAAEAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAAHAAEAAAAIAAEAAAAIAAEAAAAJAAEAAAAJAAEAAAAKAAEAAAAKAAEAAAALAAEAAAALAAEAAAAMAAEAAAAMAAEAAAANAAEAAAANAAEAAAAOAAEAAAAOAAEAAAAPAAEAAAAPAAEAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAACAAIAAAADAAIAAAADAAIAAAAEAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAHAAIAAAAIAAIAAAAIAAIAAAAJAAIAAAAJAAIAAAAKAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAANAAIAAAANAAIAAAAOAAIAAAAOAAIAAAAPAAIAAAAPAAIAAAAAAAMAAAAAAAMAAAABAAMAAAABAAMAAAACAAMAAAACAAMAAAADAAMAAAADAAMAAAAEAAMAAAAEAAMAAAAFAAMAAAAFAAMAAAAGAAMAAAAGAAMAAAAHAAMAAAAHAAMAAAAIAAMAAAAIAAMAAAAJAAMAAAAJAAMAAAAKAAMAAAAKAAMAAAALAAMAAAALAAMAAAAMAAMAAAAMAAMAAAANAAMAAAANAAMAAAAOAAMAAAAOAAMAAAAPAAMAAAAPAAMAAAAAAAQAAAAAAAQAAAABAAQAAAABAAQAAAACAAQAAAACAAQAAAADAAQAAAADAAQAAAAEAAQAAAAEAAQAAAAFAAQAAAAFAAQAAAAGAAQAAAAGAAQAAAAHAAQAAAAHAAQAAAAIAAQAAAAIAAQAAAAJAAQAAAAJAAQAAAAKAAQAAAAKAAQAAAALAAQAAAALAAQAAAAMAAQAAAAMAAQAAAANAAQAAAANAAQAAAAOAAQAAAAOAAQAAAAPAAQAAAAPAAQAAAAAAAUAAAAAAAUAAAABAAUAAAABAAUAAAACAAUAAAACAAUAAAADAAUAAAADAAUAAAAEAAUAAAAEAAUAAAAFAAUAAAAFAAUAAAAGAAUAAAAGAAUAAAAHAAUAAAAHAAUAAAAIAAUAAAAIAAUAAAAJAAUAAAAJAAUAAAAKAAUAAAAKAAUAAAALAAUAAAALAAUAAAAMAAUAAAAMAAUAAAANAAUAAAANAAUAAAAOAAUAAAAOAAUAAAAPAAUAAAAPAAUAAAAAAAYAAAAAAAYAAAABAAYAAAABAAYAAAACAAYAAAACAAYAAAADAAYAAAADAAYAAAAEAAYAAAAEAAYAAAAFAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAHAAYAAAAIAAYAAAAIAAYAAAAJAAYAAAAJAAYAAAAKAAYAAAAKAAYAAAALAAYAAAALAAYAAAAMAAYAAAAMAAYAAAANAAYAAAANAAYAAAAOAAYAAAAOAAYAAAAPAAYAAAAPAAYAAAAAAAcAAAAAAAcAAAABAAcAAAABAAcAAAACAAcAAAACAAcAAAADAAcAAAADAAcAAAAEAAcAAAAEAAcAAAAFAAcAAAAFAAcAAAAGAAcAAAAGAAcAAAAHAAcAAAAHAAcAAAAIAAcAAAAIAAcAAAAJAAcAAAAJAAcAAAAKAAcAAAAKAAcAAAALAAcAAAALAAcAAAAMAAcAAAAMAAcAAAANAAcAAAANAAcAAAAOAAcAAAAOAAcAAAAPAAcAAAAPAAcAAAAAAAgAAAAAAAgAAAABAAgAAAABAAgAAAACAAgAAAACAAgAAAADAAgAAAADAAgAAAAEAAgAAAAEAAgAAAAFAAgAAAAFAAgAAAAGAAgAAAAGAAgAAAAHAAgAAAAHAAgAAAAIAAgAAAAIAAgAAAAJAAgAAAAJAAgAAAAKAAgAAAAKAAgAAAALAAgAAAALAAgAAAAMAAgAAAAMAAgAAAANAAgAAAANAAgAAAAOAAgAAAAOAAgAAAAPAAgAAAAPAAgAAAAAAAkAAAAAAAkAAAABAAkAAAABAAkAAAACAAkAAAACAAkAAAADAAkAAAADAAkAAAAEAAkAAAAEAAkAAAAFAAkAAAAFAAkAAAAGAAkAAAAGAAkAAAAHAAkAAAAHAAkAAAAIAAkAAAAIAAkAAAAJAAkAAAAJAAkAAAAKAAkAAAAKAAkAAAALAAkAAAALAAkAAAAMAAkAAAAMAAkAAAANAAkAAAANAAkAAAAOAAkAAAAOAAkAAAAPAAkAAAAPAAkAAAAAAAoAAAAAAAoAAAABAAoAAAABAAoAAAACAAoAAAACAAoAAAADAAoAAAADAAoAAAAEAAoAAAAEAAoAAAAFAAoAAAAFAAoAAAAGAAoAAAAGAAoAAAAHAAoAAAAHAAoAAAAIAAoAAAAIAAoAAAAJAAoAAAAJAAoAAAAKAAoAAAAKAAoAAAALAAoAAAALAAoAAAAMAAoAAAAMAAoAAAANAAoAAAANAAoAAAAOAAoAAAAOAAoAAAAPAAoAAAAPAAoAAAAAAAsAAAAAAAsAAAABAAsAAAABAAsAAAACAAsAAAACAAsAAAADAAsAAAADAAsAAAAEAAsAAAAEAAsAAAAFAAsAAAAFAAsAAAAGAAsAAAAGAAsAAAAHAAsAAAAHAAsAAAAIAAsAAAAIAAsAAAAJAAsAAAAJAAsAAAAKAAsAAAAKAAsAAAALAAsAAAALAAsAAAAMAAsAAAAMAAsAAAANAAsAAAANAAsAAAAOAAsAAAAOAAsAAAAPAAsAAAAPAAsAAAAAAAwAAAAAAAwAAAABAAwAAAABAAwAAAACAAwAAAACAAwAAAADAAwAAAADAAwAAAAEAAwAAAAEAAwAAAAFAAwAAAAFAAwAAAAGAAwAAAAGAAwAAAAHAAwAAAAHAAwAAAAIAAwAAAAIAAwAAAAJAAwAAAAJAAwAAAAKAAwAAAAKAAwAAAALAAwAAAALAAwAAAAMAAwAAAAMAAwAAAANAAwAAAANAAwAAAAOAAwAAAAOAAwAAAAPAAwAAAAPAAwAAAAAAA0AAAAAAA0AAAABAA0AAAABAA0AAAACAA0AAAACAA0AAAADAA0AAAADAA0AAAAEAA0AAAAEAA0AAAAFAA0AAAAFAA0AAAAGAA0AAAAGAA0AAAAHAA0AAAAHAA0AAAAIAA0AAAAIAA0AAAAJAA0AAAAJAA0AAAAKAA0AAAAKAA0AAAALAA0AAAALAA0AAAAMAA0AAAAMAA0AAAANAA0AAAANAA0AAAAOAA0AAAAOAA0AAAAPAA0AAAAPAA0AAAAAAA4AAAAAAA4AAAABAA4AAAABAA4AAAACAA4AAAACAA4AAAADAA4AAAADAA4AAAAEAA4AAAAEAA4AAAAFAA4AAAAFAA4AAAAGAA4AAAAGAA4AAAAHAA4AAAAHAA4AAAAIAA4AAAAIAA4AAAAJAA4AAAAJAA4AAAAKAA4AAAAKAA4AAAALAA4AAAALAA4AAAAMAA4AAAAMAA4AAAANAA4AAAANAA4AAAAOAA4AAAAOAA4AAAAPAA4AAAAPAA4AAAAAAA8AAAAAAA8AAAABAA8AAAABAA8AAAACAA8AAAACAA8AAAADAA8AAAADAA8AAAAEAA8AAAAEAA8AAAAFAA8AAAAFAA8AAAAGAA8AAAAGAA8AAAAHAA8AAAAHAA8AAAAIAA8AAAAIAA8AAAAJAA8AAAAJAA8AAAAKAA8AAAAKAA8AAAALAA8AAAALAA8AAAAMAA8AAAAMAA8AAAANAA8AAAANAA8AAAAOAA8AAAAOAA8AAAAPAA8AAAAPAA8AAAA=")
-tile_set = ExtResource("2_70348")
+tile_set = ExtResource("2_s8icc")
 
-[node name="Decor" type="TileMapLayer" parent="." unique_id=404350980]
-tile_set = ExtResource("2_70348")
+[node name="Decor" type="TileMapLayer" parent="." unique_id=1582999411]
+tile_set = ExtResource("2_s8icc")
 
-[node name="Obstacles" type="TileMapLayer" parent="." unique_id=1815843067]
+[node name="Obstacles" type="TileMapLayer" parent="." unique_id=180311294]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAACAAEAAAADAAEAAAADAAEAAAAEAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAAHAAEAAAAIAAEAAAAIAAEAAAAJAAEAAAAJAAEAAAAKAAEAAAAKAAEAAAALAAEAAAALAAEAAAAMAAEAAAAMAAEAAAANAAEAAAANAAEAAAAOAAEAAAAOAAEAAAAPAAEAAAAPAAEAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAACAAIAAAADAAIAAAADAAIAAAAEAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAHAAIAAAAIAAIAAAAIAAIAAAAJAAIAAAAJAAIAAAAKAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAANAAIAAAANAAIAAAAOAAIAAAAOAAIAAAAPAAIAAAAPAAIAAAAAAAMAAAAAAAMAAAAPAAMAAAAPAAMAAAAAAAQAAAAAAAQAAAAPAAQAAAAPAAQAAAAAAAUAAAAAAAUAAAAPAAUAAAAPAAUAAAAAAAYAAAAAAAYAAAAPAAYAAAAPAAYAAAAAAAcAAAAAAAcAAAAPAAcAAAAPAAcAAAAAAAgAAAAAAAgAAAAPAAgAAAAPAAgAAAAAAAkAAAAAAAkAAAAPAAkAAAAPAAkAAAAAAAoAAAAAAAoAAAAPAAoAAAAPAAoAAAAAAAsAAAAAAAsAAAAPAAsAAAAPAAsAAAAAAAwAAAAAAAwAAAAPAAwAAAAPAAwAAAAAAA0AAAAAAA0AAAAPAA0AAAAPAA0AAAAAAA4AAAAAAA4AAAAPAA4AAAAPAA4AAAAAAA8AAAAAAA8AAAABAA8AAAABAA8AAAACAA8AAAACAA8AAAADAA8AAAADAA8AAAAEAA8AAAAEAA8AAAAFAA8AAAAFAA8AAAAGAA8AAAAGAA8AAAAJAA8AAAAJAA8AAAAKAA8AAAAKAA8AAAALAA8AAAALAA8AAAAMAA8AAAAMAA8AAAANAA8AAAANAA8AAAAOAA8AAAAOAA8AAAAPAA8AAAAPAA8AAAA=")
-tile_set = ExtResource("2_70348")
+tile_set = ExtResource("2_s8icc")
 
-[node name="CounterWithTreasureChestAndBell" type="Node2D" parent="." unique_id=1750962719]
-position = Vector2(88, 88)
-script = ExtResource("3_sa5kc")
+[node name="StackedFirewoodLogs" type="Node2D" parent="." unique_id=388081303]
+position = Vector2(72, 72)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="StackedFirewoodLogs" unique_id=726619611]
+texture = ExtResource("4_xebrh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="GoldenKettle" type="Node2D" parent="." unique_id=1420570443]
+position = Vector2(24, 72)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 3, 2)
+
+[node name="Sprite" type="Sprite2D" parent="GoldenKettle" unique_id=263311129]
+texture = ExtResource("5_khesq")
+centered = false
+offset = Vector2(23, -6)
+
+[node name="BarrelWithTap" type="Node2D" parent="." unique_id=339228274]
+position = Vector2(120, 72)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 1, 2)
+
+[node name="Sprite" type="Sprite2D" parent="BarrelWithTap" unique_id=510901120]
+texture = ExtResource("6_ks0t4")
+centered = false
+offset = Vector2(-8, -28)
+
+[node name="MugShelfWithMugs" type="Node2D" parent="." unique_id=621999187]
+position = Vector2(120, 72)
+script = ExtResource("3_o5n6r")
 footprint = Rect2i(0, -1, 5, 2)
 
-[node name="Sprite" type="Sprite2D" parent="CounterWithTreasureChestAndBell" unique_id=697250076]
-texture = ExtResource("4_57v0o")
+[node name="Sprite" type="Sprite2D" parent="MugShelfWithMugs" unique_id=1218080503]
+texture = ExtResource("7_oac8k")
 centered = false
-offset = Vector2(-9, -24)
+offset = Vector2(-8, -14)
 
-[node name="PotionShelf" type="Node2D" parent="." unique_id=154750731]
-position = Vector2(200, 72)
-script = ExtResource("3_sa5kc")
+[node name="StackOfThreeBarrels" type="Node2D" parent="." unique_id=536092324]
+position = Vector2(200, 88)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -2, 3, 3)
+
+[node name="Sprite" type="Sprite2D" parent="StackOfThreeBarrels" unique_id=1509225156]
+texture = ExtResource("8_11sw1")
+centered = false
+offset = Vector2(-2, -41)
+
+[node name="LShapedBarCounter" type="Node2D" parent="." unique_id=167966099]
+position = Vector2(104, 120)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -4, 6, 5)
+
+[node name="Sprite" type="Sprite2D" parent="LShapedBarCounter" unique_id=1643993466]
+texture = ExtResource("9_rdcb4")
+centered = false
+offset = Vector2(-13, -66)
+
+[node name="SideCabinet" type="Node2D" parent="." unique_id=1070869445]
+position = Vector2(216, 120)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="SideCabinet" unique_id=1736613501]
+texture = ExtResource("10_mklpn")
+centered = false
+offset = Vector2(-2, -22)
+
+[node name="BreadCrate" type="Node2D" parent="." unique_id=1247187537]
+position = Vector2(216, 136)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, 0, 2, 1)
+
+[node name="Sprite" type="Sprite2D" parent="BreadCrate" unique_id=694583166]
+texture = ExtResource("11_xg3ui")
+centered = false
+offset = Vector2(5, -15)
+
+[node name="RoundWoodenTableWithPitcher" type="Node2D" parent="." unique_id=1928376647]
+position = Vector2(56, 184)
+script = ExtResource("3_o5n6r")
 footprint = Rect2i(0, -1, 3, 2)
 
-[node name="Sprite" type="Sprite2D" parent="PotionShelf" unique_id=1488754996]
-texture = ExtResource("5_340kn")
+[node name="Sprite" type="Sprite2D" parent="RoundWoodenTableWithPitcher" unique_id=1563017192]
+texture = ExtResource("12_s1crj")
 centered = false
-offset = Vector2(-8, -30)
+offset = Vector2(-3, -34)
 
-[node name="Barrels" type="Node2D" parent="." unique_id=1640876051]
-position = Vector2(24, 152)
-script = ExtResource("3_sa5kc")
-footprint = Rect2i(0, -2, 2, 3)
+[node name="WoodenStoolByLeftTable" type="Node2D" parent="." unique_id=486745895]
+position = Vector2(40, 184)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 1, 2)
 
-[node name="Sprite" type="Sprite2D" parent="Barrels" unique_id=2110552339]
-texture = ExtResource("6_2his3")
+[node name="Sprite" type="Sprite2D" parent="WoodenStoolByLeftTable" unique_id=1242479241]
+texture = ExtResource("13_ol33y")
 centered = false
-offset = Vector2(-7, -39)
+offset = Vector2(-6, -26)
 
-[node name="AppleCrates" type="Node2D" parent="." unique_id=1359333530]
-position = Vector2(200, 184)
-script = ExtResource("3_sa5kc")
-footprint = Rect2i(0, -3, 3, 4)
+[node name="WoodenStoolByCenterTable" type="Node2D" parent="." unique_id=600651779]
+position = Vector2(104, 184)
+script = ExtResource("3_o5n6r")
 
-[node name="Sprite" type="Sprite2D" parent="AppleCrates" unique_id=1838104212]
-texture = ExtResource("7_tq0ti")
+[node name="Sprite" type="Sprite2D" parent="WoodenStoolByCenterTable" unique_id=436848468]
+texture = ExtResource("14_ucc7p")
 centered = false
-offset = Vector2(-3, -59)
+offset = Vector2(-6, -10)
 
-[node name="GrainSacks" type="Node2D" parent="." unique_id=1591375423]
-position = Vector2(24, 232)
-script = ExtResource("3_sa5kc")
-footprint = Rect2i(0, -1, 3, 2)
+[node name="SmallRoundTableWithCandle" type="Node2D" parent="." unique_id=95772751]
+position = Vector2(184, 216)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 2, 2)
 
-[node name="Sprite" type="Sprite2D" parent="GrainSacks" unique_id=1911721594]
-texture = ExtResource("8_3gpnp")
+[node name="Sprite" type="Sprite2D" parent="SmallRoundTableWithCandle" unique_id=1857025175]
+texture = ExtResource("15_o7lon")
 centered = false
-offset = Vector2(-6, -31)
+offset = Vector2(-4, -41)
 
-[node name="InnkeeperCounter" parent="." unique_id=1212950214 instance=ExtResource("9_gf664")]
-position = Vector2(120, 56)
+[node name="WoodenStoolBySmallTable" type="Node2D" parent="." unique_id=1671284007]
+position = Vector2(216, 216)
+script = ExtResource("3_o5n6r")
+footprint = Rect2i(0, -1, 1, 2)
 
-[node name="ExitDoor" type="Node2D" parent="." unique_id=2093774818]
+[node name="Sprite" type="Sprite2D" parent="WoodenStoolBySmallTable" unique_id=1352049082]
+texture = ExtResource("16_05tc8")
+centered = false
+offset = Vector2(-1, -25)
+
+[node name="InnkeeperCounter" parent="." unique_id=1726260787 instance=ExtResource("17_3dawh")]
+position = Vector2(152, 88)
+
+[node name="ExitDoor" type="Node2D" parent="." unique_id=728821941]
 position = Vector2(120, 248)
-script = ExtResource("10_s8icc")
+script = ExtResource("18_fs20d")
 target_map = "res://scenes/world/kohaku.tscn"
 spawn_cell = Vector2i(27, 18)
 area = Rect2i(0, 0, 2, 1)
 
-[node name="Hero" parent="." unique_id=485705432 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("11_o5n6r")]
+[node name="Hero" parent="." unique_id=593855537 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("19_roo6s")]
 position = Vector2(120, 232)
 ground = NodePath("../Ground")
 obstacles = NodePath("../Obstacles")

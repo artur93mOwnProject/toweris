@@ -225,6 +225,11 @@ func _try_flee() -> bool:
 	return false
 
 
+## Jak daleko od celu kończy się doskok (piksele); duży potwór (`width` kratek) staje dalej, żeby nikogo nie zasłonić.
+static func dash_gap(toward: Vector2, width: int) -> float:
+	return lerpf(DASH_GAP + (width - 1) * Grid.TILE_SIZE / 2.0, DASH_GAP_VERTICAL, absf(toward.y))
+
+
 ## Atak zwykły (`skill` = null) albo umiejętnością (płaci SP, mocniejszy cios): doskok, cios, powrót.
 ## `heavy`: zapowiedziany mocny cios potwora.
 func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := false) -> void:
@@ -237,7 +242,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		_hud.say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
-	await _stage.run_to(attacker, victim.feet() - toward * lerpf(DASH_GAP, DASH_GAP_VERTICAL, absf(toward.y)), DASH_SPEED)
+	await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
+	await _stage.swing(attacker)
 	var landed := false
 	for i in (skill.hits if skill else 1):
 		if not target.is_alive():

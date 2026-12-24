@@ -2,49 +2,47 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/keeper_quest.tres" id="r0"]
-[ext_resource type="Resource" path="res://data/dialogues/keeper_reward.tres" id="r1"]
-[ext_resource type="Resource" path="res://data/items/amber.tres" id="r2"]
-[ext_resource type="Resource" path="res://data/traders/kohaku_keeper.tres" id="r3"]
-[ext_resource type="Resource" path="res://data/dialogues/keeper_teach.tres" id="r4"]
-[ext_resource type="Resource" path="res://data/dialogues/keeper_waiting.tres" id="r5"]
-
-[ext_resource type="Resource" path="res://data/dialogues/keeper_hello.tres" id="r_hello"]
+[ext_resource type="Resource" path="res://data/dialogues/keeper_reward.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/amber.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/traders/kohaku_keeper.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/keeper_teach.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/keeper_waiting.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/keeper_quest.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/keeper_hello.tres" id="r6"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
-requires_flags = Array[String](["parcel_delivered"])
-missing_flags = Array[String](["quest_amber"])
 dialogue = ExtResource("r0")
-marker = 1
-sets_flag = "quest_amber"
+requires_flags = Array[String](["amber_collected"])
+missing_flags = Array[String](["amber_delivered"])
+marker = 2
+sets_flag = "amber_delivered"
+takes_item = ExtResource("r1")
+takes_amount = 3
+gives_gold = 30
+trader = ExtResource("r2")
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
-requires_flags = Array[String](["amber_collected"])
-missing_flags = Array[String](["amber_delivered"])
-dialogue = ExtResource("r1")
-marker = 2
-sets_flag = "amber_delivered"
-takes_item = ExtResource("r2")
-takes_amount = 3
-gives_gold = 30
-trader = ExtResource("r3")
+dialogue = ExtResource("r3")
+requires_flags = Array[String](["amber_delivered"])
+trader = ExtResource("r2")
 
 [sub_resource type="Resource" id="Rule_2"]
 script = ExtResource("2_rule")
-requires_flags = Array[String](["amber_delivered"])
 dialogue = ExtResource("r4")
-trader = ExtResource("r3")
+requires_flags = Array[String](["quest_amber"])
 
 [sub_resource type="Resource" id="Rule_3"]
 script = ExtResource("2_rule")
-requires_flags = Array[String](["quest_amber"])
 dialogue = ExtResource("r5")
+requires_flags = Array[String](["quest_boar"])
+marker = 1
+sets_flag = "quest_amber"
 
 [sub_resource type="Resource" id="Rule_4"]
 script = ExtResource("2_rule")
-dialogue = ExtResource("r_hello")
+dialogue = ExtResource("r6")
 
 [resource]
 script = ExtResource("1_talk")

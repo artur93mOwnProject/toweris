@@ -2,13 +2,14 @@ extends TestCase
 ## Rozdział Kohaku: droga do sztolni, bursztyn i Stary Odyniec, od przyjęcia zadań do nagród.
 
 const KOHAKU := "res://scenes/world/kohaku.tscn"
+const YARD := "res://scenes/world/mine_yard.tscn"
 const HOLLOW := "res://scenes/world/hollow.tscn"
 const AMBER: Item = preload("res://data/items/amber.tres")
 const BOOTS: Item = preload("res://data/items/leather_boots.tres")
 const QUEST: CollectQuest = preload("res://data/quests/amber.tres")
 const HUNT: HuntQuest = preload("res://data/quests/old_boar.tres")
 const KEEPER: Talk = preload("res://data/talks/amber_keeper.tres")
-const WOODCUTTER: Talk = preload("res://data/talks/woodcutter.tres")
+const FOREMAN: Talk = preload("res://data/talks/foreman.tres")
 const VEIN: Talk = preload("res://data/talks/amber_vein.tres")
 
 var _flags := {}
@@ -32,18 +33,26 @@ func _talk(talk: Talk) -> TalkRule:
 	return rule
 
 
-func test_keeper_waits_until_the_parcel_is_delivered() -> void:
+func test_foreman_waits_until_the_parcel_is_delivered() -> void:
 	_flags.clear()
-	assert_eq(_talk(KEEPER).marker, TalkRule.Marker.NONE)
-	assert_false(_has("quest_amber"))
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.NONE)
+	assert_false(_has("quest_boar"))
 
 
-func test_tunnel_opens_with_the_amber_quest() -> void:
-	var exits := MapAtlas.info(KOHAKU).exits.filter(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW)
+func test_foreman_opens_the_mine() -> void:
+	assert_true(MapAtlas.info(KOHAKU).exits.any(func(e: MapInfo.Exit) -> bool: return e.target == YARD), "plac jest za miasteczkiem")
+	assert_false(MapAtlas.info(KOHAKU).exits.any(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW), "do sztolni nie wchodzi się z miasta")
+	var exits := MapAtlas.info(YARD).exits.filter(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW)
 	assert_eq(exits.size(), 1)
 	assert_false(exits[0].is_open(_has))
-	_talk(KEEPER)
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.QUEST)
 	assert_true(exits[0].is_open(_has))
+
+
+func test_keeper_wants_amber_only_when_the_mine_is_open() -> void:
+	assert_eq(_talk(KEEPER).marker, TalkRule.Marker.NONE)
+	_talk(FOREMAN)
+	assert_eq(_talk(KEEPER).marker, TalkRule.Marker.QUEST)
 
 
 func test_amber_is_only_picked_for_the_quest() -> void:
@@ -52,6 +61,7 @@ func test_amber_is_only_picked_for_the_quest() -> void:
 
 
 func test_amber_quest_pays_once() -> void:
+	_flags["quest_boar"] = true
 	assert_eq(_talk(KEEPER).marker, TalkRule.Marker.QUEST)
 	assert_true(QUEST.is_active(_has))
 	for i in QUEST.amount:
@@ -67,20 +77,19 @@ func test_amber_quest_pays_once() -> void:
 
 
 func test_boar_quest_gives_the_boots_once() -> void:
-	_talk(KEEPER)
-	assert_eq(_talk(WOODCUTTER).marker, TalkRule.Marker.QUEST)
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.QUEST)
 	assert_true(HUNT.is_active(_has))
 	_flags["old_boar_defeated"] = true
 	assert_false(HUNT.is_active(_has))
-	assert_eq(_talk(WOODCUTTER).marker, TalkRule.Marker.TURN_IN)
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.TURN_IN)
 	assert_eq(_inventory.count(BOOTS), 1)
-	_talk(WOODCUTTER)
+	_talk(FOREMAN)
 	assert_eq(_inventory.count(BOOTS), 1)
 
 
 func test_boar_beaten_before_asking_still_counts() -> void:
 	_flags["old_boar_defeated"] = true
-	assert_eq(_talk(WOODCUTTER).marker, TalkRule.Marker.TURN_IN)
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.TURN_IN)
 
 
 func test_hollow_has_enough_amber_and_the_boar() -> void:

@@ -51,7 +51,7 @@ func _ready() -> void:
 		for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
 			Game.party.append(Battler.newcomer(stats))
 	for child in get_children():
-		if child is Hero or child is Monster:
+		if child is Hero or child is Monster or child is Townsperson:
 			child.process_mode = Node.PROCESS_MODE_PAUSABLE
 		if child is Hero:
 			_hero = child
@@ -183,6 +183,7 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	if rule == null:
 		return
 	_hero.release_keys()
+	target.attend(_hero.cell)
 	await DialogueService.play(rule.dialogue)
 	rule.apply(Game.inventory, Game.wallet, Game.set_flag)
 	if rule.marks_done and not target.done_flag.is_empty():

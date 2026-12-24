@@ -18,6 +18,11 @@ script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "INNKEEPER_PARCEL_3"
 
+[sub_resource type="Resource" id="Line_4x"]
+script = ExtResource("2_line")
+speaker = "NAME_INNKEEPER"
+text = "INNKEEPER_PARCEL_4"
+
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4x")])

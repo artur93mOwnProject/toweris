@@ -140,6 +140,15 @@ func run_to(battler: Battler, to: Vector2, speed: float) -> void:
 	await _run(actor(battler), to, speed)
 
 
+## Zamach przed ciosem: potwór z animacją `attack` zaczyna ją, a funkcja wraca, gdy cios dosięga celu.
+func swing(battler: Battler) -> void:
+	var sprite := actor(battler).visual as AnimatedSprite2D
+	if sprite == null or not MonsterLook.can_attack(sprite.sprite_frames):
+		return
+	MonsterLook.play_attack(sprite)
+	await get_tree().create_timer(MonsterLook.reach_time(sprite.sprite_frames)).timeout
+
+
 ## Postać patrzy na drugą stronę areny: w poziomie na boki, w pionie bohater w górę (potwory są rysowane przodem).
 func face_opponents(battler: Battler) -> void:
 	var a := actor(battler)

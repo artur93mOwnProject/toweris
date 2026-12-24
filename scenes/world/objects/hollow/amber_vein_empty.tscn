@@ -6,4 +6,4 @@
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_tex")
-offset = Vector2(0, -2)
+offset = Vector2(0, -6)

@@ -10,4 +10,4 @@ talk = ExtResource("2_talk")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("3_tex")
-offset = Vector2(0, -2)
+offset = Vector2(0, -6)
