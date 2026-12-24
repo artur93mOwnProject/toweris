@@ -172,8 +172,10 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	var guard := target.active_guard()
 	if guard:
 		_hero.release_keys()
+		var facing := _hero.facing
 		await DialogueService.play(target.guarded_dialogue)
-		_on_encounter(guard)
+		if await _on_encounter(guard):
+			_hero.face(facing)  # znowu patrzy na to, czego strażnik pilnował
 		return
 	if target.talk == null:
 		return
@@ -315,13 +317,23 @@ func _roll_encounter() -> void:
 ## Potwory (sceny z `group`) wyskakują obok bohatera i zaczyna się walka; po niej znikają.
 func ambush(group: Array[PackedScene]) -> void:
 	_hero.release_keys()  # inaczej trzymany klawisz zrobiłby jeszcze krok
+	var monsters := _spawn_group(group)
+	await _fight(monsters, true)
+	_remove_group(monsters)
+
+
+func _spawn_group(group: Array[PackedScene]) -> Array[Monster]:
 	var spots := EncounterSpots.find(_hero.cell, _hero.facing, group.size(), _hero.can_enter)
 	var monsters: Array[Monster] = []
 	for i in group.size():
 		monsters.append(_spawn_monster(group[i], spots[i]))
-	await _fight(monsters, true)
+	return monsters
+
+
+## Potwory dodane tylko na czas walki: po ucieczce i przegranej nie mogą zostać na mapie.
+func _remove_group(monsters: Array[Monster]) -> void:
 	for monster in monsters:
-		if is_instance_valid(monster):  # po ucieczce i przegranej nie mogą zostać na mapie
+		if is_instance_valid(monster):
 			monster.vanish()
 			monster.queue_free()
 
@@ -339,11 +351,17 @@ func _spawn_monster(scene: PackedScene, cell: Vector2i) -> Monster:
 	return monster
 
 
-## Walka z potworem z mapy; zwraca, czy bohater wygrał.
+## Walka z potworem z mapy i jego towarzyszami (Monster.companions); zwraca, czy bohater wygrał.
 ## `can_flee` = false przy zasadzce (i później przy bossach): z takiej walki nie da się uciec.
 func _on_encounter(monster: Monster, can_flee := true) -> bool:
+	if in_battle or Game.changing_map:
+		return false
+	var companions := _spawn_group(monster.companions)
 	var monsters: Array[Monster] = [monster]
-	return await _fight(monsters, can_flee)
+	monsters.append_array(companions)
+	var won := await _fight(monsters, can_flee)
+	_remove_group(companions)
+	return won
 
 
 ## Walka z grupą potworów stojących na mapie; zwraca, czy bohater wygrał.

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+display_name = "SKILL_FLAME_SHIELD"
+description = "SKILL_FLAME_SHIELD_DESC"
+sp_cost = 4
+power = 0.0
+element = 1
+petal = 1
+target = 1
+has_status = true
+status = 8
+status_turns = 3
+status_value = 0.5

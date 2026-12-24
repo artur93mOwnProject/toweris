@@ -12,6 +12,8 @@ enum Kind {
 	SNARED,  ## traci turę (Snare)
 	SAPLING,  ## sadzonka bije wroga na końcu tury właściciela (Sapling)
 	POISONED,  ## traci HP na końcu swojej tury (zarodniki grzybka)
+	FLAME_SHIELD,  ## parzy każdego, kto go uderzy (Flame Shield)
+	BURNING,  ## traci HP od ognia na końcu swojej tury, także pod pancerzem (Smoulder)
 }
 
 var _turns := {}  ## Kind -> ile tur zostało

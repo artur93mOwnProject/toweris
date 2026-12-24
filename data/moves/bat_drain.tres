@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_drain.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_move")
+announce = "MOVE_BAT_DRAIN"
+hint = "HINT_BAT_DRAIN"
+damage_min = 11
+damage_max = 13
+chance = 0.5
+breaks_on_brace = true
+drain = true
+icon = ExtResource("2_icon")

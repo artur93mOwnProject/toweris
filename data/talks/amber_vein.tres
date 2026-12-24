@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/amber_take.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/amber.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/amber_look.tres" id="r2"]
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["quest_amber"])
+dialogue = ExtResource("r0")
+marker = 3
+gives_item = ExtResource("r1")
+marks_done = true
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1")])

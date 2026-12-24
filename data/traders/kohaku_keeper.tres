@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Teacher" format=3]
+
+[ext_resource type="Script" path="res://scripts/trade/teacher.gd" id="1_teacher"]
+[ext_resource type="Script" path="res://scripts/trade/lesson.gd" id="2_lesson"]
+[ext_resource type="Resource" path="res://data/skills/flame_shield.tres" id="3_shield"]
+[ext_resource type="Resource" path="res://data/skills/smoulder.tres" id="4_smoulder"]
+
+[sub_resource type="Resource" id="Lesson_1"]
+script = ExtResource("2_lesson")
+skill = ExtResource("3_shield")
+price = 30
+
+[sub_resource type="Resource" id="Lesson_2"]
+script = ExtResource("2_lesson")
+skill = ExtResource("4_smoulder")
+price = 30
+
+[resource]
+script = ExtResource("1_teacher")
+title = "TEACH_TITLE_AMBER"
+respec_price_per_level = 10
+lessons = Array[ExtResource("2_lesson")]([SubResource("Lesson_1"), SubResource("Lesson_2")])

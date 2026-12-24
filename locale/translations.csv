@@ -3,6 +3,10 @@ NAME_HERO,Hero,Bohater
 NAME_SLIME,Slime,Slime
 NAME_MUSHROOM,Mushroom,Grzybek
 NAME_BOAR,Wild Boar,Dzik
+NAME_BAT,Cave Bat,Nietoperz
+NAME_BEETLE,Amber Beetle,Chrząszcz
+NAME_STUMP,Old Stump,Pniak
+NAME_WOLF,Wolf,Wilk
 CMD_ATTACK,Attack,Atak
 CMD_SKILL,Skills,Umiejętności
 CMD_EQUIP,Equip,Ekwipunek
@@ -25,7 +29,7 @@ SKILL_TWIN_CUT_DESC,Two quick strikes in one turn.,Dwa szybkie ciosy w jednej tu
 SKILL_GUARD_STANCE,Guard Stance,Postawa obronna
 SKILL_GUARD_STANCE_DESC,"Blocks most damage for two turns. Breaks a charging foe.","Przez dwie tury mniej obrażeń. Przełamuje mocny cios."
 SKILL_COUNTER,Counter,Kontra
-SKILL_COUNTER_DESC,Strikes back at whoever hits you next.,Oddajesz cios temu, kto trafi cię następny.
+SKILL_COUNTER_DESC,"Strikes back at whoever hits you next.","Oddajesz cios temu, kto trafi cię następny."
 SKILL_MEND,Mend,Opatrzenie
 SKILL_MEND_DESC,Heals about a third of HP.,Leczy około jednej trzeciej HP.
 SKILL_BLOOM_AURA,Bloom Aura,Aura rozkwitu
@@ -321,15 +325,62 @@ INN_RESTED_TAG,rested,wypoczęty
 MOVE_SLIME_LEAP,"%s swells up for a leap!","%s pęcznieje do skoku!"
 MOVE_MUSHROOM_SPORES,"%s gathers a cloud of spores!","%s zbiera chmurę zarodników!"
 MOVE_BOAR_CHARGE,"%s paws the ground. A charge is coming!","%s drapie ziemię. Zaraz zaszarżuje!"
+MOVE_BAT_DRAIN,"%s bares its fangs!","%s szczerzy kły!"
+MOVE_BEETLE_SLAM,"%s raises its horns!","%s unosi rogi!"
+MOVE_STUMP_ROOTS,"%s digs its roots in!","%s zapuszcza korzenie!"
+MOVE_WOLF_HOWL,"%s draws breath for a howl!","%s nabiera tchu do wycia!"
 MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
 BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
 BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."
 SKILL_TRAIT_FINISHER,Strong vs broken,Mocne na przełamanego
 HINT_SLIME_LEAP,"Defend to break its leap.","Obroń się, a przełamiesz skok."
-HINT_MUSHROOM_SPORES,"Cut it down or snare it. Defending only weakens the poison.","Dobij go albo zwiąż. Obrona tylko osłabi truciznę."
+HINT_MUSHROOM_SPORES,"Burn it to scatter the cloud. Defending only weakens the poison.","Podpal go, a chmura zniknie. Obrona tylko osłabi truciznę."
 HINT_BOAR_CHARGE,"Defend: the boar will crash and lose its tough hide.","Broń się: dzik się rozbije i straci twardą skórę."
 HINT_KING_CRUSH,"Defend against the crush to break the king.","Obroń się przed zmiażdżeniem, a przełamiesz króla."
+HINT_BAT_DRAIN,"Defend, or it will drink your blood. It drops when its fangs miss.","Broń się, bo wyssie ci krew. Odbity spadnie na ziemię."
+HINT_BEETLE_SLAM,"Defend: the slam will crack its shell.","Broń się: uderzenie rozłupie jego pancerz."
+HINT_STUMP_ROOTS,"Burn it to stop the roots, or defend.","Podpal go, zanim zapuści korzenie, albo się broń."
+HINT_WOLF_HOWL,"One strong hit will cut the howl short.","Jeden mocny cios przerwie wycie."
+BATTLE_DRAINS,"%s drinks %d HP!","%s wysysa %d HP!"
+BATTLE_ROOTED,"Roots hold %s!","Korzenie trzymają: %s!"
+BATTLE_RALLY,"%s howls! The pack hits harder.","%s wyje! Stado bije mocniej."
 BATTLE_POISONED,"%s is poisoned!","%s: trucizna!"
 BATTLE_POISON_HURTS,"%s takes %d poison damage.","%s traci %d HP od trucizny."
 LESSON_CLEAVE_CRACK,"Its armour cracked! A hard enough blow would do that...","Pancerz pękł! Mocny cios też by tak zrobił..."
 BATTLE_DEFEAT_PENALTY,You wake at your last save with less gold.,Budzisz się przy ostatnim zapisie z mniejszą sakiewką.
+KEEPER_QUEST_1,"The hollow in the root is full of amber. And lately, full of monsters.","Sztolnia w korzeniu jest pełna bursztynu. A ostatnio też potworów."
+KEEPER_QUEST_2,"Bring me 3 lumps and I'll pay 30 gold. The way in is by the big root.","Przynieś mi 3 bryłki, a zapłacę 30 sztuk złota. Wejście jest przy wielkim korzeniu."
+KEEPER_WAITING_1,"Three lumps. Look where the walls glow.","Trzy bryłki. Szukaj tam, gdzie świecą ściany."
+KEEPER_REWARD_1,"Look at that colour! Here, 30 gold.","Co za kolor! Proszę, 30 sztuk złota."
+KEEPER_REWARD_2,"Wait. You carry a fire bloom? Resin workers know a few tricks with fire.","Zaraz. Masz bloom ognia? My od żywicy znamy parę sztuczek z ogniem."
+KEEPER_TEACH_1,"Want to learn how we tame fire?","Chcesz się nauczyć, jak oswajamy ogień?"
+WOODCUTTER_HELLO_1,"I cut only fallen branches. The Tree gives enough.","Tnę tylko opadłe gałęzie. Drzewo daje dosyć."
+WOODCUTTER_QUEST_1,"You go into the hollow? An old boar has taken our spring.","Idziesz do sztolni? Stary odyniec zajął nasze źródło."
+WOODCUTTER_QUEST_2,"Drive it off and my good boots are yours.","Przepędź go, a oddam ci moje dobre buty."
+WOODCUTTER_WAITING_1,"The spring is at the far end. When it charges, stand firm!","Źródło jest na samym końcu. Gdy zaszarżuje, stój twardo!"
+WOODCUTTER_REWARD_1,"The water runs clear again! Take the boots, you earned them.","Woda znowu jest czysta! Bierz buty, zasłużone."
+WOODCUTTER_AFTER_1,"Do the boots fit? Good. Mind the roots.","Buty pasują? Dobrze. Uważaj na korzenie."
+AMBER_TAKE_1,"Got one! It is warm, like it was alive.","Mam! Jest ciepły, jakby żył."
+AMBER_LOOK_1,"Amber. Someone in Kohaku surely collects it.","Bursztyn. Ktoś w Kohaku na pewno go zbiera."
+AMBER_GUARDED_1,"Something is guarding this amber!","Coś pilnuje tego bursztynu!"
+AMBER_DONE_1,"Three lumps. Time to go back to Kohaku.","Trzy bryłki. Czas wracać do Kohaku."
+LOCKED_HOLLOW_1,"A tunnel into the root. I should ask in town first.","Tunel w głąb korzenia. Najpierw zapytam w miasteczku."
+OLD_BOAR_DEFEATED_1,"It ran off! The spring is free.","Uciekł! Źródło jest wolne."
+NAME_AMBER_KEEPER,"Amber Keeper","Bursztyniarka"
+NAME_WOODCUTTER,"Woodcutter","Drwal"
+NAME_OLD_BOAR,"Old Tusker","Stary Odyniec"
+ITEM_AMBER,"Amber","Bursztyn"
+ITEM_AMBER_DESC,"A warm lump of old resin from the Great Tree.","Ciepła bryłka starej żywicy Wielkiego Drzewa."
+QUEST_AMBER_COUNTER,"Amber %d/%d","Bursztyn %d/%d"
+QUEST_BOAR_GOAL,"Boar at the spring","Odyniec przy źródle"
+MAP_HOLLOW,"Amber Hollow","Sztolnia bursztynu"
+SKILL_FLAME_SHIELD,"Flame Shield","Tarcza z ognia"
+SKILL_FLAME_SHIELD_DESC,"For three turns, whoever hits you gets burned.","Przez trzy tury parzy każdego, kto cię uderzy."
+SKILL_SMOULDER,"Smoulder","Tlący żar"
+SKILL_SMOULDER_DESC,"Sets a foe alight for three turns. Creeps under armour.","Podpala wroga na trzy tury. Wchodzi pod pancerz."
+BATTLE_FLAME_SHIELD,"Flames circle %s!","Płomienie otaczają: %s!"
+BATTLE_BURNING,"%s starts to smoulder!","%s zaczyna się tlić!"
+BATTLE_SCORCHED,"The flames burn %s!","Płomienie parzą: %s!"
+BATTLE_BURN_HURTS,"%s is burning.","%s płonie."
+KEEPER_HELLO_1,"This amber? Resin of the Great Tree, turned to stone.","Ten bursztyn? To żywica Wielkiego Drzewa, która zmieniła się w kamień."
+TEACH_TITLE_AMBER,"Fire lessons","Lekcje ognia"

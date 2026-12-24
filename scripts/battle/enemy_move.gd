@@ -11,3 +11,15 @@ extends Resource
 @export var breaks_on_brace := true  ## przyjęty w osłonie przełamuje potwora
 @export var poison := 0  ## trucizna: HP co turę celu (osłona zmniejsza o połowę); 0 = bez trucizny
 @export var poison_turns := 0
+@export var drain := false  ## leczy potwora o zadane obrażenia; osłona to blokuje
+@export var snare_turns := 0  ## tyle tur trafiony traci w korzeniach; osłona to blokuje
+@export var rally := 0.0  ## zamiast ciosu wzmacnia wszystkie stojące potwory (0.4 = +40% obrażeń); 0 = zwykły cios
+@export var rally_turns := 0
+## Szykowanie przerywa jeden cios za co najmniej taką część max HP potwora (0 = nie przerywa).
+@export_range(0.0, 1.0) var breaks_on_damage := 0.0
+@export var icon: Texture2D  ## ikona zamiaru nad szykującym się potworem; puste = zwykły mocny cios
+
+
+## Czy Obrona jest dobrą odpowiedzią (przełamuje albo zatrzymuje dodatkowy skutek ciosu).
+func is_answered_by_brace() -> bool:
+	return breaks_on_brace or drain or snare_turns > 0

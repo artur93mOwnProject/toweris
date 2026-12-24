@@ -29,6 +29,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 ## Moc: bloom
 - Każdy ma wrodzony bloom. Etapy: nasiono, kiełek, pąk, rozkwit.
 - 1 punkt rozwoju za poziom postaci wzmacnia znane umiejętności; nowe uczą nauczyciele (złoto, surowce), specjalne fabuła i szczepy.
+- Walka toczy się na mapie, zawsze na kratkach, po których da się chodzić (nigdy na ścianie); strony stoją poziomo albo pionowo, jak pozwala miejsce.
 - Kwiat umiejętności ma 5 płatków-ról: Ostrze (atak), Tarcza (obrona), Źródło (leczenie, aury), Cierń (klątwy), Korzeń (przywołania, kontrola pola). 5 podstawowych żywiołów (ogień, woda, ziemia, wiatr, błyskawica) daje wrodzony gatunek bloomu; umiejętności ogólnych uczy się każdy, żywiołowych tylko bloom z tym żywiołem (bohater z czasem każdego, zaczyna z ogniem). Lód, lawa itp. to rzadkie anomalie wybranych postaci. Znane umiejętności (bez limitu) wkłada się w miejsca kwiatu; miejsc w płatku przybywa z etapem bloomu (2/4/6/8) i wszystko, co stoi w kwiecie, jest w walce. Miejsce przyjmuje umiejętność swojego etapu albo niższego, nigdy wyższego.
 - Przełom na wyższy etap dają rzeczy zdobyte na drzewie.
 - Gatunek bohatera wyrasta z wyborów gracza. Przy pełnym rozkwicie ujawnia się rzadki rdzeń: kwiat słońca. Główny wróg ma przeciwny kwiat księżyca albo ciemności (zło); fabularnie są powiązani.

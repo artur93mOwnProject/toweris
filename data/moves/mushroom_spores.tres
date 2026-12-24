@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyMove" format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_spores.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_move")
@@ -12,3 +13,4 @@ hint = "HINT_MUSHROOM_SPORES"
 breaks_on_brace = false
 poison = 4
 poison_turns = 3
+icon = ExtResource("2_icon")

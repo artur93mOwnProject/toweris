@@ -79,7 +79,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Miasteczko po drodze, pierwsze misje (Kohaku)
   - [x] Plener Kohaku, tunel w obie strony, misja z paczką (starzec → karczmarka)
   - [x] Wnętrze karczmy i płatny odpoczynek
-  - [ ] Misje z bursztynem i dzikiem, linijki celu w rogu
+  - [x] Misje z bursztynem i dzikiem, linijki celu w rogu, sztolnia bursztynu z czterema potworami (do oceny projektanta)
   - [ ] Własna grafika miasteczka (`art/TODO.md`, punkt 9)
 - [x] Zapis gry: z menu w każdej chwili, autozapis (nowa mapa, koniec zadania, boss), ekran tytułowy z Kontynuuj
 - [ ] Nowe potwory w regionie (warianty żywiołów shaderem podmiany kolorów)

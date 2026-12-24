@@ -1,0 +1,12 @@
+class_name HuntQuest
+extends Resource
+## Zadanie „pokonaj potwora” (dane w data/quests/*.tres): trwa od `active_flag` (przyjęte) do `done_flag`,
+## którą ustawia pokonany potwór (Monster.defeat_flag). Na ekranie widać tylko cel, bez licznika.
+
+@export var active_flag := ""
+@export var done_flag := ""
+@export var goal_text := ""  ## klucz tłumaczenia celu, np. „Odyniec przy źródle”
+
+
+func is_active(has_flag: Callable) -> bool:
+	return has_flag.call(active_flag) and not has_flag.call(done_flag)

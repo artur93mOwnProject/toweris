@@ -461,7 +461,7 @@ func _should_defend(root: Node) -> bool:
 	if not _choosing_command(root):
 		return false
 	return _battle_node(root).get("_enemies").any(func(e: Battler) -> bool:
-		return e.is_alive() and e.is_charging() and e.charge.move.breaks_on_brace)
+		return e.is_alive() and e.is_charging() and e.charge.move.is_answered_by_brace())
 
 
 ## Czy gra czeka na Enter poza kwiatem: wybór celu albo dialog. `duel` nie naciska go na ślepo, bo Enter

@@ -2,7 +2,7 @@ class_name MapPage
 extends MenuPage
 ## Zakładka Mapa: cała lokacja (obraz, cel, przejścia) z nazwą i legendą.
 
-const MAP_BOX := Rect2(14, 18, 312, 192)
+const MAP_BOX := Rect2(14, 22, 312, 188)
 const LEGEND := Rect2(336, 18, 116, 84)
 const TITLE_Y := 2.0
 const ICON_X := 20.0  ## środek kolumny znaków

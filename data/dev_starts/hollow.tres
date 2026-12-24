@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="2_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="4_potion"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="6_skill"]
+[ext_resource type="Resource" path="res://data/skills/cleave.tres" id="s_cleave"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/kohaku.tscn"
+spawn = Vector2i(14, 20)
+facing = Vector2i(0, 1)
+flags = Array[String](["prologue_done", "king_slime_defeated", "quest_firewood", "firewood_collected", "axe_taken", "interact_tutorial_seen", "battle_tutorial_seen", "map_tutorial_seen", "quest_parcel", "parcel_delivered"])
+items = Array[ExtResource("3_item")]([ExtResource("4_potion"), ExtResource("4_potion"), ExtResource("4_potion")])
+equip = Array[ExtResource("3_item")]([ExtResource("2_axe")])
+xp = 60
+gold = 40
+skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave")])

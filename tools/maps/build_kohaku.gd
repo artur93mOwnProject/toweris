@@ -20,9 +20,14 @@ const WORLD_ARRIVAL := Vector2i(94, 81)  # pod przejściem na mapie świata (bui
 const INN_MAP := "res://scenes/world/inn.tscn"
 const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd)
 const INN_DOOR := Vector2i(27, 17)
+const HOLLOW_MAP := "res://scenes/world/hollow.tscn"
+const HOLLOW_ARRIVAL := Vector2i(32, 46)  # tuż za wejściem (build_hollow.gd)
+const LOCKED_HOLLOW := "res://data/dialogues/locked_hollow.tres"
 const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 
 const GATE_COLUMN := 8
+const HOLLOW_COLUMN := 14  ## wylot sztolni bursztynu, w tej samej ścianie co tunel
+const HOLLOW_ROWS := Vector2i(4, 16)
 const GATE_ROWS := Vector2i(6, 18)  ## w tych rzędach leży stopa ściany korzenia z tunelem
 ## Korzeń: [środek, półosie].
 const ROOT := [[Vector2(4, 1), Vector2(13, 10)], [Vector2(-1, 18), Vector2(3.6, 13)], [Vector2(-1, 34), Vector2(5, 6)]]
@@ -75,17 +80,19 @@ const OBJECTS := [
 	["house_red", Vector2i(46, 31)],
 	["well", Vector2i(23, 21)],
 	["market_stall", Vector2i(32, 19)],  # przyszłe suszarnie bursztynu
-	["market_stall", Vector2i(16, 18)],
+	["market_stall", Vector2i(19, 18)],
 	["barrels", Vector2i(21, 16)],
 	["lantern", Vector2i(24, 18)],
 	["lantern", Vector2i(33, 26)],
 	["lantern", Vector2i(12, 18)],
-	["bench", Vector2i(21, 19)],
+	["bench", Vector2i(22, 18)],
 	["hay_cart", Vector2i(24, 29)],
 	["flower_bed", Vector2i(30, 27)],
 	["flower_bed", Vector2i(43, 17)],
 	["fence", Vector2i(12, 29)],
 ]
+## Postacie: [scena, kratka].
+const NPCS := [["amber_keeper", Vector2i(18, 19)], ["woodcutter", Vector2i(22, 30)]]
 const VINES := 0.2
 const PLANTS := 0.25
 const SHRUB_CHANCE := 0.03
@@ -104,14 +111,16 @@ func _initialize() -> void:
 	noise.frequency = NOISE_FREQUENCY
 	map.add_terrain("root", map.blobs(ROOT, noise))
 	var gate := Vector2i(GATE_COLUMN, map.terrain_foot("root", GATE_COLUMN, GATE_ROWS))
-	_shape_terrain(map, noise, gate)
+	var hollow := Vector2i(HOLLOW_COLUMN, map.terrain_foot("root", HOLLOW_COLUMN, HOLLOW_ROWS))
+	_shape_terrain(map, noise, gate, hollow)
 	map.paint_ground()
 	map.add_living_water(WATER_MASK)
 	map.open_cell(gate)
+	map.open_cell(hollow)
 	map.carve_bridge(BRIDGE)
 	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
-	_add_objects(map, gate)
-	var exits := _add_exits(map, gate)
+	_add_objects(map, [gate, hollow])
+	var exits := _add_exits(map, gate, hollow)
 	map.plant_south_edge()
 	map.fill_thicket(map.blobs(WOODS, noise))
 	map.seal_border(1)
@@ -121,6 +130,7 @@ func _initialize() -> void:
 	map.scatter_decorations(DECORATION_CHANCE)
 	var start := gate + Vector2i.DOWN
 	map.report_leaks(start, exits)
+	print("Sztolnia: ", hollow)
 	print("Tunel: ", gate, "; przybycie ze świata: ", start)
 	map.add_ambience(true)
 	map.add_hero(start)
@@ -129,10 +139,11 @@ func _initialize() -> void:
 
 
 ## Drogi, woda i góry; korzeń już stoi, więc drogi go omijają.
-func _shape_terrain(map: HillMapBuilder, noise: FastNoiseLite, gate: Vector2i) -> void:
+func _shape_terrain(map: HillMapBuilder, noise: FastNoiseLite, gate: Vector2i, hollow: Vector2i) -> void:
 	var from_gate: Array[Vector2i] = [gate + Vector2i(1, 2), Vector2i(10, 19), Vector2i(14, 21)]
 	map.add_path(from_gate, PATH_WIDTH)
 	map.add_walkway(Rect2i(gate + Vector2i.DOWN, Vector2i(2, 3)))
+	map.add_walkway(Rect2i(hollow + Vector2i.DOWN, Vector2i(2, 21 - hollow.y)))
 	for points: Array in PATHS:
 		var typed: Array[Vector2i] = []
 		typed.assign(points)
@@ -147,11 +158,15 @@ func _shape_terrain(map: HillMapBuilder, noise: FastNoiseLite, gate: Vector2i) -
 	map.add_hills(map.tiers(HILLS, noise))
 
 
-func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
+func _add_objects(map: HillMapBuilder, gates: Array[Vector2i]) -> void:
 	for area in ROOF_BACKS:
 		map.reserve(area)
-	map.keep_in_view(map.add_object(ROOT_GATE, gate).covered_cells())
-	map.keep_in_view([gate, gate + Vector2i.DOWN, gate + Vector2i.DOWN * 2] as Array[Vector2i])
+	for gate in gates:
+		map.keep_in_view(map.add_object(ROOT_GATE, gate).covered_cells())
+		map.keep_in_view([gate, gate + Vector2i.DOWN, gate + Vector2i.DOWN * 2] as Array[Vector2i])
+	for npc: Array in NPCS:
+		map.add_object("res://scenes/world/npcs/%s.tscn" % npc[0], npc[1])
+		map.keep_in_view([npc[1], npc[1] + Vector2i.DOWN] as Array[Vector2i])
 	for entry: Array in OBJECTS:
 		var cell: Vector2i = entry[1]
 		var object := map.add_object(OBJ + (entry[0] as String) + ".tscn", cell)
@@ -160,9 +175,10 @@ func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
 
 
 ## Dodaje przejścia; zwraca obszary przejść na brzegu mapy (do sprawdzenia dziur w brzegu).
-func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
+func _add_exits(map: HillMapBuilder, gate: Vector2i, hollow: Vector2i) -> Array[Rect2i]:
 	var east := map.edge_area(Vector2i.RIGHT)
 	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitHollow", Rect2i(hollow, Vector2i.ONE), HOLLOW_MAP, HOLLOW_ARRIVAL, Vector2i.UP, LOCKED_HOLLOW, "quest_amber")
 	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitCapital", east, "", Vector2i.ZERO, Vector2i.LEFT, LOCKED_CAPITAL)
 	return [east]

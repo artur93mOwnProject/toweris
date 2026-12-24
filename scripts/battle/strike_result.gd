@@ -11,3 +11,7 @@ var element := Element.Kind.NONE  ## żywioł ciosu
 var affinity := Element.Affinity.NORMAL  ## cel słaby albo odporny na żywioł ciosu
 var broke_stance := false  ## cios potwora przyjęty w osłonie przełamał go
 var poisoned := false  ## cios zostawił truciznę
+var interrupted := false  ## cios bohatera przerwał szykowanie i przełamał potwora
+var drained := 0  ## tyle HP odzyskał atakujący (wysysanie)
+var scorched := 0  ## tyle HP stracił atakujący od tarczy z ognia
+var snared := false  ## trafiony straci turę w korzeniach

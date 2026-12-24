@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/objects/hollow/glow_warm.png" id="1_tex"]
+
+[sub_resource type="CanvasItemMaterial" id="Material_add"]
+blend_mode = 1
+light_mode = 1
+
+[node name="LanternGlow" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 50
+material = SubResource("Material_add")
+texture = ExtResource("1_tex")
+offset = Vector2(0, -18)

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/woodcutter_reward.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/woodcutter_after.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/woodcutter_waiting.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/woodcutter_quest.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/woodcutter_hello.tres" id="r5"]
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["old_boar_defeated"])
+missing_flags = Array[String](["boar_rewarded"])
+dialogue = ExtResource("r0")
+marker = 2
+sets_flag = "boar_rewarded"
+gives_item = ExtResource("r1")
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["boar_rewarded"])
+dialogue = ExtResource("r2")
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["quest_boar"])
+dialogue = ExtResource("r3")
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["quest_amber"])
+dialogue = ExtResource("r4")
+marker = 1
+sets_flag = "quest_boar"
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r5")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4")])

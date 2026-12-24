@@ -124,9 +124,11 @@ W grze stoją domy, sprzęty i wnętrze sklepu z Erabary, a korzeń to kafelki z
 | Co | Teraz | Co zrobić | Narzędzie | Koszt |
 |---|---|---|---|---|
 | Karczmarka | sprite mieszkanki (`npc_woman`) | postać w stylu bohatera | `create_character` (pro) | 10 |
-| Bursztynnik i drwal | brak (krok 3) | 2 postacie | `create_character` (pro) | 20 |
+| Bursztyniarka i drwal | przebarwieni mieszkańcy (`npc_amber_keeper`, `npc_woodcutter`) | 2 postacie | `create_character` (pro) | 20 |
 | Korzeń w skali miasteczka i wylot tunelu | `root_grass.png` i `root_gate.png` z mapy świata | ściana kory i duży wylot | `create_topdown_tileset`, `create_map_object` | ok. 17 |
 | Karczma z zewnątrz | `house_ochre` | dom z szyldem | `create_map_object` | 1–3 |
 | Suszarnie bursztynu, drzewo żywiczne | stragany (`market_stall`) | 2 obiekty | `create_map_object` | 2 |
 | Wnętrze karczmy | grafika sklepu starca (`assets/rooms/shop`) | pokój z meblami | `create_room` | 30 |
-| Ikony paczki i bursztynu | brak | 2 ikony 16 px | `create_image_pixen` | 2 |
+| Ikony paczki i bursztynu | paczka: brak, bursztyn: narysowany w kodzie | 2 ikony 16 px | `create_image_pixen` | 2 |
+| Sztolnia: ściany, podłoga, żyły bursztynu | przemalowane kafelki i kryształy z `build_hollow_art.py` | zestaw jaskini, 2–3 rekwizyty | `create_topdown_tileset`, `create_map_object` | ok. 20 |
+| Stary Odyniec | przebarwiony dzik, ten sam rozmiar | większy sprite bossa | `create_character` (pro) | 10 |

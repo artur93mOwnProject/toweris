@@ -99,7 +99,7 @@ func add_bridge_sprite(scene_path: String, area: Rect2i) -> void:
 ## Grafika bez kolizji (np. pomost) z węzłem na kratce `cell`; jak daleko sięga, ustawia jej scena.
 func add_bridge_sprite_at(scene_path: String, cell: Vector2i) -> void:
 	var sprite: Node2D = (load(scene_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
-	root.add_child(sprite)
+	root.add_child(sprite, true)  # czytelna nazwa (zob. MapBuilder.add_object)
 	sprite.owner = root
 	sprite.position = Grid.to_position(cell)
 

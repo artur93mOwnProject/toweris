@@ -86,7 +86,7 @@ func enter() -> void:
 	var view := get_viewport().get_visible_rect().size
 	_arena = BattleArena.layout(actor(_party[0]).feet(), actor(_enemies[0]).feet(), camera.map_rect(), view,
 			_can_stand, _party.size(), _enemies.size())
-	_backdrop.show_at(_arena.center, view, (_arena.hero_spots[0] + _arena.monster_spots[0]) / 2.0)
+	_backdrop.show_at(_arena.center, view, (_arena.hero_spots[0] + _arena.monster_spots[0]) / 2.0, _arena.vertical)
 	_hide_bystanders()
 	_clear_field()
 	camera.hold()
@@ -140,13 +140,13 @@ func run_to(battler: Battler, to: Vector2, speed: float) -> void:
 	await _run(actor(battler), to, speed)
 
 
-## Postać patrzy na drugą stronę areny (bohaterowie w prawo, potwory w lewo).
+## Postać patrzy na drugą stronę areny: w poziomie na boki, w pionie bohater w górę (potwory są rysowane przodem).
 func face_opponents(battler: Battler) -> void:
 	var a := actor(battler)
 	if a.node is Hero:
-		(a.node as Hero).face(Vector2i.RIGHT)
+		(a.node as Hero).face(_arena.hero_facing())
 	elif a.visual is AnimatedSprite2D:
-		(a.visual as AnimatedSprite2D).flip_h = true  # potwory domyślnie patrzą w prawo
+		(a.visual as AnimatedSprite2D).flip_h = _arena.hero_facing() != Vector2i.LEFT  # potwory domyślnie patrzą w prawo
 
 
 ## Żywe potwory wyglądają zgodnie ze swoim pancerzem: cały pancerz = chłodny odcień i połysk.

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_howl.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_move")
+announce = "MOVE_WOLF_HOWL"
+hint = "HINT_WOLF_HOWL"
+damage_min = 0
+damage_max = 0
+chance = 0.5
+breaks_on_brace = false
+rally = 0.5
+rally_turns = 3
+breaks_on_damage = 0.35
+icon = ExtResource("2_icon")

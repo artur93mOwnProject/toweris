@@ -7,12 +7,12 @@ extends RefCounted
 enum Outcome { ONGOING, WON, LOST }
 
 
-## Czy walka trwa, czy któraś strona już leży.
+## Czy walka trwa, czy któraś strona już leży. Gdy ogień powali obie naraz, to przegrana: nie ma kto iść dalej.
 static func outcome(party: Array[Battler], enemies: Array[Battler]) -> Outcome:
-	if standing(enemies).is_empty():
-		return Outcome.WON
 	if standing(party).is_empty():
 		return Outcome.LOST
+	if standing(enemies).is_empty():
+		return Outcome.WON
 	return Outcome.ONGOING
 
 
@@ -46,12 +46,24 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	result.affinity = Element.affinity(target.stats, result.element)
 	damage = Element.apply(damage, result.affinity)
 	_land(attacker, target, damage, skill, result)
+	if _interrupts(target, result):
+		target.break_stance(attacker)
+		result.interrupted = true
 	return result
+
+
+## Czy trafiony cios przerywa szykowanie celu: trafił w jego słabość albo był dość mocny dla tego ruchu
+## (EnemyMove.breaks_on_damage).
+static func _interrupts(target: Battler, result: StrikeResult) -> bool:
+	if not target.is_alive() or not target.is_charging():
+		return false
+	var needed := target.charge.move.breaks_on_damage
+	return result.affinity == Element.Affinity.WEAK or (needed > 0.0 and result.damage >= needed * target.max_hp())
 
 
 ## Zapowiedziany mocny cios potwora: nie da się go uniknąć ani nie jest krytyczny (gracz wie, co go
 ## czeka). Przyjęty w osłonie boli mniej i przełamuje atakującego (nie każdy cios na to pozwala);
-## trujący zostawia truciznę, w osłonie o połowę słabszą.
+## trujący zostawia truciznę, w osłonie o połowę słabszą; wysysanie i korzenie osłona zatrzymuje całkiem.
 static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGenerator) -> StrikeResult:
 	var result := StrikeResult.new()
 	var move := attacker.charge.move
@@ -61,10 +73,22 @@ static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGe
 		var dose := ceili(move.poison / 2.0) if braced else move.poison
 		target.status.add(StatusSet.Kind.POISONED, move.poison_turns, dose)
 		result.poisoned = true
-	if braced and move.breaks_on_brace and target.is_alive():
+	if move.drain and not braced and attacker.is_alive():
+		result.drained = attacker.heal(result.damage)
+	if move.snare_turns > 0 and not braced and target.is_alive():
+		target.status.add(StatusSet.Kind.SNARED, move.snare_turns)
+		result.snared = true
+	if braced and move.breaks_on_brace and target.is_alive() and attacker.is_alive():
 		attacker.break_stance(target)
 		result.broke_stance = true
 	return result
+
+
+## Zapowiedziane wycie: wzmacnia `caller` i wszystkie stojące potwory z `pack`.
+static func rally(caller: Battler, pack: Array[Battler]) -> void:
+	var move := caller.charge.move
+	for member in standing(pack):
+		member.status.add(StatusSet.Kind.POWER_UP, move.rally_turns, move.rally, member == caller)
 
 
 ## Wspólny koniec ciosu: efekty obu stron, przełamanie celu, Obrona, HP i paski Crux.
@@ -76,6 +100,7 @@ static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill,
 	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, result.element)))
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())
+	result.scorched = FireRules.scorch(attacker, target)
 
 
 ## Cios Crux zawsze trafia (nie da się przed nim zrobić uniku).

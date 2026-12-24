@@ -18,6 +18,7 @@ enum Result { WON, LOST, FLED }
 const MAX_PARTY := 4
 const DASH_SPEED := 520.0  ## doskok do celu przy ataku
 const DASH_GAP := 22.0  ## atakujący staje tyle pikseli przed celem
+const DASH_GAP_VERTICAL := 36.0  ## w pionie dalej, bo sylwetki są wyższe niż szersze
 const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
 const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
@@ -32,6 +33,8 @@ const STATUS_TEXT := {  ## komunikat po nałożeniu efektu
 	StatusSet.Kind.COUNTER: "BATTLE_COUNTER_READY",
 	StatusSet.Kind.SNARED: "BATTLE_SNARED",
 	StatusSet.Kind.SAPLING: "BATTLE_SAPLING_PLANTED",
+	StatusSet.Kind.FLAME_SHIELD: "BATTLE_FLAME_SHIELD",
+	StatusSet.Kind.BURNING: "BATTLE_BURNING",
 }
 const AFFINITY_TEXT := {  ## komunikat po trafieniu w słabość albo odporność
 	Element.Affinity.WEAK: "BATTLE_WEAK",
@@ -134,6 +137,10 @@ func _enemy_turn(enemy: Battler) -> void:
 				await _hud.say(tr(enemy.charge.move.hint), HINT_TIME)
 		Charge.Action.SKIP:
 			await _hud.say(tr("BATTLE_RECOVERS") % enemy.display_name(), MESSAGE_TIME)
+		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
+			BattleRules.rally(enemy, _enemies)
+			_refresh()
+			await _hud.say(tr("BATTLE_RALLY") % enemy.display_name(), HINT_TIME)
 		_:
 			await _attack(enemy, BattleRules.enemy_target(_party, _rng), null, action == Charge.Action.RELEASE)
 
@@ -230,7 +237,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		_hud.say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
-	await _stage.run_to(attacker, victim.feet() - toward * DASH_GAP, DASH_SPEED)
+	await _stage.run_to(attacker, victim.feet() - toward * lerpf(DASH_GAP, DASH_GAP_VERTICAL, absf(toward.y)), DASH_SPEED)
 	var landed := false
 	for i in (skill.hits if skill else 1):
 		if not target.is_alive():
@@ -246,13 +253,32 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		else:
 			landed = true
 			await _strike(attacker, target, hit, skill != null or heavy, toward)
+			if hit.scorched > 0:
+				_refresh()
+				_effects.number(_stage.actor(attacker), hit.scorched, BattleEffects.COLOR_SKILL)
+				await _hud.say(tr("BATTLE_SCORCHED") % attacker.display_name(), MESSAGE_TIME)
 			if hit.poisoned:
 				_refresh()
 				await _hud.say(tr("BATTLE_POISONED") % target.display_name(), MESSAGE_TIME)
+			if hit.drained > 0:
+				_refresh()
+				_effects.number(_stage.actor(attacker), hit.drained, BattleEffects.COLOR_HEAL)
+				await _hud.say(tr("BATTLE_DRAINS") % [attacker.display_name(), hit.drained], MESSAGE_TIME)
+			if hit.snared:
+				await _hud.say(tr("BATTLE_ROOTED") % target.display_name(), MESSAGE_TIME)
+			if hit.interrupted:
+				_refresh()
+				await _hud.say(tr("BATTLE_BREAK") % target.display_name(), MESSAGE_TIME)
 			if hit.broke_stance:
 				_refresh()
 				await _hud.say(tr("BATTLE_BREAK") % attacker.display_name(), MESSAGE_TIME)
 				await _learn_from_guard(target, attacker, attacker.stats.guard_break_dialogue)
+		if not attacker.is_alive():
+			break  # powaliła go tarcza z ognia
+	if not attacker.is_alive():
+		_hud.hide_message()
+		await _knock_out(attacker)
+		return
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
 	_hud.hide_message()
@@ -314,6 +340,13 @@ func _end_turn(battler: Battler) -> void:
 		_effects.number(_stage.actor(battler), poisoned, BattleEffects.COLOR_BLOCKED)
 		_refresh()
 		await _hud.say(tr("BATTLE_POISON_HURTS") % [battler.display_name(), poisoned], MESSAGE_TIME)
+	var burned := FireRules.burn_tick(battler)
+	if burned > 0:
+		_effects.number(_stage.actor(battler), burned, BattleEffects.COLOR_SKILL)
+		_refresh()
+		await _hud.say(tr("BATTLE_BURN_HURTS") % battler.display_name(), MESSAGE_TIME)
+		if not battler.is_alive():
+			await _knock_out(battler)
 	if battler.is_alive() and battler.status.acts(StatusSet.Kind.SAPLING):
 		var foes := BattleRules.standing(_enemies)
 		if not foes.is_empty():

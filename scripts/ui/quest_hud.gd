@@ -1,13 +1,13 @@
 class_name QuestHud
 extends CanvasLayer
-## Licznik zadań w rogu ekranu (np. „Firewood 1/3”): widoczny, dopóki zadanie jest przyjęte
-## i niezebrane. Odświeża się, gdy zmienia się plecak albo flagi fabularne.
+## Cele zadań w rogu ekranu (np. „Firewood 1/3”, „Odyniec przy źródle”): widoczne, dopóki zadanie
+## jest przyjęte i niespełnione. W walce znikają, bo u góry stają komunikaty. Odświeża się, gdy zmienia się plecak albo flagi fabularne.
 
 const LAYER := 10
 const MARGIN := Vector2(6, 6)
 const PADDING := Vector2(6, 1)  ## pionowo mało: nad literami jest już miejsce na kreski (LINE_HEIGHT)
 const ROW_HEIGHT := UiStyle.LINE_HEIGHT
-const WIDTH := 96.0
+const WIDTH := 96.0  ## najmniej tyle; dłuższy cel poszerza okienko
 
 var _panel: Panel
 var _rows: VBoxContainer
@@ -23,6 +23,10 @@ func _ready() -> void:
 	_panel.add_child(_rows)
 	Game.inventory.changed.connect(_refresh)
 	Game.flag_set.connect(_on_flag_set)  # połączenia z metodami znikają same, gdy węzeł zniknie
+	var map := get_parent() as FloorMap
+	if map:
+		map.battle_started.connect(func(_monster: Monster) -> void: hide())
+		map.battle_finished.connect(func(_monster: Monster, _result: Battle.Result) -> void: show())
 	_refresh()
 
 
@@ -38,9 +42,11 @@ func _on_flag_set(_flag: String) -> void:
 func _refresh() -> void:
 	for row in _rows.get_children():
 		row.queue_free()
-	var quests := Game.active_quests()
-	_panel.visible = not quests.is_empty()
-	for quest in quests:
-		var text := tr(quest.counter_text) % [quest.progress(Game.inventory), quest.amount]
-		_rows.add_child(UiStyle.make_label(text))
-	_panel.size = Vector2(WIDTH, quests.size() * ROW_HEIGHT + PADDING.y * 2)
+	var lines := Game.quest_lines()
+	_panel.visible = not lines.is_empty()
+	var width := WIDTH
+	for line in lines:
+		var label := UiStyle.make_label(line)
+		_rows.add_child(label)
+		width = maxf(width, label.get_minimum_size().x + PADDING.x * 2)
+	_panel.size = Vector2(width, lines.size() * ROW_HEIGHT + PADDING.y * 2)

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/monster.gd" id="1_monster"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/old_boar_frames.tres" id="2_frames"]
+[ext_resource type="Resource" path="res://data/battlers/old_boar.tres" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="9_shadow"]
+[ext_resource type="Resource" path="res://data/dialogues/old_boar_defeated.tres" id="10_won"]
+
+[node name="OldBoar" type="Node2D"]
+script = ExtResource("1_monster")
+stats = ExtResource("3_stats")
+wander = false
+defeat_flag = "old_boar_defeated"
+defeat_dialogue = ExtResource("10_won")
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 6)
+script = ExtResource("9_shadow")
+size = Vector2i(18, 5)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+offset = Vector2(0, -8)

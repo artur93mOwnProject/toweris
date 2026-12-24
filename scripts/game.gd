@@ -8,7 +8,8 @@ signal map_entered(map: String, cell: Vector2i, facing: Vector2i)  ## przejście
 const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 ## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
-const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres")]
+const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"), preload("res://data/quests/amber.tres")]
+const HUNTS: Array[HuntQuest] = [preload("res://data/quests/old_boar.tres")]
 
 var party: Array[Battler] = []
 var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN = miejsce ze sceny)
@@ -55,6 +56,17 @@ func set_flag(flag: String) -> void:
 ## Zadania z widocznym licznikiem (przyjęte, jeszcze nie zebrane).
 func active_quests() -> Array[CollectQuest]:
 	return QUESTS.filter(func(quest: CollectQuest) -> bool: return quest.is_active(has_flag))
+
+
+## Linie z celami zadań w toku do rogu ekranu: liczniki zbierania, potem polowania.
+func quest_lines() -> PackedStringArray:
+	var lines := PackedStringArray()
+	for quest in active_quests():
+		lines.append(tr(quest.counter_text) % [quest.progress(inventory), quest.amount])
+	for hunt in HUNTS:
+		if hunt.is_active(has_flag):
+			lines.append(tr(hunt.goal_text))
+	return lines
 
 
 ## Kończy przyjęte zadania, które mają już dość przedmiotów (ustawia ich flagę) i je zwraca,

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hollow_ambience.gd" id="1_ambience"]
+[ext_resource type="Texture2D" path="res://assets/objects/hollow/glow_warm.png" id="2_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Material_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_motes"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 0.75, 0.3, 0, 1, 0.75, 0.3, 0.9, 1, 0.75, 0.3, 0.9, 1, 0.75, 0.3, 0)
+
+[node name="HollowAmbience" type="Node2D"]
+script = ExtResource("1_ambience")
+
+[node name="Dusk" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.72, 0.84, 1)
+
+[node name="BloomGlow" type="Sprite2D" parent="."]
+z_index = 50
+material = SubResource("Material_add")
+texture = ExtResource("2_glow")
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+z_index = 99
+amount = 90
+lifetime = 6.0
+preprocess = 6.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(480, 270)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -1)
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+color_ramp = SubResource("Gradient_motes")

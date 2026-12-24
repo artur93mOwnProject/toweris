@@ -84,11 +84,14 @@ func _play_round(hero: Battler, party: Array[Battler], enemies: Array[Battler], 
 	for battler in TurnOrder.round(party, enemies):
 		if not battler.is_alive():
 			continue
-		if battler == hero:
+		if battler.status.has(StatusSet.Kind.SNARED):
+			pass  # traci turę
+		elif battler == hero:
 			_hero_turn(hero, party, enemies, style)
 		else:
-			_enemy_turn(battler, hero, party)
+			_enemy_turn(battler, hero, party, enemies)
 		BattleRules.poison_tick(battler)
+		FireRules.burn_tick(battler)
 		battler.status.end_turn()
 		if BattleRules.outcome(party, enemies) != BattleRules.Outcome.ONGOING:
 			return
@@ -121,6 +124,9 @@ static func _pick_target(alive: Array[Battler], style: Style) -> Battler:
 		for enemy in alive:
 			if enemy.is_broken():
 				return enemy
+		for enemy in alive:  # szykowanie, które da się przerwać tylko ciosem
+			if enemy.is_charging() and not enemy.charge.move.is_answered_by_brace():
+				return enemy
 	return alive[0]
 
 
@@ -139,8 +145,11 @@ static func _can_use(hero: Battler, skill: Skill) -> bool:
 
 ## Obrona ma sens przed ciosem, który osłona przełamuje, chyba że bohater właśnie dobija ostatniego.
 static func _should_brace(hero: Battler, alive: Array[Battler], target: Battler, skill: Skill) -> bool:
-	if not alive.any(func(e: Battler) -> bool: return e.is_charging() and e.charge.move.breaks_on_brace):
+	if not alive.any(func(e: Battler) -> bool: return e.is_charging() and e.charge.move.is_answered_by_brace()):
 		return false
+	if skill and target.is_charging() and alive.size() == 1 and not target.has_guard_up() \
+			and Element.affinity(target.stats, skill.element) == Element.Affinity.WEAK:
+		return false  # cios w słabość sam przerywa szykowanie
 	return alive.size() > 1 or target.hp > _sure_damage(hero, target, skill)
 
 
@@ -161,10 +170,12 @@ func _strike(hero: Battler, target: Battler, skill: Skill, party: Array[Battler]
 			_learn(hero, target, party)
 
 
-func _enemy_turn(enemy: Battler, hero: Battler, party: Array[Battler]) -> void:
+func _enemy_turn(enemy: Battler, hero: Battler, party: Array[Battler], pack: Array[Battler]) -> void:
 	match enemy.charge.next(rng) if enemy.charge else Charge.Action.ATTACK:
 		Charge.Action.ATTACK:
 			BattleRules.strike(enemy, hero, null, rng)
+		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
+			BattleRules.rally(enemy, pack)
 		Charge.Action.RELEASE:
 			if BattleRules.heavy_strike(enemy, hero, rng).broke_stance:
 				_learn(hero, enemy, party)

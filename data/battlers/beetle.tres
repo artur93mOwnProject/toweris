@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_beetle/south.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/beetle_frames.tres" id="9_frames"]
+[ext_resource type="Resource" path="res://data/moves/beetle_slam.tres" id="20_move"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "NAME_BEETLE"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
+heavy = ExtResource("20_move")
+max_hp = 30
+defense = 3
+magic_defense = 2
+attack = 2
+damage_min = 2
+damage_max = 4
+speed = 3
+luck = 1
+guard_regrow_turns = 3
+xp_reward = 12
+gold_reward = 8
+weak_to = Array[int]([2])
+resists = Array[int]([3])

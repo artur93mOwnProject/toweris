@@ -17,7 +17,6 @@ const INTENT_ICONS := {
 	EnemyIntent.Kind.CHARGE: preload("res://assets/ui/intent_charge.png"),
 	EnemyIntent.Kind.BROKEN: preload("res://assets/ui/intent_broken.png"),
 }
-const SPORES_ICON := preload("res://assets/ui/intent_spores.png")  ## szykowany cios trujący
 const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
 const INTENT_GAP := 8  ## środek ikony zamiaru tyle pikseli za paskiem HP
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
@@ -63,8 +62,8 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 func refresh() -> void:
 	visible = _battler.is_alive()
 	var intent := EnemyIntent.kind(_battler)
-	var spores := intent == EnemyIntent.Kind.CHARGE and _battler.charge.move.poison > 0
-	_intent.texture = SPORES_ICON if spores else INTENT_ICONS[intent]
+	var own_icon := _battler.charge.move.icon if intent == EnemyIntent.Kind.CHARGE else null
+	_intent.texture = own_icon if own_icon else INTENT_ICONS[intent]
 	var turns := EnemyIntent.guard_returns_in(_battler)
 	_guard.visible = turns > 0
 	_guard_turns.visible = turns > 0

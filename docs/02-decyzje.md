@@ -310,6 +310,19 @@
 - Ogień widać w walce: płomień przy nazwie na liście, karcie i w kwiecie, pomarańczowy błysk, iskry i liczba (projektant chciał, żeby było widać; [?] wygląd rysowany w kodzie).
 - [?] King Slime nie jest odporny na ogień, choć zwykły slime jest: inaczej w prologu ogień nie przydałby się nigdzie.
 
+## 2026-12-24 (rozdział Kohaku: sztolnia bursztynu)
+- Praca zlecona przez projektanta („sam popracuj, więcej niż w nocy”); wszystkie szczegóły to propozycje AI do sprawdzenia w grze (`godot --path . -- --hollow`).
+- [?] **Sztolnia bursztynu** (`hollow.tscn`): jaskinia w korzeniu nad Kohaku, wejście drugim tunelem, otwiera je zadanie. Pętla czterech komór, widoczne potwory, źródło na końcu. Bohater niesie krąg światła (bloom ognia).
+- [?] Misja z bursztynem: Bursztyniarka (dopiero po oddaniu paczki), 3 bryłki z żył w ścianach, 30 zł. Dwóch żył pilnują potwory.
+- [?] Misja z dzikiem: Drwal, **Stary Odyniec** przy źródle (120 HP, pancerz), nagroda: skórzane buty. Źródło jest w sztolni, nie w miasteczku. Na 4. poziomie samo klikanie przegrywa, czytanie zapowiedzi wygrywa w ponad 90% prób.
+- [?] Cztery potwory, każdy z inną odpowiedzią: nietoperz wysysa HP (Obrona), chrząszcz ma pancerz (Obrona albo Cleave), pniak unieruchamia korzeniami (ogień albo Obrona), wilk wyciem wzmacnia stado (jeden mocny cios przerywa).
+- [?] Nowa zasada: cios w słabość przerywa szykowanie i przełamuje. Dotyczy też grzybka: ogień rozprasza zarodniki.
+- [?] Bursztyniarka po zadaniu uczy dwóch umiejętności ognia, po 30 zł i 4 SP: **Tarcza z ognia** (3 tury parzy atakujących) i **Tlący żar** (3 tury obrażeń, także pod pancerzem).
+- [?] Linijki celów w rogu pokazują kilka zadań naraz i znikają na czas walki.
+- **Walka nigdy nie dzieje się na ścianie**: bohater i wrogowie ustawiają się na obszarze gry, a walka może być też w pionie (projektant). [?] Szczegóły: kilka ustawień (`BattleFormation`), wygrywa najbliższe, w którym nikt nie zachodzi na ścianę; pilnuje tego test na wszystkich mapach z potworami (`test_battle_room.gd`).
+- [?] Gdy obie strony padną naraz (np. od ognia), to przegrana.
+- [?] Bestiariusz odłożony: według kanonu jest częścią Karty Cruxera, a tę bohater dostaje z licencją.
+
 ## Otwarte pytania
 
 - Kiedy jest przeskok czasowy o 2–3 lata treningu (np. po prologu, przed egzaminem gildii) i co bohater wtedy robi?

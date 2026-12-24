@@ -20,6 +20,8 @@ const BOB_HEIGHT := 2.0
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
 
+@export var companions: Array[PackedScene] = []  ## dołączają do walki; na mapie widać tylko tego potwora
+
 @export_group("Fabuła")
 @export var ambush_only := false  ## ukryty na mapie; pokazuje go tylko zasadzka (Ambush)
 @export var defeat_flag := ""  ## ustawiana po wygranej walce; potem potwór już nie wraca na mapę
