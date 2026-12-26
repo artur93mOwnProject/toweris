@@ -42,7 +42,8 @@ func test_every_arrival_is_free_and_connected() -> void:
 		var map := (load(path) as PackedScene).instantiate()
 		for child in map.get_children():
 			if child is MapExit and not child.target_map.is_empty():
-				arrivals.append([child.target_map, child.spawn_cell, "%s/%s" % [path.get_file(), child.name]])
+				var arrival_map: String = path if child.is_ending else child.target_map  # po końcu dema gracz wraca na tę mapę
+				arrivals.append([arrival_map, child.spawn_cell, "%s/%s" % [path.get_file(), child.name]])
 		map.free()
 	var intro := INTRO.instantiate()
 	arrivals.append([intro.next_map, intro.next_spawn, "intro"])

@@ -72,13 +72,17 @@ func _apply_camera() -> void:
 
 
 func _on_finished() -> void:
+	_hide_slides()
+	await DialogueService.play(sequence.outro_dialogue)
+	Game.change_map(next_map, next_spawn, Vector2i.DOWN)
+
+
+func _hide_slides() -> void:
 	_picture.hide()
 	_text.hide()
 	_title.hide()
 	_logo.hide()
 	ScreenRendering.set_smooth(get_tree().root, false)  # dialog i mapy to już pixel art
-	await DialogueService.play(sequence.outro_dialogue)
-	Game.change_map(next_map, next_spawn, Vector2i.DOWN)
 
 
 func _build() -> void:

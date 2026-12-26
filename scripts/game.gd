@@ -9,7 +9,7 @@ const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 ## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
 const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"), preload("res://data/quests/amber.tres")]
-const HUNTS: Array[HuntQuest] = [preload("res://data/quests/old_boar.tres")]
+const HUNTS: Array[HuntQuest] = [preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres")]
 
 var party: Array[Battler] = []
 var spawn_cell := NO_SPAWN  # gdzie postawić bohatera na nowej mapie (NO_SPAWN = miejsce ze sceny)
@@ -90,6 +90,13 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 	if changing_map:
 		return
 	await _travel(scene_path, spawn, facing, walk, lift)
+
+
+## Scena, która nie jest mapą (zakończenie dema): przejście z wygaszeniem, ale bez autozapisu.
+func play_scene(scene_path: String) -> void:
+	if changing_map:
+		return
+	await _travel(scene_path, NO_SPAWN, Vector2i.DOWN, [], [], false)
 
 
 ## Stan gry do zapisu; bohater stoi na mapie `map`, na kratce `cell`.

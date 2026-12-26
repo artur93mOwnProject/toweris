@@ -314,7 +314,7 @@ INNKEEPER_PARCEL_2,"Here, 15 gold. You have walked a long way for it.","Proszę,
 INNKEEPER_PARCEL_3,Thanks! So this is Kohaku...,Dziękuję! A więc to jest Kohaku...
 INNKEEPER_AFTER,"We live off resin and amber here. Tired? A bed is 5 gold.","Żyjemy tu z żywicy i bursztynu. Zmęczony? Łóżko kosztuje 5 sztuk złota."
 INNKEEPER_WELCOME,"Welcome to Kohaku, traveler.","Witaj w Kohaku, wędrowcze."
-EXIT_LOCKED_CAPITAL,The road to the capital. Not yet... I am not ready for the exam.,Droga do stolicy. Jeszcze nie teraz... Nie jestem gotów na egzamin.
+EXIT_LOCKED_CAPITAL,"The road to the capital. The guard will not let me pass yet.","Droga do stolicy. Strażniczka jeszcze mnie nie przepuści."
 INN_TITLE,Kohaku inn,Karczma w Kohaku
 INN_REST,Rest for the night,Nocleg
 INN_REST_DESC,Full HP and SP.,Pełne HP i SP.
@@ -428,3 +428,21 @@ HEN_TALK_1,"Cluck?","Ko?"
 CAT_TALK_1,"Meow.","Miau."
 MAP_MINE_YARD,"Mine Yard","Plac przed sztolnią"
 INNKEEPER_PARCEL_4,"Looking for work? The amber hollow has been closed for a week. Ask the Foreman, north of town.","Szukasz roboty? Sztolnia bursztynu od tygodnia stoi zamknięta. Zapytaj Sztygara, na północ od miasteczka."
+GUARD_OPEN_1,"You are the kid who kicked the boar? The bard will not stop singing about it.","To ty przegoniłeś odyńca? Bard nie przestaje o tym śpiewać."
+GUARD_OPEN_2,"The guild sent word at last: the exam is on. The road to the capital is open.","Gildia wreszcie dała znać: egzamin się odbędzie. Droga do stolicy jest otwarta."
+GUARD_OPEN_3,"The capital... Dad walked this road too.","Stolica... Tata też szedł tą drogą."
+GUARD_OPEN_4,"It is a long walk. If you have business left in Kohaku, finish it first.","To długa droga. Jeśli masz jeszcze coś do zrobienia w Kohaku, zrób to najpierw."
+GUARD_AFTER_1,"The road is open. Good luck at the exam!","Droga jest otwarta. Powodzenia na egzaminie!"
+QUEST_CAPITAL_GOAL,"Road to the capital","Droga do stolicy"
+DEMO_END_SLIDE_1,"Behind him: a village, a root, and one very angry boar.","Za nim: wioska, korzeń i jeden bardzo zły odyniec."
+DEMO_END_SLIDE_2,"Ahead: the capital, and the exam that lets you climb Hanataka.","Przed nim: stolica i egzamin, po którym wolno wspinać się na Hanatakę."
+DEMO_END_SLIDE_3,"Hundreds will try. But only one of them wears this scarf.","Spróbują setki. Ale tylko jeden z nich nosi ten szal."
+DEMO_END,"End of demo","Koniec dema"
+CREDITS_ENGINE,"Made with","Zrobiono w"
+CREDITS_GRAPHICS,"Graphics","Grafika"
+CREDITS_FONT,"Font","Czcionka"
+CREDITS_AI,"About AI","O sztucznej inteligencji"
+CREDITS_AI_1,"Art, code and texts were made","Grafika, kod i teksty powstały"
+CREDITS_AI_2,"with the help of AI tools.","z pomocą narzędzi AI."
+CREDITS_THANKS,"Thank you for playing!","Dziękujemy za grę!"
+CREDITS_THANKS_1,"The climb has only just begun.","Wspinaczka dopiero się zaczyna."

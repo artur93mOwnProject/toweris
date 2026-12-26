@@ -91,6 +91,14 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 - [ ] Walka: ciekawsze umiejętności i wyzwanie (projektant, 2026-12-23)
 
+## Demo (od intro do Starego Odyńca)
+- [x] Zakończenie: strażniczka otwiera drogę do stolicy, kadry, plansza „Koniec dema”, napisy końcowe, powrót do menu
+- [ ] Imię lub nazwa twórcy w napisach (`data/credits/demo.tres`)
+- [ ] Dźwięk i muzyka (na razie gra jest niema)
+- [ ] Obsługa pada: sprawdzić i uzupełnić
+- [ ] Przejście całego dema od nowej gry i poprawki balansu
+- [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
+
 ## Etap 3: egzamin gildii
 - [ ] Stolica i Gildia Cruxerów
 - [ ] Część 1: pomiar siły i walki między kandydatami

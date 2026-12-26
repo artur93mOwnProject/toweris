@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Credits" format=3]
+
+[ext_resource type="Script" path="res://scripts/intro/credits.gd" id="1_credits"]
+[ext_resource type="Script" path="res://scripts/intro/credits_section.gd" id="2_section"]
+
+[sub_resource type="Resource" id="Section_0"]
+script = ExtResource("2_section")
+heading = "CREDITS_ENGINE"
+lines = Array[String](["Godot Engine 4.7 (MIT)", "godotengine.org/license"])
+
+[sub_resource type="Resource" id="Section_1"]
+script = ExtResource("2_section")
+heading = "CREDITS_GRAPHICS"
+lines = Array[String](["PixelLab", "Ninja Adventure Asset Pack", "Pixel-boy, AAA (CC0)"])
+
+[sub_resource type="Resource" id="Section_2"]
+script = ExtResource("2_section")
+heading = "CREDITS_FONT"
+lines = Array[String](["m6x11plus", "Daniel Linssen"])
+
+[sub_resource type="Resource" id="Section_3"]
+script = ExtResource("2_section")
+heading = "CREDITS_AI"
+lines = Array[String](["CREDITS_AI_1", "CREDITS_AI_2"])
+
+[sub_resource type="Resource" id="Section_4"]
+script = ExtResource("2_section")
+heading = "CREDITS_THANKS"
+lines = Array[String](["CREDITS_THANKS_1"])
+
+[resource]
+script = ExtResource("1_credits")
+sections = Array[ExtResource("2_section")]([SubResource("Section_0"), SubResource("Section_1"), SubResource("Section_2"), SubResource("Section_3"), SubResource("Section_4")])

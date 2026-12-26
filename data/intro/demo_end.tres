@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="IntroSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/intro/intro_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/intro/intro_slide.gd" id="2_slide"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_07.jpg" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_04.jpg" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/intro/intro_06.jpg" id="tex_2"]
+
+[sub_resource type="Resource" id="Slide_0"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_0")
+text = "DEMO_END_SLIDE_1"
+duration = 7.0
+zoom_from = 1.12
+zoom_to = 1.0
+pan = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Slide_1"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_1")
+text = "DEMO_END_SLIDE_2"
+duration = 7.0
+zoom_from = 1.0
+zoom_to = 1.12
+pan = Vector2(0, -0.5)
+
+[sub_resource type="Resource" id="Slide_2"]
+script = ExtResource("2_slide")
+texture = ExtResource("tex_2")
+text = "DEMO_END_SLIDE_3"
+duration = 7.0
+zoom_from = 1.12
+zoom_to = 1.0
+pan = Vector2(0, -1)
+
+[resource]
+script = ExtResource("1_seq")
+slides = Array[ExtResource("2_slide")]([SubResource("Slide_0"), SubResource("Slide_1"), SubResource("Slide_2")])

@@ -138,6 +138,10 @@ func _on_hero_stepped(cell: Vector2i) -> void:
 		await door.open()
 	if not exit.walk_in.is_empty():
 		await _hero.walk(exit.walk_in, true, exit.walk_in_lift)  # schody: bohater wchodzi po stopniach i znika
+	if exit.is_ending:
+		SaveService.autosave(scene_file_path, exit.spawn_cell, exit.spawn_facing)  # „Kontynuuj” wraca na mapę
+		Game.play_scene(exit.target_map)
+		return
 	Game.change_map(exit.target_map, exit.spawn_cell, exit.spawn_facing, exit.arrival_walk, exit.arrival_lift)
 
 

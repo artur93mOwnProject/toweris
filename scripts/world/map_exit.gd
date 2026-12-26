@@ -12,6 +12,7 @@ extends Node2D
 @export var area := Rect2i(0, 0, 1, 1)  ## kratki przejścia względem kratki węzła
 @export var locked_dialogue: Dialogue  ## powód zamknięcia; bez `open_flag` = zamknięte na stałe
 @export var open_flag := ""  ## niepusta = zamknięte, dopóki ta flaga fabularna nie jest ustawiona
+@export var is_ending := false  ## koniec dema: `target_map` to scena końcowa, a gra zapisuje się na tej mapie, na `spawn_cell`
 @export_group("Schody")
 ## Kroki po stopniach po wejściu na przejście (bohater znika w głębi schodów), np. [RIGHT, DOWN, DOWN].
 @export var walk_in: Array[Vector2i] = []

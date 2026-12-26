@@ -1,7 +1,7 @@
 class_name HuntQuest
 extends Resource
 ## Zadanie „pokonaj potwora” (dane w data/quests/*.tres): trwa od `active_flag` (przyjęte) do `done_flag`,
-## którą ustawia pokonany potwór (Monster.defeat_flag). Na ekranie widać tylko cel, bez licznika.
+## którą ustawia pokonany potwór (Monster.defeat_flag). Tak samo działa droga do celu (capital_road.tres). Na ekranie widać tylko cel, bez licznika.
 
 @export var active_flag := ""
 @export var done_flag := ""

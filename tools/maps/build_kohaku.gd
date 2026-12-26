@@ -2,7 +2,7 @@ extends SceneTree
 ## Buduje mapę miasteczka Kohaku (scenes/world/kohaku.tscn) za tunelem pod korzeniem: ściana korzenia
 ## w północno-zachodnim rogu i wzdłuż zachodu, wylot tunelu, droga przez owalny rynek z karczmą,
 ## strumień ze źródła przy sztolni (płynie z placu na północy, build_mine_yard.gd) z mostkiem i domy na różnych głębokościach. Wyjścia: tunel = mapa świata,
-## wschód = droga do stolicy (na razie zamknięta), drzwi karczmy = wnętrze (build_village_rooms.gd). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
+## wschód = droga do stolicy (kończy demo; otwiera ją strażnik po Starym Odyńcu), drzwi karczmy = wnętrze (build_village_rooms.gd). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_kohaku.gd [-- --force]
 
@@ -22,6 +22,8 @@ const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd
 const INN_DOOR := Vector2i(27, 17)
 const YARD_MAP := "res://scenes/world/mine_yard.tscn"
 const YARD_ARRIVAL := Vector2i(20, 26)  # przed południowym wyjściem placu (build_mine_yard.gd)
+const DEMO_END := "res://scenes/intro/demo_end.tscn"  ## na razie droga do stolicy kończy demo
+const CAPITAL_FLAG := "capital_road_open"  ## drogę otwiera strażnik (data/talks/guard.tres)
 const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 
 const GATE_COLUMN := 8
@@ -200,7 +202,8 @@ func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
 	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitYard", north, YARD_MAP, YARD_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitCapital", east, "", Vector2i.ZERO, Vector2i.LEFT, LOCKED_CAPITAL)
+	map.add_exit("ExitCapital", east, DEMO_END, MapBuilder.arrival_cell(east, Vector2i.RIGHT), Vector2i.LEFT,
+			LOCKED_CAPITAL, CAPITAL_FLAG).set("is_ending", true)
 	return [east, north]
 
 
