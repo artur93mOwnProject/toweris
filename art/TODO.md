@@ -121,8 +121,8 @@ ikona miasteczka (etap 4), narożniki klifu (dziś tylko prosta ściana na skał
 
 **2026-12-26, w grze: nowy wygląd mapy świata** (zatwierdzony, start `-- --world`, 71 gen.): wypukłe korzenie z korą, łańcuchy
 gór, lasy z pojedynczych drzew, odcienie trawy, ruiny, kwitnące drzewo, żywa woda. Źródło, tunel,
-wioska z polami i trzy pasma gór krainy 1 są wmalowane w teren (inpaint), nie doklejone. Zostało: pasma gór poza krainą 1,
-wejście do tunelu od strony Kohaku w tym samym stylu. Śniegi, pustkowie i mokradła zostają na później.
+wioska z polami i trzy pasma gór krainy 1 są wmalowane w teren (inpaint), nie doklejone. Zostało: pasma gór poza krainą 1.
+**W grze:** korzenie, tunel, wejście do sztolni i źródło w Kohaku i na placu przed sztolnią w tym samym stylu (18 gen.). Śniegi, pustkowie i mokradła zostają na później.
 
 ## 9. Kohaku (2026-12-24)
 **W grze, nowa grafika:** 15 mieszkańców i zwierzęta z chodem, Sztygar, karczmarka, Bursztyniarka, karczma z zewnątrz

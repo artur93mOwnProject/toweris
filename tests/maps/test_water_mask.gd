@@ -3,7 +3,8 @@ extends TestCase
 
 const SIZE := Vector2i(20, 16)
 const LAND_ROWS := 3
-const WATER_MAPS: Array[String] = ["res://scenes/world/pond.tscn", "res://scenes/world/village.tscn",
+const PAINTED: Array[String] = ["Painting", "RootPainting"]
+const WATER_MAPS: Array[String] = ["res://scenes/world/world.tscn", "res://scenes/world/mine_yard.tscn", "res://scenes/world/pond.tscn", "res://scenes/world/village.tscn",
 		"res://scenes/world/kohaku.tscn"]
 
 
@@ -36,7 +37,10 @@ func test_water_maps_have_living_water_under_objects() -> void:
 		var map := (load(path) as PackedScene).instantiate()
 		var water := map.get_node_or_null("LivingWater") as LivingWater
 		assert_true(water != null and water.texture != null, "%s: żywa woda" % path.get_file())
-		assert_eq(water.get_index(), map.get_node("Obstacles").get_index() + 1, "%s: tuż nad kafelkami" % path.get_file())
+		var obstacles := map.get_node("Obstacles").get_index()
+		assert_true(water.get_index() > obstacles, "%s: nad kafelkami" % path.get_file())
+		for i in range(obstacles + 1, water.get_index()):  # między nimi może leżeć tylko malowany teren
+			assert_true(PAINTED.has(String(map.get_child(i).name)), "%s: %s pod wodą" % [path.get_file(), map.get_child(i).name])
 		map.free()
 
 

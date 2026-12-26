@@ -81,6 +81,8 @@ def curve(points: list, step: float = 2.0) -> np.ndarray:
 
 
 class Painter:
+    GRAIN = 0.55  # im mniej, tym dłuższe słoje kory
+
     def __init__(self, layout: dict) -> None:
         w, h = layout["size"]
         self.solid = np.array(layout["solid"]).reshape(h, w)
@@ -88,14 +90,18 @@ class Painter:
         self.shape = (h * TILE, w * TILE)
         self.soft = dither(self.shape)
         self.layout = layout
-        self.sheets = [np.array(Image.open(f"assets/tiles/{name}.png").convert("RGB")).astype(int) for name in layout["sheets"]]
+        self.sheets = [np.array(Image.open(path).convert("RGB")).astype(int) for path in self.sheet_paths()]
         self.image = self._base()
+        self.road_mask = np.zeros(self.shape, bool)
         self.base = self.image.copy()
         r, g, b = np.moveaxis(self.base, -1, 0)
         self.water = (b > 153) & (b > r + 38) & (b > g + 3)
         self.shore = ndimage.binary_dilation(self.water, iterations=6)
         self.grass = np.isin(self.source, [0, SEA, ROOT, FOREST, CLIFF]).repeat(TILE, 0).repeat(TILE, 1) \
             & (g > r + 12) & (g > b + 40)
+
+    def sheet_paths(self) -> list[str]:
+        return [f"assets/tiles/{name}.png" for name in self.layout["sheets"]]
 
     def _base(self) -> np.ndarray:
         """Kafelki jak w grze, ale droga, korzenie, lasy i góry są na razie trawą."""
@@ -193,7 +199,7 @@ class Painter:
         lanes = across / np.maximum(half[i], 6)
         wobble = np.sin(along[i] / 37.0) * 0.10 + np.sin(along[i] / 13.0 + across / 9) * 0.03
         rows = ((lanes + wobble) * 7.5 * np.clip(half[i] / 40, 0.45, 1.6) * 7 + 350) % 699
-        bark = ndimage.map_coordinates(grain, [rows, (along[i] * 0.55) % 3990], order=1)
+        bark = ndimage.map_coordinates(grain, [rows, (along[i] * self.GRAIN) % 3990], order=1)
         normal = np.sqrt(1 + gx[ys, xs] ** 2 + gy[ys, xs] ** 2)
         shade = 0.50 + (gx[ys, xs] * 0.42 + gy[ys, xs] * 0.62) / normal * 0.55 + (1 / normal - 0.6) * 0.18
         groove = np.where(bark < 0.34, -0.24, np.where(bark > 0.66, 0.11, 0.0))
@@ -203,7 +209,7 @@ class Painter:
         mossy = moss + shade * 0.30 + u * 0.10 > 0.97  # mech na oświetlonym grzbiecie, nie wszędzie
         colors[mossy] = pick(MOSS, (shade + groove * 0.6 + 0.02).clip(0.02, 0.9), self.soft[ys, xs], 0.4)[mossy]
         self.image[ys, xs] = colors
-        edge = shape & ~ndimage.binary_erosion(shape)
+        edge = shape & ~ndimage.binary_erosion(shape, border_value=1)
         self.image[edge] = rgb(["1c0808"])[0]
         self._tufts(shape)
         self.root_mask = shape
@@ -235,7 +241,7 @@ class Painter:
             self._add_curve(samples, along, half, side, twig, lean, np.maximum(thick, 1.5))
             i += int(rng.integers(26, 60))
             turn = -turn
-        return mask & ~getattr(self, "road_mask", False)
+        return mask & ~self.road_mask
 
     def _tip(self, line, tangent, width, samples, along, half, side) -> np.ndarray:
         """Koniec korzenia zwęża się w szpic zamiast urywać się na kratkach."""
@@ -246,7 +252,7 @@ class Painter:
         thick = np.linspace(width[-1] * 0.8, 1.0, len(tip))
         self._brush(mask, tip, thick)
         self._add_curve(samples, along, half, side, tip, np.repeat(tangent[-1:], len(tip), 0), np.maximum(thick, 1.5))
-        return mask & ~getattr(self, "road_mask", False)
+        return mask & ~self.road_mask
 
     def _brush(self, mask: np.ndarray, line: np.ndarray, radius: np.ndarray) -> None:
         for (x, y), r in zip(line, radius):
@@ -368,7 +374,11 @@ class Painter:
         pool = np.zeros(self.shape, bool)
         pool[y:y + h, x:x + w] = self._is_blue(self.image[y:y + h, x:x + w])
         Image.fromarray(((self.water | flow | pool) * 255).astype(np.uint8)).save(PARTS / "water.png")
-        x, y, w, h = FALL
+        self.save_fall(FALL, OUTPUT.parent / "spring_fall.png")
+
+    def save_fall(self, rect: tuple[int, int, int, int], path: Path) -> None:
+        """Klatki spadającej wody z wycinka obrazu: jasne smugi przesuwają się w dół."""
+        x, y, w, h = rect
         part = self.image[y:y + h, x:x + w]
         wet = ndimage.binary_closing(self._is_blue(part) | (part.min(axis=-1) > 170))
         ys, xs = np.mgrid[0:h, 0:w]
@@ -379,7 +389,7 @@ class Painter:
             cell = sheet[:, frame * w:(frame + 1) * w]
             cell[..., :3] = (part * tone).clip(0, 255)
             cell[..., 3] = wet * 255
-        Image.fromarray(sheet.astype(np.uint8)).save(OUTPUT.parent / "spring_fall.png")
+        Image.fromarray(sheet.astype(np.uint8)).save(path)
 
     @staticmethod
     def _is_blue(p: np.ndarray) -> np.ndarray:
@@ -397,5 +407,6 @@ class Painter:
         Image.fromarray(self.image.clip(0, 255).astype(np.uint8)).save(OUTPUT, optimize=True)
 
 
-Painter(json.loads((PARTS / "layout.json").read_text())).paint()
-print("Zapisano", OUTPUT)
+if __name__ == "__main__":  # klasy Painter używa też paint_roots.py
+    Painter(json.loads((PARTS / "layout.json").read_text())).paint()
+    print("Zapisano", OUTPUT)

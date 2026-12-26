@@ -13,7 +13,7 @@ const SEED := 47
 const NOISE_FREQUENCY := 0.16
 const OVERSCAN := 8
 const OBJ := "res://scenes/world/objects/village/"
-const ROOT_GATE := "res://scenes/world/objects/world/root_gate.tscn"
+const ROOT_GATE := "res://scenes/world/objects/world/root_gate_site.tscn"
 
 const WORLD_MAP := "res://scenes/world/world.tscn"
 const WORLD_ARRIVAL := Vector2i(94, 81)  # pod przejściem na mapie świata (build_world.gd)
@@ -28,6 +28,8 @@ const GATE_COLUMN := 8
 const GATE_ROWS := Vector2i(6, 18)  ## w tych rzędach leży stopa ściany korzenia z tunelem
 ## Korzeń: [środek, półosie].
 const ROOT := [[Vector2(4, 1), Vector2(13, 10)], [Vector2(-1, 18), Vector2(3.6, 13)], [Vector2(-1, 34), Vector2(5, 6)]]
+## Oś korzenia dla malarza kory: schodzi z północy i skręca wzdłuż zachodniego brzegu.
+const ROOT_AXES := [[[Vector2(22, -8), Vector2(9, 1), Vector2(0, 9), Vector2(-4, 20), Vector2(-3, 32), Vector2(-1, 44)], 13.0, 9.0]]
 ## Drogi poza odcinkiem od tunelu (ten zaczyna się pod wylotem, którego rząd zależy od kształtu korzenia).
 const PATHS := [
 	[Vector2i(14, 21), Vector2i(20, 23), Vector2i(26, 22), Vector2i(33, 23), Vector2i(40, 23), Vector2i(46, 25),
@@ -133,6 +135,7 @@ func _initialize() -> void:
 	_shape_terrain(map, noise, gate)
 	map.paint_ground()
 	map.add_living_water(WATER_MASK)
+	RootPainting.dress(map, "kohaku", ROOT_AXES)
 	map.open_cell(gate)
 	map.carve_bridge(BRIDGE)
 	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
