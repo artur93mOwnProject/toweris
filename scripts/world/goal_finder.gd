@@ -19,7 +19,7 @@ static func find(current: String, info_of: Callable, context: TalkContext) -> Ar
 		var distance: int = reached[path][0]
 		var first_exits: Array = reached[path][1]
 		for spot in info.spots:
-			if not spot.done_flag.is_empty() and context.has_flag(spot.done_flag):
+			if not spot.is_present(context.has_flag):
 				continue
 			var marker := spot.talk.marker(context)
 			var rank := _rank(marker)

@@ -40,10 +40,16 @@ func _settle() -> void:
 		_rise(1.0 if not _open else 0.0, i)
 
 
+func _is_calm() -> bool:
+	return not calm_flag.is_empty() and Game.has_flag(calm_flag)
+
+
 func _should_open() -> bool:
-	if not calm_flag.is_empty() and Game.has_flag(calm_flag):
+	if _is_calm():
 		return true
-	return RootLight.is_open(Rect2i(cell + footprint.position, footprint.size), EmberLamp.lit_cells(get_tree()))
+	var ground := get_parent().get_node("Ground") as TileMapLayer
+	var walls := get_parent().get_node("Obstacles") as TileMapLayer
+	return PuzzleMap.light(get_tree(), ground, walls).opens(Rect2i(cell + footprint.position, footprint.size))
 
 
 func _on_flag_set(flag: String) -> void:
@@ -52,11 +58,12 @@ func _on_flag_set(flag: String) -> void:
 		return
 	_open = not _open
 	Sound.play(&"roots")
+	var wait := FarView.show_change(self, Rect2(footprint), _open and not _is_calm())
 	if _motion:
 		_motion.kill()
-	_motion = create_tween().set_parallel()
+	_motion = create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	for i in _clumps.size():
-		_motion.tween_method(_rise.bind(i), 0.0 if not _open else 1.0, 1.0 if not _open else 0.0, MOVE_TIME).set_delay(i * STAGGER)
+		_motion.tween_method(_rise.bind(i), 0.0 if not _open else 1.0, 1.0 if not _open else 0.0, MOVE_TIME).set_delay(wait + i * STAGGER)
 
 
 func _make_clump(offset: Vector2i) -> Sprite2D:

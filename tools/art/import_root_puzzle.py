@@ -1,4 +1,4 @@
-"""Grafika zagadki w sztolni: korzenie i latarnia z PixelLab (przycięte do podstawy) oraz płomień rysowany kodem.
+"""Grafika zagadek w sztolni: rzeczy z PixelLab (przycięte do podstawy), a kodem płomień, blask soczewki i znak ojca.
 
 Użycie (z katalogu projektu): python3 tools/art/import_root_puzzle.py
 """
@@ -58,7 +58,61 @@ def flame() -> None:
     sheet.save(OUT + "ember_flame.png")
 
 
-for part in ("roots_1", "roots_2", "ember_lamp"):
+def shorten_post(name: str, top: int, rows: int) -> None:
+    """Wycina `rows` wierszy słupka, żeby soczewka była na wysokości lustra."""
+    image = Image.open(OUT + name + ".png")
+    low = Image.new("RGBA", (image.width, image.height - rows))
+    low.paste(image.crop((0, 0, image.width, top)), (0, 0))
+    low.paste(image.crop((0, top + rows, image.width, image.height)), (0, top))
+    low.save(OUT + name + ".png")
+
+
+def lean(name: str, base: int, shift: int) -> None:
+    """Pochyla bryłę nad podstawą (dolne `base` wierszy) w prawo, jak znak „/”: widać, dokąd odbije światło."""
+    image = Image.open(OUT + name + ".png")
+    body = image.height - base
+    leaning = Image.new("RGBA", (image.width + shift * 2, image.height))  # symetrycznie, żeby odbicie nie przesuwało podstawy
+    for y in range(image.height):
+        move = round((body - y) / body * shift * 2) - shift if y < body else 0
+        leaning.paste(image.crop((0, y, image.width, y + 1)), (shift + move, y))
+    leaning.save(OUT + name + ".png")
+
+
+def gleam() -> None:
+    """Rozżarzona soczewka: jasne koło, które lekko pulsuje."""
+    sheet = Image.new("RGBA", (WIDTH * FRAMES, WIDTH))
+    for frame, radius in enumerate((5.2, 5.8, 6.4, 5.8)):
+        for y in range(WIDTH):
+            for x in range(WIDTH):
+                away = math.hypot(x - WIDTH / 2 + 0.5, y - WIDTH / 2 + 0.5) / radius
+                if away <= 1:
+                    level = 3 if away < 0.45 else 2 if away < 0.8 else 1
+                    sheet.putpixel((frame * WIDTH + x, y), FLAME[level] + (255,))
+    sheet.save(OUT + "lens_gleam.png")
+
+
+# Znak ojca wycięty w korzeniu: liść z pędem; c = cięcie, l = jasna krawędź drewna.
+MARK = ("......c.......", ".....cl.......", "....c..c......", "...c.c..c.....", "...c.cl.c.....", "...c.cl.c..cc.",
+        "....cc.c..c.l.", ".....cc..c....", "......c.cl....", "......ccl.....", "......cl......", "......cl......",
+        "..cccccccccc..", "...llllllllll.")
+MARK_COLORS = {"c": (30, 14, 12, 255), "l": (214, 158, 96, 255)}
+
+
+def mark() -> None:
+    image = Image.new("RGBA", (len(MARK[0]), len(MARK)))
+    for y, row in enumerate(MARK):
+        for x, letter in enumerate(row):
+            if letter in MARK_COLORS:
+                image.putpixel((x, y), MARK_COLORS[letter])
+    image.save(OUT + "father_mark.png")
+
+
+for part in ("roots_1", "roots_2", "ember_lamp", "sluice_lever", "shaft_down", "ladder_up", "amber_mirror", "lens_lamp",
+             "iron_wedge", "mine_lift", "journal_chest"):
     trim(part)
+shorten_post("lens_lamp", 27, 8)
+lean("amber_mirror", 14, 5)
+gleam()
+mark()
 match_bark("roots_1", "roots_2")
 flame()

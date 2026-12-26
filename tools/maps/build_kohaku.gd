@@ -132,7 +132,7 @@ const PEOPLE := [
 	["hen", [Vector2i(14, 25), Vector2i(12, 27), Vector2i(14, 27)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
 	["resin_collector", [Vector2i(13, 23), Vector2i(17, 20), Vector2i(13, 26)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], "", ""],
 	["miner_man", [Vector2i(42, 14), Vector2i(43, 21), Vector2i(34, 23)], [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT], FREED, ""],
-	["miner_woman", [Vector2i(27, 20), Vector2i(41, 17)], [Vector2i.UP, Vector2i.UP], FREED, ""],
+	["miner_woman", [Vector2i(27, 20)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP], FREED, ""],
 ]
 const SHRUB_CHANCE := 0.03
 const DECORATION_CHANCE := 0.1

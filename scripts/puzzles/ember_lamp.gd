@@ -2,12 +2,14 @@ class_name EmberLamp
 extends Interactable
 ## Stara latarnia górników: bohater zapala ją swoją iskrą albo zabiera iskrę z powrotem (RootLight).
 ## Stan to flaga fabularna, więc zapisuje się razem z grą. Gdy brakuje iskier, zostaje zwykła rozmowa (`talk`).
+## Latarnia sygnałowa (`beam`) zamiast świecić dookoła wysyła promień. Zalana (FloodZone) gaśnie i oddaje iskrę.
 
-const GROUP := "ember_lamps"
 const FLAME_FPS := 7.0
 const FRAMES := 4
 
 @export var lit_flag := ""
+@export var beam := Vector2i.ZERO  ## kierunek promienia; ZERO = zwykłe światło dookoła
+@export var flooded_talk: Dialogue  ## co mówi bohater, gdy latarnia stoi w wodzie
 
 var _clock := 0.0
 
@@ -17,7 +19,10 @@ var _clock := 0.0
 
 func _ready() -> void:
 	super()
-	add_to_group(GROUP)
+	add_to_group(PuzzleMap.LAMPS)
+	if beam == Vector2i.LEFT:  # soczewka jest narysowana po prawej
+		($Sprite as Sprite2D).flip_h = true
+		_fire.scale.x = -1.0
 	_refresh()
 
 
@@ -30,17 +35,11 @@ func is_lit() -> bool:
 	return Game.has_flag(lit_flag)
 
 
-## Kratki latarni, które się teraz palą na mapie.
-static func lit_cells(tree: SceneTree) -> Array[Vector2i]:
-	var cells: Array[Vector2i] = []
-	for lamp: EmberLamp in tree.get_nodes_in_group(GROUP):
-		if lamp.is_lit():
-			cells.append(Grid.to_cell(lamp.position))
-	return cells
-
-
 func use() -> bool:
-	if not RootLight.can_toggle(is_lit(), lit_cells(get_tree()).size()):
+	if PuzzleMap.is_flooded(get_tree(), cell):
+		DialogueService.play(flooded_talk)
+		return true
+	if not RootLight.can_toggle(is_lit(), PuzzleMap.lit_count(get_tree())):
 		return false
 	if is_lit():
 		Game.clear_flag(lit_flag)
@@ -53,6 +52,10 @@ func use() -> bool:
 
 func _on_flag_set(flag: String) -> void:
 	super(flag)
+	if is_lit() and PuzzleMap.is_flooded(get_tree(), cell):
+		Game.clear_flag(lit_flag)  # iskra wraca do bohatera
+		Sound.play(&"vanish")
+		return
 	_refresh()
 
 

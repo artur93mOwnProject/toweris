@@ -196,6 +196,9 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	target.attend(_hero.cell)
 	await DialogueService.play(rule.dialogue)
 	rule.apply(Game.inventory, Game.wallet, Game.set_flag)
+	if rule.rests:
+		for member in Game.party:
+			member.heal_full()
 	if not rule.sound().is_empty():
 		Sound.play(rule.sound())
 	if rule.marks_done and not target.done_flag.is_empty():

@@ -12,6 +12,7 @@ var has_hero := false
 var _ground: TileMapLayer
 var _obstacles: TileMapLayer
 var _objects: Array[MapObject] = []
+var _barriers: Array[MapObject] = []  # korzenie i woda z zagadek: gracz je otwiera (test_hollow_puzzle.gd); bez nazw typów, bo narzędzia nie mają autoloadów gry
 var _exits: Array[MapExit] = []
 
 
@@ -26,7 +27,7 @@ func _init(map: Node) -> void:
 			_exits.append(child)
 		elif child is MapObject:
 			child.cell = Grid.to_cell(child.position)
-			_objects.append(child)
+			(_barriers if "calm_flag" in child or "flooded_when_set" in child else _objects).append(child)
 		elif child is Hero:
 			hero_cell = Grid.to_cell(child.position)
 			has_hero = true
@@ -39,6 +40,11 @@ func is_exit(c: Vector2i) -> bool:
 ## Czy bohater może stanąć na kratce (przejście liczy się jako otwarte, nawet gdy jest zamknięte,
 ## ale ściana z kafelków albo obiekt blokują je tak samo jak w grze).
 func is_walkable(c: Vector2i) -> bool:
+	return is_passable(c) and not _barriers.any(func(o: MapObject) -> bool: return o.blocks(c))
+
+
+## To samo, gdy wszystkie zagadki na mapie są rozwiązane.
+func is_passable(c: Vector2i) -> bool:
 	if _ground == null or _ground.get_cell_source_id(c) == -1:
 		return false
 	if _obstacles and _obstacles.get_cell_source_id(c) != -1:
@@ -48,12 +54,12 @@ func is_walkable(c: Vector2i) -> bool:
 
 ## Kratki krawędzi mapy, do których bohater dojdzie poza przejściem (powinno być pusto).
 func leaks() -> Array[Vector2i]:
-	return MapReach.edge_leaks(hero_cell, bounds, is_walkable, is_exit)
+	return MapReach.edge_leaks(hero_cell, bounds, is_passable, is_exit)
 
 
 ## Nazwy przejść, do których nie da się dojść ze startu bohatera (powinno być pusto).
 func unreachable_exits() -> Array[String]:
-	var reach := MapReach.reachable(hero_cell, bounds.grow(1), is_walkable)
+	var reach := MapReach.reachable(hero_cell, bounds.grow(1), is_passable)
 	var names: Array[String] = []
 	for exit in _exits:
 		var reached := false

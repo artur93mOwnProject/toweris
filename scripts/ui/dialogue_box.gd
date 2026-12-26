@@ -6,6 +6,7 @@ extends CanvasLayer
 ## Użycie: add_child(box); box.play(dialogue); await box.finished
 
 signal finished
+signal chosen(choice: DialogueChoice)  ## odpowiedź gracza
 
 const PORTRAITS: PortraitBook = preload("res://data/portraits.tres")
 const SCREEN := Vector2(480, 270)
@@ -21,6 +22,7 @@ const ARROW_BLINK_TIME := 0.4
 const TALK_EVERY := 4  ## co tyle liter słychać głos mówcy (narrator pisze po cichu)
 const PORTRAIT_SIZE := 64.0  ## grafika portretu (piksele)
 const PORTRAIT_PADDING := 2.0  ## papier wokół portretu
+const CHOICES_GAP := 14.0  ## lista odpowiedzi nad oknem (pąki ramki wystają)
 const PORTRAIT_GAP := 2.0  ## odstęp portretu od okna (nad zakładką z imieniem albo pod oknem u góry)
 
 ## Okno u góry ekranu zamiast na dole; ustaw przed dodaniem do drzewa.
@@ -31,15 +33,19 @@ var _text: Label
 var _name_tab: Panel
 var _name: Label
 var _arrow: Polygon2D
+var _box_rect: Rect2
 var _portrait_panel: Panel
 var _portrait: TextureRect
 var _blink := 0.0
+var _choice_list: ChoiceList  # null = nie ma teraz wyboru
 
 
 func _ready() -> void:
 	_build()
 	_runner.line_started.connect(_show_line)
 	_runner.finished.connect(_on_finished)
+	_runner.choices_offered.connect(_show_choices)
+	_runner.chosen.connect(chosen.emit)
 
 
 ## Czy okno na dole zasłoniłoby postać, której stopy są na wysokości `focus_y` ekranu (piksele).
@@ -73,10 +79,13 @@ func _process(delta: float) -> void:
 		Sound.play(&"talk")
 	_text.visible_characters = shown
 	_blink = fmod(_blink + delta, ARROW_BLINK_TIME * 2.0)
-	_arrow.visible = _runner.typewriter.is_done() and _blink < ARROW_BLINK_TIME
+	_arrow.visible = _runner.typewriter.is_done() and _choice_list == null and _blink < ARROW_BLINK_TIME
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _choice_list:
+		_choose_with(event)
+		return
 	if _runner.is_running() and event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		if _runner.typewriter.is_done():
@@ -98,6 +107,33 @@ func _show_line(line: DialogueLine) -> void:
 	_portrait_panel.visible = _portrait.texture != null
 
 
+## Lista odpowiedzi przy prawym brzegu okna: nad nim albo pod nim, gdy okno jest u góry.
+func _show_choices(choices: Array[DialogueChoice]) -> void:
+	var texts := PackedStringArray()
+	for choice in choices:
+		texts.append(tr(choice.text))
+	_choice_list = ChoiceList.new(texts)
+	var y := _box_rect.end.y + CHOICES_GAP if at_top else _box_rect.position.y - CHOICES_GAP - _choice_list.size.y
+	_choice_list.position = Vector2(_box_rect.end.x - _choice_list.size.x, y)
+	add_child(_choice_list)
+
+
+func _choose_with(event: InputEvent) -> void:
+	var step := MenuCursor.step_from(event)
+	if step != 0:
+		_choice_list.move(step)
+		Sound.play(&"cursor")
+	elif event.is_action_pressed("ui_accept"):
+		var index := _choice_list.index()
+		_choice_list.queue_free()
+		_choice_list = null
+		Sound.play(&"confirm")
+		_runner.choose(index)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
 func _on_finished() -> void:
 	finished.emit()
 	queue_free()
@@ -106,6 +142,7 @@ func _on_finished() -> void:
 func _build() -> void:
 	var top := MARGIN - NAME_TAB_OFFSET.y if at_top else SCREEN.y - MARGIN - BOX_HEIGHT
 	var box_rect := Rect2(MARGIN, top, SCREEN.x - MARGIN * 2.0, BOX_HEIGHT)
+	_box_rect = box_rect
 	var box := UiStyle.make_panel(box_rect, true)
 	add_child(box)
 

@@ -21,9 +21,13 @@ const BAT := preload("res://data/battlers/bat.tres")
 const BEETLE := preload("res://data/battlers/beetle.tres")
 const STUMP := preload("res://data/battlers/stump.tres")
 const WOLF := preload("res://data/battlers/wolf.tres")
-## Grupy ze sztolni, takie jak w tools/maps/build_hollow.gd.
-const HOLLOW: Array[Array] = [[BAT], [STUMP], [STUMP, BAT], [BAT, BAT], [BEETLE], [BEETLE, BAT], [WOLF, WOLF]]
-const HOLLOW_LEVELS := [3, 4, 5]
+## Grupy z kolejnych poziomów sztolni, takie jak w tools/maps/build_hollow.gd, build_hollow_2.gd i build_hollow_3.gd.
+const CAVES: Array[Array] = [
+	[[BAT], [STUMP], [STUMP, BAT], [BAT, BAT], [BEETLE], [BEETLE, BAT], [WOLF, WOLF]],
+	[[BAT, BAT], [BEETLE, BAT], [BEETLE, BEETLE], [STUMP, BAT], [BAT, BAT, BAT], [WOLF, WOLF], [WOLF, STUMP]],
+	[[WOLF, BEETLE], [BAT, BAT, BAT], [STUMP, WOLF], [BEETLE, BEETLE]],
+]
+const CAVE_LEVELS := [[3, 4], [4, 5, 6], [5, 6, 7]]  ## poziomy bohatera, z którymi gracz tam bywa
 const ROAD_FIGHTS := 2  ## tyle losowych walk wypada zwykle między Erabarą a Kohaku
 const GROUPS: Array[Array] = [[SLIME], [MUSHROOM], [BOAR], [SLIME, SLIME], [SLIME, MUSHROOM], [SLIME, BOAR],
 	[BOAR, MUSHROOM], [KING]]
@@ -129,11 +133,11 @@ func _road() -> void:
 	print("(kolumny z walkami: część tych, którzy pokonali króla)")
 
 
-## Rozdział Kohaku od początku; `n` walk w sztolni przed odyńcem (0 = gracz idzie prosto do niego).
+## Rozdział Kohaku od początku; `n` walk na każdym poziomie sztolni przed odyńcem (reszta ominięta).
 func _chapter() -> void:
 	print("\nROZDZIAŁ KOHAKU (%d prób): %% dojścia do odyńca / śr. poziom przy nim / %% wygranych z nim" % _fights)
-	var counts := [0, 2, 4]
-	print(_row("walki w sztolni:", counts.map(func(n: int) -> String: return str(n))))
+	var counts := [2, 4, 7]
+	print(_row("walki na poziom:", counts.map(func(n: int) -> String: return str(n))))
 	for style: BattleSim.Style in STYLES:
 		var cells: Array[String] = []
 		for count: int in counts:
@@ -154,14 +158,16 @@ func _chapter() -> void:
 
 ## Każda grupa ze sztolni od pełnego zdrowia, na poziomach, które gracz tam ma.
 func _hollow() -> void:
-	for level: int in HOLLOW_LEVELS:
-		print("\nSZTOLNIA, POZIOM %d (HP %d): %% wygranych / stracone HP / rundy" % [level, BattleSim.hero_at(level).max_hp()])
-		print(_row("", STYLES.values()))
-		for group in HOLLOW:
-			var cells: Array[String] = []
-			for style: BattleSim.Style in STYLES:
-				cells.append(_measure(group, style, level))
-			print(_row(_names(group), cells))
+	for i in CAVES.size():
+		for level: int in CAVE_LEVELS[i]:
+			print("\nSZTOLNIA %d, POZIOM BOHATERA %d (HP %d): %% wygranych / stracone HP / rundy" % [
+					i + 1, level, BattleSim.hero_at(level).max_hp()])
+			print(_row("", STYLES.values()))
+			for group: Array in CAVES[i]:
+				var cells: Array[String] = []
+				for style: BattleSim.Style in STYLES:
+					cells.append(_measure(group, style, level))
+				print(_row(_names(group), cells))
 
 
 ## Po trzech strażnikach i królu, wyspany w domu, z cięciem.
@@ -172,16 +178,17 @@ func _hero_after_prologue() -> Battler:
 	return hero
 
 
-## Droga do Kohaku, nocleg i `count` walk w sztolni (przed odyńcem gracz wraca się wyspać).
+## Droga do Kohaku, nocleg i `count` walk na każdym poziomie sztolni (na niższych poziomach są ogniska).
 func _survives(hero: Battler, style: BattleSim.Style, count: int) -> bool:
 	for i in ROAD_FIGHTS:
 		if not _sim.fight(hero, _random_group(), style).won:
 			return false
 	hero.heal_full()
-	for i in count:
-		if not _sim.fight(hero, HOLLOW[i % HOLLOW.size()], style).won:
-			return false
-	hero.heal_full()
+	for cave: Array in CAVES:
+		for group: Array in cave.slice(0, count):
+			if not _sim.fight(hero, group, style).won:
+				return false
+		hero.heal_full()
 	return true
 
 

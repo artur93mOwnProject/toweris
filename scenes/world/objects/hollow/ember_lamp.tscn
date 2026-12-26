@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/objects/hollow/ember_flame.png" id="4_flame"]
 [ext_resource type="Texture2D" path="res://assets/objects/hollow/glow_warm.png" id="5_glow"]
 [ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="6_shadow"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_flooded.tres" id="7_flooded"]
 
 [sub_resource type="CanvasItemMaterial" id="Material_add"]
 blend_mode = 1
@@ -17,6 +18,7 @@ light_mode = 1
 [node name="EmberLamp" type="Node2D"]
 script = ExtResource("1_lamp")
 talk = ExtResource("2_talk")
+flooded_talk = ExtResource("7_flooded")
 
 [node name="Shadow" type="Node2D" parent="."]
 position = Vector2(0, 4)

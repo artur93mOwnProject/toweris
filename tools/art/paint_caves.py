@@ -16,7 +16,7 @@ from paint_world import TILE, dither, noise, pick, rgb, rng
 
 DIR = Path("art/pixellab/world/places")
 OUTPUT = Path("assets/world")
-MAPS = {"hollow": 23, "passage": 31}  # mapa → ziarno losowania
+MAPS = {"hollow": 23, "hollow_2": 41, "hollow_3": 57, "passage": 31}  # mapa → ziarno losowania
 WALL = 27  # wysokość ściany nad podłogą w pikselach
 WOOD = ["160807", "2a100b", "431a0e", "5f2a12", "7e411f", "a1623c", "bd8250"]
 CORE = ["140809", "1f0d0b", "2d130e", "401b10", "592813", "74381b"]  # lite drewno widziane z góry
@@ -33,6 +33,7 @@ class CavePainter:
         self.cells = np.array([list(row) for row in layout["rows"]])
         self.shape = (self.cells.shape[0] * TILE, self.cells.shape[1] * TILE)
         self.soft = dither(self.shape)
+        self.floods = layout.get("floods", [])
         self.trail = np.zeros(self.shape)
         for x, y in layout["trail"]:  # wierzchołek leży na rogu kratki
             self.trail[max(y * TILE - 8, 0):y * TILE + 8, max(x * TILE - 8, 0):x * TILE + 8] = 1
@@ -115,6 +116,32 @@ class CavePainter:
             self.image[bank & (around < 1.5)] = rgb(BANK)[0]
             Image.fromarray((pool * 255).astype(np.uint8)).save(DIR / f"{self.name}_water.png")
 
+    def flood(self, floor: np.ndarray) -> None:
+        """Woda z zastawek: maska dla shadera living_water (R woda, G odległość od brzegu, B od brzegu powyżej) i mokre dno."""
+        if not self.floods:
+            return
+        solid = self.cells == "#"
+        wet = np.zeros(self.shape, bool)
+        for x, y, w, h in self.floods:
+            zone = np.zeros(self.cells.shape, bool)
+            zone[y:y + h, x:x + w] = True
+            zone |= ndimage.binary_dilation(zone, np.ones((3, 3))) & solid  # przy ścianie woda sięga do samej ściany
+            wet |= self._smooth(self._upscale(zone), 6, 0.35) & floor
+        shore = ndimage.distance_transform_cdt(np.pad(wet, 1), "taxicab")[1:-1, 1:-1]
+        above = np.zeros(self.shape, int)
+        for y in range(1, self.shape[0]):
+            above[y] = np.where(wet[y], above[y - 1] + 1, 0)
+        mask = np.dstack([wet * 255] + [np.where(wet, d.clip(0, 63) * 4, 0) for d in (shore, above)])
+        Image.fromarray(mask.astype(np.uint8)).save(OUTPUT / f"{self.name}_flood.png", optimize=True)
+        mud = (self.image * [0.42, 0.46, 0.62]).clip(0, 255)
+        puddle = wet & (shore > 5) & (noise(self.shape, 11) > 0.62)
+        mud[puddle] = mud[puddle] * 0.6 + np.array([24, 44, 74]) * 0.6
+        rim = wet & (shore <= 2)
+        mud[rim] = np.array(rgb(BANK)[1])
+        edge = wet & ((shore > 3) | (self.soft > 0.35))
+        bed = np.dstack([mud, edge * 255]).astype(np.uint8)
+        Image.fromarray(bed, "RGBA").save(OUTPUT / f"{self.name}_bed.png", optimize=True)
+
     def paint(self) -> None:
         floor = self._smooth(self._upscale(self.cells != "#"), 5, 0.16)
         self.soil(floor)
@@ -122,6 +149,7 @@ class CavePainter:
         self.core(~floor)
         self.wall(floor)
         self.water(floor)
+        self.flood(floor)
         Image.fromarray(self.image.clip(0, 255).astype(np.uint8)).save(OUTPUT / f"{self.name}_terrain.png", optimize=True)
 
 

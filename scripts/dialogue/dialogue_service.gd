@@ -27,12 +27,19 @@ func play(dialogue: Dialogue) -> void:
 	started.emit(dialogue)
 	var box: DialogueBox = BOX_SCENE.instantiate()
 	box.at_top = tree.get_node_count_in_group("battles") > 0 or _hero_covered_by_bottom_box()
+	box.chosen.connect(_on_chosen)
 	add_child(box)
 	box.play(dialogue)
 	await box.finished
 	tree.paused = was_paused
 	is_playing = false
 	ended.emit(dialogue)
+
+
+## Odpowiedź gracza to flaga fabularna: czytają ją potem inne rozmowy.
+func _on_chosen(choice: DialogueChoice) -> void:
+	if not choice.flag.is_empty():
+		Game.set_flag(choice.flag)
 
 
 func _hero_covered_by_bottom_box() -> bool:

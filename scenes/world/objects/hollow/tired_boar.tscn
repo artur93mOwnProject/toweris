@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_obj"]
+[ext_resource type="Resource" path="res://data/talks/tired_boar.tres" id="2_talk"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/old_boar_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="4_shadow"]
+
+[node name="TiredBoar" type="Node2D"]
+script = ExtResource("1_obj")
+talk = ExtResource("2_talk")
+footprint = Rect2i(-1, 0, 3, 1)
+appear_flag = "old_boar_defeated"
+done_flag = "old_boar_gone"
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 6)
+script = ExtResource("4_shadow")
+size = Vector2i(44, 9)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+autoplay = "idle"
+speed_scale = 0.5
+offset = Vector2(0, -20)

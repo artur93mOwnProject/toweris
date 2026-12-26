@@ -10,6 +10,8 @@ music = Dictionary[String, String]({
 "forest_1": "forest",
 "hero_room": "home",
 "hollow": "hollow",
+"hollow_2": "hollow",
+"hollow_3": "hollow",
 "home": "village",
 "house_ground": "home",
 "inn": "kohaku",
@@ -26,6 +28,8 @@ music = Dictionary[String, String]({
 places = Dictionary[String, String]({
 "forest_1": "forest",
 "hollow": "cave",
+"hollow_2": "cave",
+"hollow_3": "cave",
 "home": "forest",
 "kohaku": "forest",
 "passage": "cave",

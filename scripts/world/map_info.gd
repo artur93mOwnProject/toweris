@@ -24,11 +24,15 @@ class Spot:
 	var cell := Vector2i.ZERO
 	var talk: Talk
 	var done_flag := ""
+	var presence := FlagGate.new("", "")  ## kiedy postać albo rzecz jest na mapie
 
 	func _init(spot_cell: Vector2i, spot_talk: Talk, flag := "") -> void:
 		cell = spot_cell
 		talk = spot_talk
 		done_flag = flag
+
+	func is_present(has_flag: Callable) -> bool:
+		return presence.is_open(has_flag) and (done_flag.is_empty() or not has_flag.call(done_flag))
 
 
 var exits: Array[Exit] = []
@@ -43,5 +47,7 @@ static func read(root: Node) -> MapInfo:
 			var cells := Rect2i(Grid.to_cell(child.position) + child.area.position, child.area.size)
 			info.exits.append(Exit.new(cells, child.target_map, child.open_flag, child.locked_dialogue != null))
 		elif child is Interactable and child.talk != null:
-			info.spots.append(Spot.new(Grid.to_cell(child.position), child.talk, child.done_flag))
+			var spot := Spot.new(Grid.to_cell(child.position), child.talk, child.done_flag)
+			spot.presence = FlagGate.new(child.appears_with, child.leaves_with) if child is Townsperson else FlagGate.new(child.appear_flag, "")
+			info.spots.append(spot)
 	return info

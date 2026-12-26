@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje sztolnię bursztynu (scenes/world/hollow.tscn) w korzeniu nad Kohaku: wejście od południa, pętla
-## czterech komór i źródło strumienia na północy, przy którym żeruje Stary Odyniec.
+## czterech komór i źródło strumienia na północy, a przy nim szyb w dół (build_hollow_2.gd), którym zszedł Stary Odyniec.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_hollow.gd [-- --force]
 
@@ -13,6 +13,12 @@ const OVERSCAN := 6
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const KOHAKU_ARRIVAL := Vector2i(8, 14)  ## pod bramą w korzeniu (build_kohaku.gd)
 const ENTRANCE_X := 32
+const SHAFT := Vector2i(46, 13)  ## przy źródle
+const DOWN_MAP := "res://scenes/world/hollow_2.tscn"
+const DOWN_ARRIVAL := Vector2i(14, 9)  ## pod drabiną (build_hollow_2.gd wypisuje tę kratkę)
+const LIFT := Vector2i(39, 38)  ## skrót z dna, czynny po pokonaniu odyńca
+const BOTTOM_MAP := "res://scenes/world/hollow_3.tscn"
+const BOTTOM_ARRIVAL := Vector2i(45, 7)  ## przed windą na dnie (build_hollow_3.gd wypisuje tę kratkę)
 
 const ROOMS := [
 	[Vector2(32, 37), Vector2(11, 5.5)],  # wejście
@@ -60,7 +66,7 @@ const GATES := {
 	"RootsWest": Rect2i(23, 33, 1, 5), "RootsStumps": Rect2i(8, 19, 5, 1), "RootsSpringWest": Rect2i(24, 11, 1, 4),
 	"RootsEast": Rect2i(42, 33, 1, 4), "RootsWolves": Rect2i(51, 23, 6, 1), "RootsSpring": Rect2i(51, 19, 4, 1),
 }
-const PROPS := [["mine/amber_crates", Vector2i(25, 38)], ["woodpile", Vector2i(39, 38)],
+const PROPS := [["mine/amber_crates", Vector2i(25, 38)],
 		["village/bench", Vector2i(33, 34)], ["mine/cart_spilled", Vector2i(15, 26)], ["mine/tool_rack", Vector2i(15, 8)]]
 ## [scena, nazwa, kratka, towarzysze]
 const MONSTERS := [
@@ -71,7 +77,6 @@ const MONSTERS := [
 	["beetle", "BeetleGuard", Vector2i(55, 28), []],
 	["beetle", "BeetleBat", Vector2i(49, 31), ["bat"]],
 	["wolf", "WolfPair", Vector2i(51, 16), ["wolf"]],
-	["old_boar", "OldBoar", Vector2i(46, 13), []],
 ]
 const SHROOM_CHANCE := 0.04
 
@@ -98,6 +103,13 @@ func _initialize() -> void:
 	var start := MapBuilder.arrival_cell(south, Vector2i.DOWN)
 	map.add_exit("ExitKohaku", south, KOHAKU, KOHAKU_ARRIVAL, Vector2i.DOWN)
 	_add_puzzle(map)
+	map.add_bridge_sprite_at(OBJ + "hollow/shaft_down.tscn", SHAFT)
+	map.add_exit("ExitDown", Rect2i(SHAFT, Vector2i.ONE), DOWN_MAP, DOWN_ARRIVAL, Vector2i.DOWN)
+	map.reserve(Rect2i(SHAFT - Vector2i.ONE, Vector2i.ONE * 3))
+	map.add_checked(OBJ + "hollow/mine_lift.tscn", LIFT)
+	map.add_exit("ExitLift", Rect2i(LIFT, Vector2i.ONE), BOTTOM_MAP, BOTTOM_ARRIVAL, Vector2i.DOWN,
+			"res://data/dialogues/lift_jammed.tres", "old_boar_defeated")
+	map.reserve(Rect2i(LIFT + Vector2i(-1, 1), Vector2i(3, 1)))
 	for prop: Array in PROPS:
 		map.add_checked(OBJ + (prop[0] as String) + ".tscn", prop[1])
 	var guards := _add_monsters(map)

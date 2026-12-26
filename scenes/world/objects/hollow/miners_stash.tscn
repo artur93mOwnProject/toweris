@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_obj"]
+[ext_resource type="Resource" path="res://data/talks/miners_stash.tres" id="2_talk"]
+[ext_resource type="Texture2D" path="res://assets/objects/mine/amber_crates.png" id="3_tex"]
+[ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="4_shadow"]
+
+[node name="MinersStash" type="Node2D"]
+script = ExtResource("1_obj")
+talk = ExtResource("2_talk")
+footprint = Rect2i(-1, 0, 3, 1)
+done_flag = "miners_stash_taken"
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, 4)
+script = ExtResource("4_shadow")
+size = Vector2i(32, 8)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+centered = false
+offset = Vector2(-26, -32)

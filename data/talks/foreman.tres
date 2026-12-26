@@ -4,10 +4,12 @@
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
 [ext_resource type="Resource" path="res://data/dialogues/foreman_reward.tres" id="r0"]
 [ext_resource type="Resource" path="res://data/items/leather_boots.tres" id="r1"]
-[ext_resource type="Resource" path="res://data/dialogues/foreman_after.tres" id="r2"]
-[ext_resource type="Resource" path="res://data/dialogues/foreman_waiting.tres" id="r3"]
-[ext_resource type="Resource" path="res://data/dialogues/foreman_quest.tres" id="r4"]
-[ext_resource type="Resource" path="res://data/dialogues/foreman_hello.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_hush.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_after_truth.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_after.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_waiting.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_quest.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/foreman_hello.tres" id="r7"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
@@ -22,24 +24,38 @@ gives_gold = 25
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r2")
-requires_flags = Array[String](["boar_rewarded"])
+requires_flags = Array[String](["foreman_silent"])
+missing_flags = Array[String](["hush_paid"])
+marker = 2
+sets_flag = "hush_paid"
+gives_gold = 25
 
 [sub_resource type="Resource" id="Rule_2"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r3")
-requires_flags = Array[String](["quest_boar"])
+requires_flags = Array[String](["foreman_truth"])
 
 [sub_resource type="Resource" id="Rule_3"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r4")
-requires_flags = Array[String](["parcel_delivered"])
-marker = 1
-sets_flag = "quest_boar"
+requires_flags = Array[String](["boar_rewarded"])
 
 [sub_resource type="Resource" id="Rule_4"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r5")
+requires_flags = Array[String](["quest_boar"])
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r6")
+requires_flags = Array[String](["parcel_delivered"])
+marker = 1
+sets_flag = "quest_boar"
+
+[sub_resource type="Resource" id="Rule_6"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r7")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6")])

@@ -21,6 +21,7 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var takes_amount := 1
 @export var gives_gold := 0  ## nagroda w złocie po rozmowie (np. za dostarczoną paczkę)
 @export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
+@export var rests := false  ## odpoczynek przy ognisku: pełne HP i SP drużyny oraz autozapis
 @export var trader: Trader  ## po rozmowie otwiera okno sklepu albo nauki; puste = nic
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 
@@ -38,13 +39,15 @@ func applies(context: TalkContext) -> bool:
 
 ## Czy ta rozmowa kończy zadanie albo rozdział (wtedy gra robi autozapis).
 func ends_mission() -> bool:
-	return marker == Marker.TURN_IN or not chapter_end.is_empty()
+	return marker == Marker.TURN_IN or rests or not chapter_end.is_empty()
 
 
 ## Efekt dźwiękowy skutków rozmowy; pusty = cisza.
 func sound() -> StringName:
 	if marker == Marker.QUEST or marker == Marker.TURN_IN:
 		return &"quest"
+	if rests:
+		return &"sleep"
 	if gives_item:
 		return &"item"
 	return &"coin" if gives_gold > 0 else &""

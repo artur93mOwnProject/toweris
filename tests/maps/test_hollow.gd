@@ -3,12 +3,15 @@ extends TestCase
 
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const HOLLOW := "res://scenes/world/hollow.tscn"
+const HEART := "res://scenes/world/hollow_3.tscn"
 const AMBER: Item = preload("res://data/items/amber.tres")
 const BOOTS: Item = preload("res://data/items/leather_boots.tres")
 const QUEST: CollectQuest = preload("res://data/quests/amber.tres")
 const HUNT: HuntQuest = preload("res://data/quests/old_boar.tres")
 const KEEPER: Talk = preload("res://data/talks/amber_keeper.tres")
 const FOREMAN: Talk = preload("res://data/talks/foreman.tres")
+const MINER_WOMAN: Talk = preload("res://data/talks/miner_woman.tres")
+const POTION: Item = preload("res://data/items/potion.tres")
 const VEIN: Talk = preload("res://data/talks/amber_vein.tres")
 
 var _flags := {}
@@ -92,12 +95,33 @@ func test_boar_beaten_before_asking_still_counts() -> void:
 func test_hollow_has_enough_amber_and_the_boar() -> void:
 	var map := (load(HOLLOW) as PackedScene).instantiate()
 	var veins := {}
-	var boars := 0
 	for child in map.get_children():
 		if child is Interactable and child.talk == VEIN:
 			veins[child.done_flag] = true
-		elif child is Monster and child.defeat_flag == HUNT.done_flag:
-			boars += 1
 	map.free()
 	assert_eq(veins.size(), QUEST.amount, "każda żyła ma własną flagę")
-	assert_eq(boars, 1)
+	map = (load(HEART) as PackedScene).instantiate()
+	var boars := map.get_children().filter(func(c: Node) -> bool: return c is Monster and c.defeat_flag == HUNT.done_flag)
+	assert_eq(boars.size(), 1, "odyniec czeka na dnie")
+	map.free()
+
+
+func test_silence_pays_once_and_truth_thanks_once() -> void:
+	_flags.merge({"old_boar_defeated": true, "boar_rewarded": true, "foreman_silent": true})
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.TURN_IN)
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.NONE)
+	assert_eq(_wallet.gold, 25)
+	assert_eq(_talk(MINER_WOMAN).marker, TalkRule.Marker.NONE, "za milczenie nikt nie dziękuje")
+	_flags.erase("foreman_silent")
+	_flags["foreman_truth"] = true
+	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.NONE)
+	assert_eq(_talk(MINER_WOMAN).marker, TalkRule.Marker.TURN_IN)
+	assert_eq(_talk(MINER_WOMAN).marker, TalkRule.Marker.NONE)
+	assert_eq(_inventory.count(POTION), 1)
+
+
+func test_choices_set_different_flags() -> void:
+	for path: String in ["tired_boar", "foreman_reward"]:
+		var choices := (load("res://data/dialogues/%s.tres" % path) as Dialogue).choices
+		assert_eq(choices.size(), 2, path)
+		assert_true(choices[0].flag != choices[1].flag and not choices[0].flag.is_empty(), path)

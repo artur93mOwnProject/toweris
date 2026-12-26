@@ -8,6 +8,9 @@ const WATER_ID := 1  ## źródło hollow_water w tilesecie (build_hollow_tileset
 const TUNNEL_WAVES := 0.3  ## jak mocno falują ściany komór
 
 
+var floods: Array[Rect2i] = []  ## kratki zalewane przez zastawki (FloodZone); wodę i dno maluje paint_caves.py
+
+
 func _init(map_name: String, map_size: Vector2i, seed_value := 1) -> void:
 	super(map_name, map_size, seed_value)
 	var tileset: TileSet = load(HOLLOW_TILESET)

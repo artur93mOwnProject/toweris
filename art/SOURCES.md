@@ -83,4 +83,6 @@
 | `assets/objects/world/{boulder,climbing_rock}.png`, `assets/objects/nature/rock.png` | kolor kamienia dopasowany do skał: `tools/art/warm_stones.py`, 2026-12-26 (oryginały jak wyżej) | jak oryginał |
 | `assets/audio/{music,effects,places}/*.res` | muzyka, efekty i odgłosy miejsc zsyntetyzowane kodem, bez cudzych nagrań: `tools/audio/`, 2026-12-26 | własne |
 | `assets/objects/hollow/{roots_1,roots_2,ember_lamp}.png` (surowe: `art/pixellab/hollow_puzzle/`) | PixelLab `create_image_pro_flash`, 2026-12-26: roots_1 eec7adbf, roots_2 7626c04e, ember_lamp e62e6b4d; przycięte i dopasowane kolorem przez `tools/art/import_root_puzzle.py` | wygenerowane |
-| `assets/objects/hollow/ember_flame.png` | płomień rysowany kodem: `tools/art/import_root_puzzle.py` | własne |
+| `assets/objects/hollow/{sluice_lever,shaft_down,ladder_up,amber_mirror,lens_lamp,iron_wedge,mine_lift,journal_chest}.png` (surowe: `art/pixellab/hollow_puzzle/`) | PixelLab `create_image_pro_flash`, 2026-12-26: sluice_lever 6e62b561, shaft_down 0c1fbac4, ladder_up fe533490, amber_mirror 3f0c2fed, lens_lamp 41e18888, iron_wedge 1bf60f72, mine_lift 981831b3, journal_chest 0c8a808c; przycięte, lustro pochylone, słupek lampy skrócony przez `tools/art/import_root_puzzle.py` | wygenerowane |
+| `assets/objects/hollow/{ember_flame,lens_gleam,father_mark}.png` | rysowane kodem: `tools/art/import_root_puzzle.py` | własne |
+| `assets/world/hollow_{2,3}_terrain.png`, `assets/world/hollow_2_{flood,bed}.png` | malowane kodem: `tools/art/paint_caves.py` | własne |

@@ -2,18 +2,29 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/miner_woman_after.tres" id="r0"]
-[ext_resource type="Resource" path="res://data/dialogues/miner_woman_talk.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_thanks.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_after.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_talk.tres" id="r3"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
-requires_flags = Array[String](["old_boar_defeated"])
+requires_flags = Array[String](["foreman_truth"])
+missing_flags = Array[String](["miner_thanked"])
+marker = 2
+sets_flag = "miner_thanked"
+gives_item = ExtResource("r1")
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
-dialogue = ExtResource("r1")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["old_boar_defeated"])
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2")])

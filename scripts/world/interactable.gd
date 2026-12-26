@@ -13,6 +13,8 @@ extends MapObject
 ## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
 ## także przy ponownym wejściu na mapę. Pusta = obiekt zostaje na zawsze.
 @export var done_flag := ""
+## Obiekt pojawia się dopiero po ustawieniu tej flagi (np. zmęczony odyniec po walce). Pusta = jest od początku.
+@export var appear_flag := ""
 ## Potwór pilnujący obiektu (np. slime przy kłodzie): dopóki jest na mapie, zamiast rozmowy
 ## FloorMap pokazuje `guarded_dialogue` i zaczyna walkę ze strażnikiem.
 @export var guard: Monster
@@ -26,6 +28,7 @@ func _ready() -> void:
 		_remove()
 		return
 	Game.flag_set.connect(_on_flag_set)
+	_set_present(_has_appeared())
 	if talk != null and talk.has_markers():
 		add_child(QuestMarkerView.new(talk))
 
@@ -60,6 +63,22 @@ func attend(_from: Vector2i) -> void:
 func _on_flag_set(_flag: String) -> void:
 	if _is_done():
 		_remove()
+	elif not appear_flag.is_empty() and not visible and _has_appeared():
+		_set_present(true)
+
+
+func _has_appeared() -> bool:
+	return appear_flag.is_empty() or Game.has_flag(appear_flag)
+
+
+## Nieobecny obiekt nie blokuje drogi i nie da się z nim rozmawiać.
+func _set_present(present: bool) -> void:
+	visible = present
+	for group: String in ["interactables", "blockers"]:
+		if present:
+			add_to_group(group)
+		elif is_in_group(group):
+			remove_from_group(group)
 
 
 func _is_done() -> bool:

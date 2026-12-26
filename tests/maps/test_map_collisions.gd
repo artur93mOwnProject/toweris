@@ -73,7 +73,7 @@ func _assert_arrival(target: String, cell: Vector2i, from: String) -> void:
 	var collision := MapCollision.new(map)
 	var where := "%s -> %s %s" % [from, target.get_file(), cell]
 	assert_true(collision.is_walkable(cell) and not collision.is_exit(cell), "%s: kratka zajęta albo w przejściu" % where)
-	var reach := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
+	var reach := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_passable)
 	assert_true(reach.has(cell), "%s: z tej kratki nie dojdzie do reszty mapy" % where)
 	map.free()
 

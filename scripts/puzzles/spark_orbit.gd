@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	for i in RootLight.sparks_left(EmberLamp.lit_cells(get_tree()).size()):
+	for i in RootLight.sparks_left(PuzzleMap.lit_count(get_tree())):
 		var angle := _clock * SPEED + TAU * i / RootLight.SPARKS
 		var spot := (Vector2(cos(angle), sin(angle)) * RADIUS + Vector2(0, HEIGHT)).round()
 		_draw_spark(spot - Vector2(2, 3))
