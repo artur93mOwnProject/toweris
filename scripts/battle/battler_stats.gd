@@ -48,6 +48,8 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 @export var heavy: EnemyMove  ## potwory: mocny cios z zapowiedzią (null = tylko zwykłe ataki)
 @export var soft_when_broken := false  ## twarda skóra: przełamany traci Obronę i Obronę magiczną (dzik)
 
+@export var arena: BossArena  ## bossowie: walka z iskrami i otoczeniem (null = zwykła walka)
+
 @export_group("Żywioły")
 @export var weak_to: Array[Element.Kind] = []  ## te żywioły ranią mocniej (Element.MULTIPLIER)
 @export var resists: Array[Element.Kind] = []  ## te żywioły ranią słabiej

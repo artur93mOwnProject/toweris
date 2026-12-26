@@ -15,6 +15,7 @@ Mom needs firewood. By the end of the day you'll be under the roots of the Great
 Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo is a complete first chapter.
 
 - **Read your enemies.** They show what they are about to do. Defend, break their guard or strike first.
+- **Bosses are puzzles too.** Move your two sparks between yourself, the enemy and the living roots around you.
 - **Use your fire outside battle.** Light old lamps, move living roots, drain flooded galleries and bend light with mirrors.
 - **Decide how it ends.** People in Kohaku remember what you did, and what you told them.
 - **Side quests without fetch lists.** Relight a lamp for someone who can't go back. Help a bard choose the truth. Find out who pays for stolen rolls with pebbles.
@@ -26,6 +27,7 @@ Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo
 | Move | Arrows / WASD | D-pad / left stick |
 | Act, confirm | Enter | A |
 | Menu, back | Esc | B |
+| Move a spark (boss fights) | V | RT |
 | Fullscreen | F11 | in Options |
 
 ### Running the game

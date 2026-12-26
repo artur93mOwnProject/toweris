@@ -24,6 +24,7 @@ const CMD_DEFEND := "CMD_DEFEND"
 const CMD_EQUIP := "CMD_EQUIP"
 const CMD_ITEMS := "CMD_ITEMS"
 const CMD_FLEE := "CMD_FLEE"
+const CMD_SPARK := "CMD_SPARK"  ## przełożenie iskry w walce z bossem (SparkDuel); nie kończy tury
 const CMD_CRUX := "CMD_CRUX"  ## cios Crux: osobny przycisk, gdy pasek Crux jest pełny
 const COMMAND_KEYS := {
 	BattleCommand.Kind.ATTACK: CMD_ATTACK,
@@ -38,6 +39,7 @@ const MISSING_TEXT := {
 const FLOWER_CENTER := preload("res://assets/ui/flower/flower_center.png")
 const SELECTED := preload("res://data/materials/petal_selected.tres")
 const CRUX_FILL := preload("res://data/materials/crux_fill.tres")  ## złoty środek: pasek Crux
+const SPARK_HINT_SPOT := Vector2(8, 206)  ## „V: Iskry” nad napisem Crux
 const CRUX_HINT_SPOT := Vector2(8, 224)  ## napis „C: Crux” nad podpowiedzią ucieczki (FleeHint.SPOT), bez nachodzenia
 const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.ATTACK: preload("res://assets/ui/flower/petal_attack.png"),
@@ -65,6 +67,7 @@ const PADDING := Vector2(8, 4)
 const CURSOR := "> "
 const NO_CURSOR := "  "
 
+var can_spark := false  ## czy w tej turze da się jeszcze przełożyć iskrę
 var _member: Battler
 var _inventory: Inventory
 var _can_flee := false
@@ -93,6 +96,7 @@ var _flee_hint: FleeHint
 var _flee := FleeHold.new()
 var _center: TextureRect
 var _crux_hint: Label
+var _spark_hint: Label
 var _card: SkillCard
 var _item_list: BattleItemList
 
@@ -123,11 +127,17 @@ func _ready() -> void:
 	add_child(_item_list)
 	_flee_hint = FleeHint.new()
 	add_child(_flee_hint)
-	_crux_hint = UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
-	UiStyle.add_outline(_crux_hint)
-	_crux_hint.position = CRUX_HINT_SPOT
-	add_child(_crux_hint)
+	_crux_hint = _make_hint(CRUX_HINT_SPOT)
+	_spark_hint = _make_hint(SPARK_HINT_SPOT)
 	_set_mode(Mode.CLOSED)
+
+
+func _make_hint(spot: Vector2) -> Label:
+	var hint := UiStyle.make_label("", UiStyle.COLOR_HIGHLIGHT)
+	UiStyle.add_outline(hint)
+	hint.position = spot
+	add_child(hint)
+	return hint
 
 
 ## Pokazuje kwiat dla `member` z wyborem na komendzie `command` (pusta = Atak); wynik: sygnał `chosen`.
@@ -177,6 +187,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _can_crux():
 			Sound.play(&"confirm")
 			_finish(CMD_CRUX, _member.stats.crux_skill)
+		get_viewport().set_input_as_handled()
+		return
+	if _mode == Mode.COMMANDS and can_spark and event.is_action_pressed("spark"):
+		Sound.play(&"confirm")
+		_finish(CMD_SPARK, null)
 		get_viewport().set_input_as_handled()
 		return
 	var step := MenuCursor.step_from(event)
@@ -260,6 +275,8 @@ func _refresh() -> void:
 	_card.hide()
 	_flee_hint.visible = _mode == Mode.COMMANDS
 	_crux_hint.text = ControlNames.fill(tr("BATTLE_CRUX_HINT"))
+	_spark_hint.text = ControlNames.fill(tr("BATTLE_SPARK_HINT"))
+	_spark_hint.visible = _mode == Mode.COMMANDS and can_spark
 	_crux_hint.visible = _mode == Mode.COMMANDS and _can_crux()
 	if _member:
 		(_center.material as ShaderMaterial).set_shader_parameter("fill", _member.crux.fill())

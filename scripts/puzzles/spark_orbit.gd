@@ -31,13 +31,18 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	for i in RootLight.sparks_left(PuzzleMap.lit_count(get_tree())):
-		var angle := _clock * SPEED + TAU * i / RootLight.SPARKS
-		var spot := (Vector2(cos(angle), sin(angle)) * RADIUS + Vector2(0, HEIGHT)).round()
-		_draw_spark(spot - Vector2(2, 3))
+		draw_spark(self, orbit_spot(_clock, i))
 
 
-func _draw_spark(corner: Vector2) -> void:
+## Gdzie jest iskra nr `index` względem stóp tego, wokół kogo krąży (też w walce: SparkView).
+static func orbit_spot(clock: float, index: int) -> Vector2:
+	var angle := clock * SPEED + TAU * index / RootLight.SPARKS
+	return (Vector2(cos(angle), sin(angle)) * RADIUS + Vector2(0, HEIGHT)).round()
+
+
+static func draw_spark(canvas: CanvasItem, center: Vector2) -> void:
+	var corner := center - Vector2(2, 3)
 	for y in SHAPE.size():
 		for x in SHAPE[y].length():
 			if COLORS.has(SHAPE[y][x]):
-				draw_rect(Rect2(corner + Vector2(x, y), Vector2.ONE), COLORS[SHAPE[y][x]])
+				canvas.draw_rect(Rect2(corner + Vector2(x, y), Vector2.ONE), COLORS[SHAPE[y][x]])

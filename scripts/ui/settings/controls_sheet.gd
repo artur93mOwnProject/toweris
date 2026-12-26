@@ -7,7 +7,7 @@ const HEADERS: Array[String] = ["CONTROLS_ACTION", "CONTROLS_KEYBOARD", "CONTROL
 ## [klucz opisu, nazwa w ControlNames]
 const ROWS: Array[Array] = [
 	["CONTROLS_MOVE", "move"], ["CONTROLS_ACCEPT", "accept"], ["CONTROLS_MENU", "cancel"], ["CONTROLS_TABS", "tabs"],
-	["CONTROLS_MAP", "map"], ["CONTROLS_CRUX", "crux"], ["CONTROLS_RANK", "rank"], ["CONTROLS_FLEE", "flee"],
+	["CONTROLS_MAP", "map"], ["CONTROLS_CRUX", "crux_spark"], ["CONTROLS_RANK", "rank"], ["CONTROLS_FLEE", "flee"],
 	["CONTROLS_SPEED", "speed"], ["CONTROLS_SLOW", "slow"], ["CONTROLS_SCREEN", "screen"],
 ]
 const HEIGHT := UiStyle.LINE_HEIGHT * 12

@@ -93,7 +93,7 @@ static func rally(caller: Battler, pack: Array[Battler]) -> void:
 
 ## Wspólny koniec ciosu: efekty obu stron, przełamanie celu, Obrona, HP i paski Crux.
 static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill, result: StrikeResult) -> void:
-	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier()
+	var modifiers := attacker.status.dealt_multiplier() * (1.0 + attacker.spark_bonus) * target.status.taken_multiplier()
 	if target.is_broken():
 		modifiers *= Charge.BROKEN_MULTIPLIER * (skill.broken_bonus if skill else 1.0)
 	damage = maxi(roundi(damage * modifiers), 1)

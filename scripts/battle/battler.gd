@@ -16,6 +16,8 @@ var crux := CruxGauge.new()  ## pasek ciosu Crux (bohaterowie), pusty na starcie
 var guard: Guard  ## pancerz (tylko potwory z guard_regrow_turns > 0), inaczej null
 var charge: Charge  ## szykowany mocny cios i przełamanie (tylko potwory z BattlerStats.heavy), inaczej null
 var defending := false  ## obrona do następnej własnej tury: połowa obrażeń
+var hp_floor := 0  ## ciosy nie zabiorą HP poniżej tej liczby (boss przed szałem, SparkField)
+var spark_bonus := 0.0  ## o tyle mocniej bije dzięki iskrom przy sobie (tylko walka z bossem, SparkField)
 var status := StatusSet.new()  ## wzmocnienia i osłabienia, czyszczone na początku walki
 
 const DEFEND_SP := 1  ## obrona odzyskuje tyle SP
@@ -204,7 +206,7 @@ func damage_taken(amount: int) -> int:
 ## Przyjmuje cios `amount` (obrona go zmniejsza); zwraca, ile HP ubyło.
 func take_damage(amount: int) -> int:
 	var taken := damage_taken(amount)
-	hp = maxi(hp - taken, 0)
+	hp = maxi(hp - taken, mini(hp_floor, hp))
 	return taken
 
 

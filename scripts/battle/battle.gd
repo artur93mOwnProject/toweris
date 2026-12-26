@@ -58,6 +58,7 @@ var _explained: Array[EnemyMove] = []  # podpowiedź do każdego mocnego ciosu r
 var _hud: BattleHud  # kwiat, karty, znaczniki, kolejka tur i komunikaty
 var _stage: BattleStage  # postacie, arena, tło i kamera na mapie
 var _effects: BattleEffects
+var _sparks: SparkDuel  # iskry i korzeń, tylko w walce z bossem, który ma arenę
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
@@ -115,7 +116,11 @@ func _run() -> void:
 	var names := ", ".join(_enemies.map(func(e: Battler) -> String: return e.display_name()))
 	await _hud.say(tr("BATTLE_APPEARS") % names, 1.0)
 	await DialogueService.play(_intro_hint)  # pusty = nic
+	if _sparks:
+		await _sparks.begin()
 	while true:
+		if _sparks:
+			_sparks.field.start_round()
 		await _regrow_guards()
 		for battler in TurnOrder.round(_party, _enemies):
 			if not battler.is_alive():
@@ -133,12 +138,18 @@ func _run() -> void:
 			if outcome != BattleRules.Outcome.ONGOING:
 				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
 				return
+			if _sparks:
+				await _sparks.check_rage()
+				_refresh()
 
 
 ## Tura potwora: zwykły atak, zapowiedź mocnego ciosu, sam mocny cios albo stracona tura po przełamaniu.
 func _enemy_turn(enemy: Battler) -> void:
 	var action := enemy.charge.next(_rng) if enemy.charge else Charge.Action.ATTACK
 	_refresh()
+	if action == Charge.Action.RELEASE and _sparks and await _sparks.trips(enemy):
+		_refresh()
+		return
 	match action:
 		Charge.Action.CHARGE:
 			Sound.play(&"warning")
@@ -163,10 +174,15 @@ func _hero_turn(member: Battler) -> bool:
 	member.defending = false  # obrona trwa do następnej własnej tury
 	_stage.relax(member)
 	member.status.remove(StatusSet.Kind.COUNTER)  # kontra czeka tylko do następnej własnej tury
+	if _sparks:
+		_sparks.field.start_turn()
 	var cursor_on := ""
 	while true:
 		var choice := await _choose_command(member, cursor_on)
 		match choice[0]:
+			FlowerMenu.CMD_SPARK:
+				await _sparks.choose()
+				continue
 			FlowerMenu.CMD_EQUIP:
 				await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_DEFEND:
@@ -212,7 +228,7 @@ func _hero_turn(member: Battler) -> bool:
 ## zmieniono (inaczej kwiat otwiera się znowu).
 func _choose_command(member: Battler, cursor_on := "") -> Array:
 	while true:
-		var choice := await _hud.choose(member, inventory, _can_flee, cursor_on)
+		var choice := await _hud.choose(member, inventory, _can_flee, cursor_on, _sparks != null and _sparks.field.has_move())
 		if choice[0] != FlowerMenu.CMD_EQUIP or await _change_equipment(member):
 			_refresh()
 			return choice
@@ -401,6 +417,8 @@ func _end_turn(battler: Battler) -> void:
 		_refresh()
 		await _hud.say(tr("BATTLE_POISON_HURTS") % [battler.display_name(), poisoned], MESSAGE_TIME)
 	var burned := FireRules.burn_tick(battler)
+	if _sparks:
+		burned += _sparks.burns(battler)
 	if burned > 0:
 		Sound.play(&"fire")
 		_effects.number(_stage.actor(battler), burned, BattleEffects.COLOR_SKILL)
@@ -506,6 +524,8 @@ func _regrow_guards() -> void:
 
 func _end(result: Result) -> void:
 	_over = true
+	if _sparks:
+		_sparks.finish()
 	if result != Result.FLED:
 		Sound.play(&"victory" if result == Result.WON else &"defeat")
 	_hud.hide_order()
@@ -578,6 +598,9 @@ func _build() -> void:
 	_hud.name = "Hud"
 	add_child(_hud)
 	_hud.build(_party, _enemies, _stage)
+	if _enemies[0].stats.arena:
+		_sparks = SparkDuel.new(_party[0], _enemies[0], _hud, _stage, _effects)
+		add_child(_sparks)
 	_hud.skill_hovered.connect(func(skill: Skill) -> void: _hud.show_hints(_hints(skill) if skill else {}))
 	_refresh()
 

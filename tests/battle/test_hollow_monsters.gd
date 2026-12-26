@@ -113,6 +113,7 @@ func test_old_boar_punishes_blind_attacks() -> void:
 	for case: Array in [[BattleSim.Style.SPAM, 0.0, 0.15], [BattleSim.Style.READ_SKILL, 0.8, 1.0]]:
 		var sim := BattleSim.new()
 		sim.rng.seed = 7
+		sim.uses_sparks = case[0] == BattleSim.Style.READ_SKILL  # kto czyta zamiary, używa też korzenia
 		var rate := sim.win_rate([boar], case[0], 4, FIGHTS)
 		assert_true(rate >= case[1] and rate <= case[2], "styl %s: wygrane %.2f" % [case[0], rate])
 
@@ -123,7 +124,9 @@ func test_old_boar_forgives_a_few_missed_warnings() -> void:
 	var sim := BattleSim.new()
 	sim.rng.seed = 7
 	sim.care = 0.6
+	sim.uses_sparks = true
 	var careless := sim.win_rate([boar], BattleSim.Style.READ_SKILL, 6, FIGHTS)
 	assert_true(careless >= 0.7, "roztargniony: %.2f" % careless)
+	sim.uses_sparks = false
 	var blind := sim.win_rate([boar], BattleSim.Style.ATTACK, 6, FIGHTS)
 	assert_true(blind <= 0.4, "sam Atak: %.2f" % blind)

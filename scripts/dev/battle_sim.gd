@@ -19,7 +19,9 @@ const CLEAVE := preload("res://data/skills/cleave.tres")
 const MAX_ROUNDS := 200  ## bezpiecznik: dłuższa walka liczy się jako przegrana
 
 var rng := RandomNumberGenerator.new()
+var _sparks: SparkField  # iskry w walce z bossem, inaczej null
 var care := 1.0  ## jaką część zapowiedzi zauważa gracz, który czyta zamiary (1 = nie myli się nigdy)
+var uses_sparks := false  ## gracz odpowiada na szarżę korzeniem i parzy pancerz (tylko bossowie z areną)
 var main_skill: Skill = CLEAVE  ## cios stylów SPAM i READ_SKILL; bohater musi go znać
 
 
@@ -65,6 +67,8 @@ func fight(hero: Battler, monsters: Array, style: Style) -> Dictionary:
 	var enemies: Array[Battler] = []
 	for stats: BattlerStats in monsters:
 		enemies.append(Battler.new(stats))
+	_sparks = SparkField.new(enemies[0]) if enemies[0].stats.arena else null
+	hero.spark_bonus = _sparks.hero_bonus() if _sparks else 0.0
 	var hp_before := hero.hp
 	var rounds := 0
 	while BattleRules.outcome(party, enemies) == BattleRules.Outcome.ONGOING and rounds < MAX_ROUNDS:
@@ -72,6 +76,7 @@ func fight(hero: Battler, monsters: Array, style: Style) -> Dictionary:
 		_play_round(hero, party, enemies, style)
 	var won := BattleRules.outcome(party, enemies) == BattleRules.Outcome.WON
 	var lost := hp_before - hero.hp
+	hero.spark_bonus = 0.0
 	if won:
 		hero.gain_xp(BattleRules.xp_reward(enemies))
 	BattleRules.restore_sp(party)
@@ -79,6 +84,8 @@ func fight(hero: Battler, monsters: Array, style: Style) -> Dictionary:
 
 
 func _play_round(hero: Battler, party: Array[Battler], enemies: Array[Battler], style: Style) -> void:
+	if _sparks:
+		_sparks.start_round()
 	for enemy in enemies:
 		if enemy.is_alive() and enemy.guard:
 			enemy.guard.tick()
@@ -93,9 +100,13 @@ func _play_round(hero: Battler, party: Array[Battler], enemies: Array[Battler], 
 			_enemy_turn(battler, hero, party, enemies)
 		BattleRules.poison_tick(battler)
 		FireRules.burn_tick(battler)
+		if _sparks and battler == enemies[0]:
+			_sparks.burn(hero, battler)
 		battler.status.end_turn()
 		if BattleRules.outcome(party, enemies) != BattleRules.Outcome.ONGOING:
 			return
+		if _sparks:
+			_sparks.enrage(enemies[0])
 
 
 func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], style: Style) -> void:
@@ -103,7 +114,13 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	var alive := BattleRules.standing(enemies)
 	var target := _pick_target(alive, style)
 	var skill := _pick_skill(hero, target, style)
-	if _reads(style) and _notices() and _should_brace(hero, alive, target, skill):
+	var notices := _reads(style) and _notices()
+	if _sparks:
+		_place_spark(hero, target, notices)
+		if _sparks.count(SparkField.Place.ROOT) > 0 and target.is_charging():
+			notices = false  # szarżę zatrzyma korzeń, można bić
+	var raging_charge := _sparks != null and _sparks.raging and target.is_charging() and target.hp > _sure_damage(hero, target, skill)
+	if notices and (raging_charge or _should_brace(hero, alive, target, skill)):  # w szale Obrona tylko łagodzi cios
 		hero.defend()
 		return
 	if hero.crux.is_full():
@@ -113,6 +130,19 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	if skill:
 		hero.spend_sp(skill)
 	_strike(hero, target, skill, party)
+
+
+## Rozsądny gracz: przed szarżą iskra na korzeń, przy całym pancerzu na bossa, a poza tym przy sobie.
+func _place_spark(hero: Battler, boss: Battler, notices: bool) -> void:
+	_sparks.start_turn()
+	if uses_sparks and notices:
+		if boss.is_charging() and _sparks.count(SparkField.Place.ROOT) == 0:
+			_sparks.move_to(SparkField.Place.ROOT)
+		elif boss.has_guard_up():
+			_sparks.move_to(SparkField.Place.FOE)
+		elif not boss.is_charging():
+			_sparks.move_to(SparkField.Place.HERO)
+	hero.spark_bonus = _sparks.hero_bonus()
 
 
 func _notices() -> bool:
@@ -176,7 +206,10 @@ func _strike(hero: Battler, target: Battler, skill: Skill, party: Array[Battler]
 
 
 func _enemy_turn(enemy: Battler, hero: Battler, party: Array[Battler], pack: Array[Battler]) -> void:
-	match enemy.charge.next(rng) if enemy.charge else Charge.Action.ATTACK:
+	var action := enemy.charge.next(rng) if enemy.charge else Charge.Action.ATTACK
+	if _sparks and action == Charge.Action.RELEASE and _sparks.trip(hero, enemy):
+		return
+	match action:
 		Charge.Action.ATTACK:
 			BattleRules.strike(enemy, hero, null, rng)
 		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
