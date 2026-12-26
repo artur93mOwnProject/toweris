@@ -3,6 +3,7 @@ extends TestCase
 ## do oddania, cel na mapie prowadzący ze sklepu do karczmarki.
 
 const WORLD := "res://scenes/world/world.tscn"
+const PASSAGE := "res://scenes/world/passage.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const SHOP := "res://scenes/world/shop.tscn"
 const INN := "res://scenes/world/inn.tscn"
@@ -12,19 +13,28 @@ const INNKEEPER: Talk = preload("res://data/talks/innkeeper.tres")
 
 
 func test_tunnel_opens_with_the_parcel() -> void:
-	var exit := _exit(WORLD, KOHAKU)
-	assert_true(exit != null, "mapa świata prowadzi do Kohaku")
+	var exit := _exit(WORLD, PASSAGE)
+	assert_true(exit != null, "mapa świata prowadzi pod korzeń, a stamtąd do Kohaku")
 	assert_true(exit.is_open(func(flag: String) -> bool: return flag == "quest_parcel"))
 	assert_false(exit.is_open(func(_flag: String) -> bool: return false))
 
 
 func test_tunnel_works_both_ways() -> void:
-	var there := _exit(WORLD, KOHAKU)
-	var back := _exit(KOHAKU, WORLD)
+	var there := _exit(WORLD, PASSAGE)
+	var back := _exit(KOHAKU, PASSAGE)
 	assert_true(there != null and back != null, "tunel w obie strony")
 	assert_true(back.is_open(func(_flag: String) -> bool: return false), "powrót zawsze otwarty")
-	assert_eq(_spawn(KOHAKU, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod wylot na mapie świata")
-	assert_eq(_spawn(WORLD, KOHAKU), back.cells.position + Vector2i.DOWN, "przybycie pod wylot w miasteczku")
+	assert_eq(_spawn(PASSAGE, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod wylot na mapie świata")
+	assert_eq(_spawn(PASSAGE, KOHAKU), back.cells.position + Vector2i.DOWN, "przybycie pod wylot w miasteczku")
+
+
+## Korzeń przechodzi się na wylot: od zachodu wchodzi się lewym wylotem, a do Kohaku wychodzi prawym.
+func test_passage_leads_to_the_other_side_of_the_root() -> void:
+	var west := _exit(PASSAGE, WORLD)
+	var east := _exit(PASSAGE, KOHAKU)
+	assert_true(west.cells.end.x < east.cells.position.x, "Kohaku leży na wschód od wejścia")
+	assert_true(west.cells.has_point(_spawn(WORLD, PASSAGE) + Vector2i.DOWN), "ze świata wchodzi się lewym wylotem")
+	assert_true(east.cells.has_point(_spawn(KOHAKU, PASSAGE) + Vector2i.DOWN), "z Kohaku prawym")
 
 
 func test_inn_door_works_both_ways() -> void:

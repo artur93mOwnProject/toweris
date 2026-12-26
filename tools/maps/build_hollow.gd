@@ -31,7 +31,7 @@ const TUNNELS := [
 ]
 const TUNNEL_WIDTH := 6.0
 const TRAIL_WIDTH := 2.0
-const POOL := [[Vector2(46, 8), Vector2(5, 2)]]
+const POOL := [[Vector2(45, 8), Vector2(4, 2)], [Vector2(49, 7), Vector2(3, 1.8)]]
 
 const OBJ := "res://scenes/world/objects/"
 const VEIN := OBJ + "hollow/amber_vein.tscn"
@@ -81,7 +81,6 @@ func _initialize() -> void:
 	map.settle_paths()
 	map.add_pool(map.blobs(POOL, noise, 0.1))
 	map.paint_ground()
-	map.add_living_water(WATER_MASK)
 	var south := map.open_edge(Vector2i.DOWN)
 	var start := MapBuilder.arrival_cell(south, Vector2i.DOWN)
 	map.add_exit("ExitYard", south, YARD, YARD_ARRIVAL, Vector2i.DOWN)
@@ -98,6 +97,7 @@ func _initialize() -> void:
 	var ambience: Node = (load(AMBIENCE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	map.root.add_child(ambience)
 	ambience.owner = map.root
+	CavePainting.dress(map, "hollow", WATER_MASK)
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()

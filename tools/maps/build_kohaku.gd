@@ -15,8 +15,8 @@ const OVERSCAN := 8
 const OBJ := "res://scenes/world/objects/village/"
 const ROOT_GATE := "res://scenes/world/objects/world/root_gate_site.tscn"
 
-const WORLD_MAP := "res://scenes/world/world.tscn"
-const WORLD_ARRIVAL := Vector2i(94, 81)  # pod przejściem na mapie świata (build_world.gd)
+const PASSAGE_MAP := "res://scenes/world/passage.tscn"
+const PASSAGE_ARRIVAL := Vector2i(27, 22)  # przy prawym wylocie w korzeniu (build_passage.gd wypisuje tę kratkę)
 const INN_MAP := "res://scenes/world/inn.tscn"
 const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd)
 const INN_DOOR := Vector2i(27, 17)
@@ -199,7 +199,7 @@ func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
 func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
 	var east := map.edge_area(Vector2i.RIGHT)
 	var north := map.edge_area(Vector2i.UP)
-	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), PASSAGE_MAP, PASSAGE_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitYard", north, YARD_MAP, YARD_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
 	map.add_exit("ExitCapital", east, DEMO_END, MapBuilder.arrival_cell(east, Vector2i.RIGHT), Vector2i.LEFT,

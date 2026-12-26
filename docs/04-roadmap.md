@@ -85,6 +85,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Nowy wygląd mapy świata: wypukłe korzenie, pasma gór, wmalowane źródło, tunel i wioska, nazwy nad wejściami (śniegi i pustkowie później)
 - [x] Kohaku i plac przed sztolnią: korzenie, tunel, wejście do sztolni i źródło w stylu nowej mapy świata; w Kohaku także skały
 - [x] Skały w Erabarze, lesie, nad stawem, na skałkach i przy domu w stylu Kohaku
+- [x] Przejście pod korzeniem jako osobna mapa (wejście z lewej, wyjście po drugiej stronie); sztolnia i przejście malowane jak korzeń na zewnątrz
 - [x] Zapis gry: z menu w każdej chwili, autozapis (nowa mapa, koniec zadania, boss), ekran tytułowy z Kontynuuj
 - [ ] Nowe potwory w regionie (warianty żywiołów shaderem podmiany kolorów)
 - [ ] Pierwsze 1–2 sety ekwipunku (3 części, aura przy komplecie) i kowal z przekuwaniem (`docs/05-zasady-projektu.md`)

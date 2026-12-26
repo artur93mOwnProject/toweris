@@ -1,7 +1,9 @@
 class_name MapSnapshot
 extends SubViewport
-## Obraz całej mapy w skali 1:1: kafelki i obiekty (MapObject) w obecnym stanie, bez bohatera,
+## Obraz całej mapy w skali 1:1: kafelki, malowany teren i obiekty (MapObject) w obecnym stanie, bez bohatera,
 ## potworów i efektów. Renderowany raz, przy otwarciu mapy.
+
+const PAINTED: Array[StringName] = [&"Painting", &"PlacePainting", &"LivingWater"]  ## malowany teren i żywa woda nad kafelkami
 
 var world_size := Vector2i.ZERO
 
@@ -20,7 +22,7 @@ func _ready() -> void:
 	var content := Node2D.new()
 	add_child(content)
 	for child in _map.get_children():
-		if child is TileMapLayer:
+		if child is TileMapLayer or (child is Sprite2D and child.name in PAINTED):
 			content.add_child(child.duplicate())
 	var objects := Node2D.new()
 	objects.y_sort_enabled = true

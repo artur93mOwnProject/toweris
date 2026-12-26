@@ -367,6 +367,7 @@ ITEM_AMBER_DESC,"A warm lump of old resin from the Great Tree.","Ciepła bryłka
 QUEST_AMBER_COUNTER,"Amber %d/%d","Bursztyn %d/%d"
 QUEST_BOAR_GOAL,"Boar at the spring","Odyniec przy źródle"
 MAP_HOLLOW,"Amber Hollow","Sztolnia bursztynu"
+MAP_PASSAGE,"Root Passage","Przejście pod korzeniem"
 SKILL_FLAME_SHIELD,"Flame Shield","Tarcza z ognia"
 SKILL_FLAME_SHIELD_DESC,"For three turns, whoever hits you gets burned.","Przez trzy tury parzy każdego, kto cię uderzy."
 SKILL_SMOULDER,"Smoulder","Tlący żar"

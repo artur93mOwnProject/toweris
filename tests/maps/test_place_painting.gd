@@ -1,7 +1,7 @@
 extends TestCase
 ## Malowane skały i korzenie: każda mapa z górami ma obraz terenu tuż nad kafelkami, wielkości mapy.
 
-const MAPS: Array[String] = ["village", "pond", "rocks", "home", "forest_1", "kohaku", "mine_yard"]
+const MAPS: Array[String] = ["village", "pond", "rocks", "home", "forest_1", "kohaku", "mine_yard", "hollow", "passage"]
 const HANGINGS := [11, 12]  ## pnącza i wodospad (HillMapBuilder.VINE_SOURCE, FALL_SOURCE)
 
 
@@ -25,4 +25,14 @@ func test_vines_and_waterfall_hang_over_the_painting() -> void:
 	if hangings:
 		for cell in hangings.get_used_cells():
 			assert_true(hangings.get_cell_source_id(cell) in HANGINGS, "tylko pnącza i wodospad: %s" % cell)
+	map.free()
+
+
+func test_map_tab_shows_the_painting() -> void:
+	var map := (load("res://scenes/world/kohaku.tscn") as PackedScene).instantiate()
+	var snapshot := MapSnapshot.new(map, map.get_node("Ground") as TileMapLayer)
+	snapshot._ready()
+	var terrain := snapshot.get_child(0).get_children().map(func(n: Node) -> String: return n.name)
+	assert_true("PlacePainting" in terrain and "Ground" in terrain, "teren w zakładce mapy: %s" % [terrain])
+	snapshot.free()
 	map.free()

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/living_water.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/deep_from_px = 26.0
+shader_parameter/reflection_px = 8.0
+shader_parameter/steps_per_second = 8.0
+shader_parameter/rings_px = 78.0
+shader_parameter/churn_px = 34.0
+shader_parameter/shallow_color = Color(0.17, 0.5, 0.66, 1)
+shader_parameter/middle_color = Color(0.07, 0.34, 0.6, 1)
+shader_parameter/deep_color = Color(0.04, 0.22, 0.46, 1)
+shader_parameter/light_color = Color(0.36, 0.68, 0.82, 1)
+shader_parameter/foam_color = Color(0.62, 0.78, 0.84, 1)
+shader_parameter/reflection_color = Color(0.13, 0.2, 0.28, 1)
