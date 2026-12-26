@@ -82,6 +82,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
   - [x] Misje z bursztynem i dzikiem, linijki celu w rogu, sztolnia bursztynu z czterema potworami (do oceny projektanta)
   - [x] Plac przed sztolnią i Sztygar, chodzący mieszkańcy, wnętrze karczmy, portrety w rozmowach, ciosy potworów (do oceny projektanta)
   - [ ] Własna grafika miasteczka (`art/TODO.md`, punkt 9)
+- [x] Nowy wygląd mapy świata: wypukłe korzenie, pasma gór, wmalowane źródło, tunel i wioska, nazwy nad wejściami (śniegi i pustkowie później)
+- [ ] Kohaku: wejście do tunelu i korzenie w stylu nowej mapy świata [?]
 - [x] Zapis gry: z menu w każdej chwili, autozapis (nowa mapa, koniec zadania, boss), ekran tytułowy z Kontynuuj
 - [ ] Nowe potwory w regionie (warianty żywiołów shaderem podmiany kolorów)
 - [ ] Pierwsze 1–2 sety ekwipunku (3 części, aura przy komplecie) i kowal z przekuwaniem (`docs/05-zasady-projektu.md`)

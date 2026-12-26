@@ -4,6 +4,8 @@ extends SceneTree
 ## zachód): Erabara, rzeka spod korzenia, las, klify i tunel pod korzeniem do Kohaku w krainie stolicy (otwiera go paczka od starca).
 ## Kroki mogą zacząć losową walkę (data/encounters/region_1.tres).
 ##
+## Teren gracz widzi jako jeden obraz (WorldPainting), kafelki pod nim trzymają kolizje i krainy.
+##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_world.gd [-- --force]
 
 const SCENE_PATH := "res://scenes/world/world.tscn"
@@ -72,6 +74,17 @@ const SNOW := [[Vector2(80, 22), Vector2(26, 28)]]
 const WASTE := [[Vector2(132, 38), Vector2(34, 26)]]
 const LOOSE_TREES := [Rect2i(10, 64, 96, 46), 5, 0.3]  ## obszar, siatka, szansa
 const LOOSE_CRAGS := [Rect2i(100, 14, 52, 42), 7, 0.5]
+## Ciekawe miejsca krainy 1 [?]: na razie tylko do oglądania. [ikona, kratka]
+const SIGN_LIFT := Vector2i(74, 42)  ## ile pikseli nad wejściem wisi nazwa: wioska, tunel
+const CLEARING := 4  ## wolny pas (wierzchołki) między korzeniem, górami i lasem, żeby się nie zlewały
+const SIGHTS := [
+	["blossom_tree", Vector2i(50, 78)], ["ruins", Vector2i(62, 79)],
+	["hills", Vector2i(35, 78)], ["hills", Vector2i(47, 80)], ["hills", Vector2i(51, 72)], ["hills", Vector2i(62, 73)],
+	["hills", Vector2i(84, 78)], ["hills", Vector2i(88, 87)],
+]
+## Droga na obrazie (kratki, ułamki): łagodna krzywa od wioski przez most do tunelu.
+const PAINTED_ROAD := [Vector2(40.5, 83.2), Vector2(41.2, 85.5), Vector2(45, 87.3), Vector2(50, 87.2), Vector2(56, 86),
+		Vector2(62, 87.3), Vector2(69.5, 89.6), Vector2(76, 86), Vector2(82, 82.4), Vector2(89, 82.6)]
 
 
 func _initialize() -> void:
@@ -83,24 +96,32 @@ func _initialize() -> void:
 	var noise := FastNoiseLite.new()
 	noise.seed = SEED
 	noise.frequency = 0.07
-	_add_roots(map)
+	var roots := _add_roots(map)
 	_add_sea(map, noise)
 	var passage := _passage(map)
 	_add_paths(map, passage)
-	map.add_terrain("cliff", map.blobs(CLIFFS, noise))
-	map.add_terrain("forest", map.blobs(FORESTS, noise))
+	var cliffs := map.blobs(CLIFFS, noise)
+	var forests := map.blobs(FORESTS, noise)
+	TerrainShape.keep_away(cliffs, roots, CLEARING)
+	map.add_terrain("cliff", cliffs)
+	TerrainShape.keep_away(forests, roots, CLEARING)
+	TerrainShape.keep_away(forests, cliffs, CLEARING)
+	TerrainShape.drop_specks(forests, WorldMapBuilder.MIN_PATCH)
+	map.add_terrain("forest", forests)
 	map.add_terrain("snow", map.blobs(SNOW, noise))
 	map.add_terrain("waste", map.blobs(WASTE, noise))
 	map.paint_ground()
 	var bridge := _add_bridge(map)
 	map.open_cell(passage)
 	map.add_object(ICONS + "hanataka.tscn", HANATAKA)
-	map.add_object(ICONS + "village.tscn", VILLAGE_DOOR)
-	map.add_object(ICONS + "root_gate.tscn", passage)
-	map.add_object(ICONS + "spring.tscn", SPRING)
+	map.add_object(ICONS + "village_site.tscn", VILLAGE_DOOR)
+	map.add_object(ICONS + "root_gate_site.tscn", passage)
+	map.add_object(ICONS + "spring_site.tscn", SPRING)
 	map.reserve(Rect2i(VILLAGE_DOOR + Vector2i(-3, -4), Vector2i(7, 7)))
-	map.scatter_icons("forest", LOOSE_TREES[0], LOOSE_TREES[1], LOOSE_TREES[2])
-	map.scatter_icons("crags", LOOSE_CRAGS[0], LOOSE_CRAGS[1], LOOSE_CRAGS[2])
+	for sight: Array in SIGHTS:
+		map.add_checked(ICONS + sight[0] + ".tscn", sight[1])
+	map.scatter_icons("grove", LOOSE_TREES[0], LOOSE_TREES[1], LOOSE_TREES[2])
+	map.scatter_icons("mountain", LOOSE_CRAGS[0], LOOSE_CRAGS[1], LOOSE_CRAGS[2])
 	map.add_exit("ExitVillage", Rect2i(VILLAGE_DOOR, Vector2i.ONE), VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitPassage", Rect2i(passage, Vector2i.ONE), KOHAKU_MAP, KOHAKU_ARRIVAL, Vector2i.DOWN,
 			LOCKED_ROAD, "quest_parcel")
@@ -110,17 +131,29 @@ func _initialize() -> void:
 	map.add_ambience()
 	map.add_mini_hero(START, HERO_OFFSET, HERO_SHADOW)
 	map.add_world_hud(HANATAKA)
+	map.add_place_sign("MAP_VILLAGE", VILLAGE_DOOR, SIGN_LIFT.x)
+	map.add_place_sign("MAP_KOHAKU", passage, SIGN_LIFT.y)
+	WorldPainting.dress(map, _root_curves(), PAINTED_ROAD + [Vector2(passage) + Vector2(0.5, 0.8)])
 	map.save(SCENE_PATH)
 	quit()
 
 
-func _add_roots(map: WorldMapBuilder) -> void:
+## Osie korzeni dla malarza: [punkty, szerokość na początku, szerokość na końcu].
+func _root_curves() -> Array:
+	var curves: Array = ROOTS.map(func(points: Array) -> Array: return [points, ROOT_WIDTH.x, ROOT_WIDTH.y])
+	curves.append_array(BRANCHES.map(func(points: Array) -> Array: return [points, BRANCH_WIDTH.x, BRANCH_WIDTH.y]))
+	return curves
+
+
+func _add_roots(map: WorldMapBuilder) -> Dictionary:
 	var roots := {}
 	for points: Array in ROOTS:
 		roots.merge(PathShape.cells_tapered(_typed(points), ROOT_WIDTH.x, ROOT_WIDTH.y))
 	for points: Array in BRANCHES:
 		roots.merge(PathShape.cells_tapered(_typed(points), BRANCH_WIDTH.x, BRANCH_WIDTH.y))
-	map.add_terrain("root", _inside(roots, map.vertices()))
+	roots = _inside(roots, map.vertices())
+	map.add_terrain("root", roots)
+	return roots
 
 
 ## Morze wokół lądu razem z rzeką i jeziorami: ten sam teren, więc ujście rzeki łączy się bez szwu.

@@ -47,7 +47,12 @@ func add_plaza(center: Vector2i, radius: Vector2i) -> void:
 ## `fall_px` = gdzie wpada wodospad. Wołane po namalowaniu całej wody; węzeł stoi zaraz za warstwami kafelków,
 ## więc pomost, most i postacie są nad nim.
 func add_living_water(mask_path: String, skip := {}, fall_px := Vector2.INF) -> void:
-	var texture := ImageTexture.create_from_image(WaterMask.from_ground(ground, size, skip))
+	place_living_water(WaterMask.from_ground(ground, size, skip), mask_path, fall_px)
+
+
+## Żywa woda z gotowej maski (WaterMask.bake).
+func place_living_water(mask: Image, mask_path: String, fall_px := Vector2.INF) -> void:
+	var texture := ImageTexture.create_from_image(mask)
 	var err := ResourceSaver.save(texture, mask_path, ResourceSaver.FLAG_COMPRESS)
 	assert(err == OK, "Nie zapisano maski wody")
 	texture.take_over_path(mask_path)

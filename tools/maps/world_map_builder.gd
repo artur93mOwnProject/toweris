@@ -9,6 +9,7 @@ const WORLD_DIR := "res://scenes/world/objects/world/"
 const MINI_FRAMES := "res://data/sprites/hero_mini_frames.tres"
 const ENCOUNTERS_SCRIPT := "res://scripts/encounters/random_encounters.gd"
 const VIEW_SCRIPT := "res://scripts/worldmap/landmark_view.gd"
+const SIGN_SCRIPT := "res://scripts/worldmap/place_sign.gd"
 const HUD_SCRIPT := "res://scripts/worldmap/world_hud.gd"
 const ICON_SIZE := 2  ## ikona lasu i gór zajmuje 2×2 kratki
 
@@ -35,6 +36,18 @@ func scatter_icons(scene_name: String, area: Rect2i, step: int, chance: float, m
 			var cell := Vector2i(x + rng.randi() % step, y + rng.randi() % step)
 			if rng.randf() < chance:
 				place_icon(scene_name, cell, margin)
+
+
+## Nazwa miejsca nad wejściem w `cell`, widoczna z bliska (PlaceSign); `lift` = ile pikseli nad kratką.
+func add_place_sign(place_key: String, cell: Vector2i, lift: int) -> void:
+	var sign := Node2D.new()
+	sign.name = "Sign" + place_key.to_pascal_case()
+	sign.set_script(load(SIGN_SCRIPT))
+	sign.set("place_key", place_key)
+	sign.set("lift", lift)
+	sign.position = Grid.to_position(cell)
+	root.add_child(sign)
+	sign.owner = root
 
 
 func add_encounters(table_path: String) -> void:
