@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://40kqcqhs4w5p"
-path="res://.godot/imported/mine_yard_terrain.png-41db6d4b91d4aae04ec3fd5c22f4e88f.ctex"
+uid="uid://bd0fs6ml8utyl"
+path="res://.godot/imported/kohaku.png-1033aa0d11d082b647800376d45849c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/mine_yard_terrain.png"
-dest_files=["res://.godot/imported/mine_yard_terrain.png-41db6d4b91d4aae04ec3fd5c22f4e88f.ctex"]
+source_file="res://art/pixellab/world/patches/kohaku.png"
+dest_files=["res://.godot/imported/kohaku.png-1033aa0d11d082b647800376d45849c8.ctex"]
 
 [params]
 

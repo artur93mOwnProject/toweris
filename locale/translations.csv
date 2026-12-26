@@ -302,19 +302,19 @@ TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi w
 TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
 TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
 TEACH_NOTHING_TAG,-,-
-EXIT_LOCKED_ROAD,"A tunnel under the root. The road to the capital goes on from here. I'm not ready to go that far yet.",Tunel pod korzeniem. Dalej prowadzi droga do stolicy. Nie jestem jeszcze gotów iść tak daleko.
+EXIT_LOCKED_ROAD,"That must be Kohaku, the amber town. Before I go that far, I'll ask the old man in the Erabara shop if he needs anything.","To pewnie Kohaku, miasteczko bursztynu. Zanim pójdę tak daleko, zapytam starca w sklepie w Erabarze, czy czegoś nie potrzebuje."
 NAME_INNKEEPER,Innkeeper,Karczmarka
 ITEM_PARCEL,Parcel,Paczka
 ITEM_PARCEL_DESC,A parcel for the innkeeper in Kohaku.,Paczka dla karczmarki w Kohaku.
 PARCEL_ASK_1,"Heading out into the world, are you? I could use a favor.",Ruszasz w świat? Przyda mi się przysługa.
-PARCEL_ASK_2,"Take this parcel to the innkeeper in Kohaku, past the tunnel under the root. She will pay you for the trouble.","Zanieś tę paczkę karczmarce w Kohaku, za tunelem pod korzeniem. Zapłaci ci za fatygę."
+PARCEL_ASK_2,"Take this parcel to the innkeeper in Kohaku, at the foot of the great root in the east. She will pay you for the trouble.","Zanieś tę paczkę karczmarce w Kohaku, u stóp wielkiego korzenia na wschodzie. Zapłaci ci za fatygę."
 PARCEL_ASK_3,Kohaku? On my way!,Kohaku? Już idę!
 INNKEEPER_PARCEL_1,A parcel from the old man in Erabara? At last!,Paczka od starca z Erabary? Nareszcie!
 INNKEEPER_PARCEL_2,"Here, 15 gold. You have walked a long way for it.","Proszę, 15 sztuk złota. Niezły kawał drogi za tobą."
 INNKEEPER_PARCEL_3,Thanks! So this is Kohaku...,Dziękuję! A więc to jest Kohaku...
 INNKEEPER_AFTER,"We live off resin and amber here. Tired? A bed is 5 gold.","Żyjemy tu z żywicy i bursztynu. Zmęczony? Łóżko kosztuje 5 sztuk złota."
 INNKEEPER_WELCOME,"Welcome to Kohaku, traveler.","Witaj w Kohaku, wędrowcze."
-EXIT_LOCKED_CAPITAL,"The road to the capital. The guard will not let me pass yet.","Droga do stolicy. Strażniczka jeszcze mnie nie przepuści."
+EXIT_LOCKED_CAPITAL,"The road to the capital runs under the root. The guard will not let me pass yet.","Droga do stolicy prowadzi pod korzeniem. Strażniczka jeszcze mnie nie przepuści."
 INN_TITLE,Kohaku inn,Karczma w Kohaku
 INN_REST,Rest for the night,Nocleg
 INN_REST_DESC,Full HP and SP.,Pełne HP i SP.
@@ -386,7 +386,7 @@ FOREMAN_AFTER_1,"Mind the carts! We have a week of work to catch up on.","Uwaga 
 FOREMAN_WAITING_1,"The boar is at the spring, on the far side. When it charges, stand firm!","Odyniec siedzi przy źródle, po drugiej stronie. Gdy zaszarżuje, stój twardo!"
 FOREMAN_QUEST_1,"Stop! The hollow is closed. An old boar broke through the wall and beasts came in after it.","Stój! Sztolnia zamknięta. Stary odyniec przebił ścianę, a za nim wlazły potwory."
 FOREMAN_QUEST_2,"A week without amber, and the whole town sits idle. The guild says: wait a month.","Tydzień bez bursztynu i całe miasteczko siedzi bezczynnie. Gildia każe czekać miesiąc."
-FOREMAN_QUEST_3,"You came here alone, past the root? Hm. Then you can hold a weapon.","Przyszedłeś tu sam, pod korzeniem? Hm. Czyli umiesz trzymać broń."
+FOREMAN_QUEST_3,"You came here alone, through the wilds? Hm. Then you can hold a weapon.","Przyszedłeś tu sam, przez dzicz? Hm. Czyli umiesz trzymać broń."
 FOREMAN_QUEST_4,"Drive the boar out and the rest will follow. I'll open the gate for you.","Przepędź odyńca, a reszta pójdzie za nim. Otworzę ci bramę."
 FOREMAN_HELLO_1,"No visitors. The hollow is closed.","Nie ma zwiedzania. Sztolnia zamknięta."
 NAME_MINER,"Amber Miner","Górnik"
@@ -427,12 +427,11 @@ BOY_TALK_1,"I'm a Cruxer! She is the boar. We swap after lunch.","Jestem Cruxere
 DOG_TALK_1,"Woof!","Hau!"
 HEN_TALK_1,"Cluck?","Ko?"
 CAT_TALK_1,"Meow.","Miau."
-MAP_MINE_YARD,"Mine Yard","Plac przed sztolnią"
-INNKEEPER_PARCEL_4,"Looking for work? The amber hollow has been closed for a week. Ask the Foreman, north of town.","Szukasz roboty? Sztolnia bursztynu od tygodnia stoi zamknięta. Zapytaj Sztygara, na północ od miasteczka."
+INNKEEPER_PARCEL_4,"Looking for work? The amber hollow has been closed for a week. Ask the Foreman by the gate in the root.","Szukasz roboty? Sztolnia bursztynu od tygodnia stoi zamknięta. Zapytaj Sztygara przy bramie w korzeniu."
 GUARD_OPEN_1,"You are the kid who kicked the boar? The bard will not stop singing about it.","To ty przegoniłeś odyńca? Bard nie przestaje o tym śpiewać."
 GUARD_OPEN_2,"The guild sent word at last: the exam is on. The road to the capital is open.","Gildia wreszcie dała znać: egzamin się odbędzie. Droga do stolicy jest otwarta."
 GUARD_OPEN_3,"The capital... Dad walked this road too.","Stolica... Tata też szedł tą drogą."
-GUARD_OPEN_4,"It is a long walk. If you have business left in Kohaku, finish it first.","To długa droga. Jeśli masz jeszcze coś do zrobienia w Kohaku, zrób to najpierw."
+GUARD_OPEN_4,"It runs under the root and it is a long walk. If you have business left in Kohaku, finish it first.","Prowadzi pod korzeniem i jest długa. Jeśli masz jeszcze coś do zrobienia w Kohaku, zrób to najpierw."
 GUARD_AFTER_1,"The road is open. Good luck at the exam!","Droga jest otwarta. Powodzenia na egzaminie!"
 QUEST_CAPITAL_GOAL,"Road to the capital","Droga do stolicy"
 DEMO_END_SLIDE_1,"Behind him: a village, a root, and one very angry boar.","Za nim: wioska, korzeń i jeden bardzo zły odyniec."

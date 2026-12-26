@@ -1,10 +1,11 @@
 extends TestCase
-## Kohaku i pierwsza misja: tunel w obie strony (otwiera go paczka od starca), paczka od przyjęcia
+## Kohaku i pierwsza misja: wejście z mapy świata (otwiera je paczka od starca), droga pod korzeniem, paczka od przyjęcia
 ## do oddania, cel na mapie prowadzący ze sklepu do karczmarki.
 
 const WORLD := "res://scenes/world/world.tscn"
 const PASSAGE := "res://scenes/world/passage.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
+const ENDING := "res://scenes/intro/demo_end.tscn"
 const SHOP := "res://scenes/world/shop.tscn"
 const INN := "res://scenes/world/inn.tscn"
 const PARCEL: Item = preload("res://data/items/parcel.tres")
@@ -12,29 +13,29 @@ const SHOPKEEPER: Talk = preload("res://data/talks/shopkeeper.tres")
 const INNKEEPER: Talk = preload("res://data/talks/innkeeper.tres")
 
 
-func test_tunnel_opens_with_the_parcel() -> void:
-	var exit := _exit(WORLD, PASSAGE)
-	assert_true(exit != null, "mapa świata prowadzi pod korzeń, a stamtąd do Kohaku")
+func test_town_opens_with_the_parcel() -> void:
+	var exit := _exit(WORLD, KOHAKU)
+	assert_true(exit != null, "do miasteczka wchodzi się prosto z mapy świata")
 	assert_true(exit.is_open(func(flag: String) -> bool: return flag == "quest_parcel"))
 	assert_false(exit.is_open(func(_flag: String) -> bool: return false))
 
 
-func test_tunnel_works_both_ways() -> void:
-	var there := _exit(WORLD, PASSAGE)
-	var back := _exit(KOHAKU, PASSAGE)
-	assert_true(there != null and back != null, "tunel w obie strony")
-	assert_true(back.is_open(func(_flag: String) -> bool: return false), "powrót zawsze otwarty")
-	assert_eq(_spawn(PASSAGE, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod wylot na mapie świata")
-	assert_eq(_spawn(PASSAGE, KOHAKU), back.cells.position + Vector2i.DOWN, "przybycie pod wylot w miasteczku")
+func test_town_road_works_both_ways() -> void:
+	var there := _exit(WORLD, KOHAKU)
+	var back := _exit(KOHAKU, WORLD)
+	assert_true(back != null and back.is_open(func(_flag: String) -> bool: return false), "powrót zawsze otwarty")
+	assert_eq(_spawn(KOHAKU, WORLD), there.cells.position + Vector2i.DOWN, "powrót pod miasteczko na mapie świata")
+	assert_true(back.cells.has_point(_spawn(WORLD, KOHAKU) + Vector2i.DOWN), "przybycie na południową drogę")
 
 
-## Korzeń przechodzi się na wylot: od zachodu wchodzi się lewym wylotem, a do Kohaku wychodzi prawym.
+## Do stolicy idzie się na wylot przez korzeń: lewym wylotem od Kohaku, prawym w krainie stolicy.
 func test_passage_leads_to_the_other_side_of_the_root() -> void:
-	var west := _exit(PASSAGE, WORLD)
-	var east := _exit(PASSAGE, KOHAKU)
-	assert_true(west.cells.end.x < east.cells.position.x, "Kohaku leży na wschód od wejścia")
-	assert_true(west.cells.has_point(_spawn(WORLD, PASSAGE) + Vector2i.DOWN), "ze świata wchodzi się lewym wylotem")
-	assert_true(east.cells.has_point(_spawn(KOHAKU, PASSAGE) + Vector2i.DOWN), "z Kohaku prawym")
+	var road := _exit(KOHAKU, PASSAGE)
+	var west := _exit(PASSAGE, KOHAKU)
+	var east := _exit(PASSAGE, ENDING)
+	assert_true(west.cells.end.x < east.cells.position.x, "stolica leży na wschód od Kohaku")
+	assert_true(west.cells.has_point(_spawn(KOHAKU, PASSAGE) + Vector2i.DOWN), "z Kohaku wchodzi się lewym wylotem")
+	assert_true(road.cells.has_point(_spawn(PASSAGE, KOHAKU) + Vector2i.RIGHT), "powrót na wschodnią drogę")
 
 
 func test_inn_door_works_both_ways() -> void:

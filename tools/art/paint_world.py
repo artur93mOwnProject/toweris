@@ -34,8 +34,8 @@ BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
 # Pusta maska = zajęte kratki gór z zapasem na szczyty nad nimi.
 PATCHES = {
     "spring": ((840, 1004, 128, 128), [(53.4, 64.4, 4.2, 5.4)]),
-    "gate": ((1448, 1192, 128, 128), [(92.4, 76.8, 4.2, 4.3)]),
     "village": ((568, 1224, 160, 136), [(37, 78, 7, 5)]),
+    "kohaku": ((1392, 1264, 160, 136), [(88.6, 80.6, 7.2, 5.9)]),
     "range_west": ((460, 1076, 200, 164), []),
     "range_middle": ((1000, 1292, 160, 136), []),
     "range_east": ((1184, 1312, 200, 196), []),
@@ -352,7 +352,7 @@ class Painter:
         return ndimage.gaussian_filter(area.astype(float), 6) > 0.4
 
     def patches(self) -> None:
-        """Miejsca wmalowane w teren przez PixelLab (inpaint na wycinku obrazu): źródło, tunel, wioska, pasma gór.
+        """Miejsca wmalowane w teren przez PixelLab (inpaint na wycinku obrazu): źródło, wioska, Kohaku, pasma gór.
         `--crops` zapisuje wycinki i maski do wysłania, zamiast wklejać gotowe."""
         for name, ((x, y, w, h), rects) in PATCHES.items():
             box = (slice(y, y + h), slice(x, x + w))

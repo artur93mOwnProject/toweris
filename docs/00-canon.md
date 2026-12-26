@@ -18,7 +18,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - Mapa świata w miniaturze jak w JRPG (mały bohater, miejsca jako ikony). W środku ogromna Hanataka z pniem w chmurach;
   jej korzenie dzielą ląd na krainy i dają wodę oraz surowce. Świat kończy się morzem.
 
-- **Kohaku:** miasteczko zbieraczy bursztynu za tunelem pod korzeniem, w krainie stolicy; pierwszy przystanek w drodze na egzamin.
+- **Kohaku:** miasteczko zbieraczy bursztynu u stóp wielkiego korzenia; z niego wchodzi się do sztolni w korzeniu, a pod korzeniem biegnie droga do stolicy. Pierwszy przystanek w drodze na egzamin.
 
 ## Fabuła
 - **Cruxerzy** to wojownicy, którzy wspinają się na Hanatakę. Potrzebna jest licencja z egzaminu Gildii Cruxerów: Liść Hanataki (odznaka na szalu, klucz do drzwi drzewa) i Karta Cruxera. Szale to tradycja Cruxerów.

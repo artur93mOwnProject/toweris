@@ -1,5 +1,5 @@
 extends SceneTree
-## Buduje sztolnię bursztynu (scenes/world/hollow.tscn) w korzeniu za Kohaku: wejście od południa, pętla
+## Buduje sztolnię bursztynu (scenes/world/hollow.tscn) w korzeniu nad Kohaku: wejście od południa, pętla
 ## czterech komór i źródło strumienia na północy, przy którym żeruje Stary Odyniec.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_hollow.gd [-- --force]
@@ -10,8 +10,8 @@ const SIZE := Vector2i(64, 48)
 const SEED := 23
 const NOISE_FREQUENCY := 0.16
 const OVERSCAN := 6
-const YARD := "res://scenes/world/mine_yard.tscn"
-const YARD_ARRIVAL := Vector2i(23, 10)  ## pod wejściem do sztolni (build_mine_yard.gd wypisuje tę kratkę)
+const KOHAKU := "res://scenes/world/kohaku.tscn"
+const KOHAKU_ARRIVAL := Vector2i(8, 14)  ## pod bramą w korzeniu (build_kohaku.gd)
 const ENTRANCE_X := 32
 
 const ROOMS := [
@@ -83,7 +83,7 @@ func _initialize() -> void:
 	map.paint_ground()
 	var south := map.open_edge(Vector2i.DOWN)
 	var start := MapBuilder.arrival_cell(south, Vector2i.DOWN)
-	map.add_exit("ExitYard", south, YARD, YARD_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitKohaku", south, KOHAKU, KOHAKU_ARRIVAL, Vector2i.DOWN)
 	for cell in LANTERNS:
 		map.add_checked(OBJ + "village/lantern.tscn", cell)
 		map.add_bridge_sprite_at(GLOW, cell)
@@ -92,7 +92,7 @@ func _initialize() -> void:
 	var guards := _add_monsters(map)
 	_add_veins(map, guards)
 	map.scatter(SHROOM, SHROOM_CHANCE)
-	print("Przybycie z placu: ", start, "; wyjście: ", south)
+	print("Przybycie z Kohaku: ", start, "; wyjście: ", south)
 	map.report_leaks(start, [south] as Array[Rect2i])
 	var ambience: Node = (load(AMBIENCE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	map.root.add_child(ambience)

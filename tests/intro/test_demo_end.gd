@@ -1,6 +1,7 @@
 extends TestCase
 ## Zakończenie dema: droga do stolicy, ruch napisów końcowych i ich treść.
 
+const PASSAGE := "res://scenes/world/passage.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const ENDING := "res://scenes/intro/demo_end.tscn"
 const GUARD: Talk = preload("res://data/talks/guard.tres")
@@ -25,7 +26,7 @@ func test_guard_opens_the_road_after_the_boar() -> void:
 
 
 func test_save_stays_on_the_map() -> void:
-	var map := (load(KOHAKU) as PackedScene).instantiate()
+	var map := (load(PASSAGE) as PackedScene).instantiate()
 	var road := map.get_node("ExitCapital") as MapExit
 	assert_true(road.is_ending)
 	var obstacles := map.get_node("Obstacles") as TileMapLayer
@@ -80,7 +81,7 @@ func _goals() -> Array[MapGoal]:
 
 func _road() -> MapInfo.Exit:
 	for exit in MapAtlas.info(KOHAKU).exits:
-		if exit.target == ENDING:
+		if exit.target == PASSAGE:
 			return exit
 	return null
 

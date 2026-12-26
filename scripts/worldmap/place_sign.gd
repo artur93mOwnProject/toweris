@@ -1,6 +1,6 @@
 class_name PlaceSign
 extends Node2D
-## Nazwa miejsca, do którego można wejść z mapy świata (wioska, tunel): pojawia się, gdy bohater jest blisko
+## Nazwa miejsca, do którego można wejść z mapy świata (Erabara, Kohaku): pojawia się, gdy bohater jest blisko
 ## (poza walką i dialogiem),
 ## a złota strzałka pod nią kołysze się nad wejściem. Miejsca bez podpisu są tylko do oglądania.
 

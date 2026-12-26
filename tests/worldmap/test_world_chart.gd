@@ -46,12 +46,12 @@ func test_terrain_numbers_match_the_tileset() -> void:
 		assert_eq(T.keys()[i + 1], WorldMapBuilder.TERRAINS[i].to_upper(), "źródło %d" % (i + 1))
 
 
-func test_start_region_is_closed_and_leads_to_the_passage() -> void:
+func test_start_region_is_closed_and_leads_to_kohaku() -> void:
 	var map := (load(WORLD) as PackedScene).instantiate()
 	var collision := MapCollision.new(map)
 	var reach := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
-	var passage: Node2D = map.get_node("ExitPassage")
-	assert_true(reach.has(Grid.to_cell(passage.position)), "da się dojść do przejścia pod korzeniem")
+	var kohaku: Node2D = map.get_node("ExitKohaku")
+	assert_true(reach.has(Grid.to_cell(kohaku.position)), "da się dojść do Kohaku")
 	var hanataka := Grid.to_cell((map.get_node("Hanataka") as Node2D).position)
 	for c: Vector2i in reach:
 		if c.y < hanataka.y or (c.x > hanataka.x + 32):
@@ -59,7 +59,7 @@ func test_start_region_is_closed_and_leads_to_the_passage() -> void:
 			break
 	var chart := WorldChart.from_layers(map.get_node("Ground"), map.get_node("Obstacles"))
 	chart.discover(collision.hero_cell)
-	assert_true(chart.is_discovered(Grid.to_cell(passage.position) + Vector2i.DOWN), "most łączy oba brzegi rzeki")
+	assert_true(chart.is_discovered(Grid.to_cell(kohaku.position) + Vector2i.DOWN), "most łączy oba brzegi rzeki")
 	assert_false(chart.is_discovered(hanataka + Vector2i(46, 20)), "kraina stolicy pod chmurami")
 	map.free()
 

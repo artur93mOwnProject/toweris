@@ -2,7 +2,6 @@ extends TestCase
 ## Rozdział Kohaku: droga do sztolni, bursztyn i Stary Odyniec, od przyjęcia zadań do nagród.
 
 const KOHAKU := "res://scenes/world/kohaku.tscn"
-const YARD := "res://scenes/world/mine_yard.tscn"
 const HOLLOW := "res://scenes/world/hollow.tscn"
 const AMBER: Item = preload("res://data/items/amber.tres")
 const BOOTS: Item = preload("res://data/items/leather_boots.tres")
@@ -40,9 +39,7 @@ func test_foreman_waits_until_the_parcel_is_delivered() -> void:
 
 
 func test_foreman_opens_the_mine() -> void:
-	assert_true(MapAtlas.info(KOHAKU).exits.any(func(e: MapInfo.Exit) -> bool: return e.target == YARD), "plac jest za miasteczkiem")
-	assert_false(MapAtlas.info(KOHAKU).exits.any(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW), "do sztolni nie wchodzi się z miasta")
-	var exits := MapAtlas.info(YARD).exits.filter(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW)
+	var exits := MapAtlas.info(KOHAKU).exits.filter(func(e: MapInfo.Exit) -> bool: return e.target == HOLLOW)
 	assert_eq(exits.size(), 1)
 	assert_false(exits[0].is_open(_has))
 	assert_eq(_talk(FOREMAN).marker, TalkRule.Marker.QUEST)

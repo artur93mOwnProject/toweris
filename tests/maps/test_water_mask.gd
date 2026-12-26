@@ -4,7 +4,7 @@ extends TestCase
 const SIZE := Vector2i(20, 16)
 const LAND_ROWS := 3
 const PAINTED: Array[String] = ["Painting", "PlacePainting", "Hangings"]
-const WATER_MAPS: Array[String] = ["res://scenes/world/world.tscn", "res://scenes/world/mine_yard.tscn", "res://scenes/world/pond.tscn", "res://scenes/world/village.tscn",
+const WATER_MAPS: Array[String] = ["res://scenes/world/world.tscn", "res://scenes/world/pond.tscn", "res://scenes/world/village.tscn",
 		"res://scenes/world/kohaku.tscn"]
 
 

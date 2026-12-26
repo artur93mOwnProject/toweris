@@ -1,8 +1,8 @@
 extends SceneTree
-## Buduje mapę miasteczka Kohaku (scenes/world/kohaku.tscn) za tunelem pod korzeniem: ściana korzenia
-## w północno-zachodnim rogu i wzdłuż zachodu, wylot tunelu, droga przez owalny rynek z karczmą,
-## strumień ze źródła przy sztolni (płynie z placu na północy, build_mine_yard.gd) z mostkiem i domy na różnych głębokościach. Wyjścia: tunel = mapa świata,
-## wschód = droga do stolicy (kończy demo; otwiera ją strażnik po Starym Odyńcu), drzwi karczmy = wnętrze (build_village_rooms.gd). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
+## Buduje mapę miasteczka Kohaku (scenes/world/kohaku.tscn) u stóp korzenia: ściana korzenia
+## w północno-zachodnim rogu i wzdłuż zachodu, wejście do sztolni w korzeniu, droga przez owalny rynek z karczmą,
+## strumień z mostkiem i domy na różnych głębokościach. Wyjścia: południe = mapa świata,
+## brama w korzeniu = sztolnia (otwiera ją Sztygar), wschód = droga do stolicy pod korzeniem (build_passage.gd; otwiera ją strażnik po Starym Odyńcu), drzwi karczmy = wnętrze (build_village_rooms.gd). Domy i sprzęty tymczasowo z Erabary (art/TODO.md).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_kohaku.gd [-- --force]
 
@@ -16,31 +16,35 @@ const OBJ := "res://scenes/world/objects/village/"
 const ROOT_GATE := "res://scenes/world/objects/world/root_gate_site.tscn"
 
 const PASSAGE_MAP := "res://scenes/world/passage.tscn"
-const PASSAGE_ARRIVAL := Vector2i(27, 22)  # przy prawym wylocie w korzeniu (build_passage.gd wypisuje tę kratkę)
+const PASSAGE_ARRIVAL := Vector2i(8, 22)  # przy lewym wylocie w korzeniu (build_passage.gd wypisuje tę kratkę)
+const WORLD_MAP := "res://scenes/world/world.tscn"
+const WORLD_ARRIVAL := Vector2i(91, 86)  # pod miasteczkiem na mapie świata (build_world.gd)
+const HOLLOW_MAP := "res://scenes/world/hollow.tscn"
+const HOLLOW_ARRIVAL := Vector2i(32, 46)  # tuż za bramą (build_hollow.gd)
+const LOCKED_HOLLOW := "res://data/dialogues/locked_hollow.tres"
+const HOLLOW_FLAG := "quest_boar"  ## bramę otwiera Sztygar
+const BARRICADE := "res://scenes/world/objects/mine/barricade.tscn"  ## znika, gdy Sztygar otworzy bramę
 const INN_MAP := "res://scenes/world/inn.tscn"
 const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd)
 const INN_DOOR := Vector2i(27, 17)
-const YARD_MAP := "res://scenes/world/mine_yard.tscn"
-const YARD_ARRIVAL := Vector2i(20, 26)  # przed południowym wyjściem placu (build_mine_yard.gd)
-const DEMO_END := "res://scenes/intro/demo_end.tscn"  ## na razie droga do stolicy kończy demo
 const CAPITAL_FLAG := "capital_road_open"  ## drogę otwiera strażnik (data/talks/guard.tres)
 const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 
 const GATE_COLUMN := 8
-const GATE_ROWS := Vector2i(6, 18)  ## w tych rzędach leży stopa ściany korzenia z tunelem
+const GATE_ROWS := Vector2i(6, 18)  ## w tych rzędach leży stopa ściany korzenia z bramą sztolni
 ## Korzeń: [środek, półosie].
 const ROOT := [[Vector2(4, 1), Vector2(13, 10)], [Vector2(17, -2), Vector2(8, 5.5)], [Vector2(-1, 18), Vector2(3.6, 13)], [Vector2(-1, 34), Vector2(5, 6)]]
 ## Oś korzenia dla malarza kory: schodzi z północy i skręca wzdłuż zachodniego brzegu; druga odnoga
 ## wznosi się na północny wschód i znika za lasem.
 const ROOT_AXES := [[[Vector2(22, -8), Vector2(9, 1), Vector2(0, 9), Vector2(-4, 20), Vector2(-3, 32), Vector2(-1, 44)], 13.0, 9.0],
 	[[Vector2(34, -9), Vector2(24, -3), Vector2(14, 1)], 9.0, 10.0]]
-## Drogi poza odcinkiem od tunelu (ten zaczyna się pod wylotem, którego rząd zależy od kształtu korzenia).
+## Drogi poza odcinkiem od bramy (ten zaczyna się pod nią, a jej rząd zależy od kształtu korzenia).
 const PATHS := [
 	[Vector2i(14, 21), Vector2i(20, 23), Vector2i(26, 22), Vector2i(33, 23), Vector2i(40, 23), Vector2i(46, 25),
 		Vector2i(52, 23), Vector2i(58, 23)],  # główna droga do stolicy
 	[Vector2i(20, 23), Vector2i(18, 27), Vector2i(19, 31)],  # do drewnianego domu
 	[Vector2i(41, 23), Vector2i(45, 19), Vector2i(47, 15)],  # do kamiennego domu
-	[Vector2i(42, 21), Vector2i(41, 15), Vector2i(42, 7), Vector2i(42, -6)],  # na północ, na plac przed sztolnią
+	[Vector2i(27, 23), Vector2i(28, 28), Vector2i(27, 33), Vector2i(28, 46)],  # na południe, na mapę świata
 	[Vector2i(41, 23), Vector2i(44, 29), Vector2i(47, 33)],  # do czerwonego domu
 ]
 const PATH_WIDTH := 3.0
@@ -66,7 +70,7 @@ const WOODS := [
 	[Vector2(22, 5), Vector2(4.5, 2.6)], [Vector2(27, 1), Vector2(4, 3.4)], [Vector2(18, 9), Vector2(2.4, 3)],  # u stóp korzenia
 	[Vector2(30, 5), Vector2(3.6, 3)], [Vector2(47, 1), Vector2(2.4, 2)],
 	[Vector2(55, 14), Vector2(3, 4)], [Vector2(55, 31), Vector2(3, 3.6)], [Vector2(55, 36), Vector2(4, 3)],
-	[Vector2(8, 34), Vector2(5, 3.6)], [Vector2(28, 36), Vector2(6, 2.8)], [Vector2(40, 37), Vector2(4, 2.4)],
+	[Vector2(8, 34), Vector2(5, 3.6)], [Vector2(21, 36), Vector2(4, 2.6)], [Vector2(33, 36), Vector2(3, 2.6)], [Vector2(41, 1), Vector2(4, 3.4)], [Vector2(40, 37), Vector2(4, 2.4)],
 	[Vector2(8, 27), Vector2(2.6, 2.4)],
 ]
 ## Drzewko zasłania bok skał przy drodze, gdzie trawiasta półka wyglądałaby na wejście.
@@ -98,22 +102,29 @@ const OBJECTS := [
 	["lantern", Vector2i(12, 18)],
 	["bench", Vector2i(16, 26)],
 	["hay_cart", Vector2i(24, 29)],
-	["flower_bed", Vector2i(30, 27)],
+	["flower_bed", Vector2i(32, 29)],
 	["flower_bed", Vector2i(50, 18)],
 	["fence", Vector2i(12, 29)],
+	["../mine/ore_cart", Vector2i(12, 15)],  # przed sztolnią
+	["../mine/amber_crates", Vector2i(13, 13)],
+	["../mine/campfire", Vector2i(6, 18)],
+	["../mine/drying_rack", Vector2i(16, 14)],
 ]
 ## Postacie: [scena, kratka].
 const FREED := "old_boar_defeated"
 ## Mieszkańcy: [scena, przystanki, spojrzenia, od flagi, do flagi]. Chodzi tylko tłum; kto daje zadania, stoi.
 const PEOPLE := [
 	["amber_keeper", [Vector2i(18, 19)], [Vector2i.DOWN], "", ""],
+	["foreman", [Vector2i(10, 14)], [Vector2i.DOWN], "", ""],
+	["miner_man", [Vector2i(4, 18)], [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN], "", FREED],
+	["miner_woman", [Vector2i(7, 18)], [Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP], "", FREED],
 	["guard", [Vector2i(52, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT], "", ""],
 	["bard", [Vector2i(25, 20)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
 	["grandmother", [Vector2i(22, 23), Vector2i(23, 19), Vector2i(17, 23)], [Vector2i.UP, Vector2i.UP, Vector2i.LEFT], "", ""],
 	["baker", [Vector2i(29, 19), Vector2i(20, 20), Vector2i(30, 24)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN], "", ""],
 	["peddler", [Vector2i(33, 21), Vector2i(40, 19), Vector2i(28, 23)], [Vector2i.UP, Vector2i.DOWN, Vector2i.DOWN], "", ""],
 	["swordsman", [Vector2i(45, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", ""],
-	["hooded", [Vector2i(5, 21)], [Vector2i.RIGHT, Vector2i.DOWN], "", ""],
+	["hooded", [Vector2i(50, 26)], [Vector2i.LEFT, Vector2i.DOWN], "", ""],
 	["girl", [Vector2i(27, 25), Vector2i(20, 26), Vector2i(23, 24), Vector2i(31, 25)], [], "", ""],
 	["boy", [Vector2i(28, 25), Vector2i(21, 26), Vector2i(24, 24), Vector2i(32, 24)], [], "", ""],
 	["dog", [Vector2i(26, 26), Vector2i(22, 26), Vector2i(25, 25), Vector2i(20, 24)], [], "", ""],
@@ -156,10 +167,9 @@ func _initialize() -> void:
 	map.seal_border(1)
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)
-	var start := gate + Vector2i.DOWN
+	var start := MapBuilder.arrival_cell(exits[0], Vector2i.DOWN)
 	map.report_leaks(start, exits)
-	print("Na plac przed sztolnią: ", exits)
-	print("Tunel: ", gate, "; przybycie ze świata: ", start)
+	print("Sztolnia: ", gate, "; przybycie ze świata: ", start, "; ze stolicy: ", MapBuilder.arrival_cell(exits[1], Vector2i.RIGHT))
 	map.add_ambience(true)
 	map.add_hero(start)
 	map.save(SCENE_PATH)
@@ -189,6 +199,7 @@ func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
 	for area in ROOF_BACKS:
 		map.reserve(area)
 	map.keep_in_view(map.add_object(ROOT_GATE, gate).covered_cells())
+	map.add_bridge_sprite_at(BARRICADE, gate)
 	map.keep_in_view([gate, gate + Vector2i.DOWN, gate + Vector2i.DOWN * 2] as Array[Vector2i])
 	for entry: Array in OBJECTS:
 		var cell: Vector2i = entry[1]
@@ -202,13 +213,12 @@ func _add_objects(map: HillMapBuilder, gate: Vector2i) -> void:
 ## Dodaje przejścia; zwraca obszary przejść na brzegu mapy (do sprawdzenia dziur w brzegu).
 func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
 	var east := map.edge_area(Vector2i.RIGHT)
-	var north := map.edge_area(Vector2i.UP)
-	map.add_exit("ExitTunnel", Rect2i(gate, Vector2i.ONE), PASSAGE_MAP, PASSAGE_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitYard", north, YARD_MAP, YARD_ARRIVAL, Vector2i.UP)
+	var south := map.edge_area(Vector2i.DOWN)
+	map.add_exit("ExitWorld", south, WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitHollow", Rect2i(gate, Vector2i.ONE), HOLLOW_MAP, HOLLOW_ARRIVAL, Vector2i.UP, LOCKED_HOLLOW, HOLLOW_FLAG)
 	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitCapital", east, DEMO_END, MapBuilder.arrival_cell(east, Vector2i.RIGHT), Vector2i.LEFT,
-			LOCKED_CAPITAL, CAPITAL_FLAG).set("is_ending", true)
-	return [east, north]
+	map.add_exit("ExitCapital", east, PASSAGE_MAP, PASSAGE_ARRIVAL, Vector2i.UP, LOCKED_CAPITAL, CAPITAL_FLAG)
+	return [south, east]
 
 
 func _stream_x(y: int) -> int:

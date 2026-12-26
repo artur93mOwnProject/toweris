@@ -77,13 +77,13 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Mapa lasu prologu w stylu stawu (gęste kępy, polany w słońcu, góry w rogach)
 - [x] Mapa świata (pierwszy region) w miniaturze, z losowymi walkami i opcją ich wyłączenia (`data/encounters/`)
 - [ ] Miasteczko po drodze, pierwsze misje (Kohaku)
-  - [x] Plener Kohaku, tunel w obie strony, misja z paczką (starzec → karczmarka)
+  - [x] Plener Kohaku, wejście z mapy świata, misja z paczką (starzec → karczmarka)
   - [x] Wnętrze karczmy i płatny odpoczynek
   - [x] Misje z bursztynem i dzikiem, linijki celu w rogu, sztolnia bursztynu z czterema potworami (do oceny projektanta)
-  - [x] Plac przed sztolnią i Sztygar, chodzący mieszkańcy, wnętrze karczmy, portrety w rozmowach, ciosy potworów (do oceny projektanta)
+  - [x] Sztygar przy bramie do sztolni w Kohaku, chodzący mieszkańcy, wnętrze karczmy, portrety w rozmowach, ciosy potworów (do oceny projektanta)
   - [ ] Własna grafika miasteczka (`art/TODO.md`, punkt 9)
-- [x] Nowy wygląd mapy świata: wypukłe korzenie, pasma gór, wmalowane źródło, tunel i wioska, nazwy nad wejściami (śniegi i pustkowie później)
-- [x] Kohaku i plac przed sztolnią: korzenie, tunel, wejście do sztolni i źródło w stylu nowej mapy świata; w Kohaku także skały
+- [x] Nowy wygląd mapy świata: wypukłe korzenie, pasma gór, wmalowane źródło, wioska i Kohaku, nazwy nad wejściami (śniegi i pustkowie później)
+- [x] Kohaku: korzeń i wejście do sztolni w stylu nowej mapy świata; w Kohaku także skały
 - [x] Skały w Erabarze, lesie, nad stawem, na skałkach i przy domu w stylu Kohaku
 - [x] Przejście pod korzeniem jako osobna mapa (wejście z lewej, wyjście po drugiej stronie); sztolnia i przejście malowane jak korzeń na zewnątrz
 - [x] Zapis gry: z menu w każdej chwili, autozapis (nowa mapa, koniec zadania, boss), ekran tytułowy z Kontynuuj

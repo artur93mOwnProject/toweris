@@ -1,7 +1,7 @@
 extends SceneTree
 ## Buduje mapę świata Nemoto (scenes/world/world.tscn): ląd otoczony morzem, w środku pień Hanataki znikający
 ## w chmurach, a od niego korzenie, które dzielą ląd na krainy. Gotowa do gry jest kraina 1 (południowy
-## zachód): Erabara, rzeka spod korzenia, las, klify i tunel pod korzeniem do Kohaku w krainie stolicy (otwiera go paczka od starca).
+## zachód): Erabara, rzeka spod korzenia, las, klify i Kohaku u stóp wschodniego korzenia (otwiera je paczka od starca).
 ## Kroki mogą zacząć losową walkę (data/encounters/region_1.tres).
 ##
 ## Teren gracz widzi jako jeden obraz (WorldPainting), kafelki pod nim trzymają kolizje i krainy.
@@ -16,8 +16,8 @@ const ICONS := "res://scenes/world/objects/world/"
 const VILLAGE_MAP := "res://scenes/world/village.tscn"
 const VILLAGE_ARRIVAL := Vector2i(37, 1)  # północny brzeg wioski (build_village.gd wypisuje tę kratkę)
 const LOCKED_ROAD := "res://data/dialogues/locked_road.tres"
-const PASSAGE_MAP := "res://scenes/world/passage.tscn"
-const PASSAGE_ARRIVAL := Vector2i(8, 22)  # przy lewym wylocie w korzeniu (build_passage.gd wypisuje tę kratkę)
+const KOHAKU_MAP := "res://scenes/world/kohaku.tscn"
+const KOHAKU_ARRIVAL := Vector2i(27, 36)  # południowy brzeg miasteczka (build_kohaku.gd wypisuje tę kratkę)
 const BRIDGE_SCENE := "res://scenes/world/objects/village/bridge.tscn"
 
 const HANATAKA := Vector2i(80, 60)
@@ -53,8 +53,7 @@ const RIVER: Array[Vector2i] = [Vector2i(56, 69), Vector2i(54, 76), Vector2i(58,
 const RIVER_WIDTH := 2.0
 const SPRING := Vector2i(56, 67)
 const BRIDGE_ROW := 85  ## górny rząd mostu (2 kratki)
-const PASSAGE_X := 94  ## kolumna przejścia pod korzeniem
-const PASSAGE_ROWS := Vector2i(70, 87)
+const KOHAKU_DOOR := Vector2i(91, 85)  ## miasteczko u stóp korzenia (namalowane: PATCHES w paint_world.py)
 const PATH_WIDTH := 2.0
 ## Kępy terenu: [środek, półosie]
 const FORESTS := [
@@ -75,16 +74,16 @@ const WASTE := [[Vector2(132, 38), Vector2(34, 26)]]
 const LOOSE_TREES := [Rect2i(10, 64, 96, 46), 5, 0.3]  ## obszar, siatka, szansa
 const LOOSE_CRAGS := [Rect2i(100, 14, 52, 42), 7, 0.5]
 ## Ciekawe miejsca krainy 1 [?]: na razie tylko do oglądania. [ikona, kratka]
-const SIGN_LIFT := Vector2i(74, 42)  ## ile pikseli nad wejściem wisi nazwa: wioska, tunel
+const SIGN_LIFT := 74  ## ile pikseli nad wejściem wisi nazwa
 const CLEARING := 4  ## wolny pas (wierzchołki) między korzeniem, górami i lasem, żeby się nie zlewały
 const SIGHTS := [
 	["blossom_tree", Vector2i(50, 78)], ["ruins", Vector2i(62, 79)],
 	["hills", Vector2i(35, 78)], ["hills", Vector2i(47, 80)], ["hills", Vector2i(51, 72)], ["hills", Vector2i(62, 73)],
-	["hills", Vector2i(84, 78)], ["hills", Vector2i(88, 87)],
+	["hills", Vector2i(84, 78)],
 ]
-## Droga na obrazie (kratki, ułamki): łagodna krzywa od wioski przez most do tunelu.
+## Droga na obrazie (kratki, ułamki): łagodna krzywa od wioski przez most do Kohaku.
 const PAINTED_ROAD := [Vector2(40.5, 83.2), Vector2(41.2, 85.5), Vector2(45, 87.3), Vector2(50, 87.2), Vector2(56, 86),
-		Vector2(62, 87.3), Vector2(69.5, 89.6), Vector2(76, 86), Vector2(82, 82.4), Vector2(89, 82.6)]
+		Vector2(62, 87.3), Vector2(69.5, 89.6), Vector2(76, 86), Vector2(82, 82.6), Vector2(86.5, 84), Vector2(89.5, 87), Vector2(91.6, 87.2), Vector2(91.7, 85.8)]
 
 
 func _initialize() -> void:
@@ -98,8 +97,7 @@ func _initialize() -> void:
 	noise.frequency = 0.07
 	var roots := _add_roots(map)
 	_add_sea(map, noise)
-	var passage := _passage(map)
-	_add_paths(map, passage)
+	_add_paths(map)
 	var cliffs := map.blobs(CLIFFS, noise)
 	var forests := map.blobs(FORESTS, noise)
 	TerrainShape.keep_away(cliffs, roots, CLEARING)
@@ -112,28 +110,28 @@ func _initialize() -> void:
 	map.add_terrain("waste", map.blobs(WASTE, noise))
 	map.paint_ground()
 	var bridge := _add_bridge(map)
-	map.open_cell(passage)
 	map.add_object(ICONS + "hanataka.tscn", HANATAKA)
 	map.add_object(ICONS + "village_site.tscn", VILLAGE_DOOR)
-	map.add_object(ICONS + "root_gate_site.tscn", passage)
+	map.add_object(ICONS + "village_site.tscn", KOHAKU_DOOR)
 	map.add_object(ICONS + "spring_site.tscn", SPRING)
 	map.reserve(Rect2i(VILLAGE_DOOR + Vector2i(-3, -4), Vector2i(7, 7)))
+	map.reserve(Rect2i(KOHAKU_DOOR + Vector2i(-3, -4), Vector2i(7, 7)))
 	for sight: Array in SIGHTS:
 		map.add_checked(ICONS + sight[0] + ".tscn", sight[1])
 	map.scatter_icons("grove", LOOSE_TREES[0], LOOSE_TREES[1], LOOSE_TREES[2])
 	map.scatter_icons("mountain", LOOSE_CRAGS[0], LOOSE_CRAGS[1], LOOSE_CRAGS[2])
 	map.add_exit("ExitVillage", Rect2i(VILLAGE_DOOR, Vector2i.ONE), VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.DOWN)
-	map.add_exit("ExitPassage", Rect2i(passage, Vector2i.ONE), PASSAGE_MAP, PASSAGE_ARRIVAL, Vector2i.UP,
+	map.add_exit("ExitKohaku", Rect2i(KOHAKU_DOOR, Vector2i.ONE), KOHAKU_MAP, KOHAKU_ARRIVAL, Vector2i.UP,
 			LOCKED_ROAD, "quest_parcel")
 	map.report_leaks(START, [] as Array[Rect2i])
-	print("Przybycie z wioski: ", START, "; przejście pod korzeniem: ", passage, "; most: ", bridge)
+	print("Przybycie z wioski: ", START, "; z Kohaku: ", KOHAKU_DOOR + Vector2i.DOWN, "; most: ", bridge)
 	map.add_encounters(ENCOUNTERS)
 	map.add_ambience()
 	map.add_mini_hero(START, HERO_OFFSET, HERO_SHADOW)
 	map.add_world_hud(HANATAKA)
-	map.add_place_sign("MAP_VILLAGE", VILLAGE_DOOR, SIGN_LIFT.x)
-	map.add_place_sign("MAP_KOHAKU", passage, SIGN_LIFT.y)
-	WorldPainting.dress(map, _root_curves(), PAINTED_ROAD + [Vector2(passage) + Vector2(0.5, 0.8)])
+	map.add_place_sign("MAP_VILLAGE", VILLAGE_DOOR, SIGN_LIFT)
+	map.add_place_sign("MAP_KOHAKU", KOHAKU_DOOR, SIGN_LIFT)
+	WorldPainting.dress(map, _root_curves(), PAINTED_ROAD)
 	map.save(SCENE_PATH)
 	quit()
 
@@ -168,16 +166,12 @@ func _add_sea(map: WorldMapBuilder, noise: FastNoiseLite) -> void:
 
 
 ## Kratka przejścia: najniższy rząd ściany korzenia w kolumnie PASSAGE_X.
-func _passage(map: WorldMapBuilder) -> Vector2i:
-	return Vector2i(PASSAGE_X, map.root_foot(PASSAGE_X, PASSAGE_ROWS))
-
-
-func _add_paths(map: WorldMapBuilder, passage: Vector2i) -> void:
+func _add_paths(map: WorldMapBuilder) -> void:
 	var door := VILLAGE_DOOR
 	var bridge := Vector2i(RIVER[2].x, BRIDGE_ROW + 1)
 	map.add_walkway(Rect2i(door + Vector2i.DOWN, Vector2i(2, 4)))
-	map.add_path([door + Vector2i(1, 4), Vector2i(48, 87), bridge, Vector2i(70, 90), Vector2i(82, 82), passage + Vector2i(1, 4),
-			passage + Vector2i(1, 2)] as Array[Vector2i], PATH_WIDTH)
+	map.add_path([door + Vector2i(1, 4), Vector2i(48, 87), bridge, Vector2i(70, 90), Vector2i(82, 82), Vector2i(87, 83), Vector2i(89, 87),
+			KOHAKU_DOOR + Vector2i(1, 2)] as Array[Vector2i], PATH_WIDTH)
 	map.settle_paths()
 
 

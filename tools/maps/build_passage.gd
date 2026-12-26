@@ -1,6 +1,6 @@
 extends SceneTree
-## Buduje przejście wewnątrz korzenia (scenes/world/passage.tscn) między mapą świata a Kohaku. Tunel jest łukiem:
-## wchodzi się lewym wylotem od strony Erabary, a wychodzi prawym, już po drugiej stronie korzenia.
+## Buduje przejście wewnątrz korzenia (scenes/world/passage.tscn) na drodze z Kohaku do stolicy. Tunel jest łukiem:
+## wchodzi się lewym wylotem od strony Kohaku, a wychodzi prawym, już w krainie stolicy (na razie koniec dema).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_passage.gd [-- --force]
 
@@ -9,10 +9,9 @@ const SIZE := Vector2i(36, 24)
 const SEED := 31
 const NOISE_FREQUENCY := 0.16
 const OVERSCAN := 6
-const WORLD := "res://scenes/world/world.tscn"
-const WORLD_ARRIVAL := Vector2i(94, 81)  ## pod wylotem na mapie świata (build_world.gd)
 const KOHAKU := "res://scenes/world/kohaku.tscn"
-const KOHAKU_ARRIVAL := Vector2i(8, 14)  ## pod wylotem w miasteczku (build_kohaku.gd wypisuje tę kratkę)
+const KOHAKU_ARRIVAL := Vector2i(54, 23)  ## na wschodniej drodze miasteczka (build_kohaku.gd wypisuje tę kratkę)
+const DEMO_END := "res://scenes/intro/demo_end.tscn"  ## na razie droga do stolicy kończy demo
 
 const WEST_X := 8
 const EAST_X := 27
@@ -54,15 +53,15 @@ func _initialize() -> void:
 	var west := map.open_edge(Vector2i.DOWN, Rect2i(0, 0, half, SIZE.y))
 	var east := map.open_edge(Vector2i.DOWN, Rect2i(half, 0, half, SIZE.y))
 	var start := MapBuilder.arrival_cell(west, Vector2i.DOWN)
-	map.add_exit("ExitWorld", west, WORLD, WORLD_ARRIVAL, Vector2i.DOWN)
-	map.add_exit("ExitKohaku", east, KOHAKU, KOHAKU_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitKohaku", west, KOHAKU, KOHAKU_ARRIVAL, Vector2i.LEFT)
+	map.add_exit("ExitCapital", east, DEMO_END, MapBuilder.arrival_cell(east, Vector2i.DOWN), Vector2i.UP).set("is_ending", true)
 	for cell in LANTERNS:
 		map.add_checked(OBJ + "village/lantern.tscn", cell)
 		map.add_bridge_sprite_at(GLOW, cell)
 	for prop: Array in PROPS:
 		map.add_checked(OBJ + (prop[0] as String) + ".tscn", prop[1])
 	map.scatter(SHROOM, SHROOM_CHANCE)
-	print("Przybycie ze świata: ", start, "; z Kohaku: ", MapBuilder.arrival_cell(east, Vector2i.DOWN))
+	print("Przybycie z Kohaku: ", start, "; koniec dema: ", MapBuilder.arrival_cell(east, Vector2i.DOWN))
 	map.report_leaks(start, [west, east] as Array[Rect2i])
 	var ambience: Node = (load(AMBIENCE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	map.root.add_child(ambience)

@@ -1,7 +1,7 @@
 """Maluje ścianę korzenia Hanataki i skały na mapach miejsc (Kohaku, plac przed sztolnią) w stylu mapy świata.
 
 Wynik to przezroczysta nakładka (assets/world/<mapa>_terrain.png): kora z cieniem i kępkami trawy, a pod schodkowym
-brzegiem dawnych kafelków zwykła trawa. Wejścia i źródło są wmalowane przez PixelLab (PATCHES).
+brzegiem dawnych kafelków zwykła trawa. Wejścia są wmalowane przez PixelLab (PATCHES).
 
 Uruchomienie: python3 tools/art/paint_places.py [--crops] (układ zapisują generatory map: PlacePainting)
 """
@@ -25,16 +25,10 @@ ROCK = ["2b2622", "4a4139", "6b5f53", "8d8072", "ada08f", "cfc5b4"]  # szarobrą
 # mapa: {nazwa: ([x, y, szer., wys.] wycinka w pikselach, maska w kratkach [x, y, szer., wys.])}
 PATCHES = {
     "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6])},
-    "mine_yard": {
-        "mine": ([296, 44, 160, 140], [20.4, 4.4, 6.2, 5.0]),
-        "spring": ([112, 40, 128, 140], [8.6, 3.4, 4.8, 6.2]),
-    },
     "village": {}, "pond": {}, "rocks": {}, "home": {}, "forest_1": {},
 }
 
 
-# Źródła: [oczko, słup wody] jako prostokąty w pikselach mapy; oczko ożywia shader wody, słup ma własne klatki.
-SPRINGS = {"mine_yard": ((176, 124, 40, 36), (186, 73, 18, 55))}
 # Pasek trawy między wmalowaną ścieżką a drogą: [x, y, szerokość, wysokość], zasypany ziemią z rzędów poniżej.
 TRODDEN = {"kohaku": (126, 222, 34, 14)}
 
@@ -178,8 +172,6 @@ class RootPainter(Painter):
                 seen[box] |= mask
         if self.name in TRODDEN and "--crops" not in sys.argv:
             self._tread(*TRODDEN[self.name], seen)
-        if self.name in SPRINGS:
-            self._save_water(*SPRINGS[self.name])
         pixels = np.dstack([self.image.clip(0, 255), seen * 255]).astype(np.uint8)
         pixels[~seen] = 0
         Image.fromarray(pixels).save(OUTPUT / f"{self.name}_terrain.png", optimize=True)
@@ -193,13 +185,6 @@ class RootPainter(Painter):
         grass = (part[..., 1] > part[..., 0]) & (soil[..., 0] > soil[..., 1]) & (xs >= ragged) & (xs < w - ragged)
         part[grass] = soil[grass]
         seen[y:y + h, x:x + w] |= grass
-
-    def _save_water(self, pool: tuple, fall: tuple) -> None:
-        x, y, w, h = pool
-        water = self.water & ~self.root_mask
-        water[y:y + h, x:x + w] = self._is_blue(self.image[y:y + h, x:x + w])
-        Image.fromarray((water * 255).astype(np.uint8)).save(DIR / f"{self.name}_water.png")
-        self.save_fall(fall, OUTPUT / f"{self.name}_fall.png")
 
 
 for map_name in [a for a in sys.argv[1:] if not a.startswith("--")] or PATCHES:
