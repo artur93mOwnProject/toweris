@@ -27,9 +27,11 @@ const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 const GATE_COLUMN := 8
 const GATE_ROWS := Vector2i(6, 18)  ## w tych rzędach leży stopa ściany korzenia z tunelem
 ## Korzeń: [środek, półosie].
-const ROOT := [[Vector2(4, 1), Vector2(13, 10)], [Vector2(-1, 18), Vector2(3.6, 13)], [Vector2(-1, 34), Vector2(5, 6)]]
-## Oś korzenia dla malarza kory: schodzi z północy i skręca wzdłuż zachodniego brzegu.
-const ROOT_AXES := [[[Vector2(22, -8), Vector2(9, 1), Vector2(0, 9), Vector2(-4, 20), Vector2(-3, 32), Vector2(-1, 44)], 13.0, 9.0]]
+const ROOT := [[Vector2(4, 1), Vector2(13, 10)], [Vector2(17, -2), Vector2(8, 5.5)], [Vector2(-1, 18), Vector2(3.6, 13)], [Vector2(-1, 34), Vector2(5, 6)]]
+## Oś korzenia dla malarza kory: schodzi z północy i skręca wzdłuż zachodniego brzegu; druga odnoga
+## wznosi się na północny wschód i znika za lasem.
+const ROOT_AXES := [[[Vector2(22, -8), Vector2(9, 1), Vector2(0, 9), Vector2(-4, 20), Vector2(-3, 32), Vector2(-1, 44)], 13.0, 9.0],
+	[[Vector2(34, -9), Vector2(24, -3), Vector2(14, 1)], 9.0, 10.0]]
 ## Drogi poza odcinkiem od tunelu (ten zaczyna się pod wylotem, którego rząd zależy od kształtu korzenia).
 const PATHS := [
 	[Vector2i(14, 21), Vector2i(20, 23), Vector2i(26, 22), Vector2i(33, 23), Vector2i(40, 23), Vector2i(46, 25),
@@ -59,11 +61,14 @@ const HILLS := [
 	[[Vector2(57, -2), Vector2(7, 5)]],
 ]
 const WOODS := [
-	[Vector2(22, 2), Vector2(5, 3.6)], [Vector2(30, 5), Vector2(3.6, 3)], [Vector2(47, 1), Vector2(2.4, 2)],
+	[Vector2(22, 5), Vector2(4.5, 2.6)], [Vector2(27, 1), Vector2(4, 3.4)], [Vector2(18, 9), Vector2(2.4, 3)],  # u stóp korzenia
+	[Vector2(30, 5), Vector2(3.6, 3)], [Vector2(47, 1), Vector2(2.4, 2)],
 	[Vector2(55, 14), Vector2(3, 4)], [Vector2(55, 31), Vector2(3, 3.6)],
 	[Vector2(8, 34), Vector2(5, 3.6)], [Vector2(28, 36), Vector2(6, 2.8)], [Vector2(40, 37), Vector2(4, 2.4)],
 	[Vector2(8, 27), Vector2(2.6, 2.4)],
 ]
+## Drzewko zasłania bok skał przy drodze, gdzie trawiasta półka wyglądałaby na wejście.
+const SCREEN_TREE := Vector2i(44, 3)
 ## Bez gór i wody: kamienny dom z przejściem dookoła.
 const OPEN_AREAS: Array[Rect2i] = [Rect2i(43, 7, 8, 9)]
 ## Tuż nad dachami bez drzew i kwiatków.
@@ -114,8 +119,6 @@ const PEOPLE := [
 	["miner_man", [Vector2i(42, 14), Vector2i(43, 21), Vector2i(34, 23)], [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT], FREED, ""],
 	["miner_woman", [Vector2i(27, 20), Vector2i(41, 17)], [Vector2i.UP, Vector2i.UP], FREED, ""],
 ]
-const VINES := 0.2
-const PLANTS := 0.25
 const SHRUB_CHANCE := 0.03
 const DECORATION_CHANCE := 0.1
 
@@ -141,11 +144,10 @@ func _initialize() -> void:
 	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
 	_add_objects(map, gate)
 	var exits := _add_exits(map, gate)
+	map.place_nature("tree_young", SCREEN_TREE)
 	map.plant_south_edge()
 	map.fill_thicket(map.blobs(WOODS, noise))
 	map.seal_border(1)
-	map.hang_vines(VINES)
-	map.plant_shelves(PLANTS)
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)
 	var start := gate + Vector2i.DOWN

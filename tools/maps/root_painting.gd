@@ -1,6 +1,6 @@
 class_name RootPainting
 extends RefCounted
-## Ściana korzenia Hanataki na mapach miejsc: kafelki trzymają kolizje, a widać korę z tools/art/paint_roots.py,
+## Ściana korzenia Hanataki i skały na mapach miejsc: kafelki trzymają kolizje, a widać korę z tools/art/paint_roots.py,
 ## tę samą co na mapie świata (WorldPainting).
 ## Kolejność: generator mapy (zapisuje układ), paint_roots.py, --import i jeszcze raz generator.
 
