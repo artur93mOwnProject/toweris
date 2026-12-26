@@ -28,6 +28,17 @@ func test_weapon_motion_wins_over_bare_hands() -> void:
 	for direction: String in ["east", "west", "north"]:
 		assert_eq(Motion.find(with_axe, Motion.ATTACK, direction)[0], axe.battle_frames, "siekiera w ręku")
 		assert_eq(Motion.find(with_axe, Motion.HEAVY, direction)[0], axe.battle_frames)
-		assert_eq(Motion.find(with_axe, Motion.CAST, direction)[0], FRAMES, "czar rzuca wolną ręką")
+		assert_eq(Motion.find(bare, Motion.CAST, direction)[0], FRAMES, "bez broni puste ręce")
 		assert_eq(Motion.find(bare, Motion.HEAVY, direction)[1], StringName("attack_" + direction), "bez broni zwykły cios")
 	assert_eq(Motion.find(bare, &"dance", "east"), [])
+
+
+func test_axe_stays_in_hand_through_the_whole_battle() -> void:
+	var axe: SpriteFrames = (load("res://data/items/axe.tres") as Item).battle_frames
+	for direction: String in Hero.DIRECTION_NAMES.values():
+		assert_true(axe.has_animation(Hero.IDLE + direction), "postawa " + direction)
+		assert_eq(axe.get_frame_count(Hero.RUN + direction), 6, "bieg jak bez broni: " + direction)
+	for direction: String in ["east", "north"]:  # w walce drużyna patrzy tylko w prawo albo w górę
+		for motion: StringName in [Motion.ATTACK, Motion.HEAVY, Motion.HURT, Motion.GUARD, Motion.CAST, Motion.DEFEAT]:
+			assert_true(Motion.exists(axe, "%s_%s" % [motion, direction]), "%s %s" % [motion, direction])
+	assert_true(Motion.exists(axe, "victory_south"))

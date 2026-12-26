@@ -48,6 +48,7 @@ var _duration := 0.2  # czas bieżącego kroku (chód albo bieg)
 var _gait := RUN  # prefiks animacji bieżącego kroku (walk_ / run_)
 var _walk: WalkCycle
 var _look: SpriteFrames  # klatki rysowane teraz: map_frames na mapie świata, w walce zawsze frames
+var _weapon: SpriteFrames  # postawa i ruchy z bronią w ręku (hold), tylko w walce
 var _full_offset := Vector2.ZERO
 var _full_shadow := Vector2i.ZERO
 var _motion: Tween  # ruch walki w toku (play_motion)
@@ -243,24 +244,44 @@ func _move_tween(lift := 0) -> Tween:
 
 
 func _show_walk_frame(progress: float) -> void:
-	_sprite.texture = _look.get_frame_texture(_gait + DIRECTION_NAMES[facing], _walk.frame_at(progress))
+	_sprite.texture = _look_texture(_gait, _walk.frame_at(progress))
 
 
 ## W walce mały bohater z mapy świata zmienia się w pełnowymiarowego (i z powrotem po walce).
 func set_battle_look(in_battle: bool) -> void:
 	var small := map_frames != null and not in_battle
 	_look = map_frames if small else frames
+	_weapon = null
 	_sprite.offset = map_offset if small else _full_offset
 	_shadow.size = map_shadow if small else _full_shadow
 	_walk = WalkCycle.new(_look.get_frame_count(WALK + DIRECTION_NAMES[Vector2i.DOWN]))
 	_stand()
 
 
-## Ruch walki w kierunku patrzenia, z bronią w ręku, jeśli ma ona ten ruch (`weapon_frames`); potem bohater
+## Broń w ręku do końca walki: postawa, bieg i ruchy biorą się z jej klatek (Item.battle_frames), a czego
+## w nich nie ma, to z gołych rąk. null = puste ręce.
+func hold(weapon_frames: SpriteFrames) -> void:
+	_weapon = weapon_frames
+	_stand()
+
+
+## Postawa bez broni (miniatura w kolejce tur: ostrze nie przesuwa głowy).
+func unarmed_texture() -> Texture2D:
+	return frames.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
+
+
+## Klatka postawy albo biegu, z bronią, jeśli ją trzyma.
+func _look_texture(prefix: String, frame: int) -> Texture2D:
+	var animation := StringName(prefix + DIRECTION_NAMES[facing])
+	var source := _weapon if _weapon and _weapon.has_animation(animation) else _look
+	return source.get_frame_texture(animation, frame)
+
+
+## Ruch walki w kierunku patrzenia, z bronią w ręku, jeśli ma ona ten ruch; potem bohater
 ## znowu stoi (po ruchach z Motion.HELD zostaje w ostatniej klatce, aż coś innego go ruszy).
 ## Zwraca czas trwania (0 = nie ma tego ruchu).
-func play_motion(motion: StringName, weapon_frames: SpriteFrames = null) -> float:
-	var found := Motion.find([weapon_frames, battle_frames] as Array[SpriteFrames], motion, DIRECTION_NAMES[facing])
+func play_motion(motion: StringName) -> float:
+	var found := Motion.find([_weapon, battle_frames] as Array[SpriteFrames], motion, DIRECTION_NAMES[facing])
 	if found.is_empty():
 		return 0.0
 	var clip: SpriteFrames = found[0]
@@ -291,7 +312,7 @@ func _stop_motion() -> void:
 func _stand() -> void:
 	_stop_motion()
 	_walk.reset()
-	_sprite.texture = _look.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
+	_sprite.texture = _look_texture(IDLE, 0)
 
 
 func _set_facing(dir: Vector2i) -> void:

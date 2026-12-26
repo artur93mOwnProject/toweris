@@ -70,7 +70,7 @@ func width_cells() -> int:
 func head() -> Texture2D:
 	if _head:
 		return _head
-	var tex := texture()
+	var tex := (node as Hero).unarmed_texture() if node is Hero else texture()
 	var used := tex.get_image().get_used_rect()
 	var width := mini(HEAD_SIZE, used.size.x)
 	var atlas := AtlasTexture.new()

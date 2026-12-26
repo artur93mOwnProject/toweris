@@ -215,6 +215,7 @@ func _change_equipment(member: Battler) -> bool:
 	add_child(menu)
 	menu.open(member, inventory)
 	await menu.closed
+	_stage.arm(member)
 	return member.equipment.weapon != before
 
 

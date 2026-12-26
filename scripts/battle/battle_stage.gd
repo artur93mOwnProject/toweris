@@ -63,6 +63,7 @@ func cast(party: Array[Battler], enemies: Array[Battler]) -> void:
 	_enemies = enemies
 	for i in party.size():
 		_add_actor(party[i], _heroes[i])
+		arm(party[i])
 	for i in enemies.size():
 		_add_actor(enemies[i], _monsters[i])
 
@@ -140,6 +141,12 @@ func run_to(battler: Battler, to: Vector2, speed: float) -> void:
 	await _run(actor(battler), to, speed)
 
 
+## Bohater bierze do ręki broń, którą ma założoną (na początku walki i po zmianie ekwipunku).
+func arm(battler: Battler) -> void:
+	var weapon := battler.equipment.weapon
+	(actor(battler).node as Hero).hold(weapon.battle_frames if weapon else null)
+
+
 ## Zamach przed ciosem (`motion`: cios albo rzucanie ognia); wraca, gdy cios dosięga celu.
 func swing(battler: Battler, motion := Motion.ATTACK) -> void:
 	var time := play(battler, motion) * Motion.REACH
@@ -151,8 +158,7 @@ func swing(battler: Battler, motion := Motion.ATTACK) -> void:
 func play(battler: Battler, motion: StringName) -> float:
 	var a := actor(battler)
 	if a.node is Hero:
-		var weapon := battler.equipment.weapon
-		return (a.node as Hero).play_motion(motion, weapon.battle_frames if weapon else null)
+		return (a.node as Hero).play_motion(motion)
 	return MonsterLook.play_motion(a.visual as AnimatedSprite2D, motion) if a.visual is AnimatedSprite2D else 0.0
 
 
