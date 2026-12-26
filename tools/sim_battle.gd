@@ -9,7 +9,8 @@ extends SceneTree
 ##   2. drogę bez leczenia: trzej strażnicy → King Slime → losowe walki na mapie świata
 ##      (tylko awans leczy, jak w grze),
 ##   3. rozdział Kohaku: walki na drodze, nocleg, walki w sztolni i Stary Odyniec (jaki poziom ma wtedy gracz i czy wygra),
-##   4. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
+##   4. Starego Odyńca dla graczy, którzy przegapiają część zapowiedzi,
+##   5. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
 
 const TABLE_PATH := "res://data/encounters/region_1.tres"  ## wczytywana po starcie: sceny potworów używają autoloadu Game
 const SLIME := preload("res://data/battlers/slime.tres")
@@ -37,6 +38,7 @@ const STYLES := {
 	BattleSim.Style.READ: "czyta",
 	BattleSim.Style.READ_SKILL: "czyta+cl",
 }
+const CARES: Array[float] = [0.4, 0.6, 0.8, 1.0]  ## gracz roztargniony … gracz, który się nie myli
 const LEVELS := 4
 const DEFAULT_FIGHTS := 1000
 const SEED := 11
@@ -58,6 +60,7 @@ func _initialize() -> void:
 	_road()
 	_chapter()
 	_hollow()
+	_boss()
 	_fire()
 	quit()
 
@@ -168,6 +171,30 @@ func _hollow() -> void:
 				for style: BattleSim.Style in STYLES:
 					cells.append(_measure(group, style, level))
 				print(_row(_names(group), cells))
+
+
+## Stary Odyniec dla graczy, którzy część zapowiedzi szarży przegapiają, także rannych na starcie.
+func _boss() -> void:
+	print("\nSTARY ODYNIEC (%d walk): %% wygranych na poziomach %s" % [_fights, CAVE_LEVELS[-1]])
+	print(_row("zauważa zapowiedzi:", CARES.map(func(care: float) -> String: return "%d%%" % roundi(care * 100.0))))
+	for health: float in [1.0, 0.7]:
+		for style: BattleSim.Style in [BattleSim.Style.READ, BattleSim.Style.READ_SKILL]:
+			var cells: Array[String] = []
+			for care: float in CARES:
+				_sim.care = care
+				cells.append(" ".join(CAVE_LEVELS[-1].map(func(level: int) -> String: return _boss_wins(style, level, health))))
+			print(_row("%s, HP %d%%" % [STYLES[style], roundi(health * 100.0)], cells))
+	_sim.care = 1.0
+
+
+func _boss_wins(style: BattleSim.Style, level: int, health: float) -> String:
+	_sim.rng.seed = SEED
+	var wins := 0
+	for i in _fights:
+		var hero := BattleSim.hero_at(level)
+		hero.hp = roundi(hero.max_hp() * health)
+		wins += int(_sim.fight(hero, [OLD_BOAR], style).won)
+	return _percent(wins, _fights)
 
 
 ## Po trzech strażnikach i królu, wyspany w domu, z cięciem.

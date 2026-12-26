@@ -7,5 +7,5 @@ script = ExtResource("1_move")
 announce = "MOVE_BOAR_CHARGE"
 damage_min = 20
 damage_max = 24
-chance = 0.5
+chance = 0.8
 hint = "HINT_BOAR_CHARGE"

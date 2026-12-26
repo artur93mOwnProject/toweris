@@ -372,6 +372,8 @@ func _spawn_monster(scene: PackedScene, cell: Vector2i) -> Monster:
 func _on_encounter(monster: Monster, can_flee := true) -> bool:
 	if in_battle or Game.changing_map:
 		return false
+	if can_flee and monster.stats.is_boss:
+		_autosave()  # po przegranej z bossem próbuje się od razu znowu, a nie od ostatniego ogniska
 	var companions := _spawn_group(monster.companions)
 	var monsters: Array[Monster] = [monster]
 	monsters.append_array(companions)

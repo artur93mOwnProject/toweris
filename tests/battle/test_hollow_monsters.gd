@@ -115,3 +115,15 @@ func test_old_boar_punishes_blind_attacks() -> void:
 		sim.rng.seed = 7
 		var rate := sim.win_rate([boar], case[0], 4, FIGHTS)
 		assert_true(rate >= case[1] and rate <= case[2], "styl %s: wygrane %.2f" % [case[0], rate])
+
+
+## Poziom 6 to zwykły poziom przy odyńcu: kto przegapi część zapowiedzi, ma dobre szanse, a kto żadnej nie czyta, przegrywa.
+func test_old_boar_forgives_a_few_missed_warnings() -> void:
+	var boar: BattlerStats = load("res://data/battlers/old_boar.tres")
+	var sim := BattleSim.new()
+	sim.rng.seed = 7
+	sim.care = 0.6
+	var careless := sim.win_rate([boar], BattleSim.Style.READ_SKILL, 6, FIGHTS)
+	assert_true(careless >= 0.7, "roztargniony: %.2f" % careless)
+	var blind := sim.win_rate([boar], BattleSim.Style.ATTACK, 6, FIGHTS)
+	assert_true(blind <= 0.4, "sam Atak: %.2f" % blind)

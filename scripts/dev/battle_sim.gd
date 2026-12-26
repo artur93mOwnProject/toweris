@@ -19,6 +19,7 @@ const CLEAVE := preload("res://data/skills/cleave.tres")
 const MAX_ROUNDS := 200  ## bezpiecznik: dłuższa walka liczy się jako przegrana
 
 var rng := RandomNumberGenerator.new()
+var care := 1.0  ## jaką część zapowiedzi zauważa gracz, który czyta zamiary (1 = nie myli się nigdy)
 var main_skill: Skill = CLEAVE  ## cios stylów SPAM i READ_SKILL; bohater musi go znać
 
 
@@ -102,7 +103,7 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	var alive := BattleRules.standing(enemies)
 	var target := _pick_target(alive, style)
 	var skill := _pick_skill(hero, target, style)
-	if _reads(style) and _should_brace(hero, alive, target, skill):
+	if _reads(style) and _notices() and _should_brace(hero, alive, target, skill):
 		hero.defend()
 		return
 	if hero.crux.is_full():
@@ -112,6 +113,10 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	if skill:
 		hero.spend_sp(skill)
 	_strike(hero, target, skill, party)
+
+
+func _notices() -> bool:
+	return care >= 1.0 or rng.randf() < care
 
 
 static func _reads(style: Style) -> bool:
