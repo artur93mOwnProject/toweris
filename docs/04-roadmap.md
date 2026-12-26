@@ -94,6 +94,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 ## Demo (od intro do Starego Odyńca)
 - [x] Zakończenie: strażniczka otwiera drogę do stolicy, kadry, plansza „Koniec dema”, napisy końcowe, powrót do menu
+- [x] Próba zagadki w sztolni: latarnie, iskry i żywe korzenie
+- [ ] Ocena zagadki przez projektanta, potem kolejne poziomy sztolni i nowa fabuła odyńca
 - [ ] Imię lub nazwa twórcy w napisach (`data/credits/demo.tres`)
 - [x] Dźwięk: 10 utworów, 30 efektów, odgłosy miejsc, osobna głośność muzyki i efektów
 - [ ] Odsłuch muzyki i efektów przez projektanta, poprawki

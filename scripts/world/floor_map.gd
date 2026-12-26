@@ -33,6 +33,9 @@ const BATTLE_TUTORIAL_FLAG := "battle_tutorial_seen"  # podpowiedzi tylko w pier
 ## Drużyna na start gry (do 4 bohaterów, kolejność = kolumna w walce). Puste = sam bohater.
 ## Używana tylko na pierwszym piętrze; potem drużyna przechodzi dalej w Game.party.
 @export var party_stats: Array[BattlerStats] = []
+## Flaga ustawiana przy pierwszym wejściu na obecny układ mapy. Zapis bez niej pochodzi ze starego układu,
+## więc bohater zaczyna od wejścia, a nie w miejscu, które mogło zostać odcięte. Pusta = bez sprawdzania.
+@export var layout_flag := ""
 
 var in_battle := false
 var party: Array[Battler]:
@@ -106,6 +109,8 @@ func _place_arriving_hero() -> void:
 ## Bohater z wczytanej gry: na zapisanej kratce albo najbliższej bezpiecznej.
 func _place_resumed_hero(saved: Vector2i) -> void:
 	Game.spawn_from_save = false
+	if not layout_flag.is_empty() and not Game.has_flag(layout_flag):
+		return
 	var spot := ResumeSpot.find(saved, _hero.can_enter, _is_monster_at)
 	if spot != ResumeSpot.NONE:
 		_hero_start = spot
@@ -182,7 +187,7 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		if await _on_encounter(guard):
 			_hero.face(facing)  # znowu patrzy na to, czego strażnik pilnował
 		return
-	if target.talk == null:
+	if target.use() or target.talk == null:
 		return
 	var rule := target.talk.pick(TalkContext.new(Game.has_flag, Game.is_equipped))
 	if rule == null:

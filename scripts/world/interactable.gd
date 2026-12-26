@@ -47,6 +47,11 @@ func has_action(context: TalkContext) -> bool:
 	return active_guard() != null or (talk != null and talk.pick(context) != null)
 
 
+## Klawisz akcji na rzeczy, która działa sama, bez rozmowy (np. latarnia); true = już zadziałała.
+func use() -> bool:
+	return false
+
+
 ## Bohater z kratki `_from` zaczyna rozmowę (postacie odwracają się do niego).
 func attend(_from: Vector2i) -> void:
 	pass

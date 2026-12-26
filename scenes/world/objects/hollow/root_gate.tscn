@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/root_gate.gd" id="1_gate"]
+[ext_resource type="Resource" path="res://data/talks/root_gate.tres" id="2_talk"]
+
+[node name="RootGate" type="Node2D"]
+script = ExtResource("1_gate")
+talk = ExtResource("2_talk")
+calm_flag = "old_boar_defeated"

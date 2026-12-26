@@ -37,7 +37,6 @@ const OBJ := "res://scenes/world/objects/"
 const VEIN := OBJ + "hollow/amber_vein.tscn"
 const VEIN_EMPTY := OBJ + "hollow/amber_vein_empty.tscn"
 const SHROOM := OBJ + "hollow/glow_shroom.tscn"
-const GLOW := OBJ + "hollow/lantern_glow.tscn"
 const AMBIENCE := "res://scenes/world/ambience/hollow_ambience.tscn"
 ## [kratka, flaga wydobycia, nazwa strażnika (pusta = nikt nie pilnuje)]
 const VEINS := [
@@ -46,7 +45,21 @@ const VEINS := [
 	[Vector2i(57, 27), "amber_vein_3", "BeetleGuard"],
 ]
 const GUARDED := "res://data/dialogues/amber_guarded.tres"
-const LANTERNS: Array[Vector2i] = [Vector2i(28, 39), Vector2i(36, 39), Vector2i(18, 28), Vector2i(46, 28), Vector2i(19, 9)]
+const LAMP := OBJ + "hollow/ember_lamp.tscn"
+const ROOTS := OBJ + "hollow/root_gate.tscn"
+const PUZZLE_INTRO := "res://data/dialogues/hollow_roots.tres"
+const PUZZLE_INTRO_FLAG := "hollow_roots_seen"
+## Zagadka z korzeniami (RootLight): bohater ma dwie iskry, a latarnia odsuwa korzenie w zasięgu 9 kratek.
+## Zachód uczy zasady: latarnia przed korzeniami otwiera komorę, a druga następną. Na wschodzie iskier brakuje:
+## trzeba zapalić latarnię w komorze (trzyma oba wejścia), wrócić po iskrę sprzed korzeni i zanieść ją dalej.
+const LAMPS := {
+	"LampWest": Vector2i(28, 39), "LampEast": Vector2i(36, 39), "LampBats": Vector2i(13, 25),
+	"LampBeetles": Vector2i(48, 28), "LampWolves": Vector2i(55, 21), "LampSpring": Vector2i(31, 9),
+}
+const GATES := {
+	"RootsWest": Rect2i(23, 33, 1, 5), "RootsStumps": Rect2i(8, 19, 5, 1), "RootsSpringWest": Rect2i(24, 11, 1, 4),
+	"RootsEast": Rect2i(42, 33, 1, 4), "RootsWolves": Rect2i(51, 23, 6, 1), "RootsSpring": Rect2i(51, 19, 4, 1),
+}
 const PROPS := [["mine/amber_crates", Vector2i(25, 38)], ["woodpile", Vector2i(39, 38)],
 		["village/bench", Vector2i(33, 34)], ["mine/cart_spilled", Vector2i(15, 26)], ["mine/tool_rack", Vector2i(15, 8)]]
 ## [scena, nazwa, kratka, towarzysze]
@@ -57,7 +70,7 @@ const MONSTERS := [
 	["stump", "StumpBat", Vector2i(26, 13), ["bat"]],
 	["beetle", "BeetleGuard", Vector2i(55, 28), []],
 	["beetle", "BeetleBat", Vector2i(49, 31), ["bat"]],
-	["wolf", "WolfPair", Vector2i(53, 20), ["wolf"]],
+	["wolf", "WolfPair", Vector2i(51, 16), ["wolf"]],
 	["old_boar", "OldBoar", Vector2i(46, 13), []],
 ]
 const SHROOM_CHANCE := 0.04
@@ -84,15 +97,15 @@ func _initialize() -> void:
 	var south := map.open_edge(Vector2i.DOWN)
 	var start := MapBuilder.arrival_cell(south, Vector2i.DOWN)
 	map.add_exit("ExitKohaku", south, KOHAKU, KOHAKU_ARRIVAL, Vector2i.DOWN)
-	for cell in LANTERNS:
-		map.add_checked(OBJ + "village/lantern.tscn", cell)
-		map.add_bridge_sprite_at(GLOW, cell)
+	_add_puzzle(map)
 	for prop: Array in PROPS:
 		map.add_checked(OBJ + (prop[0] as String) + ".tscn", prop[1])
 	var guards := _add_monsters(map)
 	_add_veins(map, guards)
 	map.scatter(SHROOM, SHROOM_CHANCE)
 	print("Przybycie z Kohaku: ", start, "; wyjście: ", south)
+	map.add_intro(PUZZLE_INTRO, PUZZLE_INTRO_FLAG)
+	map.root.set("layout_flag", PUZZLE_INTRO_FLAG)
 	map.report_leaks(start, [south] as Array[Rect2i])
 	var ambience: Node = (load(AMBIENCE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	map.root.add_child(ambience)
@@ -101,6 +114,25 @@ func _initialize() -> void:
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()
+
+
+## Korzenie leżą w poprzek ścieżki, więc bez `add_checked`; ustawienie sprawdza test_hollow_puzzle.gd.
+func _add_puzzle(map: HollowMapBuilder) -> void:
+	for lamp: String in LAMPS:
+		var node := map.add_object(LAMP, LAMPS[lamp])
+		node.name = lamp
+		node.set("lit_flag", "hollow_" + lamp.to_snake_case())
+	for gate: String in GATES:
+		var area: Rect2i = GATES[gate]
+		var node := map.add_object(ROOTS, area.position)
+		node.name = gate
+		node.set("footprint", Rect2i(Vector2i.ZERO, area.size))
+		map.reserve(area)
+	var sparks := Node2D.new()
+	sparks.name = "SparkOrbit"
+	sparks.set_script(load("res://scripts/puzzles/spark_orbit.gd"))
+	map.root.add_child(sparks)
+	sparks.owner = map.root
 
 
 func _add_monsters(map: HollowMapBuilder) -> Dictionary:

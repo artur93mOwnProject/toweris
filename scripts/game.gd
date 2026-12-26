@@ -53,6 +53,12 @@ func set_flag(flag: String) -> void:
 	flag_set.emit(flag)
 
 
+## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.
+func clear_flag(flag: String) -> void:
+	flags.erase(flag)
+	flag_set.emit(flag)
+
+
 ## Zadania z widocznym licznikiem (przyjęte, jeszcze nie zebrane).
 func active_quests() -> Array[CollectQuest]:
 	return QUESTS.filter(func(quest: CollectQuest) -> bool: return quest.is_active(has_flag))

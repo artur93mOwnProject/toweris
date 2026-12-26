@@ -82,3 +82,5 @@
 | `assets/world/{hollow,passage}_terrain.png` | wnętrze korzenia malowane kodem: `tools/art/paint_caves.py` | własne |
 | `assets/objects/world/{boulder,climbing_rock}.png`, `assets/objects/nature/rock.png` | kolor kamienia dopasowany do skał: `tools/art/warm_stones.py`, 2026-12-26 (oryginały jak wyżej) | jak oryginał |
 | `assets/audio/{music,effects,places}/*.res` | muzyka, efekty i odgłosy miejsc zsyntetyzowane kodem, bez cudzych nagrań: `tools/audio/`, 2026-12-26 | własne |
+| `assets/objects/hollow/{roots_1,roots_2,ember_lamp}.png` (surowe: `art/pixellab/hollow_puzzle/`) | PixelLab `create_image_pro_flash`, 2026-12-26: roots_1 eec7adbf, roots_2 7626c04e, ember_lamp e62e6b4d; przycięte i dopasowane kolorem przez `tools/art/import_root_puzzle.py` | wygenerowane |
+| `assets/objects/hollow/ember_flame.png` | płomień rysowany kodem: `tools/art/import_root_puzzle.py` | własne |
