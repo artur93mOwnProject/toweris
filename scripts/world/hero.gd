@@ -32,6 +32,7 @@ const HOP_HEIGHT := 8.0  ## piksele w najwyższym punkcie skoku
 @export var step_time := 0.27  ## chód (przytrzymany Shift): ok. 60 px/s, przy 60 kl./s o 1 px na klatkę, ruch płynny (bez szarpania)
 @export var run_step_time := 0.2  ## bieg (domyślny): 80 px/s; pełny cykl biegu to 2 kroki (0,4 s), szybciej ręce i nogi machają nienaturalnie
 @export var frames: SpriteFrames  ## postawa i chód w 4 kierunkach (data/sprites/hero_frames.tres)
+@export var battle_frames: SpriteFrames  ## ruchy w walce (Motion) w kierunkach: attack_west, hurt_north...; puste = stoi
 @export var ground: TileMapLayer
 @export var obstacles: TileMapLayer
 @export_group("Mapa świata")
@@ -49,6 +50,7 @@ var _walk: WalkCycle
 var _look: SpriteFrames  # klatki rysowane teraz: map_frames na mapie świata, w walce zawsze frames
 var _full_offset := Vector2.ZERO
 var _full_shadow := Vector2i.ZERO
+var _motion: Tween  # ruch walki w toku (play_motion)
 var _held: Array[Vector2i] = []  # wciśnięte kierunki, ostatnio wciśnięty na początku
 
 @onready var _sprite: Sprite2D = $Sprite
@@ -194,6 +196,7 @@ func run_to(target: Vector2, speed: float) -> void:
 	if distance < 1.0:
 		return
 	var delta := target - start
+	_stop_motion()
 	_moving = true
 	_gait = RUN
 	facing = Vector2i(signi(roundi(delta.x)), 0) if absf(delta.x) >= absf(delta.y) else Vector2i(0, signi(roundi(delta.y)))
@@ -253,8 +256,40 @@ func set_battle_look(in_battle: bool) -> void:
 	_stand()
 
 
+## Ruch walki w kierunku patrzenia, z bronią w ręku, jeśli ma ona ten ruch (`weapon_frames`); potem bohater
+## znowu stoi (po ruchach z Motion.HELD zostaje w ostatniej klatce, aż coś innego go ruszy).
+## Zwraca czas trwania (0 = nie ma tego ruchu).
+func play_motion(motion: StringName, weapon_frames: SpriteFrames = null) -> float:
+	var found := Motion.find([weapon_frames, battle_frames] as Array[SpriteFrames], motion, DIRECTION_NAMES[facing])
+	if found.is_empty():
+		return 0.0
+	var clip: SpriteFrames = found[0]
+	var animation: StringName = found[1]
+	_stop_motion()
+	_motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	var last := clip.get_frame_count(animation) - 1
+	_motion.tween_method(func(t: float) -> void:
+		_sprite.texture = clip.get_frame_texture(animation, mini(floori(t), last)),
+		0.0, last + 1.0, Motion.length(clip, animation))
+	if not Motion.HELD.has(motion):
+		_motion.tween_callback(_stand)
+	return Motion.length(clip, animation)
+
+
+## Koniec pozy (np. obrony): bohater wraca do zwykłej postawy.
+func relax() -> void:
+	_stand()
+
+
+func _stop_motion() -> void:
+	if _motion:
+		_motion.kill()
+	_motion = null
+
+
 ## Bohater stoi: postawa w kierunku patrzenia, chód zacznie się od pierwszej klatki.
 func _stand() -> void:
+	_stop_motion()
 	_walk.reset()
 	_sprite.texture = _look.get_frame_texture(IDLE + DIRECTION_NAMES[facing], 0)
 

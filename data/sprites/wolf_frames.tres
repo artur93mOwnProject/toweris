@@ -17,6 +17,20 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/attack/5.png" id="a5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/attack/6.png" id="a6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/attack/7.png" id="a7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/0.png" id="hurt0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/1.png" id="hurt1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/2.png" id="hurt2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/3.png" id="hurt3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/4.png" id="hurt4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/hurt/5.png" id="hurt5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/0.png" id="defeat0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/1.png" id="defeat1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/2.png" id="defeat2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/3.png" id="defeat3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/4.png" id="defeat4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/5.png" id="defeat5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/6.png" id="defeat6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_wolf/defeat/7.png" id="defeat7"]
 
 [resource]
 animations = [{
@@ -80,4 +94,56 @@ animations = [{
 "loop": false,
 "name": &"attack",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hurt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt5")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("defeat0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat7")
+}],
+"loop": false,
+"name": &"defeat",
+"speed": 12.0
 }]

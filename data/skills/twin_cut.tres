@@ -1,6 +1,13 @@
 [gd_resource type="Resource" script_class="Skill" format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="look_script"]
+[ext_resource type="Resource" path="res://data/effects/twin_cut.tres" id="effect"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("look_script")
+motion = &"attack"
+effect = ExtResource("effect")
 
 [resource]
 script = ExtResource("1_skill")
@@ -11,3 +18,4 @@ power = 1.1
 petal = 0
 hits = 2
 broken_bonus = 1.6
+look = SubResource("look")

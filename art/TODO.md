@@ -32,7 +32,7 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Bohater na mapie | **gotowe:** „Toweris Hero A”, Pro z koncepcji, 8 kierunków, 39 px; bez broni (2026-12-10: zostaje, w widoku z przodu końce szalika schowane za plecy skryptem `tools/art/tuck_scarf_tails.py`) | później wariant z liną u pasa i animacja przeskoku na linie | `create_character` (pro), `animate_character` | 0 |
 | Postać w zakładce Ekwipunek | bohater z mapy (`idle_south` ×2), stoi bez oddechu (projektant 2026-12-10); **gotowe: warstwy w kodzie** (`GearLayers`), warstwa siekiery (`assets/sprites/hero/gear/axe_south.png`, 6 generacji, 2026-12-10) | **2026-12-17:** warstwy czapki, kurtki, butów i tarczy (24 gen.); przypinka bez warstwy na postaci (za mała), tylko ikona; kolejne warstwy dla każdej nowej rzeczy; kierunek south, slot PixelLab np. `head`, `top`, `shoes`, `hands` | `character_equipment` `make_item` | 6 za rzecz |
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); oddech odrzucony (2026-12-10: szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane; ręczny też odrzucony, bohater stoi) | — | `animate_character` | 4 (wydane) |
-| Bohater w walce | ten sam sprite (west); **gotowe 2026-12-17:** postawa bojowa, atak (zamach ręką), trafienie w `assets/sprites/hero/battle/` (3 gen.), jeszcze nie podpięte w walce | podpiąć w walce; cios Cleave | `animate_character` | 3 (wydane) |
+| Bohater w walce | **w grze 2026-12-26:** cios, trafienie, rzucanie czaru, obrona, upadek (3 kierunki), radość; siekiera w ręku (zwykły i potężny cios); własny efekt każdej z 14 umiejętności | każda nowa broń: komplet ciosów (ok. 16 gen.); każda nowa umiejętność: efekt w `vfx_workbench` (0 gen.) | `edit_animation`, `animate_character`, `vfx_workbench` | 40 (wydane) |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 | Ikona mikstury leczenia | brak (w Plecaku bez obrazka) | ikona do `data/items/potion.tres` przed sklepem (etap 2) | `create_map_object` | 1 |
 | Ikona kamienia do rzucania | brak | ikona do przedmiotu „kamień” (sklep, etap 2) | `create_map_object` | 1 |
@@ -131,8 +131,8 @@ co widać w grze najczęściej, na koniec tanie rzeczy po 1 generacji. Rezerwa n
 | Dzień | Co | Gen. (z poprawkami) |
 |---|---|---|
 | 25.12 | Korzeń i wylot tunelu w skali Kohaku, ikony mikstury, kamienia i drewna | ok. 30 |
-| 26.12 | Trafienie i pokonanie 9 potworów (ciosy są już w grze) | ok. 60 |
-| 27.12 | Bohater w walce: kierunki ciosu, Cleave, umiejętności ognia, obrona; portret bohatera z 3 minami | ok. 90 |
+| ~~26.12~~ | **zrobione:** trafienie i pokonanie 9 potworów oraz ruchy bohatera w walce (z planu na 27.12) | wydane 39 |
+| 27.12 | Portret bohatera z 3 minami | ok. 45 |
 | 28.12 | Portrety reszty mieszkańców (po 15): kobieta, mężczyzna, chłopiec, babcia, wędrowny kupiec, bard | ok. 100 |
 | 29.12 | Droga do stolicy: brama, mury, kafelki bruku, 4 domy | ok. 110 |
 | 30.12 | Gildia Cruxerów: wnętrze z meblami, egzaminator i 4 kandydatów z chodem i portretami | ok. 140 |

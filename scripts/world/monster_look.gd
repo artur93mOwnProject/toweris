@@ -1,12 +1,11 @@
 class_name MonsterLook
 extends RefCounted
 ## Wygląd potwora z klatek animacji (SpriteFrames w data/sprites/), wspólny dla mapy i walki:
-## animacja spoczynku `idle` (pętla), opcjonalne `land` (wyskok z zasadzki) i `attack` (cios w walce).
+## animacja spoczynku `idle` (pętla), opcjonalne `land` (wyskok z zasadzki)
+## i ruchy walki z Motion (`attack`, `hurt`, `defeat`).
 
 const IDLE := &"idle"
 const LAND := &"land"
-const ATTACK := &"attack"
-const ATTACK_REACH := 0.45  ## w tej części animacji ataku cios dosięga celu
 
 
 ## Puszcza spoczynek od losowego miejsca, żeby kilka slime'ów nie skakało równo.
@@ -21,17 +20,15 @@ static func can_land(frames: SpriteFrames) -> bool:
 	return frames != null and frames.has_animation(LAND) and not frames.get_animation_loop(LAND)
 
 
-## Czy potwór ma animację ciosu (gra raz, potem wraca spoczynek).
-static func can_attack(frames: SpriteFrames) -> bool:
-	return frames != null and frames.has_animation(ATTACK) and not frames.get_animation_loop(ATTACK)
-
-
-## Po ilu sekundach animacji ciosu trafia on w cel.
-static func reach_time(frames: SpriteFrames) -> float:
-	return frames.get_frame_count(ATTACK) / frames.get_animation_speed(ATTACK) * ATTACK_REACH
-
-
-## Gra animację ciosu, a po niej znowu spoczynek.
-static func play_attack(sprite: AnimatedSprite2D) -> void:
-	sprite.play(ATTACK)
-	sprite.animation_finished.connect(sprite.play.bind(IDLE), CONNECT_ONE_SHOT)
+## Gra ruch walki raz; potem wraca spoczynek, chyba że to ruch z Motion.HELD (pokonany zostaje na ziemi).
+## Nowy ruch może przerwać poprzedni. Zwraca czas trwania (0 = potwór nie ma tego ruchu).
+static func play_motion(sprite: AnimatedSprite2D, motion: StringName) -> float:
+	if not Motion.exists(sprite.sprite_frames, motion):
+		return 0.0
+	var back := sprite.play.bind(IDLE)
+	if sprite.animation_finished.is_connected(back):
+		sprite.animation_finished.disconnect(back)
+	sprite.play(motion)
+	if not Motion.HELD.has(motion):
+		sprite.animation_finished.connect(back, CONNECT_ONE_SHOT)
+	return Motion.length(sprite.sprite_frames, motion)

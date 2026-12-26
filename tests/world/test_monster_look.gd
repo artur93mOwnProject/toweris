@@ -53,15 +53,42 @@ func test_slime_has_no_landing() -> void:
 	assert_false(MonsterLook.can_land(null))
 
 
-func test_attack_plays_once_and_reaches_before_it_ends() -> void:
+func test_every_monster_has_battle_motions() -> void:
 	for monster in ["bat", "beetle", "boar", "king_slime", "mushroom", "slime", "old_boar", "stump",
 			"wolf"]:
 		var frames: SpriteFrames = load("res://data/sprites/%s_frames.tres" % monster)
-		assert_true(MonsterLook.can_attack(frames), "%s ma animację ciosu" % monster)
-		var length := frames.get_frame_count(MonsterLook.ATTACK) / frames.get_animation_speed(MonsterLook.ATTACK)
-		assert_true(MonsterLook.reach_time(frames) < length, "%s trafia w trakcie animacji" % monster)
+		for motion in [Motion.ATTACK, Motion.HURT, Motion.DEFEAT]:
+			assert_true(Motion.exists(frames, motion), "%s: %s" % [monster, motion])
 
 
-func test_monster_without_attack_frames_is_fine() -> void:
-	assert_false(MonsterLook.can_attack(null))
-	assert_false(MonsterLook.can_attack(SpriteFrames.new()))
+func test_motion_returns_to_idle_even_when_interrupted() -> void:
+	var sprite := _sprite("slime")
+	MonsterLook.play_motion(sprite, Motion.ATTACK)
+	assert_true(MonsterLook.play_motion(sprite, Motion.HURT) > 0.0, "trafienie przerywa cios")
+	assert_eq(sprite.animation, Motion.HURT)
+	sprite.animation_finished.emit()
+	assert_eq(sprite.animation, MonsterLook.IDLE, "po trafieniu wraca spoczynek")
+	sprite.free()
+
+
+func test_defeated_monster_stays_down() -> void:
+	var sprite := _sprite("slime")
+	MonsterLook.play_motion(sprite, Motion.HURT)
+	MonsterLook.play_motion(sprite, Motion.DEFEAT)
+	sprite.animation_finished.emit()
+	assert_eq(sprite.animation, Motion.DEFEAT, "nie wstaje, choć trafienie miało wrócić do spoczynku")
+	sprite.free()
+
+
+func test_monster_without_motion_keeps_standing() -> void:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = SpriteFrames.new()
+	assert_eq(MonsterLook.play_motion(sprite, Motion.ATTACK), 0.0)
+	sprite.free()
+
+
+func _sprite(monster: String) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = load("res://data/sprites/%s_frames.tres" % monster)
+	sprite.play(MonsterLook.IDLE)
+	return sprite

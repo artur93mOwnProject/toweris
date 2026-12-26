@@ -1,0 +1,203 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_0.png" id="attack_east_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_1.png" id="attack_east_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_2.png" id="attack_east_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_3.png" id="attack_east_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_4.png" id="attack_east_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_5.png" id="attack_east_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_6.png" id="attack_east_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_east_7.png" id="attack_east_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_0.png" id="attack_west_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_2.png" id="attack_west_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_4.png" id="attack_west_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_5.png" id="attack_west_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_6.png" id="attack_west_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_west_7.png" id="attack_west_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_0.png" id="attack_north_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_1.png" id="attack_north_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_2.png" id="attack_north_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_4.png" id="attack_north_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_5.png" id="attack_north_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_6.png" id="attack_north_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/attack_north_7.png" id="attack_north_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_0.png" id="heavy_east_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_1.png" id="heavy_east_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_3.png" id="heavy_east_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_5.png" id="heavy_east_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_6.png" id="heavy_east_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_east_7.png" id="heavy_east_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_west_0.png" id="heavy_west_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_west_1.png" id="heavy_west_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_west_3.png" id="heavy_west_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_west_6.png" id="heavy_west_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_west_7.png" id="heavy_west_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_0.png" id="heavy_north_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_1.png" id="heavy_north_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_3.png" id="heavy_north_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_4.png" id="heavy_north_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_5.png" id="heavy_north_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_6.png" id="heavy_north_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hero/battle/axe/heavy_north_7.png" id="heavy_north_7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("attack_east_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_east_7")
+}],
+"loop": false,
+"name": &"attack_east",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("attack_west_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_west_7")
+}],
+"loop": false,
+"name": &"attack_west",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("attack_north_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack_north_7")
+}],
+"loop": false,
+"name": &"attack_north",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("heavy_east_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_east_7")
+}],
+"loop": false,
+"name": &"heavy_east",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("heavy_west_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_west_7")
+}],
+"loop": false,
+"name": &"heavy_west",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("heavy_north_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_north_7")
+}],
+"loop": false,
+"name": &"heavy_north",
+"speed": 11.0
+}]

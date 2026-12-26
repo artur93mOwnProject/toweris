@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleClip" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_clip.gd" id="1_clip"]
+[ext_resource type="Texture2D" path="res://assets/effects/skills/twin_cut_front.png" id="front"]
+
+[resource]
+script = ExtResource("1_clip")
+front = ExtResource("front")
+frames = 10
+fps = 16.0
+anchor = Vector2i(28, 46)
+loops = 1
+grounded = true

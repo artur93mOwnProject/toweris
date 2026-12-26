@@ -4,9 +4,13 @@ extends RefCounted
 ## (dziecko `Sprite`, wyśrodkowane z przesunięciem w górę). Podaje punkty do efektów w układzie mapy.
 
 const HEAD_SIZE := 16  ## miniatura głowy w kolejce tur (piksele)
+const IDLE := &"idle"  ## animacja stania potwora
 
 var node: Node2D
 var visual: Node2D  ## Sprite2D albo AnimatedSprite2D
+
+var _sole := 0  # ile pikseli pod pozycją węzła są stopy na grafice
+var _head: Texture2D  # miniatura z początku walki, żeby kolejka nie pokazywała głowy w trakcie ruchu
 
 
 func _init(map_node: Node2D) -> void:
@@ -30,6 +34,28 @@ func center() -> Vector2:
 	return visual.global_position + _offset()
 
 
+## Miejsce, gdzie postać dotyka ziemi (tam zaczepiamy efekty). Potwór może akurat podskakiwać,
+## więc liczy się najniższa klatka jego stania, a nie ta na ekranie.
+func ground() -> Vector2:
+	if _sole == 0:
+		for tex in _standing_textures():
+			var bottom := tex.get_image().get_used_rect().end.y - tex.get_height() / 2.0
+			_sole = maxi(_sole, roundi(center().y - feet().y + bottom))
+	return feet() + Vector2(0, _sole)
+
+
+func _standing_textures() -> Array[Texture2D]:
+	var result: Array[Texture2D] = []
+	if visual is AnimatedSprite2D:
+		var frames := (visual as AnimatedSprite2D).sprite_frames
+		if frames.has_animation(IDLE):
+			for i in frames.get_frame_count(IDLE):
+				result.append(frames.get_frame_texture(IDLE, i))
+	if result.is_empty():
+		result.append(texture())
+	return result
+
+
 ## Czubek grafiki (nad nim znacznik potwora z ikoną zamiaru).
 func top() -> Vector2:
 	return center() - Vector2(0, texture().get_height() / 2.0)
@@ -42,12 +68,15 @@ func width_cells() -> int:
 
 ## Miniatura do kolejki tur: górne HEAD_SIZE pikseli widocznej części grafiki.
 func head() -> Texture2D:
+	if _head:
+		return _head
 	var tex := texture()
 	var used := tex.get_image().get_used_rect()
 	var width := mini(HEAD_SIZE, used.size.x)
 	var atlas := AtlasTexture.new()
 	atlas.atlas = tex
 	atlas.region = Rect2(used.get_center().x - width / 2, used.position.y, width, mini(HEAD_SIZE, used.size.y))
+	_head = atlas
 	return atlas
 
 

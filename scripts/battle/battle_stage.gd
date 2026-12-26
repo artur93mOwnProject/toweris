@@ -111,7 +111,7 @@ func leave() -> void:
 	_cover.uncover(uncover)
 	var runs: Array[Array] = []
 	for b: Battler in _actors:
-		if returns_home(b, _party):
+		if b.is_alive() and returns_home(b, _party):  # pokonany leży do końca, nie biegnie
 			runs.append([actor(b), _homes[b]])
 	await _run_all(runs)
 	if uncover.is_running():
@@ -140,13 +140,46 @@ func run_to(battler: Battler, to: Vector2, speed: float) -> void:
 	await _run(actor(battler), to, speed)
 
 
-## Zamach przed ciosem: potwór z animacją `attack` zaczyna ją, a funkcja wraca, gdy cios dosięga celu.
-func swing(battler: Battler) -> void:
-	var sprite := actor(battler).visual as AnimatedSprite2D
-	if sprite == null or not MonsterLook.can_attack(sprite.sprite_frames):
-		return
-	MonsterLook.play_attack(sprite)
-	await get_tree().create_timer(MonsterLook.reach_time(sprite.sprite_frames)).timeout
+## Zamach przed ciosem (`motion`: cios albo rzucanie ognia); wraca, gdy cios dosięga celu.
+func swing(battler: Battler, motion := Motion.ATTACK) -> void:
+	var time := play(battler, motion) * Motion.REACH
+	if time > 0.0:
+		await get_tree().create_timer(time).timeout
+
+
+## Zaczyna ruch walki postaci i zwraca jego czas (0 = postać go nie ma).
+func play(battler: Battler, motion: StringName) -> float:
+	var a := actor(battler)
+	if a.node is Hero:
+		var weapon := battler.equipment.weapon
+		return (a.node as Hero).play_motion(motion, weapon.battle_frames if weapon else null)
+	return MonsterLook.play_motion(a.visual as AnimatedSprite2D, motion) if a.visual is AnimatedSprite2D else 0.0
+
+
+## W którą stronę postać ma wrogów (jednostkowy wektor na mapie).
+func forward(battler: Battler) -> Vector2:
+	var side := Vector2(_arena.hero_facing())
+	return side if _party.has(battler) else -side
+
+
+## Trafiona postać krzywi się z bólu; zasłonięty obroną bohater zostaje w swojej pozie.
+func flinch(battler: Battler) -> void:
+	if not battler.defending:
+		play(battler, Motion.HURT)
+
+
+## Pokonana postać upada; wraca, gdy leży.
+func fall(battler: Battler) -> void:
+	var time := play(battler, Motion.DEFEAT)
+	if time > 0.0:
+		await get_tree().create_timer(time).timeout
+
+
+## Koniec pozy obrony.
+func relax(battler: Battler) -> void:
+	var a := actor(battler)
+	if a.node is Hero:
+		(a.node as Hero).relax()
 
 
 ## Postać patrzy na drugą stronę areny: w poziomie na boki, w pionie bohater w górę (potwory są rysowane przodem).

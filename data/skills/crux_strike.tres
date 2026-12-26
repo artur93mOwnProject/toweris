@@ -1,6 +1,13 @@
 [gd_resource type="Resource" script_class="Skill" format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="look_script"]
+[ext_resource type="Resource" path="res://data/effects/crux_strike.tres" id="effect"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("look_script")
+motion = &"heavy"
+effect = ExtResource("effect")
 
 [resource]
 script = ExtResource("1_skill")
@@ -8,3 +15,4 @@ display_name = "SKILL_CRUX_STRIKE"
 description = "SKILL_CRUX_STRIKE_DESC"
 power = 3.0
 breaks_guard = true
+look = SubResource("look")

@@ -15,6 +15,7 @@ signal finished(result: Result)
 
 enum Result { WON, LOST, FLED }
 
+const SAPLING_LOOK: SkillLook = preload("res://data/skills/sapling.tres").look  ## sadzonka wyrasta też przy swoim ciosie
 const MAX_PARTY := 4
 const DASH_SPEED := 520.0  ## doskok do celu przy ataku
 const DASH_GAP := 22.0  ## atakujący staje tyle pikseli przed celem
@@ -149,6 +150,7 @@ func _enemy_turn(enemy: Battler) -> void:
 ## Esc przy wyborze celu wraca do kwiatu na tę samą komendę.
 func _hero_turn(member: Battler) -> bool:
 	member.defending = false  # obrona trwa do następnej własnej tury
+	_stage.relax(member)
 	member.status.remove(StatusSet.Kind.COUNTER)  # kontra czeka tylko do następnej własnej tury
 	var cursor_on := ""
 	while true:
@@ -158,6 +160,7 @@ func _hero_turn(member: Battler) -> bool:
 				await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_DEFEND:
 				member.defend()
+				_stage.play(member, Motion.GUARD)
 				_refresh()
 				await _hud.say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_FLEE:
@@ -242,12 +245,24 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		_hud.say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
-	await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
-	await _stage.swing(attacker)
+	var look: SkillLook = skill.look if skill else null
+	var ranged := look != null and look.is_ranged()
+	if not ranged:
+		await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
+	var motion := look.motion if look else Motion.ATTACK
+	await _stage.swing(attacker, motion)
+	if ranged:
+		await _effects.launch(_stage.actor(attacker), victim, look.projectile)
+	var effect_end: SceneTreeTimer = null
+	if look and look.effect:
+		_effects.play_clip(victim, look.effect, toward)
+		effect_end = get_tree().create_timer(look.effect.length())
 	var landed := false
 	for i in (skill.hits if skill else 1):
 		if not target.is_alive():
 			break
+		if i > 0:
+			await _stage.swing(attacker, motion)
 		var hit := BattleRules.heavy_strike(attacker, target, _rng) if heavy \
 				else BattleRules.strike(attacker, target, skill, _rng)
 		if skill and not hit.blocked and _party.has(attacker):
@@ -258,7 +273,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 			await _dodged(target)
 		else:
 			landed = true
-			await _strike(attacker, target, hit, skill != null or heavy, toward)
+			await _strike(target, hit, skill != null or heavy, toward, _hit_kind(attacker, look))
 			if hit.scorched > 0:
 				_refresh()
 				_effects.number(_stage.actor(attacker), hit.scorched, BattleEffects.COLOR_SKILL)
@@ -287,6 +302,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		return
 	await _stage.run_to(attacker, spot, DASH_SPEED)
 	_stage.face_opponents(attacker)
+	if effect_end and effect_end.time_left > 0.0:
+		await effect_end.timeout  # efekt gaśnie, zanim trafiony się ruszy
 	_hud.hide_message()
 	if landed and target.is_alive() and target.status.has(StatusSet.Kind.COUNTER):
 		target.status.remove(StatusSet.Kind.COUNTER)
@@ -298,6 +315,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	user.spend_sp(skill)
 	_hud.say(tr("BATTLE_USES_SKILL") % [user.display_name(), tr(skill.display_name)])
+	await _show_skill(user, skill, targets)
 	var was_charging := targets[0].is_charging()
 	var healed := SkillAction.apply(user, skill, targets)
 	_refresh()
@@ -310,6 +328,19 @@ func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 		await _learn_from_guard(user, targets[0], targets[0].stats.guard_break_dialogue)
 	elif skill.has_status:
 		await _hud.say(tr(STATUS_TEXT[skill.status]) % targets[0].display_name(), MESSAGE_TIME)
+
+
+## Ruch i efekt umiejętności bez ciosu: pocisk do pierwszego celu, efekt na każdym.
+func _show_skill(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
+	var look := skill.look
+	if look == null:
+		return
+	await _stage.swing(user, look.motion)
+	if look.is_ranged():
+		await _effects.launch(_stage.actor(user), _stage.actor(targets[0]), look.projectile)
+	if look.effect:
+		for target in targets:
+			_effects.play_clip(_stage.actor(target), look.effect, _stage.forward(user), look.forward)
 
 
 ## Przedmiot z plecaka na sobie (mikstura): znika jedna sztuka, bohater odzyskuje HP.
@@ -326,15 +357,18 @@ func _use_item(user: Battler, item: Item) -> void:
 func _throw_item(user: Battler, target: Battler, item: Item) -> void:
 	_hud.say(tr("BATTLE_THROWS") % [user.display_name(), tr(item.display_name)])
 	await get_tree().create_timer(MESSAGE_TIME).timeout
+	await _stage.swing(user, Motion.CAST)  # rzuca wolną ręką, nie zamachem broni
 	var hit := ItemUse.throw_at(item, target, inventory, _rng)
 	var victim := _stage.actor(target)
 	var toward := (victim.feet() - _stage.actor(user).feet()).normalized()
+	if item.icon:
+		await _effects.launch(_stage.actor(user), victim, BattleClip.from_texture(item.icon))
 	if hit.blocked:
 		_effects.number(victim, 0, BattleEffects.COLOR_BLOCKED)
 		await _effects.hit(victim, toward, &"spark", false)
 		await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
 	else:
-		await _strike(user, target, hit, false, toward)
+		await _strike(target, hit, false, toward, &"spark")
 	_refresh()
 	_hud.hide_message()
 
@@ -358,7 +392,10 @@ func _end_turn(battler: Battler) -> void:
 		if not foes.is_empty():
 			var foe: Battler = foes[_rng.randi() % foes.size()]
 			var damage := foe.take_damage(SkillAction.sapling_damage(battler, foe, _rng))
+			_effects.play_clip(_stage.actor(battler), SAPLING_LOOK.effect, _stage.forward(battler), SAPLING_LOOK.forward)
 			_effects.number(_stage.actor(foe), damage, BattleEffects.COLOR_SKILL)
+			if foe.is_alive():
+				_stage.flinch(foe)
 			await _hud.say(tr("BATTLE_SAPLING_HITS") % foe.display_name(), MESSAGE_TIME)
 			if not foe.is_alive():
 				await _knock_out(foe)
@@ -374,8 +411,8 @@ func _hints(skill: Skill) -> Dictionary:
 	return hints
 
 
-## Cios trafił (`hit` z BattleRules.strike): liczba, błysk i odrzut, przy umiejętności (`strong`) wstrząs.
-func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool, toward: Vector2) -> void:
+## Cios trafił w `target` (`hit` z BattleRules.strike): liczba, błysk i odrzut, przy umiejętności (`strong`) wstrząs.
+func _strike(target: Battler, hit: StrikeResult, strong: bool, toward: Vector2, kind: StringName) -> void:
 	var victim := _stage.actor(target)
 	if hit.broke_guard:
 		_hud.say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
@@ -387,11 +424,21 @@ func _strike(attacker: Battler, target: Battler, hit: StrikeResult, strong: bool
 		_effects.shake(SKILL_SHAKE)
 	_effects.number(victim, hit.damage, _damage_color(hit, strong))
 	_hud.flash_hp(target)
-	await _effects.hit(victim, toward, &"slash" if _party.has(attacker) else &"spark", strong, hit.element)
+	if target.is_alive():
+		_stage.flinch(target)
+	await _effects.hit(victim, toward, kind, strong, hit.element)
 	_refresh()
 	if not target.is_alive():
 		await _knock_out(target)
 	await get_tree().create_timer(AFTER_HIT).timeout
+
+
+## Rysunek trafienia: ostrze tnie, gołe pięści, kamień i potwory krzeszą iskrę; efekt umiejętności go zastępuje.
+func _hit_kind(attacker: Battler, look: SkillLook) -> StringName:
+	if look and look.effect:
+		return &""
+	var weapon := attacker.equipment.weapon if _party.has(attacker) else null
+	return &"slash" if weapon and weapon.weapon_kind == Item.WeaponKind.BLADE else &"spark"
 
 
 ## Kolor liczby obrażeń: żywioł, umiejętność albo zwykły cios.
@@ -433,6 +480,8 @@ func _regrow_guards() -> void:
 
 func _end(result: Result) -> void:
 	_hud.hide_order()
+	if result == Result.WON:
+		_cheer()
 	if result != Result.FLED:
 		await _hud.say(tr("BATTLE_VICTORY") if result == Result.WON else tr("BATTLE_DEFEAT"), END_DELAY)
 	if result == Result.LOST:
@@ -445,6 +494,12 @@ func _end(result: Result) -> void:
 	await _stage.leave()
 	finished.emit(result)
 	queue_free()
+
+
+## Wygrana: stojący bohaterowie cieszą się, aż ruszą na swoje miejsca.
+func _cheer() -> void:
+	for member in BattleRules.standing(_party):
+		_stage.play(member, Motion.VICTORY)
 
 
 ## Nagrody za wygraną (BattleRules): PD dla tych, którzy dotrwali, i złoto do portfela drużyny.
@@ -471,6 +526,7 @@ func _give_xp(xp: int) -> void:
 
 func _knock_out(battler: Battler) -> void:
 	_refresh()
+	await _stage.fall(battler)
 	if not _party.has(battler):
 		await _effects.dissolve(_stage.actor(battler))  # potwór znika piksel po pikselu
 		return

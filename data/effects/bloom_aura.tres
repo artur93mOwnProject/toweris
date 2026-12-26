@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleClip" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_clip.gd" id="1_clip"]
+[ext_resource type="Texture2D" path="res://assets/effects/skills/bloom_aura_front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/effects/skills/bloom_aura_behind.png" id="behind"]
+
+[resource]
+script = ExtResource("1_clip")
+front = ExtResource("front")
+behind = ExtResource("behind")
+frames = 14
+fps = 14.0
+anchor = Vector2i(29, 86)
+loops = 1
+grounded = true

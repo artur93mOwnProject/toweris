@@ -14,6 +14,8 @@ enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sie
 ## Warstwa na dużej postaci w zakładce Ekwipunek (przodem, płótno jak klatka bohatera 48×48,
 ## przezroczyste tło); null = rzeczy nie widać na postaci. Na mapie i w walce nieużywana.
 @export var worn_texture: Texture2D
+## Ciosy bohatera z tą bronią w ręku (animacje attack_* i heavy_*); null = bije jak bez broni.
+@export var battle_frames: SpriteFrames
 @export var slot := Slot.NONE
 @export var attack_bonus := 0  ## dodawane do ataku (min i max), gdy przedmiot jest założony
 @export var defense_bonus := 0  ## premie do pozostałych statystyk, gdy przedmiot jest założony
