@@ -1,7 +1,8 @@
 class_name GoalFinder
 extends RefCounted
 ## Gdzie jest teraz cel: wynika ze znaczników rozmów (Talk.marker). Zadania („!”, „?”) są ważniejsze
-## niż rzeczy do wzięcia (błysk), potem liczy się bliższa mapa. Cel na innej mapie = przejście, które
+## niż rzeczy do wzięcia (błysk), potem liczy się bliższa mapa. Zadania poboczne (TalkRule.side)
+## liczą się tylko na bieżącej mapie i nie zasłaniają głównych. Cel na innej mapie = przejście, które
 ## do niego prowadzi.
 
 
@@ -21,8 +22,11 @@ static func find(current: String, info_of: Callable, context: TalkContext) -> Ar
 		for spot in info.spots:
 			if not spot.is_present(context.has_flag):
 				continue
-			var marker := spot.talk.marker(context)
+			var rule := spot.talk.pick(context)
+			var marker := TalkRule.Marker.NONE if rule == null else rule.marker
 			var rank := _rank(marker)
+			if rank > 0 and rule.side:
+				rank = 1 if distance == 0 else 0
 			if rank == 0 or rank < best_rank or (rank == best_rank and distance > best_distance):
 				continue
 			if rank > best_rank:
@@ -30,7 +34,7 @@ static func find(current: String, info_of: Callable, context: TalkContext) -> Ar
 				best_rank = rank
 				best_distance = distance
 			if distance == 0:
-				best.append(MapGoal.new(Rect2i(spot.cell, Vector2i.ONE), marker))
+				best.append(MapGoal.new(Rect2i(spot.cell, Vector2i.ONE), marker, spot.talk))
 				continue
 			for cells: Rect2i in first_exits:
 				if not best.any(func(goal: MapGoal) -> bool: return goal.cells == cells):

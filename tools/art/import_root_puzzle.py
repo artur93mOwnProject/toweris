@@ -107,12 +107,41 @@ def mark() -> None:
     image.save(OUT + "father_mark.png")
 
 
+def light_lamp(glass: range) -> None:
+    """Zapalona lampa górnika: szybki (wiersze `glass`) dostają kolory płomienia według swojej jasności."""
+    image = Image.open(OUT + "miners_lamp.png")
+    for y in glass:
+        for x in range(1, image.width - 1):
+            r, g, b, a = image.getpixel((x, y))
+            if a and r > 0x50:
+                level = 3 if r > 0x98 else 2 if r > 0x80 else 1
+                image.putpixel((x, y), FLAME[level] + (255,))
+    image.save(OUT + "miners_lamp_lit.png")
+
+
+# Amulet Tomy: kropla bursztynu na rzemieniu; o = obrys, r = rzemień, a/b/c = bursztyn od ciemnego do jasnego.
+CHARM = ("..oo..oo..", ".orroorro.", "oro....oro", "oro....oro", ".oro..oro.", "..orooro..", "...orro...", "...oaao...",
+         "..oabbao..", ".oabccbao.", ".oabcbbao.", ".oaabbaao.", "..oaaaao..", "...oooo...")
+CHARM_COLORS = {"o": (40, 20, 16, 255), "r": (134, 86, 52, 255), "a": (190, 92, 24, 255), "b": (240, 150, 44, 255), "c": (255, 226, 140, 255)}
+
+
+def charm() -> None:
+    image = Image.new("RGBA", (len(CHARM[0]), len(CHARM)))
+    for y, row in enumerate(CHARM):
+        for x, letter in enumerate(row):
+            if letter in CHARM_COLORS:
+                image.putpixel((x, y), CHARM_COLORS[letter])
+    image.save("assets/items/toma_charm.png")
+
+
 for part in ("roots_1", "roots_2", "ember_lamp", "sluice_lever", "shaft_down", "ladder_up", "amber_mirror", "lens_lamp",
-             "iron_wedge", "mine_lift", "journal_chest"):
+             "iron_wedge", "mine_lift", "journal_chest", "miners_lamp"):
     trim(part)
 shorten_post("lens_lamp", 27, 8)
 lean("amber_mirror", 14, 5)
 gleam()
 mark()
+light_lamp(range(9, 17))
+charm()
 match_bark("roots_1", "roots_2")
 flame()

@@ -53,6 +53,7 @@ func save_settings() -> void:
 	var settings := GameSettings.new()
 	settings.locale = TranslationServer.get_locale()
 	settings.random_battles = Game.random_battles
+	settings.fullscreen = WindowMode.is_fullscreen()
 	settings.battle_speed = GameSpeed.chosen(SpeedRule.Context.BATTLE)
 	settings.travel_speed = GameSpeed.chosen(SpeedRule.Context.TRAVEL)
 	settings.music_volume = Sound.music_volume
@@ -76,6 +77,7 @@ func _apply_settings() -> void:
 	if not settings.locale.is_empty():
 		TranslationServer.set_locale(settings.locale)
 	Game.random_battles = settings.random_battles
+	WindowMode.set_fullscreen(settings.fullscreen)
 	GameSpeed.choose(SpeedRule.Context.BATTLE, settings.battle_speed)
 	GameSpeed.choose(SpeedRule.Context.TRAVEL, settings.travel_speed)
 	Sound.music_volume = settings.music_volume

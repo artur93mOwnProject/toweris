@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue.gd" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogues/song_monster.tres" id="c0"]
+[ext_resource type="Resource" path="res://data/dialogues/song_wounded.tres" id="c1"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("2_line")
+speaker = "NAME_BARD"
+text = "SONG_CHOOSE_1"
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+speaker = "NAME_BARD"
+text = "SONG_CHOOSE_2"
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("3_choice")
+text = "SONG_PICK_MONSTER"
+flag = "song_monster"
+reply = ExtResource("c0")
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("3_choice")
+text = "SONG_PICK_WOUNDED"
+flag = "song_wounded"
+reply = ExtResource("c1")
+
+[resource]
+script = ExtResource("1_dialogue")
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1")])
+choices = Array[ExtResource("3_choice")]([SubResource("Choice_0"), SubResource("Choice_1")])

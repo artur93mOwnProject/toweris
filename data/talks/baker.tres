@@ -2,18 +2,59 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/baker_after.tres" id="r0"]
-[ext_resource type="Resource" path="res://data/dialogues/baker_talk.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_done_cover.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_done_honest.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_quest.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_waiting.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/baker_after.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/baker_talk.tres" id="r6"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
-requires_flags = Array[String](["old_boar_defeated"])
+requires_flags = Array[String](["rolls_cover"])
+missing_flags = Array[String](["rolls_done"])
+marker = 2
+sets_flag = "rolls_done"
+gives_item = ExtResource("r1")
+gives_gold = 15
+side = true
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
-dialogue = ExtResource("r1")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["rolls_honest"])
+missing_flags = Array[String](["rolls_done"])
+marker = 2
+sets_flag = "rolls_done"
+gives_item = ExtResource("r1")
+gives_gold = 15
+side = true
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
+missing_flags = Array[String](["rolls_quest"])
+marker = 1
+sets_flag = "rolls_quest"
+side = true
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r4")
+requires_flags = Array[String](["rolls_quest"])
+missing_flags = Array[String](["rolls_done"])
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r5")
+requires_flags = Array[String](["old_boar_defeated"])
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r6")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5")])

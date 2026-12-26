@@ -2,12 +2,35 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/hooded_talk.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_hooded.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_hooded_cover.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/rolls_hooded_honest.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/hooded_talk.tres" id="r3"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
+requires_flags = Array[String](["rolls_quest", "heard_ghost", "dog_clue"])
+missing_flags = Array[String](["rolls_solved"])
+marker = 2
+sets_flag = "rolls_solved"
+side = true
+step = true
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["rolls_cover"])
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["rolls_honest"])
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3")])

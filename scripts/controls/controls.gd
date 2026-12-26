@@ -7,6 +7,7 @@ signal device_changed
 const ACTIONS: Dictionary[Vector2i, StringName] = {
 	Vector2i.UP: &"move_up", Vector2i.DOWN: &"move_down", Vector2i.LEFT: &"move_left", Vector2i.RIGHT: &"move_right",
 }
+const FULLSCREEN_KEY := KEY_F11
 const TOUCHED := 0.5  ## słabsze drgnięcie gałki nie przełącza podpowiedzi na pada
 
 var _stick := Stick.new()
@@ -21,6 +22,8 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		_use_pad(false)
+		if event.keycode == FULLSCREEN_KEY and event.pressed and not event.echo:
+			SettingRows.change(SettingRows.Setting.SCREEN, 1)
 	elif event is InputEventJoypadButton:
 		_use_pad(true)
 	elif event is InputEventJoypadMotion:

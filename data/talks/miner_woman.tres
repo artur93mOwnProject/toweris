@@ -2,29 +2,81 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/miner_woman_thanks.tres" id="r0"]
-[ext_resource type="Resource" path="res://data/items/potion.tres" id="r1"]
-[ext_resource type="Resource" path="res://data/dialogues/miner_woman_after.tres" id="r2"]
-[ext_resource type="Resource" path="res://data/dialogues/miner_woman_talk.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_thanks_relit.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/items/toma_charm.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_thanks_taken.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_thanks.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_quest.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_waiting.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_after_relit.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/dialogues/lamp_after_taken.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_after.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/dialogues/miner_woman_talk.tres" id="r10"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
-requires_flags = Array[String](["foreman_truth"])
-missing_flags = Array[String](["miner_thanked"])
+requires_flags = Array[String](["lamp_relit"])
+missing_flags = Array[String](["lamp_done"])
 marker = 2
-sets_flag = "miner_thanked"
+sets_flag = "lamp_done"
 gives_item = ExtResource("r1")
+side = true
 
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r2")
-requires_flags = Array[String](["old_boar_defeated"])
+requires_flags = Array[String](["lamp_taken"])
+missing_flags = Array[String](["lamp_done"])
+marker = 2
+sets_flag = "lamp_done"
+gives_item = ExtResource("r1")
+side = true
 
 [sub_resource type="Resource" id="Rule_2"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r3")
+requires_flags = Array[String](["foreman_truth"])
+missing_flags = Array[String](["miner_thanked"])
+marker = 2
+sets_flag = "miner_thanked"
+gives_item = ExtResource("r4")
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r5")
+requires_flags = Array[String](["quest_boar"])
+missing_flags = Array[String](["lamp_quest"])
+marker = 1
+sets_flag = "lamp_quest"
+side = true
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r6")
+requires_flags = Array[String](["lamp_quest"])
+missing_flags = Array[String](["lamp_found"])
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r7")
+requires_flags = Array[String](["lamp_relit"])
+
+[sub_resource type="Resource" id="Rule_6"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r8")
+requires_flags = Array[String](["lamp_taken"])
+
+[sub_resource type="Resource" id="Rule_7"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r9")
+requires_flags = Array[String](["old_boar_defeated"])
+
+[sub_resource type="Resource" id="Rule_8"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r10")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6"), SubResource("Rule_7"), SubResource("Rule_8")])

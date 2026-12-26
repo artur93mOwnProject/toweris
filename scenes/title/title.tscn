@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/title/title_screen.gd" id="1_screen"]
 [ext_resource type="Resource" path="res://data/intro/intro.tres" id="2_seq"]
+[ext_resource type="Resource" path="res://data/credits/demo.tres" id="3_credits"]
 
 [node name="Title" type="Node2D"]
 script = ExtResource("1_screen")
 sequence = ExtResource("2_seq")
 intro_scene = "res://scenes/intro/intro.tscn"
+credits = ExtResource("3_credits")

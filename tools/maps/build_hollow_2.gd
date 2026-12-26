@@ -76,6 +76,7 @@ func _initialize() -> void:
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", Vector2i(10, 10))
 	map.place("hollow/miners_stash", "StashPumps", Vector2i(72, 10), {"done_flag": "stash_pumps_taken"})
 	map.place("hollow/journal_chest", "Journal", Vector2i(18, 51))
+	map.place("hollow/miners_lamp", "MinersLamp", Vector2i(59, 51))
 	for prop: Array in PROPS:
 		map.add_checked(CaveLevel.OBJ + (prop[0] as String) + ".tscn", prop[1])
 	map.add_monsters(MONSTERS)

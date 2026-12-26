@@ -3,8 +3,8 @@ extends RefCounted
 ## Menu ekranu tytułowego bez sceny: pozycje, kursor i pytanie, czy nowa gra ma zastąpić zapisaną.
 ## „Kontynuuj” jest tylko wtedy, gdy jest co wczytać, i wtedy stoi na nim kursor.
 
-enum Entry { CONTINUE, NEW_GAME, QUIT }
-enum Action { NONE, CONTINUE, NEW_GAME, QUIT }
+enum Entry { CONTINUE, NEW_GAME, OPTIONS, CREDITS, QUIT }
+enum Action { NONE, CONTINUE, NEW_GAME, OPTIONS, CREDITS, QUIT }
 
 var entries: Array[Entry] = []
 var cursor := MenuCursor.new()
@@ -17,7 +17,7 @@ func _init(has_save: bool) -> void:
 	_has_save = has_save
 	if has_save:
 		entries.append(Entry.CONTINUE)
-	entries.append_array([Entry.NEW_GAME, Entry.QUIT])
+	entries.append_array([Entry.NEW_GAME, Entry.OPTIONS, Entry.CREDITS, Entry.QUIT])
 	cursor.count = entries.size()
 
 
@@ -31,6 +31,10 @@ func accept() -> Action:
 	match entries[cursor.index]:
 		Entry.CONTINUE:
 			return Action.CONTINUE
+		Entry.OPTIONS:
+			return Action.OPTIONS
+		Entry.CREDITS:
+			return Action.CREDITS
 		Entry.QUIT:
 			return Action.QUIT
 	if _has_save and not confirming:

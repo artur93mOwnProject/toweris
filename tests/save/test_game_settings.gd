@@ -11,6 +11,7 @@ func test_settings_come_back() -> void:
 	var settings := GameSettings.new()
 	settings.locale = "pl"
 	settings.random_battles = false
+	settings.fullscreen = true
 	settings.battle_speed = 3
 	settings.travel_speed = 2
 	settings.music_volume = 0
@@ -22,7 +23,7 @@ func test_settings_come_back() -> void:
 func test_missing_and_wrong_values_fall_back_to_defaults() -> void:
 	var defaults := GameSettings.new().to_dict()
 	assert_eq(_read({}).to_dict(), defaults)
-	assert_eq(_read({"locale": 5, "random_battles": "no", "battle_speed": [], "travel_speed": null, "music_volume": "loud"}).to_dict(), defaults)
+	assert_eq(_read({"locale": 5, "random_battles": "no", "fullscreen": 1, "battle_speed": [], "travel_speed": null, "music_volume": "loud"}).to_dict(), defaults)
 	assert_eq(_read({"locale": "xx"}).locale, "")
 
 

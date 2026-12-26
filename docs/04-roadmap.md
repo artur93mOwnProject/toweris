@@ -105,6 +105,12 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Obsługa pada od menu do walki, podpowiedzi pokazują przyciski pada
 - [ ] Sprawdzenie na prawdziwym padzie
 - [x] Symulacja trudności całego dema (`tools/sim_battle.gd`), automatyczne przejście od tytułu do napisów
+- [x] Nowy ekran tytułowy, opcje, spis sterowania, pełny ekran
+- [x] Trzy zadania poboczne w Kohaku: lampa Tomy, pieśń o odyńcu, znikające bułki
+- [x] Ikona, konfiguracja eksportu i skrypt budowania; paczka z danymi przechodzi od nowej gry do napisów
+- [x] Szkic strony na itch.io, zrzuty i okładka (`docs/itch/`)
+- [ ] Szablony eksportu Godota 4.7.2 i zbudowanie trzech wersji
+- [ ] Sprawdzenie wersji na Windows i Linux na prawdziwym komputerze
 - [ ] Przejście całego dema przez człowieka od nowej gry
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 

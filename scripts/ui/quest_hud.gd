@@ -1,7 +1,8 @@
 class_name QuestHud
 extends CanvasLayer
 ## Cele zadań w rogu ekranu (np. „Firewood 1/3”, „Odyniec przy źródle”): widoczne, dopóki zadanie
-## jest przyjęte i niespełnione. W walce znikają, bo u góry stają komunikaty. Odświeża się, gdy zmienia się plecak albo flagi fabularne.
+## jest przyjęte i niespełnione. W walce znikają, bo u góry stają komunikaty,
+## a w rozmowie, bo zasłaniałyby portret i okno. Odświeża się, gdy zmienia się plecak albo flagi fabularne.
 
 const LAYER := 10
 const MARGIN := Vector2(6, 6)
@@ -27,6 +28,8 @@ func _ready() -> void:
 	if map:
 		map.battle_started.connect(func(_monster: Monster) -> void: hide())
 		map.battle_finished.connect(func(_monster: Monster, _result: Battle.Result) -> void: show())
+	DialogueService.started.connect(_on_dialogue_started)
+	DialogueService.ended.connect(_on_dialogue_ended)
 	_refresh()
 
 
@@ -39,11 +42,19 @@ func _on_flag_set(_flag: String) -> void:
 	_refresh()
 
 
+func _on_dialogue_started(_dialogue: Dialogue) -> void:
+	_panel.hide()
+
+
+func _on_dialogue_ended(_dialogue: Dialogue) -> void:
+	_refresh()
+
+
 func _refresh() -> void:
 	for row in _rows.get_children():
 		row.queue_free()
 	var lines := Game.quest_lines()
-	_panel.visible = not lines.is_empty()
+	_panel.visible = not lines.is_empty() and not DialogueService.is_playing
 	var width := WIDTH
 	for line in lines:
 		var label := UiStyle.make_label(line)

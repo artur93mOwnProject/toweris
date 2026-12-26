@@ -15,6 +15,8 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var requires_equipped: Item  ## musi być założony (np. siekiera do rąbania); puste = bez warunku
 @export var dialogue: Dialogue
 @export var marker := Marker.NONE
+@export var side := false  ## zadanie poboczne: znacznik widać na miejscu, ale mapa nie prowadzi do niego z innych map
+@export var step := false  ## krok w trakcie zadania (np. świadek): „?” zachęca do rozmowy, ale nic się jeszcze nie kończy
 @export var sets_flag := ""  ## ustawiana po rozmowie; pusta = nic
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
 @export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic
@@ -39,12 +41,12 @@ func applies(context: TalkContext) -> bool:
 
 ## Czy ta rozmowa kończy zadanie albo rozdział (wtedy gra robi autozapis).
 func ends_mission() -> bool:
-	return marker == Marker.TURN_IN or rests or not chapter_end.is_empty()
+	return (marker == Marker.TURN_IN and not step) or rests or not chapter_end.is_empty()
 
 
 ## Efekt dźwiękowy skutków rozmowy; pusty = cisza.
 func sound() -> StringName:
-	if marker == Marker.QUEST or marker == Marker.TURN_IN:
+	if not step and (marker == Marker.QUEST or marker == Marker.TURN_IN):
 		return &"quest"
 	if rests:
 		return &"sleep"
