@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byhcnowpiujmg"
-path="res://.godot/imported/mine_yard_mine.png-8b42187fd9fc31e8819d13857ff21434.ctex"
+uid="uid://f86lmp27e0ky"
+path="res://.godot/imported/kohaku_rocks_south.png-f117039e49e0dc891bd91a0c6a801247.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/mine_yard_mine.png"
-dest_files=["res://.godot/imported/mine_yard_mine.png-8b42187fd9fc31e8819d13857ff21434.ctex"]
+source_file="res://art/pixellab/world/places/kohaku_rocks_south.png"
+dest_files=["res://.godot/imported/kohaku_rocks_south.png-f117039e49e0dc891bd91a0c6a801247.ctex"]
 
 [params]
 

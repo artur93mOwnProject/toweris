@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cstqwl6vf6bgi"
-path="res://.godot/imported/mine_yard_spring_crop.png-308a7c989a2ac9f36c4812d84f9d10d3.ctex"
+uid="uid://dfkyc28vf2ibx"
+path="res://.godot/imported/forest_1_terrain.png-506afb671664b40eb3adcdb32d662985.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/mine_yard_spring_crop.png"
-dest_files=["res://.godot/imported/mine_yard_spring_crop.png-308a7c989a2ac9f36c4812d84f9d10d3.ctex"]
+source_file="res://assets/world/forest_1_terrain.png"
+dest_files=["res://.godot/imported/forest_1_terrain.png-506afb671664b40eb3adcdb32d662985.ctex"]
 
 [params]
 

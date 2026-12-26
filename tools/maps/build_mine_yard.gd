@@ -22,7 +22,7 @@ const OPEN_FLAG := "quest_boar"  ## bramę otwiera Sztygar
 const ROOT := [[Vector2(20, -2), Vector2(26, 9)], [Vector2(-1, 8), Vector2(5, 8)], [Vector2(41, 8), Vector2(5, 7)]]
 ## Oś korzenia dla malarza kory: łuk nad placem.
 const ROOT_AXES := [[[Vector2(-6, 18), Vector2(-1, 8), Vector2(9, 1), Vector2(20, -1), Vector2(31, 1), Vector2(41, 8), Vector2(46, 18)], 12.0, 12.0]]
-const FALL_PX := Vector2(186, 73)  ## lewy górny róg słupa wody (SPRINGS w paint_roots.py)
+const FALL_PX := Vector2(186, 73)  ## lewy górny róg słupa wody (SPRINGS w paint_places.py)
 const SPRING_AREA := Rect2i(8, 3, 6, 6)  ## bez krzaków i kwiatów na tle wodospadu
 const MINE_COLUMN := 23
 const MINE_ROWS := Vector2i(3, 12)
@@ -87,8 +87,8 @@ func _initialize() -> void:
 	map.settle_paths()
 	map.add_stream(_stream_x, _stream_width)
 	map.paint_ground()
-	RootPainting.dress(map, "mine_yard", ROOT_AXES)
-	RootPainting.add_spring(map, "mine_yard", WATER_MASK, FALL_PX)
+	PlacePainting.dress(map, "mine_yard", ROOT_AXES)
+	PlacePainting.add_spring(map, "mine_yard", WATER_MASK, FALL_PX)
 	map.reserve(SPRING_AREA)
 	map.open_cell(mine)
 	map.keep_in_view(map.add_object(GATE, mine).covered_cells())

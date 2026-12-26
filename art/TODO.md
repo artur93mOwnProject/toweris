@@ -122,8 +122,8 @@ ikona miasteczka (etap 4), narożniki klifu (dziś tylko prosta ściana na skał
 **2026-12-26, w grze: nowy wygląd mapy świata** (zatwierdzony, start `-- --world`, 71 gen.): wypukłe korzenie z korą, łańcuchy
 gór, lasy z pojedynczych drzew, odcienie trawy, ruiny, kwitnące drzewo, żywa woda. Źródło, tunel,
 wioska z polami i trzy pasma gór krainy 1 są wmalowane w teren (inpaint), nie doklejone. Zostało: pasma gór poza krainą 1.
-**W grze:** korzenie, tunel, wejście do sztolni i źródło w Kohaku i na placu przed sztolnią w tym samym stylu (18 gen.); skały w Kohaku (24 gen. z poprawką).
-Zostało: te same stare skały z kafelków w Erabarze, lesie, nad stawem, na skałkach i przy domu [?]. Śniegi, pustkowie i mokradła zostają na później.
+**W grze:** korzenie, tunel, wejście do sztolni i źródło w Kohaku i na placu przed sztolnią w tym samym stylu (18 gen.); skały w Kohaku (24 gen. z poprawką). Skały w Erabarze, lesie, nad stawem,
+na skałkach i przy domu maluje w całości kod (`tools/art/paint_places.py`, 0 gen.). Śniegi, pustkowie i mokradła zostają na później.
 
 ## 9. Kohaku (2026-12-24)
 **W grze, nowa grafika:** 15 mieszkańców i zwierzęta z chodem, Sztygar, karczmarka, Bursztyniarka, karczma z zewnątrz

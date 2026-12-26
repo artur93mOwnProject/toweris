@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr8l6tpn7rgfs"
-path="res://.godot/imported/kohaku_gate_crop.png-5a012d6ecc1c346afcfbb0374d5fda97.ctex"
+uid="uid://bwl3ht7phv7xr"
+path="res://.godot/imported/village_terrain.png-8ca632cd25b12e2e109b2b1f42a655f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/kohaku_gate_crop.png"
-dest_files=["res://.godot/imported/kohaku_gate_crop.png-5a012d6ecc1c346afcfbb0374d5fda97.ctex"]
+source_file="res://assets/world/village_terrain.png"
+dest_files=["res://.godot/imported/village_terrain.png-8ca632cd25b12e2e109b2b1f42a655f1.ctex"]
 
 [params]
 

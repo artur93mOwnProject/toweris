@@ -1,43 +1,62 @@
-class_name RootPainting
+class_name PlacePainting
 extends RefCounted
-## Ściana korzenia Hanataki i skały na mapach miejsc: kafelki trzymają kolizje, a widać korę z tools/art/paint_roots.py,
+## Ściana korzenia Hanataki i skały na mapach miejsc: kafelki trzymają kolizje, a widać korę z tools/art/paint_places.py,
 ## tę samą co na mapie świata (WorldPainting).
-## Kolejność: generator mapy (zapisuje układ), paint_roots.py, --import i jeszcze raz generator.
+## Kolejność: generator mapy (zapisuje układ), paint_places.py, --import i jeszcze raz generator.
 
-const LAYOUT := "res://art/pixellab/world/roots/%s_layout.json"
-const PAINTING := "res://assets/world/%s_roots.png"
-const WATER_PICTURE := "res://art/pixellab/world/roots/%s_water.png"
+const LAYOUT := "res://art/pixellab/world/places/%s_layout.json"
+const PAINTING := "res://assets/world/%s_terrain.png"
+const WATER_PICTURE := "res://art/pixellab/world/places/%s_water.png"
 const FALL := "res://assets/world/%s_fall.png"
+const TIER_MARGIN := 4
 const FALL_FRAMES := 4
 const FALL_FPS := 9.0
 
 
 ## `axes`: osie korzenia, wzdłuż których biegnie kora: [punkty w kratkach, szerokość na początku, na końcu].
-static func dress(map: TerrainMapBuilder, map_name: String, axes: Array) -> void:
+static func dress(map: HillMapBuilder, map_name: String, axes: Array = []) -> void:
 	_save_layout(map, map_name, axes)
 	var path := PAINTING % map_name
 	if not ResourceLoader.exists(path):
-		push_warning("Brak %s: uruchom tools/art/paint_roots.py, --import i generator jeszcze raz" % path)
+		push_warning("Brak %s: uruchom tools/art/paint_places.py, --import i generator jeszcze raz" % path)
 		return
 	var painting := Sprite2D.new()
-	painting.name = "RootPainting"
+	painting.name = "PlacePainting"
 	painting.texture = load(path)
 	painting.centered = false
 	map.root.add_child(painting)
 	map.root.move_child(painting, map.obstacles.get_index() + 1)
 	painting.owner = map.root
+	_raise_hangings(map, painting.get_index() + 1)
+
+
+## Pnącza i wodospad to nadal kafelki: ich kopia leży na malowanej skale.
+static func _raise_hangings(map: HillMapBuilder, index: int) -> void:
+	var layer := TileMapLayer.new()
+	layer.name = "Hangings"
+	layer.tile_set = map.obstacles.tile_set
+	for from: TileMapLayer in [map.obstacles, map.decor]:
+		for c in from.get_used_cells():
+			if from.get_cell_source_id(c) in [HillMapBuilder.VINE_SOURCE, HillMapBuilder.FALL_SOURCE]:
+				layer.set_cell(c, from.get_cell_source_id(c), from.get_cell_atlas_coords(c))
+	if layer.get_used_cells().is_empty():
+		layer.free()
+		return
+	map.root.add_child(layer)
+	map.root.move_child(layer, index)
+	layer.owner = map.root
 
 
 ## Źródło wmalowane w korzeń: żywa woda z maski malarza (rzeka razem z oczkiem) i spadający słup wody w `fall_px`.
 static func add_spring(map: TerrainMapBuilder, map_name: String, mask_path: String, fall_px: Vector2) -> void:
 	var sheet := FALL % map_name
 	if not ResourceLoader.exists(sheet):
-		push_warning("Brak %s: uruchom tools/art/paint_roots.py" % sheet)
+		push_warning("Brak %s: uruchom tools/art/paint_places.py" % sheet)
 		return
 	var picture := Image.load_from_file(ProjectSettings.globalize_path(WATER_PICTURE % map_name))
 	picture.convert(Image.FORMAT_L8)
 	map.place_living_water(WaterMask.bake(picture.get_data(), picture.get_size()), mask_path)
-	var painting := map.root.get_node("RootPainting")
+	var painting := map.root.get_node("PlacePainting")
 	map.root.move_child(painting, map.obstacles.get_index() + 1)  # woda na korze, nie pod nią
 	var fall := AnimatedSprite2D.new()
 	fall.name = "SpringFall"
@@ -62,7 +81,7 @@ static func _fall_frames(sheet: Texture2D) -> SpriteFrames:
 	return frames
 
 
-static func _save_layout(map: TerrainMapBuilder, map_name: String, axes: Array) -> void:
+static func _save_layout(map: HillMapBuilder, map_name: String, axes: Array) -> void:
 	var ground: Array = []
 	var solid: Array = []
 	for y in map.size.y:
@@ -79,4 +98,5 @@ static func _save_layout(map: TerrainMapBuilder, map_name: String, axes: Array) 
 	var roots := axes.map(func(axis: Array) -> Array: return [
 			axis[0].map(func(p: Vector2) -> Array: return [p.x, p.y]), axis[1], axis[2]])
 	var file := FileAccess.open(LAYOUT % map_name, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"size": [map.size.x, map.size.y], "sheets": sheets, "ground": ground, "solid": solid, "roots": roots}))
+	file.store_string(JSON.stringify({"size": [map.size.x, map.size.y], "sheets": sheets, "ground": ground, "solid": solid, "roots": roots,
+			"tiers": map.tier_rows(TIER_MARGIN)}))

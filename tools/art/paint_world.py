@@ -407,6 +407,6 @@ class Painter:
         Image.fromarray(self.image.clip(0, 255).astype(np.uint8)).save(OUTPUT, optimize=True)
 
 
-if __name__ == "__main__":  # klasy Painter używa też paint_roots.py
+if __name__ == "__main__":  # klasy Painter używa też paint_places.py
     Painter(json.loads((PARTS / "layout.json").read_text())).paint()
     print("Zapisano", OUTPUT)

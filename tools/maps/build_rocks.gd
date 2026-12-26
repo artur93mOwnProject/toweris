@@ -64,6 +64,7 @@ func _initialize() -> void:
 	map.fill_woods(map.blobs(WOODS, noise))
 	map.seal_border(1)
 	map.hang_vines(VINES)
+	PlacePainting.dress(map, "rocks")
 	map.plant_shelves(PLANTS)
 	map.scatter_shrubs(0.06)
 	map.scatter_decorations(0.07)

@@ -67,6 +67,16 @@ func add_hills(shapes: Array[Dictionary]) -> void:
 	_taken.merge(TerrainShape.with_wall(_tiers[0], WALL_ROWS))
 
 
+## Piętra dla malarza skał (PlacePainting): rzędy wierzchołków 0/1 z zapasem `margin` poza mapą.
+func tier_rows(margin: int) -> Array:
+	return _tiers.map(func(cells: Dictionary) -> Array:
+		return range(-margin, size.y + margin + 1).map(func(y: int) -> String:
+			var row := ""
+			for x in range(-margin, size.x + margin + 1):
+				row += "1" if cells.has(Vector2i(x, y)) else "0"
+			return row))
+
+
 func paint_ground() -> void:
 	super()
 	var patterns: WangPatterns = load(HILL_PATTERNS)

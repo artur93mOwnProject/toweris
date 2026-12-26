@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xqk4vrkoresq"
-path="res://.godot/imported/mine_yard_mine_mask.png-420ff87a8aec1b0e7c03b90a560be2db.ctex"
+uid="uid://dxjw1bj616ky1"
+path="res://.godot/imported/home_terrain.png-aaf21352f3b09d027ffaae4c4481f916.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/mine_yard_mine_mask.png"
-dest_files=["res://.godot/imported/mine_yard_mine_mask.png-420ff87a8aec1b0e7c03b90a560be2db.ctex"]
+source_file="res://assets/world/home_terrain.png"
+dest_files=["res://.godot/imported/home_terrain.png-aaf21352f3b09d027ffaae4c4481f916.ctex"]
 
 [params]
 

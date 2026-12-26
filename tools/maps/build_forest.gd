@@ -101,6 +101,7 @@ func _initialize() -> void:
 	map.fill_thicket(_woods(map, noise))
 	map.seal_border(1)
 	map.hang_vines(VINES)
+	PlacePainting.dress(map, "forest_1")
 	map.plant_shelves(PLANTS)
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8a1mibv66iwq"
-path="res://.godot/imported/kohaku_rocks_north_mask.png-ab3c689a432596edffa9699fe36c346f.ctex"
+uid="uid://bsx55wilyejlx"
+path="res://.godot/imported/kohaku_gate.png-ca1358391c1c81390d62460d46f6325d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/kohaku_rocks_north_mask.png"
-dest_files=["res://.godot/imported/kohaku_rocks_north_mask.png-ab3c689a432596edffa9699fe36c346f.ctex"]
+source_file="res://art/pixellab/world/places/kohaku_gate.png"
+dest_files=["res://.godot/imported/kohaku_gate.png-ca1358391c1c81390d62460d46f6325d.ctex"]
 
 [params]
 

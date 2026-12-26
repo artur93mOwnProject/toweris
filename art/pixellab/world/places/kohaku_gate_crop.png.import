@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bow1tj2cdv53d"
-path="res://.godot/imported/mine_yard_water.png-4ed96873c9e046ac7ef27c45fa8833b0.ctex"
+uid="uid://cr8l6tpn7rgfs"
+path="res://.godot/imported/kohaku_gate_crop.png-47646629214a7793eb6341cdacf89b0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/mine_yard_water.png"
-dest_files=["res://.godot/imported/mine_yard_water.png-4ed96873c9e046ac7ef27c45fa8833b0.ctex"]
+source_file="res://art/pixellab/world/places/kohaku_gate_crop.png"
+dest_files=["res://.godot/imported/kohaku_gate_crop.png-47646629214a7793eb6341cdacf89b0b.ctex"]
 
 [params]
 

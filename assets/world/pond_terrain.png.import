@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db7lprh7kum1o"
-path="res://.godot/imported/kohaku_gate_mask.png-1d7a7f920d78a681b6062ce5a4dd4b2b.ctex"
+uid="uid://vg8jp3d14cp4"
+path="res://.godot/imported/pond_terrain.png-f1898fa35f0df68d08ee19d6af95b34b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixellab/world/roots/kohaku_gate_mask.png"
-dest_files=["res://.godot/imported/kohaku_gate_mask.png-1d7a7f920d78a681b6062ce5a4dd4b2b.ctex"]
+source_file="res://assets/world/pond_terrain.png"
+dest_files=["res://.godot/imported/pond_terrain.png-f1898fa35f0df68d08ee19d6af95b34b.ctex"]
 
 [params]
 

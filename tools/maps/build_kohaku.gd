@@ -138,7 +138,7 @@ func _initialize() -> void:
 	_shape_terrain(map, noise, gate)
 	map.paint_ground()
 	map.add_living_water(WATER_MASK)
-	RootPainting.dress(map, "kohaku", ROOT_AXES)
+	PlacePainting.dress(map, "kohaku", ROOT_AXES)
 	map.open_cell(gate)
 	map.carve_bridge(BRIDGE)
 	map.add_bridge_sprite(BRIDGE_SCENE, BRIDGE)
