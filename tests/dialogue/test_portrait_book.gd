@@ -17,9 +17,25 @@ func test_portrait_in_the_line_wins() -> void:
 	assert_eq(BOOK.portrait_for(line), BOOK.portraits["NAME_MOM"])
 
 
+func test_mood_changes_the_face() -> void:
+	var faces := {}
+	for mood: String in ["calm", "joy", "surprise", "resolve"]:
+		var line := _line("NAME_HERO")
+		line.mood = mood
+		faces[BOOK.portrait_for(line)] = true
+	assert_eq(faces.size(), 4, "każda mina to inna grafika")
+
+
+func test_speaker_without_the_mood_keeps_the_usual_face() -> void:
+	var line := _line("NAME_MOM")
+	line.mood = "joy"
+	assert_eq(BOOK.portrait_for(line), BOOK.portraits["NAME_MOM"])
+
+
 func test_portraits_fit_the_frame() -> void:
-	for speaker in BOOK.portraits:
-		assert_eq(BOOK.portraits[speaker].get_size(), Vector2(SIDE, SIDE), speaker)
+	for key in BOOK.portraits:
+		var speaker := key.get_slice("/", 0)
+		assert_eq(BOOK.portraits[key].get_size(), Vector2(SIDE, SIDE), key)
 		assert_true(TranslationServer.translate(speaker) != StringName(speaker), "%s ma imię" % speaker)
 
 

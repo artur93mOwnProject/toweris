@@ -7,6 +7,7 @@
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "OLD_BOAR_DEFEATED_1"
+mood = "joy"
 
 [resource]
 script = ExtResource("1_dialogue")

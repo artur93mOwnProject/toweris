@@ -12,6 +12,7 @@ text = "LOG_AXE_1"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "LOG_AXE_2"
+mood = "joy"
 
 [sub_resource type="Resource" id="Line_3"]
 script = ExtResource("2_line")

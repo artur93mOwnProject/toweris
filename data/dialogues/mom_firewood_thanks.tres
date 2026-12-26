@@ -7,6 +7,7 @@
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "MOM_THANKS_1"
+mood = "joy"
 
 [sub_resource type="Resource" id="Line_2"]
 script = ExtResource("2_line")
@@ -17,6 +18,7 @@ text = "MOM_THANKS_2"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "MOM_THANKS_3"
+mood = "resolve"
 
 [sub_resource type="Resource" id="Line_4"]
 script = ExtResource("2_line")
@@ -32,6 +34,7 @@ text = "MOM_THANKS_5"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "MOM_THANKS_6"
+mood = "resolve"
 
 [sub_resource type="Resource" id="Line_7"]
 script = ExtResource("2_line")

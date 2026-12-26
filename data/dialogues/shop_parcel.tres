@@ -20,6 +20,7 @@ portrait = ExtResource("3_portrait")
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "PARCEL_ASK_3"
+mood = "resolve"
 
 [resource]
 script = ExtResource("1_dialogue")

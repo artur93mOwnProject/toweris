@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/dialogue/portrait_book.gd" id="1_book"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/hero.png" id="p_hero"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hero_joy.png" id="p_hero_joy"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hero_surprise.png" id="p_hero_surprise"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hero_resolve.png" id="p_hero_resolve"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/mom.png" id="p_mom"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/shopkeeper.png" id="p_shopkeeper"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/foreman.png" id="p_foreman"]
@@ -16,6 +19,9 @@
 script = ExtResource("1_book")
 portraits = Dictionary[String, Texture2D]({
 "NAME_HERO": ExtResource("p_hero"),
+"NAME_HERO/joy": ExtResource("p_hero_joy"),
+"NAME_HERO/surprise": ExtResource("p_hero_surprise"),
+"NAME_HERO/resolve": ExtResource("p_hero_resolve"),
 "NAME_MOM": ExtResource("p_mom"),
 "NAME_SHOPKEEPER": ExtResource("p_shopkeeper"),
 "NAME_FOREMAN": ExtResource("p_foreman"),

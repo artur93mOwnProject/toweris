@@ -7,6 +7,7 @@
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "LOG_GUARDED"
+mood = "surprise"
 
 [resource]
 script = ExtResource("1_dialogue")

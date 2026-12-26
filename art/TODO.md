@@ -132,7 +132,7 @@ co widać w grze najczęściej, na koniec tanie rzeczy po 1 generacji. Rezerwa n
 |---|---|---|
 | 25.12 | Korzeń i wylot tunelu w skali Kohaku, ikony mikstury, kamienia i drewna | ok. 30 |
 | ~~26.12~~ | **zrobione:** trafienie i pokonanie 9 potworów oraz ruchy bohatera w walce (z planu na 27.12) | wydane 39 |
-| 27.12 | Portret bohatera z 3 minami | ok. 45 |
+| 27.12 | **zrobione 26.12:** portret bohatera z 3 minami | 30 (wydane) |
 | 28.12 | Portrety reszty mieszkańców (po 15): kobieta, mężczyzna, chłopiec, babcia, wędrowny kupiec, bard | ok. 100 |
 | 29.12 | Droga do stolicy: brama, mury, kafelki bruku, 4 domy | ok. 110 |
 | 30.12 | Gildia Cruxerów: wnętrze z meblami, egzaminator i 4 kandydatów z chodem i portretami | ok. 140 |

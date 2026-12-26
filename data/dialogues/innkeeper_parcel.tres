@@ -17,6 +17,7 @@ text = "INNKEEPER_PARCEL_2"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "INNKEEPER_PARCEL_3"
+mood = "joy"
 
 [sub_resource type="Resource" id="Line_4x"]
 script = ExtResource("2_line")

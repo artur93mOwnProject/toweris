@@ -7,11 +7,13 @@
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "LESSON_CLEAVE_1"
+mood = "surprise"
 
 [sub_resource type="Resource" id="Line_2"]
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "LESSON_CLEAVE_2"
+mood = "resolve"
 
 [sub_resource type="Resource" id="Line_3"]
 script = ExtResource("2_line")

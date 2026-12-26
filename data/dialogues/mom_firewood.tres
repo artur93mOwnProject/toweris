@@ -22,6 +22,7 @@ text = "MOM_FIREWOOD_3"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "HERO_FIREWOOD_4"
+mood = "resolve"
 
 [resource]
 script = ExtResource("1_dialogue")

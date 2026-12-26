@@ -12,6 +12,7 @@ text = "AMBUSH_KING_SLIME_1"
 script = ExtResource("2_line")
 speaker = "NAME_HERO"
 text = "AMBUSH_KING_SLIME_2"
+mood = "surprise"
 
 [sub_resource type="Resource" id="Line_3"]
 script = ExtResource("2_line")
