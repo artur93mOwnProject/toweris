@@ -12,7 +12,8 @@ const SCREEN := Vector2(480, 270)
 const MARGIN := 8.0 + UiStyle.FRAME_OVERHANG  ## ramka z pąkami wystaje poza okno
 const BOX_HEIGHT := 64.0
 const PADDING := Vector2(14, 4)  ## z boku więcej: łodyżka ramki wchodzi kilka pikseli w okno
-const NAME_TAB_SIZE := Vector2(96, 18)
+const NAME_TAB_SIZE := Vector2(96, 18)  ## najmniejsza; długie imię ją poszerza
+const NAME_TAB_PADDING := 8.0  ## papier po bokach imienia
 const NAME_TAB_OFFSET := Vector2(8, -14)  # zakładka z imieniem nachodzi na górną ramkę okna
 const ARROW_POINTS := [Vector2(0, 0), Vector2(8, 0), Vector2(4, 4)]  # trójkąt w dół (czcionka nie ma ▼)
 const ARROW_MARGIN := Vector2(16, 12)  # od prawego dolnego rogu okna
@@ -45,6 +46,11 @@ static func covers_bottom(focus_y: float) -> bool:
 	return focus_y > SCREEN.y - MARGIN - BOX_HEIGHT
 
 
+## Szerokość zakładki dla imienia szerokiego na `text_width` pikseli.
+static func name_tab_width(text_width: float) -> float:
+	return maxf(NAME_TAB_SIZE.x, ceilf(text_width) + NAME_TAB_PADDING * 2.0)
+
+
 ## Prostokąt ramki z portretem: nad zakładką z imieniem (okno na dole) albo pod oknem (okno u góry).
 static func portrait_rect(box_rect: Rect2, at_top: bool) -> Rect2:
 	var side := PORTRAIT_SIZE + PORTRAIT_PADDING * 2.0
@@ -75,6 +81,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _show_line(line: DialogueLine) -> void:
 	_name_tab.visible = not line.is_narration()
 	_name.text = line.speaker_name()
+	_name_tab.size.x = name_tab_width(_name.get_minimum_size().x)
 	_text.text = line.message()
 	_text.visible_characters = 0
 	_text.add_theme_color_override("font_color",

@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue.gd" id="1_dialogue"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/miner_woman.png" id="portrait"]
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
 speaker = "NAME_MINER"
+portrait = ExtResource("portrait")
 text = "MINER_WOMAN_TALK_1"
 
 [resource]

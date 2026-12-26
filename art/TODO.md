@@ -91,7 +91,7 @@ Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `
 | Potwory regionu: dzik, grzyb, wilk, chrząszcz, nietoperz, pniak | **wygenerowane** 48 px, tylko south | **gotowe:** oddech/kołysanie (9 klatek, `assets/sprites/monster_*/idle/`, 6 gen.); zostaje podpiąć w walce, trafienie, warianty żywiołów shaderem | `animate_image` | 1 za animację |
 | Tło walki | niepotrzebne: walka na mapie jako arena (decyzja 2026-12-05); obraz polany z Hanataką leży w `art/pixellab/battle_bg/` (15 gen. wydane niepotrzebnie) | – | – | 0 |
 | Drzewo, poziom 1 „las w drzewie” (Studnię zastąpiło Drzewo, `docs/01-one-pager.md`) | **wygenerowane** kafelki podłoga↔kora w `assets/tiles/tree_wall.png` (30 gen.); kafelki „Studni” (45 gen.) to pomyłka, zostają w `art/pixellab/well_dungeon/` | płaska podłoga z mchem, korzenie, grzyby, światło, boss piętra (do zaprojektowania z projektantem) | `create_topdown_tileset`, `create_map_object` | do wyceny |
-| Portrety w dialogach | **wygenerowane** bohater, mama, starzec 64×64 w `assets/ui/portraits/` (45 gen.) | podpiąć w oknie dialogu; portrety pozostałych mieszkańców w razie potrzeby | `create_portrait_character` | 15 za sztukę |
+| Portrety w dialogach | **w grze 2026-12-26:** wszyscy ludzie, którzy mówią; bohater ma też 3 miny | miny mamy i mieszkańców w razie potrzeby | `create_portrait_character`, `edit_image` (mina) | 15 za portret, 10 za minę |
 
 ## Razem dla prologu
 Ok. **200 generacji** bez poprawek, ok. **400** z poprawkami, czyli mieści się w obecnym miesiącu (1880).
@@ -133,7 +133,7 @@ co widać w grze najczęściej, na koniec tanie rzeczy po 1 generacji. Rezerwa n
 | 25.12 | Korzeń i wylot tunelu w skali Kohaku, ikony mikstury, kamienia i drewna | ok. 30 |
 | ~~26.12~~ | **zrobione:** trafienie i pokonanie 9 potworów oraz ruchy bohatera w walce (z planu na 27.12) | wydane 39 |
 | 27.12 | **zrobione 26.12:** portret bohatera z 3 minami | 30 (wydane) |
-| 28.12 | Portrety reszty mieszkańców (po 15): kobieta, mężczyzna, chłopiec, babcia, wędrowny kupiec, bard | ok. 100 |
+| 28.12 | **zrobione 26.12:** portrety wszystkich 12 mieszkańców, którzy ich nie mieli | 180 (wydane) |
 | 29.12 | Droga do stolicy: brama, mury, kafelki bruku, 4 domy | ok. 110 |
 | 30.12 | Gildia Cruxerów: wnętrze z meblami, egzaminator i 4 kandydatów z chodem i portretami | ok. 140 |
 | 31.12 | Reszta: potwory następnego regionu, rekwizyty po 1 gen. aż do zera | reszta |

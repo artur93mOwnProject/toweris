@@ -14,6 +14,17 @@
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/swordsman.png" id="p_swordsman"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/hooded.png" id="p_hooded"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/resin_collector.png" id="p_resin_collector"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/woman.png" id="p_woman"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/man.png" id="p_man"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/boy.png" id="p_boy"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/grandmother.png" id="p_grandmother"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/peddler.png" id="p_peddler"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/bard.png" id="p_bard"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/baker.png" id="p_baker"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/girl.png" id="p_girl"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/child.png" id="p_child"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/guard.png" id="p_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/miner_man.png" id="p_miner_man"]
 
 [resource]
 script = ExtResource("1_book")
@@ -30,5 +41,16 @@ portraits = Dictionary[String, Texture2D]({
 "NAME_HUNTER": ExtResource("p_hunter"),
 "NAME_CANDIDATE": ExtResource("p_swordsman"),
 "NAME_CANDIDATE_HOODED": ExtResource("p_hooded"),
-"NAME_RESIN": ExtResource("p_resin_collector")
+"NAME_RESIN": ExtResource("p_resin_collector"),
+"NAME_VILLAGER_WOMAN": ExtResource("p_woman"),
+"NAME_VILLAGER_MAN": ExtResource("p_man"),
+"NAME_BOY": ExtResource("p_boy"),
+"NAME_GRANDMOTHER": ExtResource("p_grandmother"),
+"NAME_PEDDLER": ExtResource("p_peddler"),
+"NAME_BARD": ExtResource("p_bard"),
+"NAME_BAKER": ExtResource("p_baker"),
+"NAME_GIRL": ExtResource("p_girl"),
+"NAME_CHILD": ExtResource("p_child"),
+"NAME_GUARD": ExtResource("p_guard"),
+"NAME_MINER": ExtResource("p_miner_man")
 })

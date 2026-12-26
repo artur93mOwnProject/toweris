@@ -29,3 +29,8 @@ func test_portrait_sits_below_top_box() -> void:
 func test_portrait_frame_fits_portrait() -> void:
 	var rect := DialogueBox.portrait_rect(Rect2(19, 180, 440, DialogueBox.BOX_HEIGHT), false)
 	assert_eq(rect.size.x, DialogueBox.PORTRAIT_SIZE + DialogueBox.PORTRAIT_PADDING * 2.0)
+
+
+func test_name_tab_grows_with_a_long_name() -> void:
+	assert_eq(DialogueBox.name_tab_width(40.0), DialogueBox.NAME_TAB_SIZE.x, "krótkie imię: zwykła zakładka")
+	assert_true(DialogueBox.name_tab_width(110.0) >= 110.0 + DialogueBox.NAME_TAB_PADDING * 2.0, "długie imię mieści się z marginesem")
