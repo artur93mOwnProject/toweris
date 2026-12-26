@@ -58,21 +58,23 @@ const STREAM_STRAIGHT := Vector2i(19, 27)
 const STREAM_BENDS := Vector2(2.6, 0.27)  ## wychylenie w wierzchołkach, tempo zakrętów na rząd
 const STREAM_WIDTH := 2
 const BRIDGE := Rect2i(35, 22, 3, 2)
+## Jedno piętro: ciągła ściana za kamiennym domem, bez półek, które wyglądałyby na przejście.
 const HILLS := [
-	[[Vector2(55, 1), Vector2(10, 6)], [Vector2(51, -1), Vector2(5, 3.4)], [Vector2(56, 36), Vector2(4, 4)]],
-	[[Vector2(57, -2), Vector2(7, 5)]],
+	[[Vector2(56, -1), Vector2(11, 10)]],
 ]
 const WOODS := [
 	[Vector2(22, 5), Vector2(4.5, 2.6)], [Vector2(27, 1), Vector2(4, 3.4)], [Vector2(18, 9), Vector2(2.4, 3)],  # u stóp korzenia
 	[Vector2(30, 5), Vector2(3.6, 3)], [Vector2(47, 1), Vector2(2.4, 2)],
-	[Vector2(55, 14), Vector2(3, 4)], [Vector2(55, 31), Vector2(3, 3.6)],
+	[Vector2(55, 14), Vector2(3, 4)], [Vector2(55, 31), Vector2(3, 3.6)], [Vector2(55, 36), Vector2(4, 3)],
 	[Vector2(8, 34), Vector2(5, 3.6)], [Vector2(28, 36), Vector2(6, 2.8)], [Vector2(40, 37), Vector2(4, 2.4)],
 	[Vector2(8, 27), Vector2(2.6, 2.4)],
 ]
 ## Drzewko zasłania bok skał przy drodze, gdzie trawiasta półka wyglądałaby na wejście.
 const SCREEN_TREE := Vector2i(44, 3)
-## Bez gór i wody: kamienny dom z przejściem dookoła.
-const OPEN_AREAS: Array[Rect2i] = [Rect2i(43, 7, 8, 9)]
+## Drzewa na wzgórzu za kamiennym domem: widać, że to tło, a nie droga.
+const HILL_TREES := [["tree_round", Vector2i(48, 2)], ["tree_oak", Vector2i(51, 1)], ["tree_round", Vector2i(54, 2)], ["bush_round", Vector2i(50, 3)]]
+## Bez gór i wody: kamienny dom z przejściem dookoła; równa granica prostuje też stopę skarpy.
+const OPEN_AREAS: Array[Rect2i] = [Rect2i(43, 7, 14, 9)]
 ## Tuż nad dachami bez drzew i kwiatków.
 const ROOF_BACKS: Array[Rect2i] = [
 	Rect2i(22, 7, 10, 7), Rect2i(43, 4, 7, 5), Rect2i(15, 22, 7, 4), Rect2i(42, 24, 9, 4),
@@ -147,6 +149,8 @@ func _initialize() -> void:
 	_add_objects(map, gate)
 	var exits := _add_exits(map, gate)
 	map.place_nature("tree_young", SCREEN_TREE)
+	for tree: Array in HILL_TREES:
+		map.add_object(WangMapBuilder.NATURE_DIR + (tree[0] as String) + ".tscn", tree[1])  # stoi na skale, więc bez pytania o wolną kratkę
 	map.plant_south_edge()
 	map.fill_thicket(map.blobs(WOODS, noise))
 	map.seal_border(1)

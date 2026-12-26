@@ -1,7 +1,7 @@
 """Maluje ścianę korzenia Hanataki i skały na mapach miejsc (Kohaku, plac przed sztolnią) w stylu mapy świata.
 
 Wynik to przezroczysta nakładka (assets/world/<mapa>_terrain.png): kora z cieniem i kępkami trawy, a pod schodkowym
-brzegiem dawnych kafelków zwykła trawa. Wejścia, źródło i skały są wmalowane przez PixelLab (PATCHES).
+brzegiem dawnych kafelków zwykła trawa. Wejścia i źródło są wmalowane przez PixelLab (PATCHES).
 
 Uruchomienie: python3 tools/art/paint_places.py [--crops] (układ zapisują generatory map: PlacePainting)
 """
@@ -22,11 +22,9 @@ WALL = 40  # piksele: ściana na 2 kratki i jej stopa do końca kratki
 MARGIN = 4  # zapas wierzchołków poza mapą (TIER_MARGIN w place_painting.gd)
 HILL_SHEET = "assets/tiles/cliff_tall.png"
 ROCK = ["2b2622", "4a4139", "6b5f53", "8d8072", "ada08f", "cfc5b4"]  # szarobrązowy kamień pasm z mapy świata
-# mapa: {nazwa: ([x, y, szer., wys.] wycinka w pikselach, maska w kratkach [x, y, szer., wys.] albo HILLS = zajęte kratki skał)}
-HILLS = None
+# mapa: {nazwa: ([x, y, szer., wys.] wycinka w pikselach, maska w kratkach [x, y, szer., wys.])}
 PATCHES = {
-    "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6]),
-               "rocks_north": ([688, 0, 208, 188], HILLS), "rocks_south": ([800, 460, 96, 148], HILLS)},
+    "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6])},
     "mine_yard": {
         "mine": ([296, 44, 160, 140], [20.4, 4.4, 6.2, 5.0]),
         "spring": ([112, 40, 128, 140], [8.6, 3.4, 4.8, 6.2]),
@@ -84,25 +82,6 @@ class RootPainter(Painter):
         along.append(np.arange(len(line)) * 2.0 + 700 * len(samples))
         half.append(width)
         side.append(tangent)
-
-    def rocks(self) -> np.ndarray:
-        """Szkic skał na ich zajętych kratkach (właściwe maluje PixelLab); zwraca kształt."""
-        cells = (self.source == self.hill).repeat(TILE, 0).repeat(TILE, 1)
-        if not cells.any():
-            return cells
-        shape = ndimage.gaussian_filter(cells.astype(float), 6) + (noise(self.shape, 11) - 0.5) * 0.16 > 0.46
-        self._shadow(shape, 7)
-        seeds = np.array([(x + rng.integers(-6, 7), y + rng.integers(-5, 6))
-                for row, y in enumerate(range(0, self.shape[0], 20)) for x in range(row % 2 * 12, self.shape[1], 24)])
-        ys, xs = np.mgrid[0:self.shape[0], 0:self.shape[1]]
-        bend = (noise(self.shape, 9) - 0.5) * 9
-        near, which = cKDTree(seeds).query(np.dstack([xs + bend, ys - bend]), k=2)
-        dx, dy = xs - seeds[which[..., 0], 0], ys - seeds[which[..., 0], 1]
-        value = 0.56 - (dx * 0.018 + dy * 0.026)  # każdy głaz oświetlony z lewej góry
-        value[near[..., 1] - near[..., 0] < 2.2] = 0.02  # szczeliny
-        self.image[shape] = pick(ROCK, value.clip(0.02, 1), self.soft, 0.4)[shape]
-        self.image[shape & ~ndimage.binary_erosion(shape, border_value=1)] = rgb(ROCK)[0]
-        return shape
 
     def tier(self, rows: list[str]) -> tuple[np.ndarray, np.ndarray]:
         """Piętro góry w pikselach: (trawiasta półka, skalna ściana pod nią), do pełnych zajętych kratek."""
@@ -184,12 +163,12 @@ class RootPainter(Painter):
         self.root_mask = np.zeros(self.shape, bool)
         if self.layout["roots"]:
             self.roots()
-        rocks = self.rocks() if PATCHES[self.name] else self.cliffs()
+        self.cliffs()
         seen = (self.image != self.base).any(axis=-1) | self.root_mask
         seen |= np.isin(self.source, [ROOT, self.hill]).repeat(TILE, 0).repeat(TILE, 1)
         for name, ((x, y, w, h), rect) in PATCHES[self.name].items():
             box = (slice(y, y + h), slice(x, x + w))
-            mask = (self.patch_mask([rect]) if rect else ndimage.binary_dilation(rocks, iterations=4))[box]
+            mask = self.patch_mask([rect])[box]
             file = DIR / f"{self.name}_{name}.png"
             if "--crops" in sys.argv:
                 Image.fromarray(self.image[box].clip(0, 255).astype(np.uint8)).save(DIR / f"{self.name}_{name}_crop.png")
