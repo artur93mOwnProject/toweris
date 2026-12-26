@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_stats")
+is_boss = true
 display_name = "NAME_OLD_BOAR"
 battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")

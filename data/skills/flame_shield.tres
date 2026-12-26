@@ -13,6 +13,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_FLAME_SHIELD"
 description = "SKILL_FLAME_SHIELD_DESC"
+sound = "fire"
 sp_cost = 4
 power = 0.0
 element = 1

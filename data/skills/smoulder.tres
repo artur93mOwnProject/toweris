@@ -15,6 +15,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_SMOULDER"
 description = "SKILL_SMOULDER_DESC"
+sound = "fire"
 sp_cost = 4
 power = 0.0
 element = 1

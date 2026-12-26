@@ -98,6 +98,7 @@ func number(target: BattleActor, value: int, color: Color) -> void:
 
 ## Pokonany potwór: błysk, potem znika ditheringiem (piksel po pikselu, bez półprzezroczystości).
 func dissolve(target: BattleActor) -> void:
+	Sound.play(&"vanish")
 	var material := _hit_material(target)
 	var tween := create_tween()
 	tween.tween_property(material, "shader_parameter/flash", 1.0, 0.0)

@@ -23,7 +23,7 @@ func open(battler: Battler, inventory: Inventory) -> void:
 	var title := UiStyle.make_label(tr("EQUIP_TITLE"), UiStyle.COLOR_INK_HIGHLIGHT)
 	title.position = PADDING
 	window.add_child(title)
-	var hint := UiStyle.make_label(tr("EQUIP_HINT"), UiStyle.COLOR_INK_DISABLED)
+	var hint := UiStyle.make_label(ControlNames.fill(tr("EQUIP_HINT")), UiStyle.COLOR_INK_DISABLED)
 	hint.position = Vector2(PANEL.size.x - HINT_WIDTH, PADDING.y)
 	window.add_child(hint)
 	_page = EquipmentPage.new(battler, inventory)
@@ -34,8 +34,10 @@ func open(battler: Battler, inventory: Inventory) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _page.handle(event):
+		Sound.menu(event)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		Sound.menu(event)
 		closed.emit()
 		queue_free()

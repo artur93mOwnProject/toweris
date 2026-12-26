@@ -61,6 +61,7 @@ var _effects: BattleEffects
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
+var _over := false  # rozstrzygnięta: muzyka walki milknie
 
 
 func _ready() -> void:
@@ -92,6 +93,14 @@ func start(party: Array[Battler], enemies: Array[Battler], intro_hint: Dialogue 
 	_victory_hint = victory_hint
 	_build()
 	_run()
+
+
+## Nastrój muzyki: zwykła walka, boss albo już po wszystkim.
+func mood() -> Soundtrack.Mood:
+	if _over:
+		return Soundtrack.Mood.OVER
+	var boss := _enemies.any(func(e: Battler) -> bool: return e.stats.is_boss)
+	return Soundtrack.Mood.BOSS if boss else Soundtrack.Mood.NORMAL
 
 
 ## Czy któryś żywy potwór ma cały pancerz (test w grze wybiera wtedy cios rozbijający).
@@ -132,6 +141,7 @@ func _enemy_turn(enemy: Battler) -> void:
 	_refresh()
 	match action:
 		Charge.Action.CHARGE:
+			Sound.play(&"warning")
 			await _hud.say(tr(enemy.charge.move.announce) % enemy.display_name(), WARNING_TIME)
 			if not _explained.has(enemy.charge.move):
 				_explained.append(enemy.charge.move)
@@ -140,6 +150,7 @@ func _enemy_turn(enemy: Battler) -> void:
 			await _hud.say(tr("BATTLE_RECOVERS") % enemy.display_name(), MESSAGE_TIME)
 		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
 			BattleRules.rally(enemy, _enemies)
+			Sound.play(&"warning")
 			_refresh()
 			await _hud.say(tr("BATTLE_RALLY") % enemy.display_name(), HINT_TIME)
 		_:
@@ -160,6 +171,7 @@ func _hero_turn(member: Battler) -> bool:
 				await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_DEFEND:
 				member.defend()
+				Sound.play(&"equip")
 				_stage.play(member, Motion.GUARD)
 				_refresh()
 				await _hud.say(tr("BATTLE_DEFENDS") % member.display_name(), MESSAGE_TIME)
@@ -221,6 +233,7 @@ func _change_equipment(member: Battler) -> bool:
 
 ## Próba ucieczki: każda nieudana podnosi szansę następnej (FleeRule); nieudana zużywa turę.
 func _try_flee() -> bool:
+	Sound.play(&"dodge")
 	if FleeRule.succeeds(_failed_flees, _rng.randf()):
 		await _hud.say(tr("BATTLE_FLED"), MESSAGE_TIME)
 		return true
@@ -251,6 +264,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 	if not ranged:
 		await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
 	var motion := look.motion if look else Motion.ATTACK
+	Sound.play(BattleSound.of_action(skill))
 	await _stage.swing(attacker, motion)
 	if ranged:
 		await _effects.launch(_stage.actor(attacker), victim, look.projectile)
@@ -316,6 +330,7 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	user.spend_sp(skill)
 	_hud.say(tr("BATTLE_USES_SKILL") % [user.display_name(), tr(skill.display_name)])
+	Sound.play(BattleSound.of_action(skill))
 	await _show_skill(user, skill, targets)
 	var was_charging := targets[0].is_charging()
 	var healed := SkillAction.apply(user, skill, targets)
@@ -350,6 +365,7 @@ func _use_item(user: Battler, item: Item) -> void:
 	var healed := ItemUse.apply(item, user, inventory)
 	_refresh()
 	await get_tree().create_timer(MESSAGE_TIME).timeout
+	Sound.play(&"heal")
 	_effects.number(_stage.actor(user), healed, BattleEffects.COLOR_HEAL)
 	await _hud.say(tr("BATTLE_HEALS") % [user.display_name(), healed], MESSAGE_TIME)
 
@@ -358,6 +374,7 @@ func _use_item(user: Battler, item: Item) -> void:
 func _throw_item(user: Battler, target: Battler, item: Item) -> void:
 	_hud.say(tr("BATTLE_THROWS") % [user.display_name(), tr(item.display_name)])
 	await get_tree().create_timer(MESSAGE_TIME).timeout
+	Sound.play(&"swing")
 	await _stage.swing(user, Motion.CAST)  # rzuca wolną ręką, nie zamachem broni
 	var hit := ItemUse.throw_at(item, target, inventory, _rng)
 	var victim := _stage.actor(target)
@@ -365,6 +382,7 @@ func _throw_item(user: Battler, target: Battler, item: Item) -> void:
 	if item.icon:
 		await _effects.launch(_stage.actor(user), victim, BattleClip.from_texture(item.icon))
 	if hit.blocked:
+		Sound.play(&"block")
 		_effects.number(victim, 0, BattleEffects.COLOR_BLOCKED)
 		await _effects.hit(victim, toward, &"spark", false)
 		await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
@@ -378,11 +396,13 @@ func _throw_item(user: Battler, target: Battler, item: Item) -> void:
 func _end_turn(battler: Battler) -> void:
 	var poisoned := BattleRules.poison_tick(battler)
 	if poisoned > 0:
+		Sound.play(&"curse")
 		_effects.number(_stage.actor(battler), poisoned, BattleEffects.COLOR_BLOCKED)
 		_refresh()
 		await _hud.say(tr("BATTLE_POISON_HURTS") % [battler.display_name(), poisoned], MESSAGE_TIME)
 	var burned := FireRules.burn_tick(battler)
 	if burned > 0:
+		Sound.play(&"fire")
 		_effects.number(_stage.actor(battler), burned, BattleEffects.COLOR_SKILL)
 		_refresh()
 		await _hud.say(tr("BATTLE_BURN_HURTS") % battler.display_name(), MESSAGE_TIME)
@@ -393,6 +413,7 @@ func _end_turn(battler: Battler) -> void:
 		if not foes.is_empty():
 			var foe: Battler = foes[_rng.randi() % foes.size()]
 			var damage := foe.take_damage(SkillAction.sapling_damage(battler, foe, _rng))
+			Sound.play(&"roots")
 			_effects.play_clip(_stage.actor(battler), SAPLING_LOOK.effect, _stage.forward(battler), SAPLING_LOOK.forward)
 			_effects.number(_stage.actor(foe), damage, BattleEffects.COLOR_SKILL)
 			if foe.is_alive():
@@ -415,6 +436,7 @@ func _hints(skill: Skill) -> Dictionary:
 ## Cios trafił w `target` (`hit` z BattleRules.strike): liczba, błysk i odrzut, przy umiejętności (`strong`) wstrząs.
 func _strike(target: Battler, hit: StrikeResult, strong: bool, toward: Vector2, kind: StringName) -> void:
 	var victim := _stage.actor(target)
+	Sound.play(BattleSound.of_strike(hit, kind))
 	if hit.broke_guard:
 		_hud.say(tr("BATTLE_GUARD_BROKEN") % target.display_name())
 	elif hit.critical:
@@ -449,12 +471,14 @@ static func _damage_color(hit: StrikeResult, strong: bool) -> Color:
 
 ## Cel zrobił unik (Szczęście): 0 obrażeń i napis.
 func _dodged(target: Battler) -> void:
+	Sound.play(&"dodge")
 	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
 	await _hud.say(tr("BATTLE_DODGE") % target.display_name(), MESSAGE_TIME)
 
 
 ## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.
 func _blocked(attacker: Battler, target: Battler, toward: Vector2) -> void:
+	Sound.play(&"block")
 	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
 	await _effects.hit(_stage.actor(target), toward, &"spark", false)
 	await _hud.say(tr("BATTLE_GUARD_BLOCK"), MESSAGE_TIME)
@@ -467,6 +491,7 @@ func _learn_from_guard(hero: Battler, enemy: Battler, dialogue: Dialogue) -> voi
 	if lesson:
 		await DialogueService.play(dialogue)
 		hero.learn(lesson)
+		Sound.play(&"quest")
 		await _hud.say(tr("BATTLE_LEARNED") % [hero.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
 
 
@@ -480,6 +505,9 @@ func _regrow_guards() -> void:
 
 
 func _end(result: Result) -> void:
+	_over = true
+	if result != Result.FLED:
+		Sound.play(&"victory" if result == Result.WON else &"defeat")
 	_hud.hide_order()
 	if result == Result.WON:
 		_cheer()
@@ -509,6 +537,7 @@ func _give_rewards() -> void:
 	var gold := BattleRules.gold_reward(_enemies)
 	if gold > 0:
 		wallet.add(gold)
+		Sound.play(&"coin")
 		await _hud.say(tr("BATTLE_GOLD_GAINED") % gold, MESSAGE_TIME)
 
 
@@ -519,6 +548,7 @@ func _give_xp(xp: int) -> void:
 	await _hud.say(tr("BATTLE_XP_GAINED") % xp, MESSAGE_TIME)
 	for member in BattleRules.rewarded(_party):
 		if member.gain_xp(xp) > 0:
+			Sound.play(&"level_up")
 			_refresh()
 			await _hud.say(tr("BATTLE_LEVEL_UP") % [member.display_name(), member.level], MESSAGE_TIME)
 

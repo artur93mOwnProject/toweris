@@ -48,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_menu.move(MenuCursor.step_from(event))
 	else:
 		return
+	Sound.menu(event)
 	if is_inside_tree():
 		get_viewport().set_input_as_handled()
 	_refresh()
@@ -71,7 +72,7 @@ func _refresh() -> void:
 		_rows[i].text = (CURSOR if active else NO_CURSOR) + tr(TEXTS[_menu.entries[i]])
 		_rows[i].add_theme_color_override("font_color", UiStyle.COLOR_HIGHLIGHT if active else UiStyle.COLOR_TEXT)
 	if _menu.confirming:
-		_note.text = tr("TITLE_NEW_GAME_ASK") + "\n" + tr("TITLE_NEW_GAME_HINT")
+		_note.text = tr("TITLE_NEW_GAME_ASK") + "\n" + ControlNames.fill(tr("TITLE_NEW_GAME_HINT"))
 	else:
 		_note.text = tr("TITLE_SAVE_PROBLEM") if SaveService.has_problem() else ""
 

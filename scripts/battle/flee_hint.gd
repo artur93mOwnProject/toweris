@@ -32,7 +32,12 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_label.text = tr("BATTLE_FLEE_HINT")
+	Controls.device_changed.connect(_refresh_text)
+	_refresh_text()
+
+
+func _refresh_text() -> void:
+	_label.text = ControlNames.fill(tr("BATTLE_FLEE_HINT"))
 
 
 func _draw() -> void:

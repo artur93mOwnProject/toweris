@@ -13,6 +13,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_GUARD_STANCE"
 description = "SKILL_GUARD_STANCE_DESC"
+sound = "power_up"
 sp_cost = 2
 power = 0.0
 petal = 1

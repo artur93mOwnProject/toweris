@@ -84,7 +84,7 @@ func _build() -> void:
 	title.add_theme_font_size_override("font_size", UiStyle.FONT_SIZE * 2)
 	UiStyle.add_outline(title)
 	_hint = _centered_label("Hint", HINT_Y, UiStyle.COLOR_NARRATION)
-	_hint.text = tr("CHAPTER_CONTINUE")
+	_hint.text = ControlNames.fill(tr("CHAPTER_CONTINUE"))
 
 
 func _centered_label(node_name: String, y: float, color: Color) -> Label:

@@ -81,3 +81,4 @@
 | `assets/world/{village,pond,rocks,home,forest_1}_terrain.png` | skały malowane kodem: `tools/art/paint_places.py` | własne |
 | `assets/world/{hollow,passage}_terrain.png` | wnętrze korzenia malowane kodem: `tools/art/paint_caves.py` | własne |
 | `assets/objects/world/{boulder,climbing_rock}.png`, `assets/objects/nature/rock.png` | kolor kamienia dopasowany do skał: `tools/art/warm_stones.py`, 2026-12-26 (oryginały jak wyżej) | jak oryginał |
+| `assets/audio/{music,effects,places}/*.res` | muzyka, efekty i odgłosy miejsc zsyntetyzowane kodem, bez cudzych nagrań: `tools/audio/`, 2026-12-26 | własne |

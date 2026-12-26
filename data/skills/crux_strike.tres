@@ -13,6 +13,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_CRUX_STRIKE"
 description = "SKILL_CRUX_STRIKE_DESC"
+sound = "cast"
 power = 3.0
 breaks_guard = true
 look = SubResource("look")

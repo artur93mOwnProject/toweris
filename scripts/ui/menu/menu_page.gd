@@ -15,4 +15,4 @@ func is_busy() -> bool:
 
 
 func hint() -> String:
-	return tr("MENU_HINT")
+	return ControlNames.fill(tr("MENU_HINT"))

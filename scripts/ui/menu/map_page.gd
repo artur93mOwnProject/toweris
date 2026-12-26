@@ -40,7 +40,7 @@ func _ready() -> void:
 
 
 func hint() -> String:
-	return tr("MENU_HINT_MAP")
+	return ControlNames.fill(tr("MENU_HINT_MAP"))
 
 
 ## Chmury mapy świata; zwykłe mapy widać całe.

@@ -17,6 +17,7 @@ enum Target { ENEMY, SELF, PARTY, WOUNDED_ALLY }
 @export_range(0, 3) var stage := 0  ## etap bloomu potrzebny do nauki: 0 nasiono, 1 kiełek, 2 pąk, 3 rozkwit
 @export_range(1, 3) var hits := 1  ## ile ciosów (Twin Cut = 2); moc dzieli się na ciosy
 
+@export var sound := ""  ## efekt z assets/audio/effects/ na początku działania; pusty = zamach
 @export var look: SkillLook  ## ruch, pocisk i efekt w walce; null = zwykły cios
 @export_group("Działanie bez ciosu")
 @export var target := Target.ENEMY

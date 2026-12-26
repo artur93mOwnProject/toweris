@@ -37,6 +37,7 @@ func spring(hero: Hero) -> void:
 	monster.appear_at(monster.home if spot == AmbushSpot.NONE else spot)
 	hero.face(AmbushSpot.direction(hero.cell, monster.cell))
 	await monster.land()  # spada z góry; ziemia trzęsie się przy lądowaniu
+	Sound.play(&"critical")
 	var camera := CameraDirector.new(get_viewport().get_camera_2d())
 	await camera.shake(CameraDirector.rumble(SHAKE_STRENGTH, SHAKE_STEPS), SHAKE_STEP_TIME)
 	await DialogueService.play(dialogue)

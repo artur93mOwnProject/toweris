@@ -18,6 +18,6 @@ func speaker_name() -> String:
 	return "" if is_narration() else TranslationServer.translate(speaker)
 
 
-## Treść kwestii w bieżącym języku.
+## Treść kwestii w bieżącym języku, z nazwami przycisków.
 func message() -> String:
-	return TranslationServer.translate(text)
+	return ControlNames.fill(TranslationServer.translate(text))

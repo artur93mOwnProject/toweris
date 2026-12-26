@@ -24,6 +24,8 @@ extends SceneTree
 ##   accept                              naciśnij Enter (ui_accept) raz, np. wybór komendy w walce
 ##   press:ui_cancel                     naciśnij raz dowolną akcję (np. Esc = menu, move_down w menu,
 ##                                       tab_next / tab_prev = zakładki menu, map = zakładka mapy)
+##   pad:0                               naciśnij raz przycisk pada (0 = A, 1 = B, 4 = Back, 9/10 = LB/RB)
+##   tilt:1,0                            wychyl lewą gałkę na chwilę i puść (x,y od -1 do 1)
 ##   flag:quest_firewood                 ustaw flagę fabularną (test od środka fabuły, bez przechodzenia całości)
 ##   locale:pl                           zmień język gry (np. zrzuty po polsku; domyślnie en)
 ##   give:firewood                       daj przedmiot z data/items/<nazwa>.tres do plecaka
@@ -252,6 +254,10 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 			print("KEEP zapisy z poprzedniej próby")
 		elif verb == "press":
 			await _tap(arg, 2)
+		elif verb == "pad":
+			await _pad_button(int(arg))
+		elif verb == "tilt":
+			await _tilt(arg)
 		elif verb == "accept":
 			await _tap("ui_accept", 2)
 		elif verb == "limit":
@@ -451,7 +457,7 @@ func _frames(n: int) -> void:
 ## Czy kwiat walki czeka teraz na komendę.
 func _choosing_command(root: Node) -> bool:
 	for node in root.find_children("*", "", true, false):
-		if node is FlowerMenu:
+		if _is_flower(node):
 			return node.is_choosing_command()
 	return false
 
@@ -494,11 +500,11 @@ func _log_duel(root: Node) -> void:
 ## Które miejsce listy umiejętności wybrać, gdy menu czeka na komendę, a potwór ma cały pancerz: cios
 ## rozbijający pancerz, którego postać może użyć (-1 = nie teraz).
 func _guard_breaker(root: Node) -> int:
-	# Bez typu Battle: ten skrypt startuje przed autoloadami, a battle.gd używa DialogueService.
-	var menu: FlowerMenu = null
+	# Bez typu Battle: ten skrypt startuje przed autoloadami, a battle.gd używa DialogueService i Sound.
+	var menu: Node = null
 	var battle: Node = null
 	for node in root.find_children("*", "", true, false):
-		if node is FlowerMenu:
+		if _is_flower(node):
 			menu = node
 		elif node.has_method("enemy_guard_up"):
 			battle = node
@@ -522,3 +528,29 @@ func _film(out_dir: String, arg: String) -> void:
 			saved += 1
 	print("FILM %s: %d klatek" % [parts[0], saved])
 
+
+## Kwiat komend walki; bez typu FlowerMenu, bo ten skrypt startuje przed autoloadami (Sound).
+func _is_flower(node: Node) -> bool:
+	return node.get_script() != null and (node.get_script() as Script).get_global_name() == &"FlowerMenu"
+
+
+func _pad_button(button: int) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button as JoyButton
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await process_frame
+		await process_frame
+
+
+## Gałka jak prawdziwa: wiele drobnych zdarzeń na jedno wychylenie.
+func _tilt(target: String) -> void:
+	var tilt := Vector2(target.get_slice(",", 0).to_float(), target.get_slice(",", 1).to_float())
+	for share: float in [0.2, 0.5, 0.7, 0.9, 1.0, 1.0, 0.6, 0.2, 0.0]:
+		for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+			var event := InputEventJoypadMotion.new()
+			event.axis = axis
+			event.axis_value = share * tilt[0 if axis == JOY_AXIS_LEFT_X else 1]
+			Input.parse_input_event(event)
+		await process_frame

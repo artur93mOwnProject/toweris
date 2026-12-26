@@ -47,7 +47,7 @@ func has_problem() -> bool:
 	return _store.has_problem()
 
 
-## Zapisuje bieżące ustawienia (po każdej zmianie języka, losowych walk albo tempa).
+## Zapisuje bieżące ustawienia (po każdej zmianie języka, losowych walk, tempa albo głośności).
 func save_settings() -> void:
 	open()
 	var settings := GameSettings.new()
@@ -55,6 +55,8 @@ func save_settings() -> void:
 	settings.random_battles = Game.random_battles
 	settings.battle_speed = GameSpeed.chosen(SpeedRule.Context.BATTLE)
 	settings.travel_speed = GameSpeed.chosen(SpeedRule.Context.TRAVEL)
+	settings.music_volume = Sound.music_volume
+	settings.effects_volume = Sound.effects_volume
 	if not JsonFile.write(_dir.path_join(GameSettings.FILE), settings.to_dict()):
 		push_warning("Zapis ustawień się nie udał")
 
@@ -76,3 +78,5 @@ func _apply_settings() -> void:
 	Game.random_battles = settings.random_battles
 	GameSpeed.choose(SpeedRule.Context.BATTLE, settings.battle_speed)
 	GameSpeed.choose(SpeedRule.Context.TRAVEL, settings.travel_speed)
+	Sound.music_volume = settings.music_volume
+	Sound.effects_volume = settings.effects_volume

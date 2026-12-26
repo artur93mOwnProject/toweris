@@ -56,7 +56,7 @@ func is_busy() -> bool:
 
 
 func hint() -> String:
-	return tr("EQUIP_HINT") if _choosing else tr("MENU_HINT_CHOOSE")
+	return ControlNames.fill(tr("EQUIP_HINT")) if _choosing else ControlNames.fill(tr("MENU_HINT_CHOOSE"))
 
 
 func _confirm() -> void:
@@ -71,6 +71,7 @@ func _confirm() -> void:
 	var choice := _choices[_cursor.index]
 	if choice:
 		_battler.equipment.equip(choice, _inventory)
+		Sound.play(&"equip")
 	else:
 		_battler.equipment.unequip(Item.Slot.WEAPON, _inventory)
 	_choosing = false

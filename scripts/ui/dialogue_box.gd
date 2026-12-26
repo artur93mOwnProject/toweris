@@ -18,6 +18,7 @@ const NAME_TAB_OFFSET := Vector2(8, -14)  # zakładka z imieniem nachodzi na gó
 const ARROW_POINTS := [Vector2(0, 0), Vector2(8, 0), Vector2(4, 4)]  # trójkąt w dół (czcionka nie ma ▼)
 const ARROW_MARGIN := Vector2(16, 12)  # od prawego dolnego rogu okna
 const ARROW_BLINK_TIME := 0.4
+const TALK_EVERY := 4  ## co tyle liter słychać głos mówcy (narrator pisze po cichu)
 const PORTRAIT_SIZE := 64.0  ## grafika portretu (piksele)
 const PORTRAIT_PADDING := 2.0  ## papier wokół portretu
 const PORTRAIT_GAP := 2.0  ## odstęp portretu od okna (nad zakładką z imieniem albo pod oknem u góry)
@@ -67,7 +68,10 @@ func _process(delta: float) -> void:
 	if not _runner.is_running():
 		return
 	_runner.update(delta)
-	_text.visible_characters = _runner.typewriter.visible_characters()
+	var shown := _runner.typewriter.visible_characters()
+	if shown / TALK_EVERY > _text.visible_characters / TALK_EVERY and not _runner.current_line().is_narration():
+		Sound.play(&"talk")
+	_text.visible_characters = shown
 	_blink = fmod(_blink + delta, ARROW_BLINK_TIME * 2.0)
 	_arrow.visible = _runner.typewriter.is_done() and _blink < ARROW_BLINK_TIME
 
@@ -75,6 +79,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _runner.is_running() and event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
+		if _runner.typewriter.is_done():
+			Sound.play(&"cursor")
 		_runner.confirm()
 
 

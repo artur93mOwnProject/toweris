@@ -1,11 +1,11 @@
 class_name SystemPage
 extends MenuPage
-## Zakładka System: zapis gry, język i losowe walki (Enter albo w lewo i w prawo; zostają w ustawieniach
+## Zakładka System: zapis gry, język, losowe walki i głośność (Enter albo w lewo i w prawo; zostają w ustawieniach
 ## gracza) oraz wyjście z pytaniem o potwierdzenie, które najpierw zapisuje grę.
 
 signal language_changed
 
-enum Row { SAVE, LANGUAGE, BATTLES, QUIT }
+enum Row { SAVE, LANGUAGE, BATTLES, MUSIC, EFFECTS, QUIT }
 
 const ORIGIN := Vector2(12, 8)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
@@ -55,6 +55,8 @@ func handle(event: InputEvent) -> bool:
 		_change_language(MenuCursor.step_from(event))
 	elif _cursor.index == Row.BATTLES and MenuCursor.step_from(event) != 0:
 		_toggle_battles()
+	elif _cursor.index in [Row.MUSIC, Row.EFFECTS] and MenuCursor.step_from(event) != 0:
+		_change_volume(_cursor.index, MenuCursor.step_from(event))
 	elif event.is_action_pressed("ui_accept"):
 		match _cursor.index:
 			Row.SAVE:
@@ -63,6 +65,8 @@ func handle(event: InputEvent) -> bool:
 				_change_language(1)
 			Row.BATTLES:
 				_toggle_battles()
+			Row.MUSIC, Row.EFFECTS:
+				_change_volume(_cursor.index, 1)
 			Row.QUIT:
 				_message = ""
 				_confirming = true
@@ -77,7 +81,7 @@ func is_busy() -> bool:
 
 
 func hint() -> String:
-	return tr("SYSTEM_QUIT_HINT") if _confirming else tr("MENU_HINT_CHOOSE")
+	return ControlNames.fill(tr("SYSTEM_QUIT_HINT")) if _confirming else ControlNames.fill(tr("MENU_HINT_CHOOSE"))
 
 
 func _move(step: int) -> void:
@@ -88,6 +92,8 @@ func _move(step: int) -> void:
 ## Zapisuje grę i pokazuje wynik; false = nie udało się.
 func _save() -> bool:
 	var saved: bool = _save_game.call()
+	if saved:
+		Sound.play(&"save")
 	_message = "SYSTEM_SAVED" if saved else "SYSTEM_SAVE_FAILED"
 	return saved
 
@@ -105,9 +111,18 @@ func _toggle_battles() -> void:
 	SaveService.save_settings()
 
 
+func _change_volume(row: Row, step: int) -> void:
+	if row == Row.MUSIC:
+		Sound.music_volume += step
+	else:
+		Sound.effects_volume += step
+	SaveService.save_settings()
+
+
 func _refresh() -> void:
 	var battles := tr("SYSTEM_ON") if Game.random_battles else tr("SYSTEM_OFF")
 	var texts: Array[String] = [tr("SYSTEM_SAVE"), tr("SYSTEM_LANGUAGE") % tr("LANGUAGE_NAME"), tr("SYSTEM_BATTLES") % battles,
+			tr("SYSTEM_MUSIC") % Sound.music_volume, tr("SYSTEM_EFFECTS") % Sound.effects_volume,
 			tr("SYSTEM_QUIT")]
 	for i in _rows.size():
 		var active := i == _cursor.index

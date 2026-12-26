@@ -21,7 +21,7 @@ SKILL_TRAIT_NEEDS_BLADE,Needs a blade,Wymaga ostrza
 SKILL_CRUX_STRIKE,Crux Strike,Cios Cruxa
 SKILL_CRUX_STRIKE_DESC,"Everything the fight gave you, in one blow: triple damage, breaks armour.","Wszystko, co dała ci walka, w jednym ciosie: potrójne obrażenia, rozbija pancerz."
 CMD_CRUX,Crux,Crux
-BATTLE_CRUX_HINT,C: Crux,C: Crux
+BATTLE_CRUX_HINT,{crux}: Crux,{crux}: Crux
 SKILL_EMBER_SLASH,Ember Slash,Żarowe cięcie
 SKILL_EMBER_SLASH_DESC,Your bloom flares into a fiery slash. Needs no weapon.,Twój bloom rozpala się i tnie ogniem. Nie wymaga broni.
 SKILL_TWIN_CUT,Twin Cut,Podwójne cięcie
@@ -99,7 +99,7 @@ ITEM_LEAF_PIN_DESC,"A leaf from the great tree, pinned to a scarf. +1 luck.",Li�
 LOG_AXE_1,Dad's old axe is stuck deep in the chopping log.,W pieńku tkwi głęboko wbita stara siekiera taty.
 LOG_AXE_2,Hnngh... Got it!,Hmmpf... Mam ją!
 LOG_AXE_3,You got the Axe!,Zdobyto: Siekiera!
-LOG_AXE_4,Press Esc to open your equipment and put the axe on.,"Naciśnij Esc, żeby otworzyć ekwipunek i założyć siekierę."
+LOG_AXE_4,Press {cancel} to open your equipment and put the axe on.,"Naciśnij {cancel}, żeby otworzyć ekwipunek i założyć siekierę."
 LOG_EMPTY,"An old chopping log, covered in notches.","Stary pieniek do rąbania, cały w nacięciach."
 EQUIP_TITLE,Equipment,Ekwipunek
 EQUIP_STATS,%s   Lv %d   ATK %d-%d,%s   Poz. %d   Atak %d-%d
@@ -115,19 +115,19 @@ TREE_MAX_RANK,Highest rank reached.,Najwyższa ranga.
 TREE_LOCKED,Opens at the %s stage.,Otworzy się na etapie: %s.
 TREE_RAISED,Rank %d reached!,Ranga %d osiągnięta!
 TREE_NO_POINTS,Not enough points.,Za mało punktów.
-TREE_HINT,Enter: choose   R: rank up   Q/E: tab   Esc: close,Enter: wybierz   R: ranga   Q/E: zakładka   Esc: zamknij
-TREE_EMPTY,Free place in %s. Enter: choose a skill.,Wolne miejsce w płatku %s. Enter: wybierz umiejętność.
+TREE_HINT,{accept}: choose   {rank}: rank up   {tabs}: tab   {cancel}: close,{accept}: wybierz   {rank}: ranga   {tabs}: zakładka   {cancel}: zamknij
+TREE_EMPTY,Free place in %s. {accept}: choose a skill.,Wolne miejsce w płatku %s. {accept}: wybierz umiejętność.
 TREE_STAGE,Bloom stage: %s,Etap bloomu: %s
 TREE_PICK_TITLE,Place in %s,Miejsce w płatku %s
 TREE_PICK_EMPTY,(leave empty),(zostaw puste)
 TREE_PICK_PLACED,in flower,w kwiecie
 TREE_PICK_NONE,"No skills for this place yet. Learn new ones from teachers, the story and your climb.","Nie znasz jeszcze umiejętności do tego miejsca. Nowych uczą nauczyciele, fabuła i wspinaczka."
-TREE_PICK_HINT,Enter: put in   Esc: back,Enter: włóż   Esc: wróć
+TREE_PICK_HINT,{accept}: put in   {cancel}: back,{accept}: włóż   {cancel}: wróć
 BLOOM_SEED,Seed,Nasiono
 BLOOM_SPROUT,Sprout,Kiełek
 BLOOM_BUD,Bud,Pąk
 BLOOM_BLOOM,Bloom,Rozkwit
-EQUIP_HINT,Enter: choose   Esc: back,Enter: wybierz   Esc: wróć
+EQUIP_HINT,{accept}: choose   {cancel}: back,{accept}: wybierz   {cancel}: wróć
 ITEM_FIREWOOD,Firewood,Drewno
 ITEM_FIREWOOD_DESC,Dry firewood for the stove.,Suche drewno do pieca.
 QUEST_FIREWOOD_COUNTER,Firewood %d/%d,Drewno %d/%d
@@ -136,7 +136,7 @@ LOG_CHOP_1,Chop! Chop!,Rach! Ciach!
 LOG_CHOP_2,You got Firewood!,Zdobyto: Drewno!
 FIREWOOD_DONE,That's enough firewood. Time to head home!,Tyle drewna wystarczy. Czas wracać do domu!
 TUTORIAL_BATTLE_1,"Battles are turn-based: you choose a command, then the monsters act.","Walka jest turowa: najpierw wybierasz komendę, potem ruszają się potwory."
-TUTORIAL_BATTLE_2,"Turn the flower at the bottom with the arrows and pick a petal with Enter. Attack is on top. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat na dole, Enter wybiera płatek. Atak jest na górze. Założona broń wzmacnia ciosy!"
+TUTORIAL_BATTLE_2,"Turn the flower at the bottom with the arrows and pick a petal with {accept}. Attack is on top. An equipped weapon makes your hits stronger!","Strzałkami obracasz kwiat na dole, {accept} wybiera płatek. Atak jest na górze. Założona broń wzmacnia ciosy!"
 TUTORIAL_BATTLE_3,Defeated monsters give EXP. Gather enough and you'll level up: more HP and stronger attacks.,"Pokonane potwory dają PD. Zbierz ich dość, a awansujesz: więcej HP i mocniejsze ciosy."
 TUTORIAL_BATTLE_4,"If you lose, you wake at your last save with full HP, but some gold is gone.","Po porażce budzisz się przy ostatnim zapisie z pełnym HP, ale tracisz część złota."
 LOG_GUARDED,A slime is lurking by the log! It won't let me near it.,Przy kłodzie czai się slime! Nie da mi podejść.
@@ -153,7 +153,7 @@ MOM_THANKS_6,"One day I'll be a Cruxer like him, Mom. And I'll climb Hanataka al
 MOM_THANKS_7,"First, breakfast. Then we'll talk about the top of the world.","Najpierw śniadanie. O szczycie świata pogadamy potem."
 MOM_AFTER_PROLOGUE,"Breakfast is almost ready. Go wash that slime off, Cruxer!","Śniadanie prawie gotowe. Idź zmyć ten śluz, Cruxerze!"
 CHAPTER_END_PROLOGUE,End of Prologue,Koniec prologu
-CHAPTER_CONTINUE,Press Enter,Naciśnij Enter
+CHAPTER_CONTINUE,Press {accept},Naciśnij {accept}
 PETAL_BLADE,Blade,Ostrze
 PETAL_SHIELD,Shield,Tarcza
 PETAL_SOURCE,Source,Źródło
@@ -165,12 +165,12 @@ CMD_FLEE,Flee,Ucieczka
 CMD_SKILLS_NONE,No skills learned yet.,Nie znasz jeszcze żadnej umiejętności.
 CMD_ITEMS_NONE,No items to use yet.,Nie masz jeszcze przedmiotów do użycia.
 CMD_EQUIP_NONE,No other weapons in the bag.,Nie masz w plecaku innej broni.
-BATTLE_FLEE_HINT,Hold Q+E: Flee,Przytrzymaj Q+E: ucieczka
+BATTLE_FLEE_HINT,Hold {flee}: Flee,Przytrzymaj {flee}: ucieczka
 CMD_FLEE_BLOCKED,There's no running from this fight!,Z tej walki nie da się uciec!
 BATTLE_DEFENDS,%s braces for the blow.,%s osłania się.
 BATTLE_FLED,You got away!,Udało się uciec!
 BATTLE_FLEE_FAILED,Couldn't get away!,Nie udało się uciec!
-TUTORIAL_INTERACT,A golden outline means you can do something there. Press Enter.,"Złoty obrys oznacza, że możesz coś tu zrobić. Naciśnij Enter."
+TUTORIAL_INTERACT,A golden outline means you can do something there. Press {accept}.,"Złoty obrys oznacza, że możesz coś tu zrobić. Naciśnij {accept}."
 MAP_HOME,Outside home,Przed domem
 MAP_FOREST_1,Forest,Las
 MAP_HERO_ROOM,Your room,Twój pokój
@@ -187,21 +187,23 @@ MAP_LEGEND,Legend,Legenda
 MAP_YOU,You,Ty
 MAP_GOAL,Goal,Cel
 MAP_WAY,Way,Przejście
-TUTORIAL_MAP,Press M to see the map and where to go next.,"Naciśnij M, żeby zobaczyć mapę i dokąd iść dalej."
+TUTORIAL_MAP,Press {map} to see the map and where to go next.,"Naciśnij {map}, żeby zobaczyć mapę i dokąd iść dalej."
 TAB_HERO,Hero,Bohater
 TAB_FLOWER,Flower,Kwiat
 TAB_BAG,Bag,Plecak
 TAB_MAP,Map,Mapa
 TAB_SYSTEM,System,System
-MENU_HINT,Q/E: tab   Esc: close,Q/E: zakładka   Esc: zamknij
-MENU_HINT_CHOOSE,Enter: choose   Q/E: tab   Esc: close,Enter: wybierz   Q/E: zakładka   Esc: zamknij
-MENU_HINT_MAP,Q/E: tab   M/Esc: close,Q/E: zakładka   M/Esc: zamknij
+MENU_HINT,{tabs}: tab   {cancel}: close,{tabs}: zakładka   {cancel}: zamknij
+MENU_HINT_CHOOSE,{accept}: choose   {tabs}: tab   {cancel}: close,{accept}: wybierz   {tabs}: zakładka   {cancel}: zamknij
+MENU_HINT_MAP,{tabs}: tab   {map}/{cancel}: close,{tabs}: zakładka   {map}/{cancel}: zamknij
 BAG_EMPTY,Your bag is empty.,Plecak jest pusty.
 BAG_ATTACK_BONUS,ATK +%d,Atak +%d
 LANGUAGE_NAME,English,Polski
 SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
 SYSTEM_BATTLES,Random battles: < %s >,Losowe walki: < %s >
-HUD_BATTLES,B  Battles: %s,B  Walki: %s
+SYSTEM_MUSIC,Music: < %d >,Muzyka: < %d >
+SYSTEM_EFFECTS,Sound effects: < %d >,Efekty: < %d >
+HUD_BATTLES,{battles}  Battles: %s,{battles}  Walki: %s
 SYSTEM_ON,On,wł.
 SYSTEM_OFF,Off,wył.
 SYSTEM_QUIT,Quit game,Wyjdź z gry
@@ -213,12 +215,12 @@ TITLE_CONTINUE,Continue,Kontynuuj
 TITLE_NEW_GAME,New game,Nowa gra
 TITLE_QUIT,Quit,Wyjdź
 TITLE_NEW_GAME_ASK,Your saved game will be replaced. Start over?,Nowa gra zastąpi zapisaną. Zacząć od początku?
-TITLE_NEW_GAME_HINT,Enter: new game   Esc: back,Enter: nowa gra   Esc: wróć
+TITLE_NEW_GAME_HINT,{accept}: new game   {cancel}: back,{accept}: nowa gra   {cancel}: wróć
 TITLE_SAVE_PROBLEM,A save file could not be read.,Nie udało się odczytać pliku zapisu.
-SYSTEM_QUIT_HINT,Enter: save and quit   Esc: back,Enter: zapisz i wyjdź   Esc: wróć
+SYSTEM_QUIT_HINT,{accept}: save and quit   {cancel}: back,{accept}: zapisz i wyjdź   {cancel}: wróć
 HERO_LEVEL,Level %d,Poziom %d
 HERO_XP,XP %d   next level in %d,PD %d   do awansu %d
-HERO_HINT,Left/Right: hero   Q/E: tab   Esc: close,Lewo/prawo: postać   Q/E: zakładka   Esc: zamknij
+HERO_HINT,Left/Right: hero   {tabs}: tab   {cancel}: close,Lewo/prawo: postać   {tabs}: zakładka   {cancel}: zamknij
 STAT_HP,HP,HP
 STAT_SP,SP,SP
 STAT_ATTACK,Attack,Atak
@@ -242,9 +244,9 @@ SLOT_SHIELD,Shield,Tarcza
 SLOT_BOOTS,Boots,Buty
 GEAR_SLOT_ITEM,%s: %s,%s: %s
 GEAR_EMPTY,Nothing to wear,Nic do założenia
-GEAR_HINT,Arrows: slot   Enter: choose   Q/E: tab   Esc: close,Strzałki: miejsce   Enter: wybierz   Q/E: zakładka   Esc: zamknij
-GEAR_HINT_PARTY,Z/C: hero   Arrows: slot   Enter: choose   Q/E: tab,Z/C: postać   Strzałki: miejsce   Enter: wybierz   Q/E: zakładka
-GEAR_HINT_CHOOSE,Up/Down: item   Enter: wear   Esc: back,Góra/dół: rzecz   Enter: załóż   Esc: wróć
+GEAR_HINT,Arrows: slot   {accept}: choose   {tabs}: tab   {cancel}: close,Strzałki: miejsce   {accept}: wybierz   {tabs}: zakładka   {cancel}: zamknij
+GEAR_HINT_PARTY,{party}: hero   Arrows: slot   {accept}: choose   {tabs}: tab,{party}: postać   Strzałki: miejsce   {accept}: wybierz   {tabs}: zakładka
+GEAR_HINT_CHOOSE,Up/Down: item   {accept}: wear   {cancel}: back,Góra/dół: rzecz   {accept}: załóż   {cancel}: wróć
 NAME_SHOPKEEPER,Shopkeeper,Sklepikarz
 NAME_VILLAGER_WOMAN,Villager,Mieszkanka
 NAME_VILLAGER_MAN,Villager,Mieszkaniec
@@ -288,7 +290,7 @@ BATTLE_THROWS,%s throws: %s!,%s rzuca: %s!
 SHOP_TITLE,Village shop,Sklep w wiosce
 TEACH_TITLE,Hunter's lessons,Lekcje łowcy
 TRADE_PRICE,%d gold,%d zł
-TRADE_HINT,Enter: buy  Esc: leave,Enter: kup  Esc: wyjdź
+TRADE_HINT,{accept}: buy  {cancel}: leave,{accept}: kup  {cancel}: wyjdź
 TRADE_NO_GOLD,Not enough gold.,Za mało złota.
 SHOP_IN_BAG,In bag: %d,W plecaku: %d
 SHOP_BOUGHT,Bought: %s.,Kupione: %s.

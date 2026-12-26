@@ -2,7 +2,7 @@ class_name SpeedBadge
 extends Label
 ## Napis z klawiszem i tempem gry, np. „F ×2” (walka i mapa świata). Przyspieszenie świeci na żółto.
 
-const TEXT := "F  x%d"
+const TEXT := "{speed}  x%d"
 
 var _context: SpeedRule.Context
 
@@ -16,10 +16,11 @@ func _init(context: SpeedRule.Context) -> void:
 
 func _ready() -> void:
 	GameSpeed.changed.connect(refresh)
+	Controls.device_changed.connect(refresh)
 	refresh()
 
 
 func refresh() -> void:
 	var speed: int = GameSpeed.chosen(_context)
-	text = TEXT % speed
+	text = ControlNames.fill(TEXT) % speed
 	add_theme_color_override("font_color", UiStyle.COLOR_HIGHLIGHT if speed > SpeedRule.NORMAL_SPEED else UiStyle.COLOR_TEXT)

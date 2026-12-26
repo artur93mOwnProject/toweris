@@ -14,6 +14,7 @@ forward = 22
 script = ExtResource("1_skill")
 display_name = "SKILL_SAPLING"
 description = "SKILL_SAPLING_DESC"
+sound = "roots"
 sp_cost = 4
 power = 0.0
 petal = 4

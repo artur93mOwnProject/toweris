@@ -15,6 +15,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_WEAKEN"
 description = "SKILL_WEAKEN_DESC"
+sound = "curse"
 sp_cost = 2
 power = 0.0
 petal = 3

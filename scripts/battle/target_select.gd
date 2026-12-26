@@ -35,6 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_finish(null)
 	else:
 		return
+	Sound.menu(event)
 	get_viewport().set_input_as_handled()
 
 

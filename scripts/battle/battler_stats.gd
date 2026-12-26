@@ -5,6 +5,7 @@ extends Resource
 const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w zakładce Ekwipunek
 
 @export var display_name := ""  # klucz tłumaczenia, np. NAME_SLIME (locale/translations.csv)
+@export var is_boss := false  ## walka ma muzykę bossa
 @export var max_hp := 10
 @export var attack := 0  ## Atak: siła ciosu, dodawana do obu końców zakresu obrażeń
 @export var damage_min := 1  ## zakres obrażeń ciosu bez Ataku (Obrażenia = ten zakres + Atak)

@@ -74,6 +74,7 @@ func _build(map: Node) -> void:
 	_battles = UiStyle.make_label("")
 	_add_line(_battles, picture.position.y + picture.size.y + 3.0)
 	_refresh_battles()
+	Controls.device_changed.connect(_refresh_battles)
 	visibility_changed.connect(_refresh_battles)  # wyłącznik mógł się zmienić w menu System
 	_add_line(SpeedBadge.new(SpeedRule.Context.TRAVEL), _battles.position.y + LINE)
 
@@ -87,7 +88,7 @@ func _add_line(label: Label, y: float) -> void:
 
 
 func _refresh_battles() -> void:
-	_battles.text = tr("HUD_BATTLES") % (tr("SYSTEM_ON") if Game.random_battles else tr("SYSTEM_OFF"))
+	_battles.text = ControlNames.fill(tr("HUD_BATTLES")) % (tr("SYSTEM_ON") if Game.random_battles else tr("SYSTEM_OFF"))
 	_battles.add_theme_color_override("font_color", UiStyle.COLOR_TEXT if Game.random_battles else UiStyle.COLOR_HIGHLIGHT)
 
 

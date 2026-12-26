@@ -53,6 +53,11 @@ func done_text() -> String:
 	return ""
 
 
+## Efekt dźwiękowy udanego zakupu.
+func sound() -> StringName:
+	return &"coin"
+
+
 ## Powód odmowy niezależny od złota; "" = brak. Do klucza `<powód>_TAG` sięga tag().
 func _blocked() -> String:
 	return ""

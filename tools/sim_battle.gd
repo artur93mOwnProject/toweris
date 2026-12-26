@@ -8,13 +8,23 @@ extends SceneTree
 ##   1. pojedyncze walki od pełnego zdrowia na poziomach 1–4: % wygranych i średnio stracone HP,
 ##   2. drogę bez leczenia: trzej strażnicy → King Slime → losowe walki na mapie świata
 ##      (tylko awans leczy, jak w grze),
-##   3. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
+##   3. rozdział Kohaku: walki na drodze, nocleg, walki w sztolni i Stary Odyniec (jaki poziom ma wtedy gracz i czy wygra),
+##   4. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
 
 const TABLE_PATH := "res://data/encounters/region_1.tres"  ## wczytywana po starcie: sceny potworów używają autoloadu Game
 const SLIME := preload("res://data/battlers/slime.tres")
 const MUSHROOM := preload("res://data/battlers/mushroom.tres")
 const BOAR := preload("res://data/battlers/boar.tres")
 const KING := preload("res://data/battlers/king_slime.tres")
+const OLD_BOAR := preload("res://data/battlers/old_boar.tres")
+const BAT := preload("res://data/battlers/bat.tres")
+const BEETLE := preload("res://data/battlers/beetle.tres")
+const STUMP := preload("res://data/battlers/stump.tres")
+const WOLF := preload("res://data/battlers/wolf.tres")
+## Grupy ze sztolni, takie jak w tools/maps/build_hollow.gd.
+const HOLLOW: Array[Array] = [[BAT], [STUMP], [STUMP, BAT], [BAT, BAT], [BEETLE], [BEETLE, BAT], [WOLF, WOLF]]
+const HOLLOW_LEVELS := [3, 4, 5]
+const ROAD_FIGHTS := 2  ## tyle losowych walk wypada zwykle między Erabarą a Kohaku
 const GROUPS: Array[Array] = [[SLIME], [MUSHROOM], [BOAR], [SLIME, SLIME], [SLIME, MUSHROOM], [SLIME, BOAR],
 	[BOAR, MUSHROOM], [KING]]
 const STYLES := {
@@ -42,6 +52,8 @@ func _initialize() -> void:
 		_fights = maxi(int(args[0]), 1)
 	_single_fights()
 	_road()
+	_chapter()
+	_hollow()
 	_fire()
 	quit()
 
@@ -115,6 +127,62 @@ func _road() -> void:
 		cells.append("%.1f" % (float(total) / maxi(kings, 1)))
 		print(_row(STYLES[style], cells))
 	print("(kolumny z walkami: część tych, którzy pokonali króla)")
+
+
+## Rozdział Kohaku od początku; `n` walk w sztolni przed odyńcem (0 = gracz idzie prosto do niego).
+func _chapter() -> void:
+	print("\nROZDZIAŁ KOHAKU (%d prób): %% dojścia do odyńca / śr. poziom przy nim / %% wygranych z nim" % _fights)
+	var counts := [0, 2, 4]
+	print(_row("walki w sztolni:", counts.map(func(n: int) -> String: return str(n))))
+	for style: BattleSim.Style in STYLES:
+		var cells: Array[String] = []
+		for count: int in counts:
+			_sim.rng.seed = SEED
+			var arrived := 0
+			var levels := 0
+			var wins := 0
+			for i in _fights:
+				var hero := _hero_after_prologue()
+				if not _survives(hero, style, count):
+					continue
+				arrived += 1
+				levels += hero.level
+				wins += int(_sim.fight(hero, [OLD_BOAR], style).won)
+			cells.append("%s %.1f %s" % [_percent(arrived, _fights), float(levels) / maxi(arrived, 1), _percent(wins, arrived)])
+		print(_row(STYLES[style], cells))
+
+
+## Każda grupa ze sztolni od pełnego zdrowia, na poziomach, które gracz tam ma.
+func _hollow() -> void:
+	for level: int in HOLLOW_LEVELS:
+		print("\nSZTOLNIA, POZIOM %d (HP %d): %% wygranych / stracone HP / rundy" % [level, BattleSim.hero_at(level).max_hp()])
+		print(_row("", STYLES.values()))
+		for group in HOLLOW:
+			var cells: Array[String] = []
+			for style: BattleSim.Style in STYLES:
+				cells.append(_measure(group, style, level))
+			print(_row(_names(group), cells))
+
+
+## Po trzech strażnikach i królu, wyspany w domu, z cięciem.
+func _hero_after_prologue() -> Battler:
+	var hero := BattleSim.hero_at(1)
+	hero.gain_xp(GUARDS * SLIME.xp_reward + KING.xp_reward)
+	hero.heal_full()
+	return hero
+
+
+## Droga do Kohaku, nocleg i `count` walk w sztolni (przed odyńcem gracz wraca się wyspać).
+func _survives(hero: Battler, style: BattleSim.Style, count: int) -> bool:
+	for i in ROAD_FIGHTS:
+		if not _sim.fight(hero, _random_group(), style).won:
+			return false
+	hero.heal_full()
+	for i in count:
+		if not _sim.fight(hero, HOLLOW[i % HOLLOW.size()], style).won:
+			return false
+	hero.heal_full()
+	return true
 
 
 func _beats_guards(hero: Battler, style: BattleSim.Style) -> bool:

@@ -50,6 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var step := MenuCursor.step_from(event)
 	if step != 0:
 		_cursor.move(step)
+		Sound.menu(event)
 		_message.text = ""
 		_refresh()
 		get_viewport().set_input_as_handled()
@@ -58,6 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_buy()
 	elif event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		Sound.menu(event)
 		closed.emit()
 		queue_free()
 
@@ -68,6 +70,7 @@ func _buy() -> void:
 	var offer := _offers[_cursor.index]
 	var refusal := offer.refusal(_wallet)
 	var bought := offer.buy(_wallet)
+	Sound.play(offer.sound() if bought else &"cancel")
 	_message.text = offer.done_text() if bought else tr(refusal)
 	_message.add_theme_color_override("font_color", UiStyle.COLOR_INK_BETTER if bought else UiStyle.COLOR_INK_WORSE)
 	_refresh()
@@ -134,7 +137,7 @@ func _build(trader: Trader) -> void:
 	_info.size.y = INFO_LINES * LINE_HEIGHT
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message = _label(window, "", MESSAGE_Y, width, UiStyle.COLOR_INK)
-	var hint := _label(window, tr("TRADE_HINT"), HINT_Y, width, UiStyle.COLOR_INK_DISABLED)
+	var hint := _label(window, ControlNames.fill(tr("TRADE_HINT")), HINT_Y, width, UiStyle.COLOR_INK_DISABLED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 

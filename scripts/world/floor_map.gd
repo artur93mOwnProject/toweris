@@ -151,6 +151,7 @@ func _on_hero_step_started(cell: Vector2i) -> void:
 	var exit := _exit_at(cell)
 	if door and exit and not exit.is_locked():
 		door.set_open(true)
+		Sound.play(&"door")
 
 
 func _on_hero_bumped(cell: Vector2i) -> void:
@@ -190,6 +191,8 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	target.attend(_hero.cell)
 	await DialogueService.play(rule.dialogue)
 	rule.apply(Game.inventory, Game.wallet, Game.set_flag)
+	if not rule.sound().is_empty():
+		Sound.play(rule.sound())
 	if rule.marks_done and not target.done_flag.is_empty():
 		Game.set_flag(target.done_flag)
 	var completed := Game.complete_quests()
@@ -375,6 +378,7 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 		return false
 	in_battle = true
 	get_tree().paused = true
+	Sound.play(&"encounter")
 	battle_started.emit(monsters[0])
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	battle.inventory = Game.inventory

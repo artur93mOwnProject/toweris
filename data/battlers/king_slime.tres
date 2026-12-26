@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("1_stats")
+is_boss = true
 display_name = "NAME_KING_SLIME"
 heavy = ExtResource("20_move")
 max_hp = 80

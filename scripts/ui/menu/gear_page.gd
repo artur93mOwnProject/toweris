@@ -77,8 +77,8 @@ func is_busy() -> bool:
 
 func hint() -> String:
 	if _choosing:
-		return tr("GEAR_HINT_CHOOSE")
-	return tr("GEAR_HINT_PARTY") if _picker.can_switch() else tr("GEAR_HINT")
+		return ControlNames.fill(tr("GEAR_HINT_CHOOSE"))
+	return ControlNames.fill(tr("GEAR_HINT_PARTY")) if _picker.can_switch() else ControlNames.fill(tr("GEAR_HINT"))
 
 
 func _draw() -> void:
@@ -115,6 +115,7 @@ func _wear_choice() -> void:
 	var choice := _choices[_cursor.index]
 	if choice:
 		_hero().equipment.equip(choice, _inventory)
+		Sound.play(&"equip")
 	else:
 		_hero().equipment.unequip(_grid.current, _inventory)
 

@@ -58,6 +58,7 @@ func open(start := MenuTabs.Tab.HERO) -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_window.add_child(_hint)
 	_show_page()
+	Controls.device_changed.connect(_refresh_hint)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,6 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not used and not _page.is_busy():
 		used = _handle_menu_key(event)
 	if used:
+		Sound.menu(event)
 		get_viewport().set_input_as_handled()
 		_hint.text = _page.hint()
 
@@ -85,6 +87,10 @@ func _handle_menu_key(event: InputEvent) -> bool:
 	else:
 		return false
 	return true
+
+
+func _refresh_hint() -> void:
+	_hint.text = _page.hint()
 
 
 func _switch(step: int) -> void:

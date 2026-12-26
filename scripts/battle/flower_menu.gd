@@ -175,6 +175,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _mode == Mode.COMMANDS and event.is_action_pressed("crux"):
 		if _can_crux():
+			Sound.play(&"confirm")
 			_finish(CMD_CRUX, _member.stats.crux_skill)
 		get_viewport().set_input_as_handled()
 		return
@@ -188,6 +189,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_mode(Mode.COMMANDS)
 	else:
 		return
+	Sound.menu(event)
 	get_viewport().set_input_as_handled()
 	_refresh()
 
@@ -257,7 +259,7 @@ func _refresh() -> void:
 	_info.hide()
 	_card.hide()
 	_flee_hint.visible = _mode == Mode.COMMANDS
-	_crux_hint.text = tr("BATTLE_CRUX_HINT")
+	_crux_hint.text = ControlNames.fill(tr("BATTLE_CRUX_HINT"))
 	_crux_hint.visible = _mode == Mode.COMMANDS and _can_crux()
 	if _member:
 		(_center.material as ShaderMaterial).set_shader_parameter("fill", _member.crux.fill())

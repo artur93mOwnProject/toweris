@@ -41,6 +41,15 @@ func ends_mission() -> bool:
 	return marker == Marker.TURN_IN or not chapter_end.is_empty()
 
 
+## Efekt dźwiękowy skutków rozmowy; pusty = cisza.
+func sound() -> StringName:
+	if marker == Marker.QUEST or marker == Marker.TURN_IN:
+		return &"quest"
+	if gives_item:
+		return &"item"
+	return &"coin" if gives_gold > 0 else &""
+
+
 ## Skutki rozmowy dla plecaka, sakiewki i flag (bez obiektu i planszy, które obsługuje mapa).
 ## `set_flag`: funkcja (flag: String) -> void, w grze Game.set_flag.
 func apply(inventory: Inventory, wallet: Wallet, set_flag: Callable) -> void:

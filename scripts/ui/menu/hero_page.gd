@@ -51,7 +51,7 @@ func handle(event: InputEvent) -> bool:
 
 
 func hint() -> String:
-	return tr("HERO_HINT") if _picker.can_switch() else tr("MENU_HINT")
+	return ControlNames.fill(tr("HERO_HINT")) if _picker.can_switch() else ControlNames.fill(tr("MENU_HINT"))
 
 
 func _draw() -> void:

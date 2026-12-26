@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Soundtrack" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/soundtrack.gd" id="1_track"]
+
+[resource]
+script = ExtResource("1_track")
+music = Dictionary[String, String]({
+"cottage": "village",
+"demo_end": "ending",
+"forest_1": "forest",
+"hero_room": "home",
+"hollow": "hollow",
+"home": "village",
+"house_ground": "home",
+"inn": "kohaku",
+"intro": "title",
+"kohaku": "kohaku",
+"passage": "hollow",
+"pond": "forest",
+"rocks": "forest",
+"shop": "village",
+"title": "title",
+"village": "village",
+"world": "world"
+})
+places = Dictionary[String, String]({
+"forest_1": "forest",
+"hollow": "cave",
+"home": "forest",
+"kohaku": "forest",
+"passage": "cave",
+"pond": "forest",
+"rocks": "forest",
+"village": "forest",
+"world": "wind"
+})
+battle_music = "battle"
+boss_music = "boss"

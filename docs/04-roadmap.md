@@ -95,9 +95,12 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 ## Demo (od intro do Starego Odyńca)
 - [x] Zakończenie: strażniczka otwiera drogę do stolicy, kadry, plansza „Koniec dema”, napisy końcowe, powrót do menu
 - [ ] Imię lub nazwa twórcy w napisach (`data/credits/demo.tres`)
-- [ ] Dźwięk i muzyka (na razie gra jest niema)
-- [ ] Obsługa pada: sprawdzić i uzupełnić
-- [ ] Przejście całego dema od nowej gry i poprawki balansu
+- [x] Dźwięk: 10 utworów, 30 efektów, odgłosy miejsc, osobna głośność muzyki i efektów
+- [ ] Odsłuch muzyki i efektów przez projektanta, poprawki
+- [x] Obsługa pada od menu do walki, podpowiedzi pokazują przyciski pada
+- [ ] Sprawdzenie na prawdziwym padzie
+- [x] Symulacja trudności całego dema (`tools/sim_battle.gd`), automatyczne przejście od tytułu do napisów
+- [ ] Przejście całego dema przez człowieka od nowej gry
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 
 ## Etap 3: egzamin gildii

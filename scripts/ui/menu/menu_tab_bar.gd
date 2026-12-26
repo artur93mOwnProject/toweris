@@ -23,6 +23,7 @@ var _labels: Array[Label] = []
 var _current := 0
 var _drop := 1.0  ## 0..1: jak daleko zjechała aktywna wstążka
 var _clock := 0.0
+var _keys: Dictionary[Label, String] = {}  # napis z klawiszem -> jego znacznik (ControlNames)
 
 
 func _init(width: float) -> void:
@@ -30,8 +31,9 @@ func _init(width: float) -> void:
 
 
 func _ready() -> void:
-	_add_key("Q", KEY_INSET)
-	_add_key("E", size.x - KEY_INSET - 6.0)
+	Controls.device_changed.connect(_refresh_keys)
+	_add_key("{tab_prev}", KEY_INSET)
+	_add_key("{tab_next}", size.x - KEY_INSET - 6.0)
 	for i in TITLES.size():
 		var label := UiStyle.make_label("")
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -112,7 +114,14 @@ func _draw_glint(rect: Rect2) -> void:
 				draw_rect(Rect2(px, rect.position.y + y, 1, 1), GLINT_COLOR)
 
 
+## Gracz przeszedł z klawiatury na pada albo z powrotem.
+func _refresh_keys() -> void:
+	for label: Label in _keys:
+		label.text = ControlNames.fill(_keys[label])
+
+
 func _add_key(key: String, x: float) -> void:
-	var label := UiStyle.make_label(key, UiStyle.COLOR_INK_DISABLED)
+	var label := UiStyle.make_label(ControlNames.fill(key), UiStyle.COLOR_INK_DISABLED)
+	_keys[label] = key
 	label.position = Vector2(x, KEY_TOP)
 	add_child(label)

@@ -95,7 +95,7 @@ Wygenerowane przed przerwą świąteczną, jeszcze nie na mapach (pochodzenie: `
 
 ## Razem dla prologu
 Ok. **200 generacji** bez poprawek, ok. **400** z poprawkami, czyli mieści się w obecnym miesiącu (1880).
-Muzyka i dźwięki z PixelLab wymagają wyższego planu (Tier 2); na razie poza tym planem.
+Muzyka i dźwięki z PixelLab wymagają wyższego planu (Tier 2), więc robi je kod: `tools/audio/`.
 
 ## Jak pracujemy przy każdej grafice
 1. Prompt i parametry (`/grafika`), projektant zatwierdza koszt.

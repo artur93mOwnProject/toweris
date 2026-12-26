@@ -62,7 +62,7 @@ func is_busy() -> bool:
 
 
 func hint() -> String:
-	return tr("TREE_PICK_HINT") if _pick.visible else tr("TREE_HINT")
+	return ControlNames.fill(tr("TREE_PICK_HINT")) if _pick.visible else ControlNames.fill(tr("TREE_HINT"))
 
 
 func _move_side(step: int) -> void:
@@ -130,7 +130,7 @@ func _info_text() -> String:
 	var skill := _current()
 	if skill == null:
 		if _view.is_open(_cursor.stage):
-			return tr("TREE_EMPTY") % tr(Petal.NAMES[Petal.ORDER[_cursor.petal]])
+			return ControlNames.fill(tr("TREE_EMPTY")) % tr(Petal.NAMES[Petal.ORDER[_cursor.petal]])
 		return tr("TREE_LOCKED") % tr(STAGE_NAMES[_cursor.stage])
 	var lines := PackedStringArray([tr(skill.display_name)])
 	lines.append(tr("TREE_RANK") % [tr(Petal.NAMES[skill.petal]), _user.skills.rank(skill), SkillLoadout.MAX_RANK])

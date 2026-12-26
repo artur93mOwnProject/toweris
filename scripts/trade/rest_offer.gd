@@ -35,3 +35,7 @@ func _blocked() -> String:
 func _deliver() -> void:
 	for member in _party:
 		member.heal_full()
+
+
+func sound() -> StringName:
+	return &"sleep"

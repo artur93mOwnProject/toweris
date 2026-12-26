@@ -13,6 +13,7 @@ effect = ExtResource("effect")
 script = ExtResource("1_skill")
 display_name = "SKILL_THORN_MARK"
 description = "SKILL_THORN_MARK_DESC"
+sound = "curse"
 sp_cost = 2
 power = 0.0
 petal = 3
