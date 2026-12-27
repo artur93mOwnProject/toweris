@@ -83,7 +83,9 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Ojciec bohatera był Cruxerem.** Bohater zna jego dziennik od dawna; zbiera kolejne strony
   pozostawione na drzewie, co piętro albo co kilka pięter.
 - **Marzenie bohatera:** zostać Cruxerem i jako pierwszy zdobyć szczyt Hanataki.
-- **Główny rywal (projektant, 2026-12-27):** ma ten sam cel co bohater (szczyt), ale idzie do niego po trupach, bez zasad. Najpierw pomaga w walce ze Starym Odyńcem, później okazuje się zły na swój sposób i rywalizują. [?] To szermierz spotkany w Kohaku; imię do ustalenia.
+- **Główny rywal, Higan (projektant, 2026-12-27):** ma ten sam cel co bohater (szczyt), ale idzie do niego po trupach, bez zasad. Najpierw pomaga w walce ze Starym Odyńcem, później okazuje się zły na swój sposób i rywalizują. [?] To szermierz spotkany w Kohaku.
+  - **Przemiana (projektant, 2026-12-27):** z każdym spotkaniem jest coraz gorszy; zło zmienia go psychicznie i fizycznie.
+  - [?] Etapy: 1) Kohaku i odyniec: czysty, rycerski, niebieski szal; 2) egzamin: blady, cienie pod oczami, ciemne żyłki na dłoni; 3) drzewo: pnącza na ramieniu, siwiejące włosy, poszarpany szal, niebieski przechodzi w czerwień; 4) finał: czerwona lilia pajęcza wyrasta z ciała, ledwo przypomina człowieka.
 - **Imię bohatera** nadaje gracz.
 - **Przyjaciel z egzaminu:** ciekawy, tajemniczy, o podobnym temperamencie co bohater; pochodzi
   ze znanego klanu (np. słynnego rodu Cruxerów albo innego znanego klanu).

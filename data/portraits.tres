@@ -40,6 +40,7 @@ portraits = Dictionary[String, Texture2D]({
 "NAME_AMBER_KEEPER": ExtResource("p_amber_keeper"),
 "NAME_HUNTER": ExtResource("p_hunter"),
 "NAME_CANDIDATE": ExtResource("p_swordsman"),
+"NAME_HIGAN": ExtResource("p_swordsman"),
 "NAME_CANDIDATE_HOODED": ExtResource("p_hooded"),
 "NAME_RESIN": ExtResource("p_resin_collector"),
 "NAME_VILLAGER_WOMAN": ExtResource("p_woman"),

@@ -15,7 +15,7 @@ text = "RIVAL_LEAVES_2"
 
 [sub_resource type="Resource" id="Line_2"]
 script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE"
+speaker = "NAME_HIGAN"
 text = "RIVAL_LEAVES_3"
 
 [resource]

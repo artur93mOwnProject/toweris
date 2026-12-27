@@ -24,7 +24,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - **Cruxerzy** to wojownicy, którzy wspinają się na Hanatakę. Potrzebna jest licencja z egzaminu Gildii Cruxerów: Liść Hanataki (odznaka na szalu, klucz do drzwi drzewa) i Karta Cruxera. Szale to tradycja Cruxerów.
 - **Bohater:** ok. 14-letni, energiczny chłopak (później przeskok o 2–3 lata treningu), imię nadaje gracz. Nosi szal ojca (z pustym miejscem po Liściu ojca); kasztanowe włosy, zielono-brązowy strój, czerwony szal. Ojciec był Cruxerem i zostawił dziennik. Marzenie bohatera: jako pierwszy zdobyć szczyt.
 - **Prolog:** mała wioska **Erabara** w lesie. Mama wysyła bohatera po drewno, w lesie są slime'y (samouczek), a potem atakuje King Slime.
-- **Główny rywal:** ma ten sam cel co bohater, ale idzie po trupach, bez zasad. Najpierw pomaga (walka ze Starym Odyńcem), potem okazuje się zły na swój sposób i rywalizują.
+- **Główny rywal, Higan:** ma ten sam cel co bohater, ale idzie po trupach, bez zasad. Najpierw pomaga (walka ze Starym Odyńcem), potem okazuje się zły na swój sposób i rywalizują. Z każdym spotkaniem zło zmienia go coraz bardziej, także fizycznie.
 - **Egzamin:** otwarty i popularny, w trzech częściach (pierwsza w stolicy). Tam poznajemy przyjaciela ze znanego klanu i głównego wroga.
 
 ## Moc: bloom

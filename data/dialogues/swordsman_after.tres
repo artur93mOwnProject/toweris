@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE"
+speaker = "NAME_HIGAN"
 text = "SWORDSMAN_AFTER_1"
 
 [resource]
