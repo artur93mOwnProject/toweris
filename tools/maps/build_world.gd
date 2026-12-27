@@ -73,11 +73,15 @@ const SNOW := [[Vector2(80, 22), Vector2(26, 28)]]
 const WASTE := [[Vector2(132, 38), Vector2(34, 26)]]
 const LOOSE_TREES := [Rect2i(10, 64, 96, 46), 5, 0.3]  ## obszar, siatka, szansa
 const LOOSE_CRAGS := [Rect2i(100, 14, 52, 42), 7, 0.5]
-## Ciekawe miejsca krainy 1 [?]: na razie tylko do oglądania. [ikona, kratka]
+## Ciekawe miejsca krainy 1; do ruin da się wejść (RUINS_DOOR), reszta na razie tylko do oglądania. [ikona, kratka]
 const SIGN_LIFT := 74  ## ile pikseli nad wejściem wisi nazwa
+const RUINS_DOOR := Vector2i(62, 79)
+const RUINS_MAP := "res://scenes/world/ruins.tscn"
+const RUINS_ARRIVAL := Vector2i(32, 16)  # wschodni brzeg polany (build_ruins.gd wypisuje tę kratkę)
+const RUINS_SIGN_LIFT := 40
 const CLEARING := 4  ## wolny pas (wierzchołki) między korzeniem, górami i lasem, żeby się nie zlewały
 const SIGHTS := [
-	["blossom_tree", Vector2i(50, 78)], ["ruins", Vector2i(62, 79)],
+	["blossom_tree", Vector2i(50, 78)], ["ruins", RUINS_DOOR],
 	["hills", Vector2i(35, 78)], ["hills", Vector2i(47, 80)], ["hills", Vector2i(51, 72)], ["hills", Vector2i(62, 73)],
 	["hills", Vector2i(84, 78)],
 ]
@@ -123,6 +127,7 @@ func _initialize() -> void:
 	map.add_exit("ExitVillage", Rect2i(VILLAGE_DOOR, Vector2i.ONE), VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitKohaku", Rect2i(KOHAKU_DOOR, Vector2i.ONE), KOHAKU_MAP, KOHAKU_ARRIVAL, Vector2i.UP,
 			LOCKED_ROAD, "quest_parcel")
+	map.add_exit("ExitRuins", Rect2i(RUINS_DOOR, Vector2i.ONE), RUINS_MAP, RUINS_ARRIVAL, Vector2i.LEFT)
 	map.report_leaks(START, [] as Array[Rect2i])
 	print("Przybycie z wioski: ", START, "; z Kohaku: ", KOHAKU_DOOR + Vector2i.DOWN, "; most: ", bridge)
 	map.add_encounters(ENCOUNTERS)
@@ -131,6 +136,7 @@ func _initialize() -> void:
 	map.add_world_hud(HANATAKA)
 	map.add_place_sign("MAP_VILLAGE", VILLAGE_DOOR, SIGN_LIFT)
 	map.add_place_sign("MAP_KOHAKU", KOHAKU_DOOR, SIGN_LIFT)
+	map.add_place_sign("MAP_RUINS", RUINS_DOOR, RUINS_SIGN_LIFT)
 	WorldPainting.dress(map, _root_curves(), PAINTED_ROAD)
 	map.save(SCENE_PATH)
 	quit()

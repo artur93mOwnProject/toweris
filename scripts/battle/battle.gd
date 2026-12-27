@@ -46,6 +46,7 @@ const AFFINITY_TEXT := {  ## komunikat po trafieniu w słabość albo odpornoś�
 ## Plecak drużyny (mikstury i bronie do zmiany w walce); ustaw przed start(). null = Przedmioty
 ## i Ekwipunek zamknięte.
 var inventory: Inventory
+var spar: Spar  ## walka na próbę: przegrana nic nie kosztuje (null = zwykła walka)
 ## Portfel drużyny na złoto za wygraną (Game.wallet).
 var wallet := Wallet.new()
 ## Co drużyna wie o słabościach potworów (Game.bestiary); trafienie żywiołem dopisuje wiedzę.
@@ -557,19 +558,27 @@ func _end(result: Result) -> void:
 	if result == Result.WON:
 		_cheer()
 	if result != Result.FLED:
-		await _hud.say(tr("BATTLE_VICTORY") if result == Result.WON else tr("BATTLE_DEFEAT"), END_DELAY)
-	if result == Result.LOST:
+		await _hud.say(tr(_end_message(result)), END_DELAY)
+	if result == Result.LOST and spar == null:
 		await _hud.say(tr("BATTLE_DEFEAT_PENALTY"), HINT_TIME)
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
 		if not _guests.is_empty():
 			await DialogueService.play(_rage.rage.guest.farewell)
+	if spar:
+		spar.settle(_party)  # przed zejściem z areny: bohater wstaje i wraca na swoje miejsce
 	BattleRules.restore_sp(_party)  # po nagrodach, żeby awans nie miał czego nadpisywać
 	_hud.close()
 	await _stage.leave()
 	finished.emit(result)
 	queue_free()
+
+
+func _end_message(result: Result) -> String:
+	if result == Result.WON:
+		return "BATTLE_VICTORY"
+	return "BATTLE_SPAR_LOST" if spar else "BATTLE_DEFEAT"
 
 
 ## Wygrana: stojący bohaterowie cieszą się, aż ruszą na swoje miejsca.

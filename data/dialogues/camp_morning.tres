@@ -14,6 +14,11 @@ speaker = "NAME_HERO"
 text = "CAMP_MORNING_2"
 mood = "surprise"
 
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+speaker = "NAME_CANDIDATE_HOODED"
+text = "CAMP_MORNING_3"
+
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2")])

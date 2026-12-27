@@ -428,7 +428,9 @@
 - **Ostatni pierścień kwiatu (Rozkwit) ma jedno miejsce pośrodku płatka, na umiejętność specjalną** (projektant, 2026-12-27). Płatek ma więc 7 miejsc zamiast 8. [?] Wchodzi tam tylko umiejętność etapu Rozkwit; propozycje umiejętności w `docs/03-swiat.md`.
 - **Droga z domu do Kohaku musi z siebie wynikać** (projektant, 2026-12-27). [?] Mycie w stawie przed domem, śniadanie (mama mówi o egzaminie w stolicy i wysyła do starca, który szuka kogoś do Kohaku), dopiero potem paczka u starca. Każdy krok ma cel w rogu ekranu.
 - [?] Szal to znak bohatera i Higana: nikt inny go nie nosi.
-- **Między Kohaku a stolicą jest obóz kandydatów** (projektant wybrał z propozycji, 2026-12-27). [?] Szczegóły: wieczorem pojedynek na próbę z dziewczyną w kapturze, w nocy brodaty kandydat traci bloom, rano zostaje czerwony płatek; dopiero potem otwiera się droga i kończy demo.
-- [?] Bloom można komuś odebrać: ofiara żyje, nic jej nie boli, ale kwiatu już nie ma.
-- [?] Pojedynek uczy odwrotnie niż odyniec: przed cieniem nie pomaga Obrona, tylko jeden mocny cios (co najmniej 10% HP), więc umiejętność warto zostawić na zapowiedź.
+- **Między Kohaku a stolicą jest obóz kandydatów** (projektant wybrał z propozycji, 2026-12-27).
+- **Higan zabija i kradnie bloomy, żeruje na nich** (projektant, 2026-12-27). Brodaty kandydat ginie w nocy w obozie i nikt nie wie, kto to zrobił; Higana spotykamy później, już ze zmianami. [?] Każdy skradziony bloom zmienia go trochę bardziej.
+- [?] Bloom nie znika po śmierci człowieka, dlatego pusty ślad po piwonii znaczy, że ktoś ją zabrał.
+- **Pojedynku w obozie nie da się wygrać, a przegrana nic nie kosztuje** (projektant, 2026-12-27): nauczka, że jest wielu potężnych Cruxerów. [?] Szczegóły: przy połowie HP dziewczyna zadaje cios nie do zatrzymania; po walce wraca HP, SP i zużyte przedmioty.
+- **Ruiny na mapie świata da się zwiedzać** (projektant, 2026-12-27). [?] Szczegóły: zagadka z lustrami, dwie skrzynie i rzeźba o kradzieży kwiatów.
 - **Lampa w przejściu pod korzeniem** stoi na swoim miejscu, ale obrócona ramieniem do drogi (projektant, 2026-12-27).

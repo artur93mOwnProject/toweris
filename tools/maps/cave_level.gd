@@ -91,16 +91,6 @@ func add_flood(node_name: String, area: Rect2i, flag: String, when_set: bool) ->
 	print("  ", node_name, " ", area)
 
 
-## Iskry przy bohaterze, promienie i kamera pokazująca dalekie zmiany.
-func add_puzzle_views() -> void:
-	for view: Array in [["SparkOrbit", Node2D, "spark_orbit"], ["BeamView", Node2D, "beam_view"], ["FarView", Node, "far_view"]]:
-		var node: Node = view[1].new()
-		node.name = view[0]
-		node.set_script(load("res://scripts/puzzles/%s.gd" % view[2]))
-		root.add_child(node)
-		node.owner = root
-
-
 ## `entries`: [scena, nazwa, kratka, towarzysze].
 func add_monsters(entries: Array) -> void:
 	for entry: Array in entries:

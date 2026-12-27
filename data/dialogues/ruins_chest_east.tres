@@ -5,8 +5,9 @@
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE_BEARDED"
-text = "CAMP_BEARDED_AFTER_1"
+speaker = "NAME_HERO"
+text = "RUINS_CHEST_EAST_1"
+mood = "smile"
 
 [resource]
 script = ExtResource("1_dialogue")

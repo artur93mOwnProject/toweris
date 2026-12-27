@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="BossRage" format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/boss_rage.gd" id="1_rage"]
+[ext_resource type="Resource" path="res://data/moves/hooded_finisher.tres" id="2_finisher"]
 
 [resource]
 script = ExtResource("1_rage")
 announce = "BATTLE_DUEL_SERIOUS"
-stays_down = true
+gores = false
+finisher = ExtResource("2_finisher")

@@ -10,6 +10,7 @@ script = ExtResource("1_monster")
 stats = ExtResource("3_stats")
 wander = false
 defeat_flag = "hooded_beaten"
+spar = true
 
 [node name="Shadow" type="Node2D" parent="."]
 position = Vector2(0, 6)

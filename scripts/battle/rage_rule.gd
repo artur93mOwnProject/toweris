@@ -22,9 +22,11 @@ func check() -> bool:
 	if raging or not _boss.is_alive() or _boss.hp > _boss.max_hp() * rage.below:
 		return false
 	raging = true
-	_boss.hp_floor = 0
+	_boss.hp_floor = 1 if rage.finisher else 0
 	if _boss.charge:
 		_boss.charge.charging = false
+		if rage.finisher:
+			_boss.charge.move = rage.finisher
 	return true
 
 

@@ -5,25 +5,15 @@
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE_BEARDED"
-text = "CAMP_LOSS_1"
+speaker = "NAME_HERO"
+text = "RUINS_CARVING_1"
 
 [sub_resource type="Resource" id="Line_1"]
 script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE_BEARDED"
-text = "CAMP_LOSS_2"
-
-[sub_resource type="Resource" id="Line_2"]
-script = ExtResource("2_line")
 speaker = "NAME_HERO"
-text = "CAMP_LOSS_3"
+text = "RUINS_CARVING_2"
 mood = "surprise"
-
-[sub_resource type="Resource" id="Line_3"]
-script = ExtResource("2_line")
-speaker = "NAME_CANDIDATE_BEARDED"
-text = "CAMP_LOSS_4"
 
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1")])

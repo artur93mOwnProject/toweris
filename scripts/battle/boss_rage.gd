@@ -7,4 +7,6 @@ extends Resource
 @export var gets_up_fast := true  ## przewrócony nie traci tury, tylko wstaje i bije
 @export var gores := true  ## w szale zapowiedź mocnego ciosu nie zabiera tury: boss najpierw uderza
 @export var stays_down := false  ## pokonany leży na ziemi do końca walki, zamiast się rozpaść (rozmowa nad nim)
+## Rywal nie do pokonania: od szału szykuje ten cios i nie spada poniżej 1 HP (null = zwykły boss).
+@export var finisher: EnemyMove
 @export var guest: BattleGuest  ## kto wtedy przychodzi z pomocą (null = nikt)

@@ -235,9 +235,13 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
 ## Droga do stolicy i miejsca na mapie świata
 - **Obóz kandydatów** (projektant wybrał, 2026-12-27; szczegóły [?]), po drugiej stronie korzenia, przed stolicą:
   1. Wieczór: ognisko, namioty i czworo zdających egzamin. Brodaty kandydat chwali się piwonią, która kwitnie od dziecka.
-  2. Dziewczyna w kapturze (ta z Kohaku) wyzywa bohatera na próbę bez krwi. Jej cienia nie zatrzyma Obrona, tylko jeden mocny cios.
-  3. Noc przy ognisku. Rano brodaty kandydat żyje, ale jego bloom zniknął bez śladu i bólu; wraca do domu.
-  4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana,
-     a bohater jeszcze go z tym nie łączy. To pierwszy znak, że bloom da się komuś odebrać.
-- [?] **Trzy miejsca, które już widać na mapie między Erabarą a Kohaku** (propozycja AI, 2026-12-27): ruiny (krótka zagadka i skrzynia), źródło pod korzeniem
-  (odpoczynek i mała historia), kwitnące drzewo (ślad ojca). Każde to mały ekran na kilka minut, nieobowiązkowy.
+  2. Dziewczyna w kapturze (ta z Kohaku) wyzywa bohatera na próbę. **Nie da się jej wygrać** (projektant): przy połowie HP
+     przestaje się oszczędzać i kończy walkę jednym ciosem. Przegrana nic nie kosztuje. Nauczka: jest wielu potężnych Cruxerów.
+  3. Noc przy ognisku. Rano brodaty kandydat nie żyje, a jego piwonii nie ma (projektant). Nikt niczego nie słyszał.
+     Zrobił to Higan, ale nikt w grze o tym nie wie.
+  4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana.
+- **Słoneczne ruiny** (projektant wybrał, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata przed Kohaku: soczewka łapie
+  słońce, a cztery bursztynowe lustra otwierają jedną z dwóch wnęk (mikstura albo 60 złota i rzeźba). Rzeźba pokazuje kogoś
+  z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już kiedyś kradł bloomy. Kto ją widział, poznaje potem czerwony płatek.
+- [?] **Dwa kolejne miejsca na mapie** (propozycja AI, 2026-12-27): źródło pod korzeniem (odpoczynek i mała historia), kwitnące
+  drzewo (ślad ojca). Każde to mały ekran na kilka minut, nieobowiązkowy.

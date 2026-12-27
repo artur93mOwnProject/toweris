@@ -28,7 +28,7 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 ## Pojedynek zaraz po rozmowie: postać staje do walki jako ten potwór, a potem wraca na swoje miejsce.
 ## Wygraną zapamiętuje Monster.defeat_flag; ucieczka i przegrana niczego nie zmieniają.
 @export var duel: PackedScene
-@export var after_duel: Dialogue  ## kwestia po wygranym pojedynku
+@export var after_duel: Dialogue  ## kwestia po pojedynku, bez względu na wynik
 @export var passes_night := false  ## ekran gaśnie i jest rano: `sets_flag` ustawia się dopiero w ciemności (Game.pass_night)
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 

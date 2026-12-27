@@ -24,7 +24,8 @@ const BOB_HEIGHT := 2.0
 
 @export_group("Fabuła")
 @export var ambush_only := false  ## ukryty na mapie; pokazuje go tylko zasadzka (Ambush)
-@export var defeat_flag := ""  ## ustawiana po wygranej walce; potem potwór już nie wraca na mapę
+@export var defeat_flag := ""  ## ustawiana po wygranej walce (po próbie zawsze); potem potwór już nie wraca na mapę
+@export var spar := false  ## walka na próbę: przegrana nic nie kosztuje (Spar)
 @export var defeat_dialogue: Dialogue  ## kwestia po wygranej walce z tym potworem (opcjonalna)
 
 var cell := Vector2i.ZERO

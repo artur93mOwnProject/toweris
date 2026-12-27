@@ -57,7 +57,7 @@ func average_lost(monsters: Array, style: Style, level: int, fights: int, knows_
 
 
 ## Jedna walka; `hero` zostaje ze stanem po niej (HP, a po wygranej też PD i SP jak w Battle).
-## Zwraca `won`, `lost` (stracone HP) i `rounds`.
+## Zwraca `won`, `lost` (stracone HP), `rounds` i `raged` (boss wpadł w szał).
 func fight(hero: Battler, monsters: Array, style: Style) -> Dictionary:
 	if hero.skills.known.has(CLEAVE):
 		hero.learn(main_skill)
@@ -80,7 +80,7 @@ func fight(hero: Battler, monsters: Array, style: Style) -> Dictionary:
 	if won:
 		hero.gain_xp(BattleRules.xp_reward(enemies))
 	BattleRules.restore_sp(party)
-	return {won = won, lost = lost, rounds = rounds}
+	return {won = won, lost = lost, rounds = rounds, raged = _rage != null and _rage.raging}
 
 
 func _play_round(hero: Battler, party: Array[Battler], enemies: Array[Battler], style: Style) -> void:

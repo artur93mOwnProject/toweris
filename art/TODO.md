@@ -157,5 +157,12 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Mieszkaniec przy studni w Erabarze | brązowe włosy i budowa jak u bohatera | nowa postać: starszy, szerszy, z brodą |
 | Dziecko w Erabarze | budowa i fryzura jak u bohatera | nowa postać: dużo niższa |
 | Kandydaci w obozie (brodaty, z łukiem, dziecko górnika) | przebarwieni mieszkańcy Erabary i Kohaku | trzy nowe postacie z portretami; najpierw brodaty, bo ma ważną scenę |
-| Dziewczyna w kapturze w pojedynku | stoi nieruchomo (jedna klatka) | animacje: postawa, cios, zbieranie cienia, trafienie, przyklęk po przegranej |
+| Dziewczyna w kapturze w pojedynku | stoi nieruchomo (jedna klatka) | animacje: postawa, cios, zbieranie cienia, wielki cios z cieniem całego obozu, trafienie |
 | Namioty i czerwony płatek | narysowane skryptem | 2–3 namioty w stylu gry, płatek czerwonej lilii pajęczej |
+| Rzeźba i skrzynie w ruinach | zwykły głaz, skrzynia ze sztolni | płyta z kręgiem ludzi i kwiatem o pazurach, stara kamienna skrzynia, złamane kolumny |
+
+**Kolejność po resecie 1 stycznia [?]** (27.12 zostało 0 z 2000 generacji):
+1. Dziewczyna w kapturze: animacje pojedynku.
+2. Brodaty kandydat, potem dwoje pozostałych kandydatów, z chodem i portretami.
+3. Chłopiec z Kohaku, mieszkaniec przy studni i dziecko z Erabary.
+4. Namioty, czerwony płatek, rzeźba z ruin.

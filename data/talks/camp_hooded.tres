@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/camp_hooded_evening.tres" id="r3"]
 [ext_resource type="Resource" path="res://data/dialogues/camp_challenge.tres" id="r4"]
 [ext_resource type="PackedScene" path="res://scenes/monsters/hooded.tscn" id="r5"]
-[ext_resource type="Resource" path="res://data/dialogues/camp_challenge_won.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/camp_after_duel.tres" id="r6"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")

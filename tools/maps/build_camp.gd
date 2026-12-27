@@ -1,7 +1,7 @@
 extends SceneTree
 ## Buduje obóz kandydatów (scenes/world/camp.tscn) po drugiej stronie korzenia, na drodze z Kohaku do stolicy: z bramy
 ## w korzeniu wychodzi się na polanę z ogniskiem i namiotami, a droga wiedzie dalej na wschód (na razie koniec dema).
-## Pierwszego dnia jest wieczór (EveningLight); po nocy przy ognisku te same postacie stoją gdzie indziej.
+## Pierwszego dnia jest wieczór (EveningLight); po nocy przy ognisku postacie stoją gdzie indziej, a brodatego kandydata już nie ma.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_camp.gd [-- --force], potem
 ## python3 tools/art/paint_places.py camp, --import i jeszcze raz generator (PlacePainting).
@@ -40,7 +40,7 @@ const FIRE := Vector2i(19, 15)
 const LAMP := Vector2i(14, 12)
 const OBJECTS := [
 	["camp/camp_fire", FIRE],
-	["camp/tent_sand", Vector2i(12, 21)],  # namiot brodatego kandydata
+	["camp/bearded_tent", Vector2i(12, 21)],  # brodaty kandydat umiera tu w nocy
 	["camp/tent_blue", Vector2i(23, 10)],
 	["camp/tent_sand", Vector2i(28, 21)],
 	["camp/red_petal", Vector2i(15, 21)],
@@ -56,7 +56,6 @@ const PEOPLE := [
 	["camper_bearded", [Vector2i(16, 15)], [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN], "", NIGHT],
 	["camper_archer", [Vector2i(21, 13)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP], "", NIGHT],
 	["camper_miner", [Vector2i(19, 18)], [Vector2i.UP], "", NIGHT],
-	["camper_bearded", [Vector2i(12, 18)], [Vector2i.DOWN], NIGHT, ""],
 	["camp_hooded", [Vector2i(17, 19)], [Vector2i.LEFT], NIGHT, ""],
 	["camper_archer", [Vector2i(28, 14)], [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT], NIGHT, ""],
 	["camper_miner", [Vector2i(23, 13)], [Vector2i.LEFT, Vector2i.DOWN], NIGHT, ""],

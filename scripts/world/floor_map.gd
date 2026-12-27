@@ -222,16 +222,17 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		await _open_trade(rule.trader)
 
 
-## Pojedynek z rozmówcą: na czas walki zastępuje go potwór na tej samej kratce.
+## Pojedynek z rozmówcą: na czas walki zastępuje go potwór na tej samej kratce. To próba (Monster.spar), więc
+## rozmowa po niej jest zawsze ta sama, a uciec się nie da.
 func _duel(rival: Interactable, rule: TalkRule) -> void:
 	var fighter := _spawn_monster(rule.duel, rival.cell)
 	rival.step_aside(true)
-	var won := await _on_encounter(fighter)
+	await _on_encounter(fighter, false)
 	if is_instance_valid(fighter):
 		fighter.vanish()
 		fighter.queue_free()
 	rival.step_aside(false)
-	if won and rule.after_duel:
+	if rule.after_duel:
 		rival.attend(_hero.cell)
 		await DialogueService.play(rule.after_duel)
 
@@ -413,6 +414,9 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	battle.inventory = Game.inventory
 	battle.bestiary = Game.bestiary
 	battle.wallet = Game.wallet
+	var spar := monsters[0].spar
+	if spar:
+		battle.spar = Spar.new(Game.inventory)
 	add_child(battle)
 	var enemies: Array[Battler] = []
 	for monster in monsters:
@@ -438,12 +442,14 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 			monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
-	if won and monsters.any(func(m: Monster) -> bool: return not m.defeat_flag.is_empty()):
-		_autosave()  # strażnik albo boss
+	if spar:
+		Game.set_flag(monsters[0].defeat_flag)
+	if (won or spar) and monsters.any(func(m: Monster) -> bool: return not m.defeat_flag.is_empty()):
+		_autosave()  # strażnik, boss albo próba
 	if _encounters:
 		_encounters.reset()
 	battle_finished.emit(monsters[0], result)
-	if result == Battle.Result.LOST and not Game.return_to_last_save():
+	if result == Battle.Result.LOST and not spar and not Game.return_to_last_save():
 		DefeatPenalty.apply(party, Game.wallet)  # bez zapisu: początek mapy
 		_hero.place_at(_hero_start)
 	for dialogue in after_battle:
