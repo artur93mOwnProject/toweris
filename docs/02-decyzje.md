@@ -414,7 +414,10 @@
 - **Imiona na później** (projektant, 2026-12-27; użyjemy ich w historii): Shikimi (anyż japoński), Asebi (pieris japoński), Torika (od *torikabuto*, tojad).
 - **Higan i główny wróg gry to jedna postać** (projektant, 2026-12-27).
 - **Przemiana Higana obejmuje też twarz:** kolor i długość włosów, oczy i resztę wyglądu; z każdym spotkaniem coraz gorzej i coraz bardziej diabolicznie (projektant, 2026-12-27). Każde spotkanie = nowy portret i nowa postać na mapie.
-- [?] Przemiana idzie etapami jego bloomu (nasiono, kiełek, pąk, rozkwit), kwiatem jest czerwona lilia pajęcza (zamiast kwiatu księżyca albo ciemności).
+- **Kwiat Higana to czerwona lilia pajęcza, a jego wrodzony Crux jest mroczny: księżyc, cień albo coś podobnego** (projektant, 2026-12-27; dokładny do wyboru).
+- **Higan pogarsza się powoli** (projektant, 2026-12-27): wygląd ze stolicy jest w sam raz na drugie spotkanie, kolejne zmiany mają być stopniowe.
+- **Stary Odyniec na razie zostaje, jak jest** (projektant, 2026-12-27, po pytaniu o trudność).
+- [?] Przemiana idzie etapami jego bloomu (nasiono, kiełek, pąk, rozkwit). [?] Crux Higana: „Zaćmienie”, cień zakrywa słońce (przeciwieństwo kwiatu słońca bohatera).
 - **King Slime i Stary Odyniec to łatwiejsze walki** (projektant, 2026-12-27); wymagający bossowie po demie [?].
 - [?] **Rywal to szermierz z Kohaku** („Kandydat na egzamin”, blond kucyk, niebieski szal); imię do ustalenia. Wpada, gdy dzik przy połowie HP wpada w szał, i bije sam, bez rozkazów. Dzik goni tylko bohatera, bo rywal używa go jako przynęty. Po walce każe dobić leżącego, a w Kohaku komentuje wybór gracza (`data/bosses/rival_guest.tres`).
 - [?] **Liczby dzika:** 110 HP, cios 3–5; szarżę zatrzymuje Obrona, także w szale; przewrócony wstaje i od razu bije. Pomiar (400 prób, bez mikstur, poziomy 3 / 4 / 5): kto zauważa 80% zapowiedzi, wygrywa w 63 / 86 / 93%; sam Atak w 0 / 15 / 94%.
