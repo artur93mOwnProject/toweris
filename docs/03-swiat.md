@@ -190,7 +190,7 @@ Kategorie w kole z % opanowania, wspólne podstawy władania i test z doniczką:
   - **Przełom:** na poziomach drzewa zdobywa się rzeczy, które pozwalają wejść na wyższy etap
     (nasiono → kiełek → pąk → rozkwit); wyższy etap odblokowuje wyższe umiejętności.
   - Każdy płatek ma 4 pierścienie, po jednym na etap; każdy etap daje 2 nowe miejsca (nasiono 2, kiełek 4,
-    pąk 6, rozkwit 8) i pozwala uczyć się umiejętności wyższego etapu. W miejsce wkłada się (Enter, lista)
+    pąk 6, rozkwit 7; ostatnie miejsce, pośrodku płatka, jest na jedną umiejętność specjalną) i pozwala uczyć się umiejętności wyższego etapu. W miejsce wkłada się (Enter, lista)
     znaną umiejętność płatka z etapu pierścienia albo niższego (np. 4 umiejętności nasiona na pierścieniach
     nasiona i kiełka), nigdy wyższego; miejsce można zostawić puste. Wszystko w kwiecie idzie do walki. Środek kwiatu to wrodzony gatunek: jedna unikalna technika,
     która rośnie z każdym etapem. Przykładowe rzeczy przełomu: Rosa Hanataki, Słój pnia, Owoc Hanataki.
@@ -223,3 +223,17 @@ Kategorie w kole z % opanowania, wspólne podstawy władania i test z doniczką:
 - Pojazdy: statek na dole, latanie w świecie w koronie.
 - ~~Rola obecnej mapy lasu i King Slime'a~~: las przy wiosce i jego boss w prologu.
 - Nazwa stolicy, części 2 i 3 egzaminu.
+
+## Umiejętności specjalne etapu Rozkwit [?] (propozycje AI, 2026-12-27)
+Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
+- **Ostrze, „Tysiąc płatków”:** cios we wszystkich wrogów; każdy przełamany dostaje drugi.
+- **Tarcza, „Mur Hanataki”:** przez jedną turę cała drużyna nie traci HP.
+- **Źródło, „Druga wiosna”:** wskrzesza poległego, a reszcie oddaje trochę HP.
+- **Cierń, „Czarny cierń”:** wróg traci HP przy każdym własnym ciosie.
+- **Korzeń, „Uścisk korzeni”:** wróg traci następną turę, a szykowany cios przepada (na bossów raz na walkę).
+
+## Droga do stolicy i miejsca na mapie świata [?] (propozycje AI, 2026-12-27)
+- **Obóz kandydatów**, między przejściem w korzeniu a stolicą: ognisko, kilku zdających egzamin, próba na niby i trudniejszy
+  pojedynek z jednym z nich. W nocy ktoś traci kwiat, a rano zostaje po nim czerwony płatek: pierwszy ślad Higana.
+- **Trzy miejsca, które już widać na mapie między Erabarą a Kohaku:** ruiny (krótka zagadka i skrzynia), źródło pod korzeniem
+  (odpoczynek i mała historia), kwitnące drzewo (ślad ojca). Każde to mały ekran na kilka minut, nieobowiązkowy.

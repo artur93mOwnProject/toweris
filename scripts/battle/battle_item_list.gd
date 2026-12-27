@@ -9,7 +9,7 @@ const WIDTH := 180.0  ## mieści „Kamień do rzucania” z dwucyfrową liczbą
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const INFO_LINES := 2
 const PADDING := Vector2(8, 4)
-const CENTER := Vector2(100, 228)  ## środek listy (po lewej od kwiatu)
+const CENTER := Vector2(100, 217)  ## środek listy (po lewej od kwiatu)
 const BOTTOM_MARGIN := 4.0
 const CURSOR := "> "
 const NO_CURSOR := "  "
@@ -21,7 +21,7 @@ var _cursor := MenuCursor.new()
 var _scroll := ListScroll.new(MAX_ROWS)
 var _rows: Array[Label] = []
 var _counts: Array[Label] = []
-var _info: Label
+var _info: ScrollText
 var _more_up: Polygon2D
 var _more_down: Polygon2D
 
@@ -31,9 +31,9 @@ func _init() -> void:
 	for i in MAX_ROWS:
 		_rows.append(_label(i, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK))
 		_counts.append(_label(i, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK))
-	_info = _label(0, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK_NARRATION)
-	_info.size.y = INFO_LINES * LINE_HEIGHT
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(Rect2(PADDING, Vector2(WIDTH - PADDING.x * 2, INFO_LINES * LINE_HEIGHT)),
+			UiStyle.COLOR_INK_NARRATION)
+	add_child(_info)
 	_more_up = UiStyle.make_scroll_arrow(self, true)
 	_more_down = UiStyle.make_scroll_arrow(self, false)
 	hide()

@@ -32,7 +32,7 @@ var _choices: Array[Item] = []
 var _name: Label
 var _level: Label
 var _slot_title: Label
-var _description: Label
+var _description: ScrollText
 var _stat_names: Array[Label] = []
 var _stat_values: Array[Label] = []
 var _figure_root: Node2D
@@ -280,9 +280,9 @@ func _build() -> void:
 		_stat_values.append(value)
 
 	_slot_title = _add_label(Vector2(MARGIN, DESCRIPTION_Y))
-	_description = _add_label(Vector2(MARGIN, DESCRIPTION_Y + LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
-	_description.size = Vector2(LEFT_WIDTH - MARGIN * 2, size.y - DESCRIPTION_Y - LINE_HEIGHT)
-	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_description = ScrollText.new(Rect2(MARGIN, DESCRIPTION_Y + LINE_HEIGHT, LEFT_WIDTH - MARGIN * 2,
+			size.y - DESCRIPTION_Y - LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
+	add_child(_description)
 
 	_doll = GearDoll.new()
 	_doll.position = Vector2(LEFT_WIDTH, TOP)

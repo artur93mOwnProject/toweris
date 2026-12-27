@@ -6,7 +6,7 @@ extends MenuPage
 
 const LIST_SIZE := Vector2(204, 100)
 const LIST_Y := 30.0
-const INFO_HEIGHT := 50.0
+const INFO_HEIGHT := 52.0  ## dwa wiersze opisu
 const MARGIN := 12.0
 const PADDING := Vector2(12, 8)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
@@ -23,7 +23,7 @@ var _stats: Label
 var _weapon_row: Label
 var _list_panel: Panel
 var _list_rows: Array[Label] = []
-var _info: Label
+var _info: ScrollText
 
 
 func _init(battler: Battler, inventory: Inventory) -> void:
@@ -119,10 +119,7 @@ func _build() -> void:
 
 	var info_panel := UiStyle.make_panel(Rect2(MARGIN, size.y - INFO_HEIGHT - 6, size.x - MARGIN * 2, INFO_HEIGHT))
 	add_child(info_panel)
-	_info = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
-	_info.position = PADDING
-	_info.size = info_panel.size - PADDING * 2
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(Rect2(PADDING, info_panel.size - PADDING * 2), UiStyle.COLOR_INK_NARRATION)
 	info_panel.add_child(_info)
 
 	_list_panel = UiStyle.make_panel(Rect2(Vector2(size.x - LIST_SIZE.x - MARGIN, LIST_Y), LIST_SIZE))

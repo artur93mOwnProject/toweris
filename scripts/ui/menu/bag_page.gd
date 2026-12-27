@@ -22,7 +22,7 @@ var _rows: Array[Label] = []
 var _arrow_up: Polygon2D
 var _arrow_down: Polygon2D
 var _big_icon: TextureRect
-var _info: Label
+var _info: ScrollText
 
 
 func _init(inventory: Inventory, wallet: Wallet) -> void:
@@ -107,10 +107,8 @@ func _build() -> void:
 	_big_icon = _make_icon()
 	_big_icon.stretch_mode = TextureRect.STRETCH_SCALE
 	info_panel.add_child(_big_icon)
-	_info = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
-	_info.position = Vector2(PADDING.x, 64)
-	_info.size = Vector2(INFO.size.x - PADDING.x * 2, INFO.size.y - 72 - LINE_HEIGHT)
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(Rect2(PADDING.x, 64, INFO.size.x - PADDING.x * 2, INFO.size.y - 72 - LINE_HEIGHT),
+			UiStyle.COLOR_INK_NARRATION)
 	info_panel.add_child(_info)
 	var gold := UiStyle.make_label(tr("BAG_GOLD") % _wallet.gold, UiStyle.COLOR_INK_HIGHLIGHT)
 	gold.position = Vector2(PADDING.x, INFO.size.y - PADDING.y - LINE_HEIGHT)

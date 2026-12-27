@@ -55,10 +55,10 @@ func test_place_moves_skill_and_empty_clears() -> void:
 	var skill := _skill()
 	loadout.learn(skill, 3)
 	assert_eq(loadout.at(Petal.Kind.BLADE, 0, 0), skill)
-	assert_true(loadout.place(Petal.Kind.BLADE, 3, 1, skill, 3))
+	assert_true(loadout.place(Petal.Kind.BLADE, 2, 1, skill, 3))
 	assert_eq(loadout.at(Petal.Kind.BLADE, 0, 0), null, "przeniesiona, nie skopiowana")
-	assert_eq(loadout.at(Petal.Kind.BLADE, 3, 1), skill)
-	assert_true(loadout.place(Petal.Kind.BLADE, 3, 1, null, 3))
+	assert_eq(loadout.at(Petal.Kind.BLADE, 2, 1), skill)
+	assert_true(loadout.place(Petal.Kind.BLADE, 2, 1, null, 3))
 	assert_false(loadout.is_prepared(skill), "puste miejsce: umiejętność znana, poza walką")
 	assert_true(loadout.known.has(skill))
 
@@ -73,3 +73,22 @@ func test_place_refuses_locked_ring_unknown_and_wrong_stage() -> void:
 	loadout.learn(high, 2)
 	assert_false(loadout.place(Petal.Kind.BLADE, 1, 0, high, 2), "etap pąka nie wejdzie na kiełek")
 	assert_true(loadout.place(Petal.Kind.BLADE, 2, 0, high, 2))
+
+
+func test_last_ring_holds_one_special_skill() -> void:
+	var loadout := SkillLoadout.new()
+	var common := _skill()
+	var special := _skill(Petal.Kind.BLADE, SkillLoadout.SPECIAL_RING)
+	loadout.learn(common, 3)
+	assert_false(loadout.place(Petal.Kind.BLADE, 3, 0, common, 3), "zwykła umiejętność nie zajmie miejsca specjalnej")
+	loadout.learn(special, 3)
+	assert_eq(loadout.at(Petal.Kind.BLADE, 3, 0), special)
+	assert_false(loadout.place(Petal.Kind.BLADE, 3, 1, special, 3), "drugiego miejsca nie ma")
+	assert_eq(loadout.prepared, [common, special] as Array[Skill])
+
+
+func test_spare_common_skill_does_not_take_the_special_place() -> void:
+	var loadout := SkillLoadout.new()
+	for i in 7:
+		loadout.learn(_skill(), 3)
+	assert_eq(loadout.prepared.size(), 6, "sześć zwykłych miejsc w płatku")

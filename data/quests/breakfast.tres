@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HuntQuest" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/hunt_quest.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+active_flag = "washed_up"
+done_flag = "sent_to_shop"
+outrun_by = "quest_parcel"
+goal_text = "QUEST_BREAKFAST_GOAL"

@@ -9,7 +9,9 @@ const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 ## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
 const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"), preload("res://data/quests/amber.tres")]
-const HUNTS: Array[HuntQuest] = [preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres"),
+const HUNTS: Array[HuntQuest] = [preload("res://data/quests/wash_up.tres"), preload("res://data/quests/breakfast.tres"),
+	preload("res://data/quests/ask_shopkeeper.tres"), preload("res://data/quests/parcel.tres"),
+	preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres"),
 	preload("res://data/quests/miners_lamp.tres"), preload("res://data/quests/bard_song.tres"), preload("res://data/quests/baker_rolls.tres")]
 
 var party: Array[Battler] = []

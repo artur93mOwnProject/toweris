@@ -117,20 +117,20 @@ const PEOPLE := [
 	["miner_man", [Vector2i(4, 18)], [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN], "", FREED],
 	["miner_woman", [Vector2i(7, 18)], [Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP], "", FREED],
 	["guard", [Vector2i(52, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT], "", ""],
-	["bard", [Vector2i(25, 20)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
+	["bard", [Vector2i(31, 27)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
 	["grandmother", [Vector2i(21, 21)], [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # po wodę do studni
 	["baker", [Vector2i(29, 19)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # przy swoim straganie
-	["peddler", [Vector2i(20, 19)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN], "", ""],  # czeka na bursztyn przy straganie
+	["peddler", [Vector2i(43, 16)], [Vector2i.UP, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN], "", ""],  # czeka na bursztyn pod domem jubilera
 	["swordsman", [Vector2i(45, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", ""],
 	["hooded", [Vector2i(50, 26)], [Vector2i.LEFT, Vector2i.DOWN], "", ""],
-	["girl", [Vector2i(27, 25), Vector2i(23, 24), Vector2i(27, 23), Vector2i(30, 25)], [], "", ""],
-	["boy", [Vector2i(28, 25), Vector2i(24, 24), Vector2i(28, 23), Vector2i(31, 25)], [], "", ""],  # goni dziewczynkę
+	["girl", [Vector2i(28, 30), Vector2i(26, 26), Vector2i(29, 23), Vector2i(29, 27)], [], "", ""],
+	["boy", [Vector2i(26, 26), Vector2i(29, 23), Vector2i(29, 27), Vector2i(28, 30)], [], "", ""],  # goni dziewczynkę po tej samej pętli
 	["dog", [Vector2i(30, 21)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.RIGHT], "", ""],  # czeka na bułki i patrzy na wschodnią drogę
 	["cat", [Vector2i(40, 26)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN], "", ""],
 	["hen", [Vector2i(14, 25), Vector2i(12, 27), Vector2i(14, 27)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
-	["resin_collector", [Vector2i(13, 23), Vector2i(17, 20), Vector2i(13, 26)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], "", ""],  # od drzew z żywicą do straganu
+	["resin_collector", [Vector2i(13, 23), Vector2i(15, 20), Vector2i(13, 26)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], "", ""],  # od drzew z żywicą do straganu
 	["miner_man", [Vector2i(10, 16), Vector2i(16, 19)], [Vector2i.RIGHT, Vector2i.UP], FREED, ""],  # nosi bursztyn z wózka na stragan
-	["miner_woman", [Vector2i(27, 20)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP], FREED, ""],
+	["miner_woman", [Vector2i(48, 33)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], FREED, ""],
 ]
 const SHRUB_CHANCE := 0.03
 const DECORATION_CHANCE := 0.1

@@ -6,6 +6,8 @@ const MAPS_DIR := "res://scenes/world/"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const KOHAKU_CROWD := 12
 const KOHAKU_WALKERS := 5  ## więcej chodzących to bezładny tłum (projektant, 2026-12-27)
+const MIN_GAP := 3.0  ## kratki między stojącymi osobami
+const ANIMALS: Array[String] = ["Dog", "Cat", "Hen"]
 const NEEDED: Array[String] = ["south", "east", "north", "west"]
 
 var _arrivals := {}  # ścieżka mapy -> kratki, na których pojawia się bohater
@@ -54,6 +56,23 @@ func test_kohaku_walkers_are_few() -> void:
 	var walkers := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.stops.size() > 1)
 	assert_true(walkers.size() <= KOHAKU_WALKERS, "chodzi: %d" % walkers.size())
 	map.free()
+
+
+## Na rynku nikt nie stoi drugiemu na głowie (projektant, 2026-12-27): stojący ludzie trzymają odstęp.
+func test_people_stand_apart() -> void:
+	for path in _maps():
+		var map := (load(path) as PackedScene).instantiate()
+		var still := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.stops.size() < 2)
+		for a: Townsperson in still:
+			for b: Townsperson in still:
+				if a.get_index() < b.get_index() and a.appears_with == b.appears_with and not _is_animal(a) and not _is_animal(b):
+					var gap := Vector2(Grid.to_cell(a.position) - Grid.to_cell(b.position)).length()
+					assert_true(gap >= MIN_GAP, "%s: %s i %s, odstęp %.1f" % [path.get_file(), a.name, b.name, gap])
+		map.free()
+
+
+func _is_animal(person: Townsperson) -> bool:
+	return ANIMALS.any(func(animal: String) -> bool: return String(person.name).begins_with(animal))
 
 
 func _check_map(path: String, map: Node, people: Array[Node]) -> void:

@@ -112,6 +112,8 @@ TREE_HEADER,Stage: %s   Points: %d,Etap: %s   Punkty: %d
 TREE_RANK,%s - Rank %d/%d,%s - Ranga %d/%d
 TREE_NEXT_RANK,Next rank: %d points,Następna ranga: %d pkt
 TREE_MAX_RANK,Highest rank reached.,Najwyższa ranga.
+TREE_SPECIAL,"The heart of the %s petal: a place for one special skill.","Serce płatka %s: miejsce na jedną umiejętność specjalną."
+TREE_SPECIAL_OPEN,{accept}: choose a skill.,{accept}: wybierz umiejętność.
 TREE_LOCKED,Opens at the %s stage.,Otworzy się na etapie: %s.
 TREE_RAISED,Rank %d reached!,Ranga %d osiągnięta!
 TREE_NO_POINTS,Not enough points.,Za mało punktów.
@@ -150,8 +152,22 @@ MOM_THANKS_3,"A King Slime jumped out at me on the way back! I beat it with Dad'
 MOM_THANKS_4,A King Slime?! ...You really are your father's son.,King Slime?! ...Naprawdę jesteś synem swojego ojca.
 MOM_THANKS_5,"He used to come home just like this. Sticky, scratched, and grinning from ear to ear.","Wracał do domu dokładnie taki. Lepki, podrapany i uśmiechnięty od ucha do ucha."
 MOM_THANKS_6,"One day I'll be a Cruxer like him, Mom. And I'll climb Hanataka all the way to the top!","Kiedyś będę Cruxerem jak on, mamo. I wejdę na Hanatakę, aż na sam szczyt!"
-MOM_THANKS_7,"First, breakfast. Then we'll talk about the top of the world.","Najpierw śniadanie. O szczycie świata pogadamy potem."
-MOM_AFTER_PROLOGUE,"Breakfast is almost ready. Go wash that slime off, Cruxer!","Śniadanie prawie gotowe. Idź zmyć ten śluz, Cruxerze!"
+MOM_THANKS_7,"First, wash that slime off in the pond outside. We'll talk about the top of the world over breakfast.","Najpierw zmyj ten śluz w stawie przed domem. O szczycie świata pogadamy przy śniadaniu."
+MOM_AFTER_PROLOGUE,"Breakfast is almost ready. Go wash that slime off in the pond, Cruxer!","Śniadanie prawie gotowe. Idź zmyć ten śluz w stawie, Cruxerze!"
+POND_WASH_1,"The water is ice cold. The slime comes off slowly, and the scarf needs washing twice.","Woda jest lodowata. Śluz schodzi powoli, a szal trzeba wyprać dwa razy."
+POND_WASH_2,"Dad always washed here when he came home.","Tata zawsze mył się tutaj, kiedy wracał do domu."
+POND_WASH_3,"All clean! And something smells good in the kitchen...","Czysty! A z kuchni coś pachnie..."
+MOM_BREAKFAST_1,"There, you look like my son again. Sit down and eat while it's warm.","No, znowu wyglądasz jak mój syn. Siadaj i jedz, póki ciepłe."
+MOM_BREAKFAST_2,"Mom, I meant it. I want to be a Cruxer.","Mamo, ja mówiłem poważnie. Chcę zostać Cruxerem."
+MOM_BREAKFAST_3,"I know. Your father said the same, in this very kitchen.","Wiem. Twój tata powiedział to samo, w tej samej kuchni."
+MOM_BREAKFAST_4,"The exam is held in the capital, and the road there leads through Kohaku, the amber town.","Egzamin jest w stolicy, a droga do niej prowadzi przez Kohaku, miasteczko bursztynu."
+MOM_BREAKFAST_5,"The old man in the shop needs someone to carry a parcel there. If you can beat a King Slime, you can handle the road.","Starzec ze sklepu szuka kogoś, kto zaniesie tam paczkę. Skoro pokonałeś King Slime'a, poradzisz sobie w drodze."
+MOM_BREAKFAST_6,"I'm going to see him right away!","Już do niego idę!"
+MOM_SENT_OFF,"Take care on the road. And come back to tell me everything.","Uważaj na siebie w drodze. I wróć mi o wszystkim opowiedzieć."
+QUEST_WASH_GOAL,"Wash in the pond by the house","Umyj się w stawie przy domu"
+QUEST_BREAKFAST_GOAL,"Breakfast with Mom","Śniadanie z mamą"
+QUEST_SHOP_GOAL,"Ask the old man in the shop","Zapytaj starca w sklepie"
+QUEST_PARCEL_GOAL,"Parcel for the innkeeper in Kohaku","Paczka dla karczmarki w Kohaku"
 CHAPTER_END_PROLOGUE,End of Prologue,Koniec prologu
 CHAPTER_CONTINUE,Press {accept},Naciśnij {accept}
 PETAL_BLADE,Blade,Ostrze
@@ -304,13 +320,14 @@ TEACH_RESET_DESC,All skill ranks return to 0. Points back: %d.,Wszystkie rangi w
 TEACH_RESET_DONE,Points to spend: %d.,Punkty do wydania: %d.
 TEACH_NOTHING,You have no points to take back.,Nie masz czego cofać.
 TEACH_NOTHING_TAG,-,-
-EXIT_LOCKED_ROAD,"That must be Kohaku, the amber town. Before I go that far, I'll ask the old man in the Erabara shop if he needs anything.","To pewnie Kohaku, miasteczko bursztynu. Zanim pójdę tak daleko, zapytam starca w sklepie w Erabarze, czy czegoś nie potrzebuje."
+EXIT_LOCKED_ROAD,"That must be Kohaku, the amber town. It's far. First I'll finish things at home and see the old man in the shop.","To pewnie Kohaku, miasteczko bursztynu. Daleko. Najpierw dokończę sprawy w domu i zajrzę do starca w sklepie."
 NAME_INNKEEPER,Innkeeper,Karczmarka
 ITEM_PARCEL,Parcel,Paczka
 ITEM_PARCEL_DESC,A parcel for the innkeeper in Kohaku.,Paczka dla karczmarki w Kohaku.
-PARCEL_ASK_1,"Heading out into the world, are you? I could use a favor.",Ruszasz w świat? Przyda mi się przysługa.
-PARCEL_ASK_2,"Take this parcel to the innkeeper in Kohaku, at the foot of the great root in the east. She will pay you for the trouble.","Zanieś tę paczkę karczmarce w Kohaku, u stóp wielkiego korzenia na wschodzie. Zapłaci ci za fatygę."
-PARCEL_ASK_3,Kohaku? On my way!,Kohaku? Już idę!
+PARCEL_ASK_1,"Good morning! Mom says you're looking for someone to go to Kohaku.","Dzień dobry! Mama mówi, że szukasz kogoś, kto pójdzie do Kohaku."
+PARCEL_ASK_2,"So it's you! And here I feared I'd have to walk there myself, on these old knees.","Ach, więc to ty! Już się bałem, że sam będę musiał tam iść, na tych starych kolanach."
+PARCEL_ASK_3,"Take this parcel to the innkeeper in Kohaku, at the foot of the great root in the east. She will pay you for the trouble.","Zanieś tę paczkę karczmarce w Kohaku, u stóp wielkiego korzenia na wschodzie. Zapłaci ci za fatygę."
+PARCEL_ASK_4,"Kohaku is on my way anyway. I'm off!","Kohaku i tak mam po drodze. Ruszam!"
 INNKEEPER_PARCEL_1,A parcel from the old man in Erabara? At last!,Paczka od starca z Erabary? Nareszcie!
 INNKEEPER_PARCEL_2,"Here, 15 gold. You have walked a long way for it.","Proszę, 15 sztuk złota. Niezły kawał drogi za tobą."
 INNKEEPER_PARCEL_3,Thanks! So this is Kohaku...,Dziękuję! A więc to jest Kohaku...

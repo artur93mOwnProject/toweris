@@ -6,9 +6,8 @@
 
 [sub_resource type="Resource" id="Line_1"]
 script = ExtResource("2_line")
-speaker = "NAME_SHOPKEEPER"
+speaker = "NAME_HERO"
 text = "PARCEL_ASK_1"
-portrait = ExtResource("3_portrait")
 
 [sub_resource type="Resource" id="Line_2"]
 script = ExtResource("2_line")
@@ -18,10 +17,16 @@ portrait = ExtResource("3_portrait")
 
 [sub_resource type="Resource" id="Line_3"]
 script = ExtResource("2_line")
-speaker = "NAME_HERO"
+speaker = "NAME_SHOPKEEPER"
 text = "PARCEL_ASK_3"
+portrait = ExtResource("3_portrait")
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+speaker = "NAME_HERO"
+text = "PARCEL_ASK_4"
 mood = "resolve"
 
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4")])

@@ -46,7 +46,7 @@ const COMMAND_PETALS := {  ## płatki komend z ikoną w grafice
 	BattleCommand.Kind.ITEMS: preload("res://assets/ui/flower/petal_items.png"),
 	BattleCommand.Kind.EQUIP: preload("res://assets/ui/flower/petal_equip.png"),
 }
-const CENTER := Vector2(240, 228)  ## środek kwiatu na ekranie (dół, środek)
+const CENTER := Vector2(240, 217)  ## środek kwiatu na ekranie; najniższy płatek kończy się nad dolną krawędzią
 const GAP := 2.0  ## odstęp brzegu każdego płatka od brzegu środka kwiatu (piksele, FlowerLayout)
 const POP := 4.0  ## płatek na górze wysuwa się tyle pikseli na zewnątrz
 const TURN_TIME := 0.15  ## obrót kwiatu o jeden płatek (sekundy)
@@ -286,14 +286,19 @@ func _layout_flower() -> void:
 		var open := _command_open(command)
 		_petals[i].modulate = Color.WHITE if open else CLOSED
 		_petals[i].material = SELECTED if i == selected else null
-		var count := _petals.size()
-		var from_top := wrapf(i - _turn, -count / 2.0, count / 2.0)  # 0 = na górze
-		var dir := Vector2.UP.rotated(TAU * from_top / count)
-		var pop := POP * clampf(1.0 - absf(from_top), 0.0, 1.0) if _mode == Mode.COMMANDS else 0.0
-		var at := CENTER + FlowerLayout.petal_offset(_shape(_petals[i].texture), _shape(FLOWER_CENTER), dir, GAP) + dir * pop
-		_put(_petals[i], at)
+		var pop := POP if _mode == Mode.COMMANDS else 0.0
+		_put(_petals[i], CENTER + petal_offset(_shape(_petals[i].texture), _shape(FLOWER_CENTER), i - _turn, pop))
 	_name.text = tr(BattleCommand.NAMES[BattleCommand.ORDER[selected]])
 	_name.position = (CENTER + Vector2(-_name.size.x / 2.0, -NAME_RISE)).round()
+
+
+## Środek płatka o kształcie `petal` względem środka kwiatu; `from_top` to odległość od górnego płatka
+## (0 = na górze, ułamek w trakcie obrotu), a płatek na górze wysuwa się o `pop` pikseli.
+static func petal_offset(petal: PackedVector2Array, center: PackedVector2Array, from_top: float, pop: float) -> Vector2:
+	var count := BattleCommand.ORDER.size()
+	var turns := wrapf(from_top, -count / 2.0, count / 2.0)
+	var dir := Vector2.UP.rotated(TAU * turns / count)
+	return FlowerLayout.petal_offset(petal, center, dir, GAP) + dir * pop * clampf(1.0 - absf(turns), 0.0, 1.0)
 
 
 ## Szerokość listy, w której żadna nazwa z `skills` nie wchodzi na koszt SP.

@@ -140,3 +140,14 @@ func test_parcel_mission_in_the_town_comes_back() -> void:
 	assert_eq(data.map, "res://scenes/world/kohaku.tscn")
 	assert_eq(data.flags, {"quest_parcel": true})
 	assert_eq(data.inventory.count(SaveAssets.item("parcel")), 1)
+
+
+func test_old_save_with_two_last_places_keeps_the_skill() -> void:
+	var hero := Battler.new(SaveAssets.battler("hero"))
+	hero.bloom_stage = SkillLoadout.SPECIAL_RING
+	var source := BattlerCodec.encode(hero)
+	var skill := SaveAssets.skill("cleave")
+	source["skills"] = [{"id": "cleave", "rank": 1, "ring": SkillLoadout.SPECIAL_RING, "side": 1}]
+	var decoded := BattlerCodec.decode(source)
+	assert_true(decoded.skills.known.has(skill), "umiejętność nie ginie")
+	assert_eq(decoded.skills.rank(skill), 1)

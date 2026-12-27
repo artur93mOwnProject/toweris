@@ -10,7 +10,7 @@
 
 [sub_resource type="Resource" id="Rule_parcel"]
 script = ExtResource("2_rule")
-requires_flags = Array[String](["prologue_done"])
+requires_flags = Array[String](["sent_to_shop"])
 missing_flags = Array[String](["quest_parcel"])
 dialogue = ExtResource("6_parcel_ask")
 marker = 1

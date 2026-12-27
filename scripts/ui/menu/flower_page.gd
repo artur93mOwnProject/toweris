@@ -21,7 +21,7 @@ var _message := ""  # odpowiedź na ostatnie R (np. za mało punktów)
 
 var _view: SkillFlowerView
 var _header: Label
-var _info: Label
+var _info: ScrollText
 var _pick: SkillPickList
 
 
@@ -129,6 +129,9 @@ func _refresh() -> void:
 func _info_text() -> String:
 	var skill := _current()
 	if skill == null:
+		if _cursor.stage == SkillLoadout.SPECIAL_RING:
+			var state := tr("TREE_SPECIAL_OPEN") if _view.is_open(_cursor.stage) else tr("TREE_LOCKED") % tr(STAGE_NAMES[_cursor.stage])
+			return tr("TREE_SPECIAL") % tr(Petal.NAMES[Petal.ORDER[_cursor.petal]]) + "\n" + ControlNames.fill(state)
 		if _view.is_open(_cursor.stage):
 			return ControlNames.fill(tr("TREE_EMPTY")) % tr(Petal.NAMES[Petal.ORDER[_cursor.petal]])
 		return tr("TREE_LOCKED") % tr(STAGE_NAMES[_cursor.stage])
@@ -155,10 +158,7 @@ func _build() -> void:
 	add_child(_view)
 	var info_panel := UiStyle.make_panel(INFO)
 	add_child(info_panel)
-	_info = UiStyle.make_label("", UiStyle.COLOR_INK)
-	_info.position = PADDING
-	_info.size = INFO.size - PADDING * 2
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(Rect2(PADDING, INFO.size - PADDING * 2))
 	info_panel.add_child(_info)
 	_pick = SkillPickList.new(INFO)
 	add_child(_pick)

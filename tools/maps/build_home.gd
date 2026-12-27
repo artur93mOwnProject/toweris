@@ -23,6 +23,8 @@ const WOODPILE_SCENE := "res://scenes/world/objects/woodpile.tscn"
 const WOODPILE := Vector2i(22, 12)  # przy prawej ścianie domu (2 kratki szerokości)
 const CHOPPING_LOG_SCENE := "res://scenes/world/objects/chopping_log.tscn"
 const CHOPPING_LOG := Vector2i(22, 14)  # przed stosem drewna; wbita siekiera (samouczek ekwipunku)
+const POND_WASH_SCENE := "res://scenes/world/objects/pond_wash.tscn"
+const POND_WASH := Vector2i(9, 18)  # woda przy brzegu: tu bohater zmywa śluz po prologu
 const HERO_START := Vector2i(17, 13)  # przed drzwiami domu (zwykle bohater przychodzi z pokoju)
 
 const FOREST_MAP := "res://scenes/world/forest_1.tscn"
@@ -94,7 +96,9 @@ func _initialize() -> void:
 	map.add_checked(CHOPPING_LOG_SCENE, CHOPPING_LOG)
 	for scene: String in YARD:
 		map.add_checked(VILLAGE_DIR + scene + ".tscn", YARD[scene])
+	map.add_object(POND_WASH_SCENE, POND_WASH)  # stoi w wodzie, więc bez pytania o wolną kratkę
 	map.reserve(LOG_AREA)
+	map.reserve(Rect2i(POND_WASH + Vector2i.UP, Vector2i.ONE))
 	map.reserve(HOUSE_BACK)
 	map.plant_south_edge()
 	map.fill_woods(map.blobs(WOODS, noise))

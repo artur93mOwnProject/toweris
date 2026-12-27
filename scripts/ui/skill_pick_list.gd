@@ -2,12 +2,13 @@ class_name SkillPickList
 extends Panel
 ## Lista wyboru umiejętności do miejsca kwiatu (FlowerPage): pierwsza pozycja zostawia miejsce puste,
 ## dalej znane umiejętności, które pasują do miejsca (SkillLoadout.choices). Te, które już są w kwiecie,
-## mają dopisek po prawej (wybranie przenosi je tutaj). Pod listą opis wskazanej umiejętności.
+## mają dopisek po prawej (wybranie przenosi je tutaj). Od razu pod listą opis wskazanej umiejętności (ScrollText).
 ## Tylko wyświetlanie; wejście przekazuje FlowerPage.
 
-const ROWS := 6  ## tyle wierszy widać naraz, reszta po przewinięciu (ListScroll)
+const ROWS := 5  ## tyle wierszy widać naraz, reszta po przewinięciu (ListScroll)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const PADDING := Vector2(8, 6)
+const INFO_GAP := 6.0  ## odstęp opisu od listy
 const LIST_TOP := 16.0  ## pod tytułem
 const CURSOR := "> "
 const NO_CURSOR := "  "
@@ -19,7 +20,7 @@ var _scroll := ListScroll.new(ROWS)
 var _title: Label
 var _rows: Array[Label] = []
 var _tags: Array[Label] = []
-var _info: Label
+var _info: ScrollText
 var _more_up: Polygon2D
 var _more_down: Polygon2D
 
@@ -35,10 +36,8 @@ func _init(rect: Rect2) -> void:
 		var top := PADDING + Vector2(0, LIST_TOP + i * LINE_HEIGHT)
 		_rows.append(_label(top, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK))
 		_tags.append(_label(top, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK_DISABLED))
-	_info = _label(PADDING + Vector2(0, LIST_TOP + (ROWS + 0.5) * LINE_HEIGHT), HORIZONTAL_ALIGNMENT_LEFT,
-			UiStyle.COLOR_INK_NARRATION)
-	_info.size.y = size.y - _info.position.y - PADDING.y
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(_info_rect(ROWS), UiStyle.COLOR_INK_NARRATION)
+	add_child(_info)
 	_more_up = UiStyle.make_scroll_arrow(self, true)
 	_more_down = UiStyle.make_scroll_arrow(self, false)
 	hide()
@@ -82,7 +81,14 @@ func _refresh() -> void:
 		_rows[i].text = (CURSOR if active else NO_CURSOR) + (tr(skill.display_name) if skill else tr("TREE_PICK_EMPTY"))
 		UiStyle.paint_choice(_rows[i], active)
 		_tags[i].text = tr("TREE_PICK_PLACED") if skill and _user.skills.is_prepared(skill) else ""
+	_info.place(_info_rect(_scroll.shown(_choices.size())))
 	_info.text = _info_text()
+
+
+## Miejsce na opis: od końca listy o `rows` wierszach do dołu okienka.
+func _info_rect(rows: int) -> Rect2:
+	var top := PADDING.y + LIST_TOP + rows * LINE_HEIGHT + INFO_GAP
+	return Rect2(PADDING.x, top, size.x - PADDING.x * 2, size.y - PADDING.y - top)
 
 
 func _info_text() -> String:

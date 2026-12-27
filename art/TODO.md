@@ -148,3 +148,11 @@ co widać w grze najczęściej, na koniec tanie rzeczy po 1 generacji. Rezerwa n
 | 31.12 | Reszta: potwory następnego regionu, rekwizyty po 1 gen. aż do zera | reszta |
 
 Stolica i gildia zależą od decyzji o fabule (nazwa, wygląd, egzamin). Bez nich te dni zajmą potwory i tła następnego regionu.
+
+## 11. Wyjątkowe postacie (projektant, 2026-12-27) — pierwsze po resecie 2027-01-01
+Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura i strój.
+| Co | Teraz | Co zrobić |
+|---|---|---|
+| Chłopiec z Kohaku | przeróbka skryptem (kaszkiet, rude włosy) | nowa postać z chodem i portretem, wyraźnie młodsza od bohatera |
+| Mieszkaniec przy studni w Erabarze | brązowe włosy i budowa jak u bohatera | nowa postać: starszy, szerszy, z brodą |
+| Dziecko w Erabarze | budowa i fryzura jak u bohatera | nowa postać: dużo niższa |

@@ -43,11 +43,11 @@ const PROPS := [["mine/ore_cart", Vector2i(7, 13)], ["woodpile", Vector2i(16, 14
 const MONSTERS := [
 	["bat", "BatPairHub", Vector2i(40, 15), ["bat"]],
 	["beetle", "BeetleBatPumps", Vector2i(70, 14), ["bat"]],
-	["beetle", "BeetlePairValve", Vector2i(65, 32), ["beetle"]],
-	["stump", "StumpBatLow", Vector2i(10, 33), ["bat"]],
-	["bat", "BatsWest", Vector2i(13, 55), ["bat", "bat"]],
-	["wolf", "WolfPairBasin", Vector2i(36, 33), ["wolf"]],
-	["wolf", "WolfStumpShaft", Vector2i(54, 52), ["stump"]],
+	["beetle", "BeetlePairValve", Vector2i(67, 33), ["beetle"]],
+	["stump", "StumpBatLow", Vector2i(12, 33), ["bat"]],
+	["bat", "BatsWest", Vector2i(13, 53), ["bat", "bat"]],
+	["wolf", "WolfPairBasin", Vector2i(36, 35), ["wolf"]],
+	["wolf", "WolfStumpShaft", Vector2i(55, 53), ["stump"]],
 ]
 
 

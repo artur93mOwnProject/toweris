@@ -25,3 +25,14 @@ func test_rings_stay_in_bounds() -> void:
 	for i in 6:
 		cursor.move_ring(1)
 	assert_eq(cursor.stage, SkillTreeCursor.RINGS - 1)
+
+
+func test_last_ring_has_one_place_on_the_axis() -> void:
+	var cursor := SkillTreeCursor.new()
+	cursor.move_side(1)
+	for i in 3:
+		cursor.move_ring(1)
+	assert_eq(cursor.side, 0, "z prawej strony na jedyne miejsce")
+	assert_eq(cursor.move_side(1), 1, "od razu następny płatek")
+	assert_eq(cursor.move_side(-1), -1)
+	assert_eq(cursor.side, 0)

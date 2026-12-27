@@ -74,7 +74,7 @@ func test_side_quests_do_not_hide_the_main_goal() -> void:
 	var goals := GoalFinder.find(KOHAKU, MapAtlas.info, TalkContext.new(_has, func(_item: Item) -> bool: return false))
 	var foreman := MapAtlas.info(KOHAKU).spots.filter(func(spot: MapInfo.Spot) -> bool: return spot.talk.resource_path.ends_with("foreman.tres"))
 	assert_true(goals.any(func(goal: MapGoal) -> bool: return goal.cells.position == foreman[0].cell), "Sztygar jest celem")
-	assert_false(goals.any(func(goal: MapGoal) -> bool: return goal.cells.position == Vector2i(25, 20)), "bard nie zasłania głównego celu")
+	assert_false(goals.any(func(goal: MapGoal) -> bool: return goal.cells.position == Vector2i(31, 27)), "bard nie zasłania głównego celu")
 
 
 func test_goal_follows_a_walking_person() -> void:

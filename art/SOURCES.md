@@ -93,3 +93,4 @@
 | `assets/world/hollow_{2,3}_terrain.png`, `assets/world/hollow_2_{flood,bed}.png` | malowane kodem: `tools/art/paint_caves.py` | własne |
 | `assets/sprites/higan_2/*`, `assets/ui/portraits/higan_2.png` | przeróbka szermierza z Kohaku (PixelLab) skryptem `tools/art/make_higan_stage2.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/sprites/candidates/*`, `assets/tiles/grass_paving.png` | mieszkańcy i kafelki ścieżki (PixelLab) przebarwione skryptem `tools/art/make_capital.py`, 2026-12-27; tymczasowe | wygenerowane |
+| `assets/sprites/npc_boy/*`, `assets/ui/portraits/boy.png` | chłopiec z Kohaku (PixelLab, id wyżej) przerobiony skryptem `tools/art/make_ginger_boy.py`, 2026-12-27: kaszkiet, rude włosy, bez szala; oryginały: `art/pixellab/kohaku/boy_original/`; tymczasowe | wygenerowane |

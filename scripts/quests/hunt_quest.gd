@@ -5,8 +5,11 @@ extends Resource
 
 @export var active_flag := ""
 @export var done_flag := ""
+@export var outrun_by := ""  ## późniejsza flaga, która też kończy cel (zapis gry sprzed dodania tego kroku); pusta = brak
 @export var goal_text := ""  ## klucz tłumaczenia celu, np. „Odyniec przy źródle”
 
 
 func is_active(has_flag: Callable) -> bool:
+	if not outrun_by.is_empty() and has_flag.call(outrun_by):
+		return false
 	return has_flag.call(active_flag) and not has_flag.call(done_flag)

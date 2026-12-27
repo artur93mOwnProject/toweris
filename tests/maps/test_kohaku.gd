@@ -53,7 +53,7 @@ func test_goal_leads_into_the_inn() -> void:
 
 
 func test_parcel_from_shop_to_inn() -> void:
-	var flags := {"prologue_done": true}
+	var flags := {"prologue_done": true, "sent_to_shop": true}
 	var inventory := Inventory.new()
 	var wallet := Wallet.new()
 	var context := TalkContext.new(func(flag: String) -> bool: return flags.has(flag))

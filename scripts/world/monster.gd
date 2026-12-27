@@ -1,6 +1,6 @@
 class_name Monster
 extends Node2D
-## Potwór na mapie: krąży losowo po kratkach w pobliżu swojego miejsca startu.
+## Potwór na mapie: krąży losowo po kratkach w pobliżu swojego miejsca startu, z dala od ścian (WanderRule).
 ## Gdy spróbuje wejść na bohatera, zgłasza spotkanie (encountered).
 ## Potwór fabularny (strażnik, boss) może być ukryty i pojawiać się tylko w zasadzce (`ambush_only`, Ambush)
 ## i znikać na zawsze po pokonaniu (`defeat_flag`, ustawia ją FloorMap).
@@ -122,7 +122,11 @@ func _can_enter(target: Vector2i) -> bool:
 	for other: Monster in get_tree().get_nodes_in_group("monsters"):
 		if other != self and other.occupies(target):
 			return false
-	return Grid.is_walkable(get_tree(), ground, obstacles, target)
+	return WanderRule.may_step(cell, target, _is_free)
+
+
+func _is_free(c: Vector2i) -> bool:
+	return Grid.is_walkable(get_tree(), ground, obstacles, c)
 
 
 ## Czy potwór zajmuje kratkę `c` (duży potwór zajmuje kilka kratek).

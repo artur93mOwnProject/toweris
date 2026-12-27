@@ -29,7 +29,7 @@ var _icons: Array[TextureRect] = []
 var _rows: Array[Label] = []
 var _tags: Array[Label] = []
 var _gold: Label
-var _info: Label
+var _info: ScrollText
 var _message: Label
 var _arrow_up: Polygon2D
 var _arrow_down: Polygon2D
@@ -133,9 +133,8 @@ func _build(trader: Trader) -> void:
 	_arrow_up = UiStyle.make_scroll_arrow(list, true)
 	_arrow_down = UiStyle.make_scroll_arrow(list, false)
 
-	_info = _label(window, "", INFO_TOP, width, UiStyle.COLOR_INK_NARRATION)
-	_info.size.y = INFO_LINES * LINE_HEIGHT
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info = ScrollText.new(Rect2(PADDING.x, INFO_TOP, width, INFO_LINES * LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
+	window.add_child(_info)
 	_message = _label(window, "", MESSAGE_Y, width, UiStyle.COLOR_INK)
 	var hint := _label(window, ControlNames.fill(tr("TRADE_HINT")), HINT_Y, width, UiStyle.COLOR_INK_DISABLED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

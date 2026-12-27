@@ -13,8 +13,11 @@ const PETAL_WIDTH := 0.5  ## połowa szerokości płatka (radiany) w jego najsze
 const PETAL_WIDE_AT := 60.0
 const SIDE_SPREAD := 9.0  ## lewe i prawe miejsce tyle pikseli od osi płatka
 const NODE_RADIUS := 6.0
+const SPECIAL_RADIUS := 10.0  ## romb za miejscem umiejętności specjalnej
+const COLOR_SPECIAL := Color("c98a1a")
 const CENTER_RADIUS := 14.0
 const NAME_GAP := 8.0  ## nazwa płatka tyle pikseli za czubkiem
+const NAME_LIFT := 14.0  ## nazwa płatka z boku stoi nad czubkiem, żeby nie zasłaniać miejsca specjalnego
 const NAME_SIZE := Vector2(60, UiStyle.LINE_HEIGHT)
 const COLOR_RING := Color("a89478")
 const COLOR_CENTER := Color("ffaa50")  ## bohater: „chyba ogień” (słońce ujawni się później)
@@ -51,7 +54,8 @@ static func petal_dir(index: int, turn: float) -> Vector2:
 ## Środek miejsca na pierścieniu `stage` po stronie `side` płatka nr `index` (względem środka kwiatu).
 static func slot_position(index: int, stage: int, side: int, turn: float) -> Vector2:
 	var dir := petal_dir(index, turn)
-	var across := dir.orthogonal() * (SIDE_SPREAD if side == 0 else -SIDE_SPREAD)  # 0 = lewa przy płatku na górze
+	var spread := SIDE_SPREAD if side == 0 else -SIDE_SPREAD  # 0 = lewa przy płatku na górze
+	var across := dir.orthogonal() * (spread if SkillLoadout.RING_SLOTS[stage] > 1 else 0.0)
 	return (dir * (RING_RADII[stage] + 4.0) + across).round()
 
 
@@ -63,7 +67,8 @@ func is_open(stage: int) -> bool:
 func _place_names() -> void:
 	var c := size / 2.0
 	for i in _names.size():
-		var at := c + petal_dir(i, turn) * (PETAL_TIP + NAME_GAP)
+		var dir := petal_dir(i, turn)
+		var at := c + dir * (PETAL_TIP + NAME_GAP) + Vector2.UP * NAME_LIFT * clampf(1.6 - 2.0 * absf(dir.y), 0.0, 1.0)
 		_names[i].position = (at - NAME_SIZE / 2.0).round()
 
 
@@ -75,7 +80,7 @@ func _draw() -> void:
 		_draw_petal(c, i)
 	for i in Petal.ORDER.size():
 		for stage in RING_RADII.size():
-			for side in 2:
+			for side in SkillLoadout.RING_SLOTS[stage]:
 				_draw_slot(c, i, stage, side)
 	draw_circle(c, CENTER_RADIUS + 1, UiStyle.COLOR_INK)
 	draw_circle(c, CENTER_RADIUS, COLOR_CENTER)
@@ -95,6 +100,8 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 	var at := c + slot_position(index, stage, side, turn)
 	var skill := user.skills.at(Petal.ORDER[index], stage, side)
 	var color: Color = Petal.COLORS[Petal.ORDER[index]]
+	if stage == SkillLoadout.SPECIAL_RING:
+		_draw_special_frame(at)
 	if skill:
 		draw_circle(at, NODE_RADIUS + 1, UiStyle.COLOR_INK)
 		draw_circle(at, NODE_RADIUS, color)
@@ -110,3 +117,13 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 		draw_circle(at, NODE_RADIUS - 2, COLOR_RING)
 	if Vector3i(index, stage, side) == selected:
 		draw_arc(at, NODE_RADIUS + 3, 0, TAU, 24, COLOR_SELECTED, 2.0)
+
+
+## Miejsce na umiejętność specjalną wyróżnia złoty romb pod kółkiem.
+func _draw_special_frame(at: Vector2) -> void:
+	var points := PackedVector2Array()
+	for dir: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
+		points.append(at + dir * SPECIAL_RADIUS)
+	draw_colored_polygon(points, UiStyle.COLOR_WINDOW)
+	points.append(points[0])
+	draw_polyline(points, COLOR_SPECIAL, 1.0)

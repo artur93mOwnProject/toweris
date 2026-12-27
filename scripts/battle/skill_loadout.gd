@@ -1,13 +1,15 @@
 class_name SkillLoadout
 extends RefCounted
 ## Umiejętności postaci bez sceny (do testów): wszystkie poznane (bez limitu) i włożone w miejsca kwiatu.
-## Każdy płatek ma 4 pierścienie po PER_RING miejsc; pierścień otwiera się z etapem bloomu postaci
-## (nasiono 2 miejsca, kiełek 4, pąk 6, rozkwit 8). Miejsce przyjmuje umiejętność swojego płatka z tego samego
-## albo niższego etapu (Skill.stage), nigdy wyższego. Wszystko, co jest w kwiecie, postać bierze do walki.
+## Każdy płatek ma 4 pierścienie po RING_SLOTS miejsc; pierścień otwiera się z etapem bloomu postaci
+## (nasiono 2 miejsca, kiełek 4, pąk 6, rozkwit 7). Miejsce przyjmuje umiejętność swojego płatka z tego samego
+## albo niższego etapu (Skill.stage), nigdy wyższego. Ostatni pierścień ma jedno miejsce pośrodku płatka,
+## tylko dla umiejętności specjalnej (etap rozkwitu). Wszystko, co jest w kwiecie, postać bierze do walki.
 ## Nowa umiejętność sama trafia w pierwsze wolne pasujące miejsce. Rangi (0–MAX_RANK) wzmacniają moc.
 
-const PER_RING := 2  ## miejsca na jednym pierścieniu płatka (lewe i prawe)
 const STAGES := 4  ## etapy bloomu: nasiono, kiełek, pąk, rozkwit
+const RING_SLOTS: Array[int] = [2, 2, 2, 1]  ## miejsca na kolejnych pierścieniach płatka (lewe i prawe; ostatnie na osi)
+const SPECIAL_RING := STAGES - 1  ## pierścień umiejętności specjalnej
 const MAX_RANK := 3
 const RANK_POWER := 0.2  ## każda ranga: +20% mocy umiejętności [?]
 
@@ -18,7 +20,7 @@ var prepared: Array[Skill]:
 		var result: Array[Skill] = []
 		for petal in Petal.ORDER:
 			for ring in STAGES:
-				for side in PER_RING:
+				for side in RING_SLOTS[ring]:
 					var skill := at(petal, ring, side)
 					if skill:
 						result.append(skill)
@@ -35,7 +37,9 @@ func learn(skill: Skill, open_stage := 0) -> void:
 		return
 	known.append(skill)
 	for ring in range(skill.stage, mini(open_stage, STAGES - 1) + 1):
-		for side in PER_RING:
+		if not fits(skill, skill.petal, ring):
+			continue
+		for side in RING_SLOTS[ring]:
 			if at(skill.petal, ring, side) == null:
 				_places[Vector3i(skill.petal, ring, side)] = skill
 				return
@@ -46,8 +50,11 @@ func at(petal: Petal.Kind, ring: int, side: int) -> Skill:
 	return _places.get(Vector3i(petal, ring, side))
 
 
-## Czy umiejętność pasuje do miejsca na pierścieniu `ring`: ten sam płatek, etap umiejętności nie wyższy.
+## Czy umiejętność pasuje do miejsca na pierścieniu `ring`: ten sam płatek, etap umiejętności nie wyższy,
+## a na ostatnim pierścieniu tylko umiejętność specjalna.
 static func fits(skill: Skill, petal: Petal.Kind, ring: int) -> bool:
+	if ring == SPECIAL_RING and skill.stage != SPECIAL_RING:
+		return false
 	return skill.petal == petal and skill.stage <= ring
 
 
@@ -59,7 +66,7 @@ func choices(petal: Petal.Kind, ring: int) -> Array[Skill]:
 ## Wkłada znaną umiejętność w miejsce (null = opróżnia je). Umiejętność stojąca już gdzie indziej
 ## przechodzi tutaj. `open_stage`: etap bloomu postaci (wyższe pierścienie zamknięte). False, gdy się nie da.
 func place(petal: Petal.Kind, ring: int, side: int, skill: Skill, open_stage: int) -> bool:
-	if ring > open_stage or ring >= STAGES or side >= PER_RING:
+	if ring > open_stage or ring >= STAGES or side >= RING_SLOTS[ring]:
 		return false
 	var key := Vector3i(petal, ring, side)
 	if skill == null:

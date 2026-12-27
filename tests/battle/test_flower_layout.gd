@@ -32,3 +32,16 @@ func test_off_center_art_is_pulled_back() -> void:
 	var a := FlowerLayout.petal_offset(shifted, center, Vector2.UP, 2.0)
 	var b := FlowerLayout.petal_offset(plain, center, Vector2.UP, 2.0)
 	assert_almost(a.y - b.y, -3.0, 0.0001, "tekstura wyżej o tyle, o ile grafika jest niżej")
+
+
+## Kwiat walki przy każdym wyborze i w połowie obrotu mieści się na ekranie (z małym marginesem na dole).
+func test_battle_flower_never_leaves_the_screen() -> void:
+	var center := FlowerLayout.opaque_offsets(FlowerMenu.FLOWER_CENTER.get_image())
+	var lowest := 0.0
+	for i in BattleCommand.ORDER.size():
+		var texture: Texture2D = FlowerMenu.COMMAND_PETALS[BattleCommand.ORDER[i]]
+		var shape := FlowerLayout.opaque_offsets(texture.get_image())
+		for step in 50:
+			var at := FlowerMenu.petal_offset(shape, center, i - step / 10.0, FlowerMenu.POP)
+			lowest = maxf(lowest, roundf(FlowerMenu.CENTER.y + at.y) + FlowerLayout.reach(shape, Vector2.DOWN))
+	assert_true(lowest <= 270.0 - 3.0, "dolny brzeg kwiatu na %.1f" % lowest)

@@ -6,9 +6,10 @@ extends Control
 
 const TITLES: Array[String] = ["TAB_HERO", "TAB_EQUIPMENT", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
 const COLORS: Array[Color] = [Color("b8361e"), Color("6a4a8a"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
-const SIDE := 32.0  ## miejsce na literę klawisza z każdej strony
+const SIDE := 22.0  ## miejsce na literę klawisza z każdej strony
 const KEY_INSET := 10.0
 const KEY_TOP := 2.0
+const MAX_GAP := 16.0  ## przy krótkich napisach wstążki nie rozjeżdżają się dalej
 const RIBBON_PAD := 7.0  ## wstążka szersza od napisu o tyle z każdej strony
 const SHORT := 17.0  ## długość nieaktywnej wstążki
 const LONG := 22.0  ## długość aktywnej
@@ -20,6 +21,8 @@ const GLINT_TIME := 0.45  ## jak długo leci
 const GLINT_COLOR := Color(1, 1, 0.85, 0.45)
 
 var _labels: Array[Label] = []
+var _widths: Array[float] = []
+var _lefts: Array[float] = []
 var _current := 0
 var _drop := 1.0  ## 0..1: jak daleko zjechała aktywna wstążka
 var _clock := 0.0
@@ -39,6 +42,7 @@ func _ready() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(label)
 		_labels.append(label)
+	_measure()
 
 
 ## Zaznacza zakładkę `tab`; napisy tłumaczy od nowa (po zmianie języka).
@@ -47,9 +51,17 @@ func show_current(tab: MenuTabs.Tab) -> void:
 		_drop = 0.0
 		_clock = 0.0
 	_current = tab
+	_measure()
+	_layout()
+
+
+func _measure() -> void:
+	var titles: Array[String] = []
 	for i in _labels.size():
 		_labels[i].text = tr(TITLES[i])
-	_layout()
+		titles.append(_labels[i].text)
+	_widths = ribbon_widths(titles)
+	_lefts = ribbon_lefts(_widths, size.x)
 
 
 func _process(delta: float) -> void:
@@ -83,14 +95,34 @@ func _draw() -> void:
 
 ## Prostokąt wstążki (od górnej krawędzi papieru w dół) dopasowany do szerokości napisu.
 func _ribbon(index: int) -> Rect2:
-	var slot := floorf((size.x - SIDE * 2) / TITLES.size())
-	var text := tr(TITLES[index])
-	var width := ceilf(UiStyle.FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x) + RIBBON_PAD * 2
-	var x := SIDE + index * slot + floorf((slot - width) / 2.0)
 	var length := SHORT
 	if index == _current:
 		length = roundf(lerpf(SHORT, LONG, _drop))
-	return Rect2(x, 0, width, length)
+	return Rect2(_lefts[index], 0, _widths[index], length)
+
+
+## Szerokości wstążek z napisami w bieżącym języku.
+static func ribbon_widths(titles: Array[String]) -> Array[float]:
+	var widths: Array[float] = []
+	for title in titles:
+		widths.append(ceilf(UiStyle.FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x) + RIBBON_PAD * 2)
+	return widths
+
+
+## Lewe brzegi wstążek na pasku szerokości `total`: między wszystkimi jest ten sam odstęp (całe piksele),
+## bez względu na długość napisów, a cały rząd stoi na środku.
+static func ribbon_lefts(widths: Array[float], total: float) -> Array[float]:
+	var sum := 0.0
+	for width in widths:
+		sum += width
+	var free := total - SIDE * 2 - sum
+	var gap := clampf(floorf(free / (widths.size() + 1)), 0.0, MAX_GAP)
+	var x := floorf((total - sum - gap * (widths.size() - 1)) / 2.0)
+	var lefts: Array[float] = []
+	for width in widths:
+		lefts.append(x)
+		x += width + gap
+	return lefts
 
 
 ## Obrys wstążki z wcięciem na dole (jaskółczy ogon).

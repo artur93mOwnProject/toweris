@@ -4,6 +4,7 @@ extends RefCounted
 ## Stanu samej walki (Crux, obrona, wzmocnienia) nie ma w zapisie, bo w walce nie da się zapisać gry.
 
 const MAX_LEVEL := 999
+const MAX_SIDE := 1  ## najwyższy numer miejsca na pierścieniu w zapisie
 
 
 static func encode(hero: Battler) -> Dictionary:
@@ -57,7 +58,7 @@ static func _add_skill(hero: Battler, fields: SaveFields) -> bool:
 	var id := fields.text("id")
 	var rank := fields.whole("rank", 0, SkillLoadout.MAX_RANK)
 	var ring := fields.whole("ring", -1, SkillLoadout.STAGES)
-	var side := fields.whole("side", -1, SkillLoadout.PER_RING)
+	var side := fields.whole("side", -1, MAX_SIDE)
 	if fields.failed:
 		return false
 	var skill := SaveAssets.skill(id)
@@ -66,7 +67,9 @@ static func _add_skill(hero: Battler, fields: SaveFields) -> bool:
 	hero.skills.known.append(skill)
 	for i in rank:
 		hero.skills.raise(skill)
-	if ring >= 0 and side >= 0:
+	if ring >= 0 and ring < SkillLoadout.STAGES:  # starsze zapisy miały na ostatnim pierścieniu dwa miejsca
+		side = mini(side, SkillLoadout.RING_SLOTS[ring] - 1)
+	if ring >= 0 and side >= 0 and hero.skills.at(skill.petal, ring, side) == null:  # w zepsutym zapisie nikogo nie wypycha
 		hero.skills.place(skill.petal, ring, side, skill, hero.bloom_stage)
 	return true
 
@@ -82,7 +85,7 @@ static func _wear(hero: Battler, item: Item) -> void:
 ## Miejsce umiejętności w kwiecie jako (pierścień, strona); (-1, -1) = nie ma jej w kwiecie.
 static func _place_of(skill: Skill, loadout: SkillLoadout) -> Vector2i:
 	for ring in SkillLoadout.STAGES:
-		for side in SkillLoadout.PER_RING:
+		for side in SkillLoadout.RING_SLOTS[ring]:
 			if loadout.at(skill.petal, ring, side) == skill:
 				return Vector2i(ring, side)
 	return Vector2i(-1, -1)

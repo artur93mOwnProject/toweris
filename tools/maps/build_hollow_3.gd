@@ -40,9 +40,9 @@ const GATES := [
 ]
 const PROPS := [["mine/ore_cart", Vector2i(10, 48)], ["mine/tool_rack", Vector2i(56, 42)], ["mine/amber_crates", Vector2i(29, 11)]]
 const MONSTERS := [
-	["wolf", "WolfBeetleTurn", Vector2i(40, 49), ["beetle"]],
-	["bat", "BatsStash", Vector2i(15, 28), ["bat", "bat"]],
-	["stump", "StumpWolfCorner", Vector2i(63, 23), ["wolf"]],
+	["wolf", "WolfBeetleTurn", Vector2i(39, 47), ["beetle"]],
+	["bat", "BatsStash", Vector2i(13, 27), ["bat", "bat"]],
+	["stump", "StumpWolfCorner", Vector2i(63, 26), ["wolf"]],
 	["beetle", "BeetlePairEast", Vector2i(56, 49), ["beetle"]],
 	["old_boar", "OldBoar", Vector2i(36, 9), []],
 ]
