@@ -112,7 +112,8 @@ const OBJECTS := [
 ]
 ## Postacie: [scena, kratka].
 const FREED := "old_boar_defeated"
-## Mieszkańcy: [scena, przystanki, spojrzenia, od flagi, do flagi]. Chodzi tylko tłum; kto daje zadania, stoi.
+## Mieszkańcy: [scena, przystanki, spojrzenia, od flagi, do flagi]. Chodzi tylko ten, kto ma po co
+## (bawiące się dzieci, noszący żywicę i bursztyn, kura); reszta stoi tam, gdzie pracuje albo na co patrzy.
 const PEOPLE := [
 	["amber_keeper", [Vector2i(18, 19)], [Vector2i.DOWN], "", ""],
 	["foreman", [Vector2i(10, 14)], [Vector2i.DOWN], "", ""],
@@ -120,18 +121,18 @@ const PEOPLE := [
 	["miner_woman", [Vector2i(7, 18)], [Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP], "", FREED],
 	["guard", [Vector2i(52, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT], "", ""],
 	["bard", [Vector2i(25, 20)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
-	["grandmother", [Vector2i(22, 23), Vector2i(23, 19), Vector2i(17, 23)], [Vector2i.UP, Vector2i.UP, Vector2i.LEFT], "", ""],
-	["baker", [Vector2i(29, 19), Vector2i(20, 20), Vector2i(30, 24)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN], "", ""],
-	["peddler", [Vector2i(33, 21), Vector2i(40, 19), Vector2i(28, 23)], [Vector2i.UP, Vector2i.DOWN, Vector2i.DOWN], "", ""],
+	["grandmother", [Vector2i(21, 21)], [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # po wodę do studni
+	["baker", [Vector2i(29, 19)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # przy swoim straganie
+	["peddler", [Vector2i(20, 19)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN], "", ""],  # czeka na bursztyn przy straganie
 	["swordsman", [Vector2i(45, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", ""],
 	["hooded", [Vector2i(50, 26)], [Vector2i.LEFT, Vector2i.DOWN], "", ""],
-	["girl", [Vector2i(27, 25), Vector2i(20, 26), Vector2i(23, 24), Vector2i(31, 25)], [], "", ""],
-	["boy", [Vector2i(28, 25), Vector2i(21, 26), Vector2i(24, 24), Vector2i(32, 24)], [], "", ""],
-	["dog", [Vector2i(26, 26), Vector2i(22, 26), Vector2i(25, 25), Vector2i(20, 24)], [], "", ""],
-	["cat", [Vector2i(40, 26), Vector2i(41, 18), Vector2i(41, 24)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP], "", ""],
+	["girl", [Vector2i(27, 25), Vector2i(23, 24), Vector2i(27, 23), Vector2i(30, 25)], [], "", ""],
+	["boy", [Vector2i(28, 25), Vector2i(24, 24), Vector2i(28, 23), Vector2i(31, 25)], [], "", ""],  # goni dziewczynkę
+	["dog", [Vector2i(30, 21)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.RIGHT], "", ""],  # czeka na bułki i patrzy na wschodnią drogę
+	["cat", [Vector2i(40, 26)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN], "", ""],
 	["hen", [Vector2i(14, 25), Vector2i(12, 27), Vector2i(14, 27)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],
-	["resin_collector", [Vector2i(13, 23), Vector2i(17, 20), Vector2i(13, 26)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], "", ""],
-	["miner_man", [Vector2i(42, 14), Vector2i(43, 21), Vector2i(34, 23)], [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT], FREED, ""],
+	["resin_collector", [Vector2i(13, 23), Vector2i(17, 20), Vector2i(13, 26)], [Vector2i.LEFT, Vector2i.UP, Vector2i.LEFT], "", ""],  # od drzew z żywicą do straganu
+	["miner_man", [Vector2i(10, 16), Vector2i(16, 19)], [Vector2i.RIGHT, Vector2i.UP], FREED, ""],  # nosi bursztyn z wózka na stragan
 	["miner_woman", [Vector2i(27, 20)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP], FREED, ""],
 ]
 const SHRUB_CHANCE := 0.03

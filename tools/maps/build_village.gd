@@ -117,7 +117,7 @@ const OBJECTS := [
 ]
 ## Mieszkańcy na ulicy i rynku: [scena, przystanki, spojrzenia, od flagi, do flagi]; sklepikarz i mieszkanka stoją we wnętrzach (build_village_rooms.gd).
 const NPCS := [
-	["man", [Vector2i(31, 25), Vector2i(26, 27), Vector2i(36, 26)], [Vector2i.DOWN, Vector2i.DOWN, Vector2i.UP], "", ""],  # przy studni
+	["man", [Vector2i(31, 25)], [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.RIGHT], "", ""],  # przy studni
 	["child", [Vector2i(51, 27), Vector2i(53, 29), Vector2i(47, 29)], [], "", ""],  # przy huśtawce
 	["hunter", [Vector2i(32, 35)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT], "", ""],  # przed swoją chatą na południu
 ]

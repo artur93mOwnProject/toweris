@@ -5,6 +5,7 @@ extends TestCase
 const MAPS_DIR := "res://scenes/world/"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const KOHAKU_CROWD := 12
+const KOHAKU_WALKERS := 5  ## więcej chodzących to bezładny tłum (projektant, 2026-12-27)
 const NEEDED: Array[String] = ["south", "east", "north", "west"]
 
 var _arrivals := {}  # ścieżka mapy -> kratki, na których pojawia się bohater
@@ -45,6 +46,13 @@ func test_kohaku_is_crowded() -> void:
 	var map := (load(KOHAKU) as PackedScene).instantiate()
 	var people := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.appears_with.is_empty())
 	assert_true(people.size() >= KOHAKU_CROWD, "mieszkańców: %d" % people.size())
+	map.free()
+
+
+func test_kohaku_walkers_are_few() -> void:
+	var map := (load(KOHAKU) as PackedScene).instantiate()
+	var walkers := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.stops.size() > 1)
+	assert_true(walkers.size() <= KOHAKU_WALKERS, "chodzi: %d" % walkers.size())
 	map.free()
 
 
