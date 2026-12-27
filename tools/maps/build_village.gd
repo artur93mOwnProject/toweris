@@ -22,9 +22,6 @@ const POND_MAP := "res://scenes/world/pond.tscn"
 const POND_ARRIVAL := Vector2i(1, 11)  # zachodni brzeg stawu (build_pond.gd wypisuje tę kratkę)
 const WORLD_MAP := "res://scenes/world/world.tscn"
 const WORLD_ARRIVAL := Vector2i(40, 83)  # pod ikoną wioski na mapie świata (build_world.gd)
-const SHOP_MAP := "res://scenes/world/shop.tscn"
-const COTTAGE_MAP := "res://scenes/world/cottage.tscn"
-const ROOM_ARRIVAL := Vector2i(7, 14)  # we wnętrzach tuż za drzwiami (build_village_rooms.gd); ulica przed drzwiami: kratka pod drzwiami w ROOMS
 
 ## Kręte ścieżki przez punkty kontrolne w wierzchołkach siatki (punkt poza mapą = wyjście za krawędź).
 ## Pierwsza prosta przy mostku (x 8–15), potem droga się wije.
@@ -121,8 +118,6 @@ const NPCS := [
 	["child", [Vector2i(51, 27), Vector2i(53, 29), Vector2i(47, 29)], [], "", ""],  # przy huśtawce
 	["hunter", [Vector2i(32, 35)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT], "", ""],  # przed swoją chatą na południu
 ]
-const COTTAGE_DOOR := Vector2i(19, 21)
-const SHOP_DOOR := Vector2i(44, 16)
 const START := Vector2i(2, 27)
 const VINES := 0.2  ## szansa na pnącze na kratce ściany
 const PLANTS := 0.25  ## szansa na roślinę na kratce półki
@@ -200,8 +195,7 @@ func _add_exits(map: HillMapBuilder) -> Array[Rect2i]:
 	map.add_exit("ExitHome", west, HOME_MAP, HOME_ARRIVAL, Vector2i.LEFT)
 	map.add_exit("ExitPond", east, POND_MAP, POND_ARRIVAL, Vector2i.RIGHT)
 	map.add_exit("ExitWorld", north, WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
-	map.add_exit("ExitCottage", Rect2i(COTTAGE_DOOR, Vector2i.ONE), COTTAGE_MAP, ROOM_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitShop", Rect2i(SHOP_DOOR, Vector2i.ONE), SHOP_MAP, ROOM_ARRIVAL, Vector2i.UP)
+	VillageRooms.add_doors(map, SCENE_PATH)
 	for exit: Array in [["z domu", west, Vector2i.LEFT], ["znad stawu", east, Vector2i.RIGHT], ["ze świata", north, Vector2i.UP]]:
 		var arrival := MapBuilder.arrival_cell(exit[1], exit[2])
 		var in_view: Array[Vector2i] = [arrival]

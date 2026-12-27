@@ -1,0 +1,50 @@
+[
+ {
+  "name": "firewood",
+  "x": 38,
+  "y": 54,
+  "foot": 79
+ },
+ {
+  "name": "stove",
+  "x": 64,
+  "y": 20,
+  "foot": 81
+ },
+ {
+  "name": "stove_tools",
+  "x": 97,
+  "y": 46,
+  "foot": 76
+ },
+ {
+  "name": "workbench",
+  "x": 17,
+  "y": 91,
+  "foot": 183
+ },
+ {
+  "name": "stool",
+  "x": 58,
+  "y": 108,
+  "foot": 150
+ },
+ {
+  "name": "cabinet",
+  "x": 162,
+  "y": 19,
+  "foot": 85
+ },
+ {
+  "name": "amber_box",
+  "x": 184,
+  "y": 205,
+  "foot": 239
+ },
+ {
+  "name": "sack",
+  "x": 215,
+  "y": 202,
+  "foot": 239
+ }
+]

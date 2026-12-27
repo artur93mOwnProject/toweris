@@ -24,9 +24,6 @@ const HOLLOW_ARRIVAL := Vector2i(32, 46)  # tuż za bramą (build_hollow.gd)
 const LOCKED_HOLLOW := "res://data/dialogues/locked_hollow.tres"
 const HOLLOW_FLAG := "quest_boar"  ## bramę otwiera Sztygar
 const BARRICADE := "res://scenes/world/objects/mine/barricade.tscn"  ## znika, gdy Sztygar otworzy bramę
-const INN_MAP := "res://scenes/world/inn.tscn"
-const INN_ARRIVAL := Vector2i(7, 14)  # tuż za drzwiami (build_village_rooms.gd)
-const INN_DOOR := Vector2i(27, 17)
 const CAPITAL_FLAG := "capital_road_open"  ## drogę otwiera strażnik (data/talks/guard.tres)
 const LOCKED_CAPITAL := "res://data/dialogues/locked_capital_road.tres"
 
@@ -87,7 +84,7 @@ const ROOF_BACKS: Array[Rect2i] = [
 const BRIDGE_SCENE := OBJ + "bridge.tscn"
 ## Obiekty: [scena, kratka]. Domy stoją na kratce drzwi, reszta na kratce u podstawy.
 const OBJECTS := [
-	["inn_house", Vector2i(27, 17)],  # karczma (drzwi w INN_DOOR)
+	["inn_house", Vector2i(27, 17)],  # karczma (drzwi: village_rooms.gd)
 	["house_thatched", Vector2i(18, 29)],
 	["house_jeweller", Vector2i(46, 12)],
 	["house_miners", Vector2i(46, 31)],
@@ -217,7 +214,7 @@ func _add_exits(map: HillMapBuilder, gate: Vector2i) -> Array[Rect2i]:
 	var south := map.edge_area(Vector2i.DOWN)
 	map.add_exit("ExitWorld", south, WORLD_MAP, WORLD_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitHollow", Rect2i(gate, Vector2i.ONE), HOLLOW_MAP, HOLLOW_ARRIVAL, Vector2i.UP, LOCKED_HOLLOW, HOLLOW_FLAG)
-	map.add_exit("ExitInn", Rect2i(INN_DOOR, Vector2i.ONE), INN_MAP, INN_ARRIVAL, Vector2i.UP)
+	VillageRooms.add_doors(map, SCENE_PATH)
 	map.add_exit("ExitCapital", east, PASSAGE_MAP, PASSAGE_ARRIVAL, Vector2i.UP, LOCKED_CAPITAL, CAPITAL_FLAG)
 	return [south, east]
 

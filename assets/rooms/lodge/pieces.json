@@ -1,0 +1,32 @@
+[
+ {
+  "name": "bed",
+  "x": 16,
+  "y": 52,
+  "foot": 141
+ },
+ {
+  "name": "fireplace",
+  "x": 138,
+  "y": 8,
+  "foot": 93
+ },
+ {
+  "name": "firewood",
+  "x": 202,
+  "y": 56,
+  "foot": 88
+ },
+ {
+  "name": "workbench",
+  "x": 204,
+  "y": 133,
+  "foot": 197
+ },
+ {
+  "name": "chopping_block",
+  "x": 206,
+  "y": 204,
+  "foot": 239
+ }
+]

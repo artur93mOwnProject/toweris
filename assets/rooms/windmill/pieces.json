@@ -1,0 +1,32 @@
+[
+ {
+  "name": "flour_sacks",
+  "x": 48,
+  "y": 40,
+  "foot": 81
+ },
+ {
+  "name": "gear_wheel",
+  "x": 100,
+  "y": 14,
+  "foot": 69
+ },
+ {
+  "name": "millstone",
+  "x": 22,
+  "y": 101,
+  "foot": 159
+ },
+ {
+  "name": "worktable",
+  "x": 16,
+  "y": 174,
+  "foot": 208
+ },
+ {
+  "name": "drawers",
+  "x": 208,
+  "y": 104,
+  "foot": 177
+ }
+]

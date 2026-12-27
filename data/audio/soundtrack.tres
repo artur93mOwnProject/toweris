@@ -5,7 +5,14 @@
 [resource]
 script = ExtResource("1_track")
 music = Dictionary[String, String]({
+"bunkhouse": "kohaku",
 "cottage": "village",
+"family_house": "village",
+"grandma_house": "kohaku",
+"jeweller": "kohaku",
+"lodge": "village",
+"scholar_house": "village",
+"windmill": "village",
 "demo_end": "ending",
 "forest_1": "forest",
 "hero_room": "home",

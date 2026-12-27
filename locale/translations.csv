@@ -606,3 +606,40 @@ BATTLE_RAGE,"%s flies into a rage and shakes off the fire!","%s wpada w szał i 
 HINT_BOAR_RAGE,"Defending only softens it now. The root can still trip it.","Obrona już tylko złagodzi cios. Korzeń nadal może go podciąć."
 SPARKS_INTRO_1,"That root between us is alive. And it's afraid of fire, like the others.","Ten korzeń między nami żyje. I boi się ognia, tak jak inne."
 SPARKS_INTRO_2,"Press {spark} to move a spark. It doesn't use up your turn.","{spark}: przełóż iskrę. Nie tracisz przez to ruchu."
+MILL_STONE,"The stone is still warm. Someone was grinding this morning.","Kamień jest jeszcze ciepły. Ktoś tu rano mełł."
+MILL_WHEEL,"When the wind turns, the whole mill purrs. Like a very big cat.","Gdy wiatr się zmienia, cały młyn mruczy. Jak bardzo duży kot."
+MILL_SACKS,"Flour. A lot of flour. ...Achoo!","Mąka. Dużo mąki. ...A psik!"
+MILL_NOTE,"15 gold and a note: ""For whoever oils the wheel."" Fine. I'll oil it.","15 sztuk złota i kartka: ""Dla tego, kto naoliwi koło"". Dobra. Naoliwię."
+MILL_NOTE_AFTER,"Just string and buttons now. The wheel isn't squeaking anymore.","Zostały sznurek i guziki. Koło już nie skrzypi."
+LODGE_BED,"Made so neatly you could bounce a coin on it. Mom would cry with joy.","Pościelone tak równo, że odbiłaby się moneta. Mama by się popłakała."
+LODGE_FIRE,"It's warm here. I could stay... No. The capital.","Ciepło tu. Mógłbym zostać... Nie. Stolica."
+LODGE_BENCH,"Arrows, sorted by length. Don't touch anything. ...I touched one.","Strzały ułożone według długości. Niczego nie dotykać. ...Dotknąłem jednej."
+LODGE_CHEST,"Potions and a note: ""Going into the woods? Take one. Come back.""","Mikstury i kartka: ""Idziesz do lasu? Weź jedną. I wróć""."
+LODGE_CHEST_AFTER,"I already took mine. The rest is for others.","Swoją już wziąłem. Reszta jest dla innych."
+FAMILY_TABLE,"Somebody hid all the carrots under the plate. I respect that.","Ktoś schował pod talerzem całą marchewkę. Szanuję."
+FAMILY_CUPBOARD,"There are lines cut into the side. Somebody has grown two fingers since spring.","Z boku są nacięte kreski. Ktoś urósł od wiosny o dwa palce."
+FAMILY_BED,"A wooden sword under the pillow. I used to sleep like that too.","Drewniany miecz pod poduszką. Też tak kiedyś spałem."
+SCHOLAR_ROOTS,"""The Great Tree, volume nine."" The first eight are about its roots.","""Wielkie Drzewo, tom dziewiąty"". Osiem pierwszych jest o korzeniach."
+SCHOLAR_BLOOMS,"""Blooms and their owners."" The chapter about fire has burnt pages.","""Bloomy i ich właściciele"". Rozdział o ogniu ma przypalone kartki."
+SCHOLAR_TABLE,"Somebody has been drawing the Tree. Every drawing stops at the clouds.","Ktoś rysował Drzewo. Każdy rysunek kończy się na chmurach."
+SCHOLAR_CHEST,"There's a note: ""Bookmarks, tea, one potion. For guests who read."" I read the note. That counts.","Jest kartka: ""Zakładki, herbata, jedna mikstura. Dla gości, którzy czytają"". Przeczytałem kartkę. Liczy się."
+SCHOLAR_CHEST_AFTER,"Bookmarks and tea. I'll leave them for a better reader.","Zakładki i herbata. Zostawię je lepszemu czytelnikowi."
+GRANDMA_JARS,"Labels: ""For the knee."" ""For the other knee.""","Etykiety: ""Na kolano"". ""Na drugie kolano""."
+GRANDMA_HERBS,"Mint, nettle... and something that bites back.","Mięta, pokrzywa... i coś, co samo gryzie."
+GRANDMA_BED,"Two big pillows for one grandma. She takes sleeping seriously.","Dwie wielkie poduszki na jedną babcię. Traktuje spanie poważnie."
+GRANDMA_CHEST,"A potion and a note: ""You look thin, dearie. Take it."" ...She wrote that before she met me.","Mikstura i kartka: ""Chudy jesteś, kochaniutki. Weź"". ...Napisała to, zanim mnie poznała."
+GRANDMA_CHEST_AFTER,"Only the note is left. I'm still thin.","Została sama kartka. Dalej jestem chudy."
+JEWELLER_BENCH,"A tiny amber boar. It doesn't have a nose yet.","Malutki odyniec z bursztynu. Nie ma jeszcze nosa."
+JEWELLER_CABINET,"Amber necklaces. The cheapest one costs more than our roof.","Bursztynowe naszyjniki. Najtańszy kosztuje więcej niż nasz dach."
+JEWELLER_BOX,"Raw amber. I'm keeping my hands in my pockets.","Surowy bursztyn. Ręce trzymam w kieszeniach."
+MINERS_BED,"This bed is made, but dusty. There's a name carved in the frame: Toma.","To łóżko jest pościelone, ale zakurzone. Na ramie ktoś wyciął imię: Toma."
+MINERS_BED_AFTER,"Toma's bed. Somebody has wiped off the dust and straightened the blanket.","Łóżko Tomy. Ktoś starł kurz i wygładził koc."
+MINERS_TABLE,"Three beds, but only two mugs on the table.","Trzy łóżka, a na stole tylko dwa kubki."
+MINERS_RACK,"Pickaxes and helmets. One of the helmets is badly dented.","Kilofy i kaski. Jeden kask jest mocno wgnieciony."
+MAP_WINDMILL,Windmill,Młyn
+MAP_LODGE,Hunter's Lodge,Chata łowcy
+MAP_FAMILY_HOUSE,Family House,Dom rodziny
+MAP_SCHOLAR_HOUSE,Scholar's House,Dom uczonego
+MAP_GRANDMA_HOUSE,Grandma's House,Dom Babci
+MAP_JEWELLER,Jeweller's Workshop,Warsztat jubilera
+MAP_BUNKHOUSE,Miners' House,Dom górników

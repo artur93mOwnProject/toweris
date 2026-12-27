@@ -1,0 +1,44 @@
+[
+ {
+  "name": "bed",
+  "x": 18,
+  "y": 41,
+  "foot": 118
+ },
+ {
+  "name": "cupboard",
+  "x": 199,
+  "y": 22,
+  "foot": 69
+ },
+ {
+  "name": "dining_table",
+  "x": 154,
+  "y": 112,
+  "foot": 160
+ },
+ {
+  "name": "stool_left",
+  "x": 134,
+  "y": 131,
+  "foot": 155
+ },
+ {
+  "name": "stool_below",
+  "x": 178,
+  "y": 156,
+  "foot": 180
+ },
+ {
+  "name": "barrel",
+  "x": 18,
+  "y": 140,
+  "foot": 178
+ },
+ {
+  "name": "plant",
+  "x": 18,
+  "y": 184,
+  "foot": 238
+ }
+]

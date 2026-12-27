@@ -1,0 +1,44 @@
+[
+ {
+  "name": "bookshelf_left",
+  "x": 18,
+  "y": 36,
+  "foot": 71
+ },
+ {
+  "name": "bookshelf_roots",
+  "x": 50,
+  "y": 36,
+  "foot": 71
+ },
+ {
+  "name": "bookshelf_blooms",
+  "x": 108,
+  "y": 36,
+  "foot": 71
+ },
+ {
+  "name": "bed",
+  "x": 180,
+  "y": 41,
+  "foot": 118
+ },
+ {
+  "name": "round_table",
+  "x": 109,
+  "y": 122,
+  "foot": 160
+ },
+ {
+  "name": "stool",
+  "x": 92,
+  "y": 146,
+  "foot": 166
+ },
+ {
+  "name": "plant",
+  "x": 18,
+  "y": 184,
+  "foot": 238
+ }
+]

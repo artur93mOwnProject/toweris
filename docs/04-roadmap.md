@@ -110,6 +110,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Ikona, konfiguracja eksportu i skrypt budowania; paczka z danymi przechodzi od nowej gry do napisów
 - [x] Szkic strony na itch.io, zrzuty i okładka (`docs/itch/`)
 - [x] Próba: iskry i korzeń w walce ze Starym Odyńcem, druga faza bossa (do oceny projektanta)
+- [x] Wnętrza wszystkich domów w Erabarze i Kohaku (7 nowych), z rzeczami do obejrzenia i skrzyniami
 - [ ] Szablony eksportu Godota 4.7.2 i zbudowanie trzech wersji
 - [ ] Sprawdzenie wersji na Windows i Linux na prawdziwym komputerze
 - [ ] Przejście całego dema przez człowieka od nowej gry
