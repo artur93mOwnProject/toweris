@@ -432,5 +432,6 @@
 - **Higan zabija i kradnie bloomy, żeruje na nich** (projektant, 2026-12-27). Brodaty kandydat ginie w nocy w obozie i nikt nie wie, kto to zrobił; Higana spotykamy później, już ze zmianami. [?] Każdy skradziony bloom zmienia go trochę bardziej.
 - [?] Bloom nie znika po śmierci człowieka, dlatego pusty ślad po piwonii znaczy, że ktoś ją zabrał.
 - **Pojedynku w obozie nie da się wygrać, a przegrana nic nie kosztuje** (projektant, 2026-12-27): nauczka, że jest wielu potężnych Cruxerów. [?] Szczegóły: przy połowie HP dziewczyna zadaje cios nie do zatrzymania; po walce wraca HP, SP i zużyte przedmioty.
+- **Ktoś kradł bloomy już dawno przed Higanem** (projektant zatwierdził, 2026-12-27): pokazuje to rzeźba w słonecznych ruinach. Kto to był i co go łączy z Higanem, zostaje otwarte.
 - **Ruiny na mapie świata da się zwiedzać** (projektant, 2026-12-27). [?] Szczegóły: zagadka z lustrami, dwie skrzynie i rzeźba o kradzieży kwiatów.
 - **Lampa w przejściu pod korzeniem** stoi na swoim miejscu, ale obrócona ramieniem do drogi (projektant, 2026-12-27).

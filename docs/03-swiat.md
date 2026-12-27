@@ -242,6 +242,6 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana.
 - **Słoneczne ruiny** (projektant wybrał, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata przed Kohaku: soczewka łapie
   słońce, a cztery bursztynowe lustra otwierają jedną z dwóch wnęk (mikstura albo 60 złota i rzeźba). Rzeźba pokazuje kogoś
-  z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już kiedyś kradł bloomy. Kto ją widział, poznaje potem czerwony płatek.
+  z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już dawno przed Higanem kradł bloomy (projektant zatwierdził). Kto ją widział, poznaje potem czerwony płatek.
 - [?] **Dwa kolejne miejsca na mapie** (propozycja AI, 2026-12-27): źródło pod korzeniem (odpoczynek i mała historia), kwitnące
   drzewo (ślad ojca). Każde to mały ekran na kilka minut, nieobowiązkowy.
