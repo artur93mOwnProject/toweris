@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje przejście wewnątrz korzenia (scenes/world/passage.tscn) na drodze z Kohaku do stolicy. Tunel jest łukiem:
-## wchodzi się lewym wylotem od strony Kohaku, a wychodzi prawym, już w krainie stolicy (na razie koniec dema).
+## wchodzi się lewym wylotem od strony Kohaku, a wychodzi prawym, do obozu kandydatów po drugiej stronie (build_camp.gd).
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_passage.gd [-- --force]
 
@@ -11,7 +11,8 @@ const NOISE_FREQUENCY := 0.16
 const OVERSCAN := 6
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const KOHAKU_ARRIVAL := Vector2i(54, 23)  ## na wschodniej drodze miasteczka (build_kohaku.gd wypisuje tę kratkę)
-const DEMO_END := "res://scenes/intro/demo_end.tscn"  ## na razie droga do stolicy kończy demo
+const CAMP := "res://scenes/world/camp.tscn"
+const CAMP_ARRIVAL := Vector2i(9, 10)  ## pod bramą w korzeniu (build_camp.gd wypisuje tę kratkę)
 
 const WEST_X := 8
 const EAST_X := 27
@@ -28,6 +29,8 @@ const SHROOM := OBJ + "hollow/glow_shroom.tscn"
 const GLOW := OBJ + "hollow/lantern_glow.tscn"
 const AMBIENCE := "res://scenes/world/ambience/hollow_ambience.tscn"
 const LANTERNS: Array[Vector2i] = [Vector2i(9, 16), Vector2i(15, 8), Vector2i(21, 8), Vector2i(25, 16)]
+## Lampy ramieniem w prawo: z lewej mają ścianę, na którą by zachodziły.
+const LANTERNS_RIGHT: Array[Vector2i] = [Vector2i(25, 16)]
 const PROPS := [["village/bench", Vector2i(18, 7)]]
 const SHROOM_CHANCE := 0.05
 
@@ -54,14 +57,14 @@ func _initialize() -> void:
 	var east := map.open_edge(Vector2i.DOWN, Rect2i(half, 0, half, SIZE.y))
 	var start := MapBuilder.arrival_cell(west, Vector2i.DOWN)
 	map.add_exit("ExitKohaku", west, KOHAKU, KOHAKU_ARRIVAL, Vector2i.LEFT)
-	map.add_exit("ExitCapital", east, DEMO_END, MapBuilder.arrival_cell(east, Vector2i.DOWN), Vector2i.UP).set("is_ending", true)
+	map.add_exit("ExitCamp", east, CAMP, CAMP_ARRIVAL, Vector2i.DOWN)
 	for cell in LANTERNS:
-		map.add_checked(OBJ + "village/lantern.tscn", cell)
+		map.add_checked(OBJ + ("village/lantern_right.tscn" if cell in LANTERNS_RIGHT else "village/lantern.tscn"), cell)
 		map.add_bridge_sprite_at(GLOW, cell)
 	for prop: Array in PROPS:
 		map.add_checked(OBJ + (prop[0] as String) + ".tscn", prop[1])
 	map.scatter(SHROOM, SHROOM_CHANCE)
-	print("Przybycie z Kohaku: ", start, "; koniec dema: ", MapBuilder.arrival_cell(east, Vector2i.DOWN))
+	print("Przybycie z Kohaku: ", start, "; przybycie z obozu: ", MapBuilder.arrival_cell(east, Vector2i.DOWN))
 	map.report_leaks(start, [west, east] as Array[Rect2i])
 	var ambience: Node = (load(AMBIENCE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	map.root.add_child(ambience)

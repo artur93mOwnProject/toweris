@@ -25,6 +25,7 @@ ROCK = ["2b2622", "4a4139", "6b5f53", "8d8072", "ada08f", "cfc5b4"]  # szarobrą
 # mapa: {nazwa: ([x, y, szer., wys.] wycinka w pikselach, maska w kratkach [x, y, szer., wys.])}
 PATCHES = {
     "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6])},
+    "camp": {"gate": ([72, 36, 160, 152], [0, 0, 0, 0])},  # wycięta brama z Kohaku (make_camp.py): kształt z przezroczystości
     "village": {}, "pond": {}, "rocks": {}, "home": {}, "forest_1": {},
 }
 
@@ -168,7 +169,10 @@ class RootPainter(Painter):
                 Image.fromarray(self.image[box].clip(0, 255).astype(np.uint8)).save(DIR / f"{self.name}_{name}_crop.png")
                 Image.fromarray(mask.astype(np.uint8) * 255).convert("RGB").save(DIR / f"{self.name}_{name}_mask.png")
             elif file.exists():
-                self.image[box][mask] = np.array(Image.open(file).convert("RGB")).astype(int)[mask]
+                patch = np.array(Image.open(file).convert("RGBA")).astype(int)
+                if (patch[..., 3] == 0).any():
+                    mask = patch[..., 3] > 0
+                self.image[box][mask] = patch[..., :3][mask]
                 seen[box] |= mask
         if self.name in TRODDEN and "--crops" not in sys.argv:
             self._tread(*TRODDEN[self.name], seen)

@@ -20,15 +20,13 @@ const OBJECTS := [
 	["lantern", Vector2i(8, 9)], ["lantern", Vector2i(26, 9)],
 ]
 const TREES := [["tree_round", Vector2i(8, 6)], ["tree_young", Vector2i(18, 6)], ["bush_round", Vector2i(16, 7)], ["bush_round", Vector2i(0, 7)]]
-## Tłum: [grafika bez kierunku, kratka, kierunek].
+## Tłum (bez brodatego kandydata, który stracił kwiat w obozie): [grafika bez kierunku, kratka, kierunek].
 const CROWD := [
 	["npc_hooded/", Vector2i(21, 11), "west"],  # ta sama kandydatka co w Kohaku
 	["candidates/red_hood_", Vector2i(15, 11), "east"],
-	["candidates/green_shirt_", Vector2i(18, 11), "north"],
 	["candidates/teal_boy_", Vector2i(10, 10), "east"],
 	["candidates/blue_bard_", Vector2i(8, 13), "south"],
 	["candidates/red_miner_", Vector2i(23, 13), "west"],
-	["candidates/violet_shirt_", Vector2i(24, 10), "south"],
 	["candidates/blue_hood_", Vector2i(12, 9), "west"],
 ]
 const HERO_STOP := Vector2i(14, 13)

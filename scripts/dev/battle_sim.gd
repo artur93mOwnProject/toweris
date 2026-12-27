@@ -10,6 +10,7 @@ enum Style {
 	SPAM,  ## `main_skill`, póki starcza SP; zamiarów nie czyta
 	READ,  ## Atak, a przed mocnym ciosem Obrona
 	READ_SKILL,  ## `main_skill`, a przed mocnym ciosem Obrona
+	SAVE_SKILL,  ## Atak, a `main_skill` dopiero na szykowanie, które przerywa mocny cios (EnemyMove.breaks_on_damage)
 }
 
 const HERO := preload("res://data/battlers/hero.tres")
@@ -143,7 +144,7 @@ func _notices() -> bool:
 
 
 static func _reads(style: Style) -> bool:
-	return style == Style.READ or style == Style.READ_SKILL
+	return style in [Style.READ, Style.READ_SKILL, Style.SAVE_SKILL]
 
 
 ## Kto czyta zamiary, najpierw dobija przełamanego (dostaje więcej obrażeń); reszta bije po kolei.
@@ -162,7 +163,8 @@ static func _pick_target(alive: Array[Battler], style: Style) -> Battler:
 func _pick_skill(hero: Battler, target: Battler, style: Style) -> Skill:
 	if target.has_guard_up():
 		return CLEAVE if _can_use(hero, CLEAVE) else null
-	if style in [Style.SPAM, Style.READ_SKILL] and _can_use(hero, main_skill):
+	var interrupts := style == Style.SAVE_SKILL and target.is_charging() and not target.charge.move.is_answered_by_brace()
+	if (interrupts or style in [Style.SPAM, Style.READ_SKILL]) and _can_use(hero, main_skill):
 		return main_skill
 	return null
 

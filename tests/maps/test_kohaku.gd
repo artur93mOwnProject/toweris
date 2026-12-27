@@ -5,7 +5,7 @@ extends TestCase
 const WORLD := "res://scenes/world/world.tscn"
 const PASSAGE := "res://scenes/world/passage.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
-const ENDING := "res://scenes/intro/demo_end.tscn"
+const CAMP := "res://scenes/world/camp.tscn"
 const SHOP := "res://scenes/world/shop.tscn"
 const INN := "res://scenes/world/inn.tscn"
 const PARCEL: Item = preload("res://data/items/parcel.tres")
@@ -28,14 +28,16 @@ func test_town_road_works_both_ways() -> void:
 	assert_true(back.cells.has_point(_spawn(WORLD, KOHAKU) + Vector2i.DOWN), "przybycie na południową drogę")
 
 
-## Do stolicy idzie się na wylot przez korzeń: lewym wylotem od Kohaku, prawym w krainie stolicy.
+## Do stolicy idzie się na wylot przez korzeń: lewym wylotem od Kohaku, a prawy prowadzi do obozu kandydatów i z powrotem.
 func test_passage_leads_to_the_other_side_of_the_root() -> void:
 	var road := _exit(KOHAKU, PASSAGE)
 	var west := _exit(PASSAGE, KOHAKU)
-	var east := _exit(PASSAGE, ENDING)
+	var east := _exit(PASSAGE, CAMP)
 	assert_true(west.cells.end.x < east.cells.position.x, "stolica leży na wschód od Kohaku")
 	assert_true(west.cells.has_point(_spawn(KOHAKU, PASSAGE) + Vector2i.DOWN), "z Kohaku wchodzi się lewym wylotem")
 	assert_true(road.cells.has_point(_spawn(PASSAGE, KOHAKU) + Vector2i.RIGHT), "powrót na wschodnią drogę")
+	assert_eq(_spawn(PASSAGE, CAMP), _exit(CAMP, PASSAGE).cells.position + Vector2i.DOWN, "do obozu wychodzi się bramą")
+	assert_true(east.cells.has_point(_spawn(CAMP, PASSAGE) + Vector2i.DOWN), "powrót z obozu prawym wylotem")
 
 
 func test_inn_door_works_both_ways() -> void:

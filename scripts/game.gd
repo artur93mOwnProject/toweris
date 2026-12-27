@@ -12,6 +12,8 @@ const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"),
 const HUNTS: Array[HuntQuest] = [preload("res://data/quests/wash_up.tres"), preload("res://data/quests/breakfast.tres"),
 	preload("res://data/quests/ask_shopkeeper.tres"), preload("res://data/quests/parcel.tres"),
 	preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres"),
+	preload("res://data/quests/camp_duel.tres"), preload("res://data/quests/camp_rest.tres"),
+	preload("res://data/quests/camp_morning.tres"),
 	preload("res://data/quests/miners_lamp.tres"), preload("res://data/quests/bard_song.tres"), preload("res://data/quests/baker_rolls.tres")]
 
 var party: Array[Battler] = []
@@ -101,6 +103,13 @@ func change_map(scene_path: String, spawn: Vector2i, facing := Vector2i.DOWN, wa
 	await _travel(scene_path, spawn, facing, walk, lift)
 
 
+## Noc na mapie `scene_path`: ekran gaśnie, w ciemności ustawia się `flag` i mapa wczytuje się od nowa, już rano.
+func pass_night(scene_path: String, spawn: Vector2i, facing: Vector2i, flag: String) -> void:
+	if changing_map:
+		return
+	await _travel(scene_path, spawn, facing, [], [], true, flag)
+
+
 ## Scena, która nie jest mapą (zakończenie dema): przejście z wygaszeniem, ale bez autozapisu.
 func play_scene(scene_path: String) -> void:
 	if changing_map:
@@ -159,10 +168,12 @@ func _take_state(data: SaveData) -> void:
 
 
 func _travel(scene_path: String, spawn: Vector2i, facing: Vector2i, walk: Array[Vector2i], lift: Array[int],
-		announce := true) -> void:
+		announce := true, flag_in_the_dark := "") -> void:
 	changing_map = true
 	get_tree().paused = true
 	await _fade_to(1.0)
+	if not flag_in_the_dark.is_empty():
+		set_flag(flag_in_the_dark)
 	spawn_cell = spawn
 	spawn_facing = facing
 	spawn_walk = walk

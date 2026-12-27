@@ -232,8 +232,12 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
 - **Cierń, „Czarny cierń”:** wróg traci HP przy każdym własnym ciosie.
 - **Korzeń, „Uścisk korzeni”:** wróg traci następną turę, a szykowany cios przepada (na bossów raz na walkę).
 
-## Droga do stolicy i miejsca na mapie świata [?] (propozycje AI, 2026-12-27)
-- **Obóz kandydatów**, między przejściem w korzeniu a stolicą: ognisko, kilku zdających egzamin, próba na niby i trudniejszy
-  pojedynek z jednym z nich. W nocy ktoś traci kwiat, a rano zostaje po nim czerwony płatek: pierwszy ślad Higana.
-- **Trzy miejsca, które już widać na mapie między Erabarą a Kohaku:** ruiny (krótka zagadka i skrzynia), źródło pod korzeniem
+## Droga do stolicy i miejsca na mapie świata
+- **Obóz kandydatów** (projektant wybrał, 2026-12-27; szczegóły [?]), po drugiej stronie korzenia, przed stolicą:
+  1. Wieczór: ognisko, namioty i czworo zdających egzamin. Brodaty kandydat chwali się piwonią, która kwitnie od dziecka.
+  2. Dziewczyna w kapturze (ta z Kohaku) wyzywa bohatera na próbę bez krwi. Jej cienia nie zatrzyma Obrona, tylko jeden mocny cios.
+  3. Noc przy ognisku. Rano brodaty kandydat żyje, ale jego bloom zniknął bez śladu i bólu; wraca do domu.
+  4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana,
+     a bohater jeszcze go z tym nie łączy. To pierwszy znak, że bloom da się komuś odebrać.
+- [?] **Trzy miejsca, które już widać na mapie między Erabarą a Kohaku** (propozycja AI, 2026-12-27): ruiny (krótka zagadka i skrzynia), źródło pod korzeniem
   (odpoczynek i mała historia), kwitnące drzewo (ślad ojca). Każde to mały ekran na kilka minut, nieobowiązkowy.

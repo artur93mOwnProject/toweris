@@ -1,0 +1,28 @@
+class_name EveningLight
+extends Node
+## Wieczór na mapie w plenerze: przygasza światło dnia (OutdoorAmbience) i chowa słońce, dopóki nie minie noc.
+## Stawiamy na mapie obok klimatu; z `until_flag` po ustawieniu tej flagi mapa wczytuje się już za dnia.
+
+const DUSK := Color(0.6, 0.58, 0.84)
+const SUNNY: Array[String] = ["CloudShadows", "SunShafts", "SunGlow"]
+
+@export var until_flag := ""
+
+
+func _ready() -> void:
+	if is_over(Game.has_flag):
+		return
+	for sibling in get_parent().get_children():
+		if sibling is OutdoorAmbience:
+			_dim(sibling)
+
+
+## `has_flag`: funkcja (flag: String) -> bool, w grze Game.has_flag.
+func is_over(has_flag: Callable) -> bool:
+	return not until_flag.is_empty() and has_flag.call(until_flag)
+
+
+static func _dim(ambience: OutdoorAmbience) -> void:
+	(ambience.get_node("DaylightTint") as CanvasModulate).color = DUSK
+	for part in SUNNY:
+		(ambience.get_node(part) as CanvasItem).hide()

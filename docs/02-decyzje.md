@@ -428,3 +428,7 @@
 - **Ostatni pierścień kwiatu (Rozkwit) ma jedno miejsce pośrodku płatka, na umiejętność specjalną** (projektant, 2026-12-27). Płatek ma więc 7 miejsc zamiast 8. [?] Wchodzi tam tylko umiejętność etapu Rozkwit; propozycje umiejętności w `docs/03-swiat.md`.
 - **Droga z domu do Kohaku musi z siebie wynikać** (projektant, 2026-12-27). [?] Mycie w stawie przed domem, śniadanie (mama mówi o egzaminie w stolicy i wysyła do starca, który szuka kogoś do Kohaku), dopiero potem paczka u starca. Każdy krok ma cel w rogu ekranu.
 - [?] Szal to znak bohatera i Higana: nikt inny go nie nosi.
+- **Między Kohaku a stolicą jest obóz kandydatów** (projektant wybrał z propozycji, 2026-12-27). [?] Szczegóły: wieczorem pojedynek na próbę z dziewczyną w kapturze, w nocy brodaty kandydat traci bloom, rano zostaje czerwony płatek; dopiero potem otwiera się droga i kończy demo.
+- [?] Bloom można komuś odebrać: ofiara żyje, nic jej nie boli, ale kwiatu już nie ma.
+- [?] Pojedynek uczy odwrotnie niż odyniec: przed cieniem nie pomaga Obrona, tylko jeden mocny cios (co najmniej 10% HP), więc umiejętność warto zostawić na zapowiedź.
+- **Lampa w przejściu pod korzeniem** stoi na swoim miejscu, ale obrócona ramieniem do drogi (projektant, 2026-12-27).

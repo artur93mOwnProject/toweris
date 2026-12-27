@@ -156,7 +156,7 @@ func _enrage() -> void:
 	_refresh()
 	Sound.play(&"warning")
 	_effects.shake(RAGE_SHAKE)
-	await _hud.say(tr("BATTLE_RAGE") % boss.display_name(), WARNING_TIME)
+	await _hud.say(tr(_rage.rage.announce) % boss.display_name(), WARNING_TIME)
 	var ally := _rage.rage.guest
 	if ally == null:
 		return

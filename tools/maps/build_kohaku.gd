@@ -122,7 +122,7 @@ const PEOPLE := [
 	["baker", [Vector2i(29, 19)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # przy swoim straganie
 	["peddler", [Vector2i(43, 16)], [Vector2i.UP, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN], "", ""],  # czeka na bursztyn pod domem jubilera
 	["swordsman", [Vector2i(45, 21)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", ""],
-	["hooded", [Vector2i(50, 26)], [Vector2i.LEFT, Vector2i.DOWN], "", ""],
+	["hooded", [Vector2i(50, 26)], [Vector2i.LEFT, Vector2i.DOWN], "", "camp_reached"],  # potem czeka w obozie (build_camp.gd)
 	["girl", [Vector2i(28, 30), Vector2i(26, 26), Vector2i(29, 23), Vector2i(29, 27)], [], "", ""],
 	["boy", [Vector2i(26, 26), Vector2i(29, 23), Vector2i(29, 27), Vector2i(28, 30)], [], "", ""],  # goni dziewczynkę po tej samej pętli
 	["dog", [Vector2i(30, 21)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.RIGHT], "", ""],  # czeka na bułki i patrzy na wschodnią drogę

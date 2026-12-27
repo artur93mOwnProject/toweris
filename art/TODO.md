@@ -156,3 +156,6 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Chłopiec z Kohaku | przeróbka skryptem (kaszkiet, rude włosy) | nowa postać z chodem i portretem, wyraźnie młodsza od bohatera |
 | Mieszkaniec przy studni w Erabarze | brązowe włosy i budowa jak u bohatera | nowa postać: starszy, szerszy, z brodą |
 | Dziecko w Erabarze | budowa i fryzura jak u bohatera | nowa postać: dużo niższa |
+| Kandydaci w obozie (brodaty, z łukiem, dziecko górnika) | przebarwieni mieszkańcy Erabary i Kohaku | trzy nowe postacie z portretami; najpierw brodaty, bo ma ważną scenę |
+| Dziewczyna w kapturze w pojedynku | stoi nieruchomo (jedna klatka) | animacje: postawa, cios, zbieranie cienia, trafienie, przyklęk po przegranej |
+| Namioty i czerwony płatek | narysowane skryptem | 2–3 namioty w stylu gry, płatek czerwonej lilii pajęczej |

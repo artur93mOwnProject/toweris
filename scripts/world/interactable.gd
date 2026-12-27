@@ -60,6 +60,11 @@ func attend(_from: Vector2i) -> void:
 	pass
 
 
+## Postać schodzi z mapy na czas pojedynku (`away`), bo w walce zastępuje ją potwór, i wraca po nim.
+func step_aside(away: bool) -> void:
+	_set_present(not away)
+
+
 func _on_flag_set(_flag: String) -> void:
 	if _is_done():
 		_remove()

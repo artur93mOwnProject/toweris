@@ -211,10 +211,29 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 	if rule.marker == TalkRule.Marker.QUEST and not Game.has_flag(MAP_TUTORIAL_FLAG):
 		Game.set_flag(MAP_TUTORIAL_FLAG)
 		await DialogueService.play(MAP_TUTORIAL)
+	if rule.duel:
+		await _duel(target, rule)
+	if rule.passes_night:
+		await Game.pass_night(scene_file_path, _hero.cell, _hero.facing, rule.sets_flag)
+		return
 	if not rule.chapter_end.is_empty():
 		await _show_chapter_end(rule.chapter_end)
 	if rule.trader:
 		await _open_trade(rule.trader)
+
+
+## Pojedynek z rozmówcą: na czas walki zastępuje go potwór na tej samej kratce.
+func _duel(rival: Interactable, rule: TalkRule) -> void:
+	var fighter := _spawn_monster(rule.duel, rival.cell)
+	rival.step_aside(true)
+	var won := await _on_encounter(fighter)
+	if is_instance_valid(fighter):
+		fighter.vanish()
+		fighter.queue_free()
+	rival.step_aside(false)
+	if won and rule.after_duel:
+		rival.attend(_hero.cell)
+		await DialogueService.play(rule.after_duel)
 
 
 ## Okno sklepu albo nauki; kupuje i uczy się pierwszy bohater, świat stoi do zamknięcia.

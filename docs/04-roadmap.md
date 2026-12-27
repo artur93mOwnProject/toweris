@@ -116,7 +116,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Szablony eksportu Godota 4.7.2 i trzy wersje dema; wersja na Maca uruchomiona, Windows i Linux jeszcze nie sprawdzone na prawdziwym komputerze
 - [ ] Sprawdzenie wersji na Windows i Linux na prawdziwym komputerze
 - [x] Przejście całego dema przez projektanta od nowej gry i poprawki po nim (2026-12-27)
-- [ ] [?] Obóz kandydatów między Kohaku a stolicą
+- [x] Obóz kandydatów między Kohaku a stolicą: pojedynek, noc, czerwony płatek (2026-12-27; szczegóły [?])
 - [ ] [?] Miejsca do odwiedzenia na mapie świata: ruiny, źródło, kwitnące drzewo
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 

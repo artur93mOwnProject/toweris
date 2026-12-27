@@ -25,6 +25,9 @@
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/child.png" id="p_child"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/guard.png" id="p_guard"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/miner_man.png" id="p_miner_man"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_violet_shirt.png" id="p_violet_shirt"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_blue_hood.png" id="p_blue_hood"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_red_miner.png" id="p_red_miner"]
 
 [resource]
 script = ExtResource("1_book")
@@ -53,5 +56,8 @@ portraits = Dictionary[String, Texture2D]({
 "NAME_GIRL": ExtResource("p_girl"),
 "NAME_CHILD": ExtResource("p_child"),
 "NAME_GUARD": ExtResource("p_guard"),
-"NAME_MINER": ExtResource("p_miner_man")
+"NAME_MINER": ExtResource("p_miner_man"),
+"NAME_CANDIDATE_BEARDED": ExtResource("p_violet_shirt"),
+"NAME_CANDIDATE_ARCHER": ExtResource("p_blue_hood"),
+"NAME_CANDIDATE_MINER": ExtResource("p_red_miner")
 })

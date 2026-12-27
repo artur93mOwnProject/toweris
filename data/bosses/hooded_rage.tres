@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BossRage" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/boss_rage.gd" id="1_rage"]
+
+[resource]
+script = ExtResource("1_rage")
+announce = "BATTLE_DUEL_SERIOUS"
+stays_down = true

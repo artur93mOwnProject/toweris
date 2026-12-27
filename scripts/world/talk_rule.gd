@@ -25,6 +25,11 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var marks_done := false  ## po rozmowie ustawia `done_flag` obiektu (Interactable), który wtedy znika
 @export var rests := false  ## odpoczynek przy ognisku: pełne HP i SP drużyny oraz autozapis
 @export var trader: Trader  ## po rozmowie otwiera okno sklepu albo nauki; puste = nic
+## Pojedynek zaraz po rozmowie: postać staje do walki jako ten potwór, a potem wraca na swoje miejsce.
+## Wygraną zapamiętuje Monster.defeat_flag; ucieczka i przegrana niczego nie zmieniają.
+@export var duel: PackedScene
+@export var after_duel: Dialogue  ## kwestia po wygranym pojedynku
+@export var passes_night := false  ## ekran gaśnie i jest rano: `sets_flag` ustawia się dopiero w ciemności (Game.pass_night)
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 
 
@@ -65,5 +70,5 @@ func apply(inventory: Inventory, wallet: Wallet, set_flag: Callable) -> void:
 	if takes_item:
 		for i in takes_amount:
 			inventory.remove(takes_item)
-	if not sets_flag.is_empty():
+	if not sets_flag.is_empty() and not passes_night:
 		set_flag.call(sets_flag)

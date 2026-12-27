@@ -94,3 +94,6 @@
 | `assets/sprites/higan_2/*`, `assets/ui/portraits/higan_2.png` | przeróbka szermierza z Kohaku (PixelLab) skryptem `tools/art/make_higan_stage2.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/sprites/candidates/*`, `assets/tiles/grass_paving.png` | mieszkańcy i kafelki ścieżki (PixelLab) przebarwione skryptem `tools/art/make_capital.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/sprites/npc_boy/*`, `assets/ui/portraits/boy.png` | chłopiec z Kohaku (PixelLab, id wyżej) przerobiony skryptem `tools/art/make_ginger_boy.py`, 2026-12-27: kaszkiet, rude włosy, bez szala; oryginały: `art/pixellab/kohaku/boy_original/`; tymczasowe | wygenerowane |
+| `assets/objects/camp/*` | namioty i czerwony płatek narysowane skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | własne |
+| `assets/world/camp_terrain.png` | korzeń przy obozie: `tools/art/paint_places.py`, brama wycięta z `kohaku_gate.png` (PixelLab) przez `make_camp.py` | własne + wygenerowane |
+| `assets/ui/portraits/candidate_*.png` | portrety mieszkańców (PixelLab) przebarwione skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | wygenerowane |

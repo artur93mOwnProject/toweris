@@ -210,14 +210,15 @@ func add_stairs(exit_name: String, area: Rect2i, target_map: String, spawn: Vect
 	hint.owner = root
 
 
-## Dialog na wejście na mapę; z `once_flag` tylko za pierwszym razem w grze.
-func add_intro(dialogue_path: String, once_flag := "") -> void:
+## Dialog na wejście na mapę; z `once_flag` tylko za pierwszym razem w grze, z `needs_flag` dopiero od tej flagi.
+func add_intro(dialogue_path: String, once_flag := "", needs_flag := "") -> void:
 	var intro := Node.new()
 	intro.name = "Intro"
 	intro.set_script(load(INTRO_SCRIPT))
 	intro.set("dialogue", load(dialogue_path))
 	intro.set("once_flag", once_flag)
-	root.add_child(intro)
+	intro.set("needs_flag", needs_flag)
+	root.add_child(intro, true)
 	intro.owner = root
 
 

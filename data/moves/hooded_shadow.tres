@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+announce = "MOVE_HOODED_SHADOW"
+hint = "HINT_HOODED_SHADOW"
+damage_min = 26
+damage_max = 30
+chance = 0.7
+breaks_on_brace = false
+breaks_on_damage = 0.1
