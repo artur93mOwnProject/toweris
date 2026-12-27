@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/items/firewood.tres" id="7_wood"]
 [ext_resource type="Resource" path="res://data/dialogues/mom_breakfast.tres" id="8_breakfast"]
 [ext_resource type="Resource" path="res://data/dialogues/mom_sent_off.tres" id="9_sent"]
+[ext_resource type="Resource" path="res://data/dialogues/mom_blossom.tres" id="10_blossom"]
 
 [sub_resource type="Resource" id="Rule_firewood"]
 script = ExtResource("2_rule")
@@ -36,6 +37,13 @@ dialogue = ExtResource("8_breakfast")
 marker = 2
 sets_flag = "sent_to_shop"
 rests = true
+
+[sub_resource type="Resource" id="Rule_blossom"]
+script = ExtResource("2_rule")
+requires_flags = Array[String](["prologue_done", "blossom_mark_seen"])
+missing_flags = Array[String](["blossom_told_mom"])
+dialogue = ExtResource("10_blossom")
+sets_flag = "blossom_told_mom"
 
 [sub_resource type="Resource" id="Rule_sent"]
 script = ExtResource("2_rule")
@@ -65,4 +73,4 @@ dialogue = ExtResource("4_reminder")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_thanks"), SubResource("Rule_breakfast"), SubResource("Rule_sent"), SubResource("Rule_on_the_road"), SubResource("Rule_after"), SubResource("Rule_bring_home"), SubResource("Rule_reminder")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_firewood"), SubResource("Rule_thanks"), SubResource("Rule_breakfast"), SubResource("Rule_blossom"), SubResource("Rule_sent"), SubResource("Rule_on_the_road"), SubResource("Rule_after"), SubResource("Rule_bring_home"), SubResource("Rule_reminder")])

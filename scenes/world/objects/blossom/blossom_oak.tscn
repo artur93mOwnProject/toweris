@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_obj"]
+[ext_resource type="Resource" path="res://data/talks/blossom_mark.tres" id="2_talk"]
+[ext_resource type="Texture2D" path="res://assets/objects/blossom/blossom_oak.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/blossom/petal.png" id="4_petal"]
+
+[sub_resource type="Gradient" id="Gradient_petals"]
+offsets = PackedFloat32Array(0, 0.1, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="BlossomOak" type="Node2D"]
+script = ExtResource("1_obj")
+footprint = Rect2i(-1, -1, 2, 2)
+talk = ExtResource("2_talk")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+centered = false
+offset = Vector2(-71, -114)
+
+[node name="Petals" type="CPUParticles2D" parent="."]
+z_index = 60
+position = Vector2(-14, -70)
+amount = 14
+lifetime = 7.0
+preprocess = 7.0
+texture = ExtResource("4_petal")
+emission_shape = 3
+emission_rect_extents = Vector2(44, 16)
+direction = Vector2(-1, 0.4)
+spread = 25.0
+gravity = Vector2(-1, 1.5)
+initial_velocity_min = 5.0
+initial_velocity_max = 11.0
+color_ramp = SubResource("Gradient_petals")

@@ -98,3 +98,5 @@
 | `assets/world/camp_terrain.png` | korzeń przy obozie: `tools/art/paint_places.py`, brama wycięta z `kohaku_gate.png` (PixelLab) przez `make_camp.py` | własne + wygenerowane |
 | `assets/ui/portraits/candidate_*.png` | portrety mieszkańców (PixelLab) przebarwione skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/world/ruins_terrain.png` | skały ruin: `tools/art/paint_places.py ruins`, 2026-12-27; reszta ruin to grafiki już użyte w grze (słupy, głazy, lustra, soczewka, skrzynia) | własne |
+| `assets/objects/blossom/*` | różowe drzewo: `assets/objects/village/swing_oak.png` (PixelLab) bez huśtawki, przebarwione, ze znakami na pniu; płatki narysowane; skrypt `tools/art/make_blossom.py`, 2026-12-27 | wygenerowane + własne |
+| `assets/world/blossom_terrain.png` | skały wzgórza: `tools/art/paint_places.py blossom`, 2026-12-27 | własne |

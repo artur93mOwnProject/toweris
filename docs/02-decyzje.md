@@ -435,3 +435,4 @@
 - **Ktoś kradł bloomy już dawno przed Higanem** (projektant zatwierdził, 2026-12-27): pokazuje to rzeźba w słonecznych ruinach. Kto to był i co go łączy z Higanem, zostaje otwarte.
 - **Ruiny na mapie świata da się zwiedzać** (projektant, 2026-12-27). [?] Szczegóły: zagadka z lustrami, dwie skrzynie i rzeźba o kradzieży kwiatów.
 - **Lampa w przejściu pod korzeniem** stoi na swoim miejscu, ale obrócona ramieniem do drogi (projektant, 2026-12-27).
+- **Kwitnące drzewo na mapie świata ze śladem ojca** (projektant, 2026-12-27). [?] Szczegóły: znaki obojga rodziców na pniu, obietnica ojca, że przyprowadzi tu mamę i bohatera, ławka do odpoczynku i krótka rozmowa z mamą.
