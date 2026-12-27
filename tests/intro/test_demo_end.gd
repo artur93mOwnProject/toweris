@@ -71,6 +71,21 @@ func test_ending_has_texts_and_required_credits() -> void:
 	ending.free()
 
 
+func test_capital_shows_the_changed_higan() -> void:
+	var ending := (load(ENDING) as PackedScene).instantiate() as DemoEndScreen
+	assert_true(ending.capital != null and ending.capital.can_instantiate(), "scenka w stolicy")
+	ending.free()
+	var changed: Texture2D = null
+	for dialogue: Dialogue in [CapitalScene.ARRIVAL, CapitalScene.MEETING, CapitalScene.VEIN, CapitalScene.FAREWELL]:
+		for line in dialogue.lines:
+			assert_translated(line.text, "scenka")
+			if line.speaker == "NAME_HIGAN":
+				changed = line.portrait
+	assert_true(changed != null, "Higan ma w stolicy nową twarz")
+	var book: PortraitBook = load("res://data/portraits.tres")
+	assert_true(book.portraits["NAME_HIGAN"] != changed, "w Kohaku wygląda jeszcze po staremu")
+
+
 func _guard_rule() -> TalkRule:
 	return GUARD.pick(TalkContext.new(_has))
 

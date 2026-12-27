@@ -3,9 +3,11 @@
 [ext_resource type="Script" path="res://scripts/intro/demo_end_screen.gd" id="1_screen"]
 [ext_resource type="Resource" path="res://data/intro/demo_end.tres" id="2_seq"]
 [ext_resource type="Resource" path="res://data/credits/demo.tres" id="3_credits"]
+[ext_resource type="PackedScene" path="res://scenes/intro/capital.tscn" id="4_capital"]
 
 [node name="DemoEnd" type="Node2D"]
 script = ExtResource("1_screen")
 sequence = ExtResource("2_seq")
+capital = ExtResource("4_capital")
 credits = ExtResource("3_credits")
 title_scene = "res://scenes/title/title.tscn"

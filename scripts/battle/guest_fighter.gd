@@ -1,5 +1,5 @@
 class_name GuestFighter
-extends Fighter
+extends SceneActor
 ## Sojusznik, który wpada w środku walki (BattleGuest). Jest tak szybki, że widać za nim tylko smugi.
 
 const TRAIL_GAP := 0.03  ## co tyle sekund zostaje smuga
@@ -7,12 +7,6 @@ const TRAIL_TIME := 0.22
 const TRAIL_COLOR := Color(0.45, 0.65, 1.0, 0.7)
 
 var _since_trail := 0.0
-
-
-func _ready() -> void:
-	_look = frames
-	_start_walk_cycle()
-	_stand()
 
 
 func _process(delta: float) -> void:

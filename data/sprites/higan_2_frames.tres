@@ -1,0 +1,8 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/south.png" id="south"]
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/south_step_0.png" id="step_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/south_step_1.png" id="step_1"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("south")}], "loop": true, "name": &"idle_south", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("step_0")}, {"duration": 1.0, "texture": ExtResource("south")}, {"duration": 1.0, "texture": ExtResource("step_1")}, {"duration": 1.0, "texture": ExtResource("south")}], "loop": true, "name": &"walk_south", "speed": 8.0}]

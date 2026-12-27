@@ -91,3 +91,5 @@
 | `assets/objects/hollow/miners_lamp_lit.png`, `assets/items/toma_charm.png` | kodem: `tools/art/import_root_puzzle.py`, 2026-12-26 | własne |
 | `assets/ui/icon.png`, `docs/itch/cover.png` | wycinek `assets/intro/intro_07.jpg` (ikona: `tools/art/make_icon.py`), 2026-12-26 | jak intro |
 | `assets/world/hollow_{2,3}_terrain.png`, `assets/world/hollow_2_{flood,bed}.png` | malowane kodem: `tools/art/paint_caves.py` | własne |
+| `assets/sprites/higan_2/*`, `assets/ui/portraits/higan_2.png` | przeróbka szermierza z Kohaku (PixelLab) skryptem `tools/art/make_higan_stage2.py`, 2026-12-27; tymczasowe | wygenerowane |
+| `assets/sprites/candidates/*`, `assets/tiles/grass_paving.png` | mieszkańcy i kafelki ścieżki (PixelLab) przebarwione skryptem `tools/art/make_capital.py`, 2026-12-27; tymczasowe | wygenerowane |

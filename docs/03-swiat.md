@@ -85,7 +85,12 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Marzenie bohatera:** zostać Cruxerem i jako pierwszy zdobyć szczyt Hanataki.
 - **Główny rywal, Higan (projektant, 2026-12-27):** ma ten sam cel co bohater (szczyt), ale idzie do niego po trupach, bez zasad. Najpierw pomaga w walce ze Starym Odyńcem, później okazuje się zły na swój sposób i rywalizują. [?] To szermierz spotkany w Kohaku.
   - **Przemiana (projektant, 2026-12-27):** z każdym spotkaniem jest coraz gorszy; zło zmienia go psychicznie i fizycznie.
-  - [?] Etapy: 1) Kohaku i odyniec: czysty, rycerski, niebieski szal; 2) egzamin: blady, cienie pod oczami, ciemne żyłki na dłoni; 3) drzewo: pnącza na ramieniu, siwiejące włosy, poszarpany szal, niebieski przechodzi w czerwień; 4) finał: czerwona lilia pajęcza wyrasta z ciała, ledwo przypomina człowieka.
+  - Zmienia się też twarz: kolor i długość włosów, oczy, coraz bardziej diabolicznie (projektant, 2026-12-27). To on jest głównym wrogiem gry.
+  - [?] Etapy:
+    1. **Kohaku i odyniec:** złoty kucyk, niebieskie oczy, zdrowa cera, niebieski szal, czysta zbroja.
+    2. **Stolica i egzamin:** włosy bledsze i rozpuszczone, cienie pod oczami, jedno oko z czerwoną obwódką, czerwona żyłka na dłoni.
+    3. **Drzewo:** włosy długie, białe z czerwonymi końcami, oczy czerwone, żyłki na szyi i policzku, szal poszarpany i w połowie czerwony, pęknięta zbroja.
+    4. **Finał:** włosy jak płatki czerwonej lilii pajęczej, czarne białka i świecące źrenice, kwiat wyrasta z ciała, zęby i palce jak kolce.
 - **Imię bohatera** nadaje gracz.
 - **Przyjaciel z egzaminu:** ciekawy, tajemniczy, o podobnym temperamencie co bohater; pochodzi
   ze znanego klanu (np. słynnego rodu Cruxerów albo innego znanego klanu).

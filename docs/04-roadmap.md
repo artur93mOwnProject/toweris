@@ -94,6 +94,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 ## Demo (od intro do Starego Odyńca)
 - [x] Zakończenie: strażniczka otwiera drogę do stolicy, kadry, plansza „Koniec dema”, napisy końcowe, powrót do menu
+- [x] Ostatnia scena: stolica i odmieniony Higan (`tools/maps/build_capital.gd`); grafika tymczasowa
 - [x] Próba zagadki w sztolni: latarnie, iskry i żywe korzenie
 - [x] Ocena zagadki przez projektanta
 - [x] Dwa nowe poziomy sztolni (woda i zastawki, światło i lustra), nowa fabuła odyńca, wybory w rozmowach

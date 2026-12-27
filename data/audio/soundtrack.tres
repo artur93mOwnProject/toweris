@@ -14,6 +14,7 @@ music = Dictionary[String, String]({
 "scholar_house": "village",
 "windmill": "village",
 "demo_end": "ending",
+"capital": "ending",
 "forest_1": "forest",
 "hero_room": "home",
 "hollow": "hollow",

@@ -35,8 +35,8 @@ func face(dir: Vector2i) -> void:
 
 
 ## Bieg w walce, poza kratkami: postać biegnie do punktu `target` (globalnie, piksele mapy) z animacją
-## chodu, `speed` pikseli na sekundę. Działa też w pauzie świata (walka ją włącza).
-func run_to(target: Vector2, speed: float) -> void:
+## biegu (`gait` = WALK: chodu), `speed` pikseli na sekundę. Działa też w pauzie świata (walka ją włącza).
+func run_to(target: Vector2, speed: float, gait := RUN) -> void:
 	var start := global_position
 	var distance := start.distance_to(target)
 	if distance < 1.0:
@@ -44,7 +44,7 @@ func run_to(target: Vector2, speed: float) -> void:
 	var delta := target - start
 	_stop_motion()
 	_moving = true
-	_gait = RUN
+	_gait = gait
 	facing = Vector2i(signi(roundi(delta.x)), 0) if absf(delta.x) >= absf(delta.y) else Vector2i(0, signi(roundi(delta.y)))
 	var steps := maxi(1, roundi(distance / Grid.TILE_SIZE))
 	var step_duration := distance / speed / steps
