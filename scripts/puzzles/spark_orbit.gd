@@ -34,7 +34,7 @@ func _draw() -> void:
 		draw_spark(self, orbit_spot(_clock, i))
 
 
-## Gdzie jest iskra nr `index` względem stóp tego, wokół kogo krąży (też w walce: SparkView).
+## Gdzie jest iskra nr `index` względem stóp tego, wokół kogo krąży.
 static func orbit_spot(clock: float, index: int) -> Vector2:
 	var angle := clock * SPEED + TAU * index / RootLight.SPARKS
 	return (Vector2(cos(angle), sin(angle)) * RADIUS + Vector2(0, HEIGHT)).round()

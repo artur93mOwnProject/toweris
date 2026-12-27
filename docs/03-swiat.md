@@ -83,6 +83,7 @@ Im wyżej, tym węższy jest świat (drzewo zwęża się ku górze).
 - **Ojciec bohatera był Cruxerem.** Bohater zna jego dziennik od dawna; zbiera kolejne strony
   pozostawione na drzewie, co piętro albo co kilka pięter.
 - **Marzenie bohatera:** zostać Cruxerem i jako pierwszy zdobyć szczyt Hanataki.
+- **Główny rywal (projektant, 2026-12-27):** ma ten sam cel co bohater (szczyt), ale idzie do niego po trupach, bez zasad. Najpierw pomaga w walce ze Starym Odyńcem, później okazuje się zły na swój sposób i rywalizują. [?] To szermierz spotkany w Kohaku; imię do ustalenia.
 - **Imię bohatera** nadaje gracz.
 - **Przyjaciel z egzaminu:** ciekawy, tajemniczy, o podobnym temperamencie co bohater; pochodzi
   ze znanego klanu (np. słynnego rodu Cruxerów albo innego znanego klanu).

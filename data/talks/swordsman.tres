@@ -4,6 +4,18 @@
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
 [ext_resource type="Resource" path="res://data/dialogues/swordsman_after.tres" id="r0"]
 [ext_resource type="Resource" path="res://data/dialogues/swordsman_talk.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/swordsman_freed.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/swordsman_driven.tres" id="r3"]
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["boar_freed"])
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
+requires_flags = Array[String](["boar_driven"])
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
@@ -16,4 +28,4 @@ dialogue = ExtResource("r1")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_0"), SubResource("Rule_1")])

@@ -21,6 +21,7 @@ const DASH_SPEED := 520.0  ## doskok do celu przy ataku
 const DASH_GAP := 22.0  ## atakujący staje tyle pikseli przed celem
 const DASH_GAP_VERTICAL := 36.0  ## w pionie dalej, bo sylwetki są wyższe niż szersze
 const SKILL_SHAKE := 2  ## umiejętność trzęsie kamerą (piksele)
+const RAGE_SHAKE := 4
 const AFTER_HIT := 0.25  ## chwila po trafieniu, zanim atakujący wróci
 const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
@@ -58,7 +59,8 @@ var _explained: Array[EnemyMove] = []  # podpowiedź do każdego mocnego ciosu r
 var _hud: BattleHud  # kwiat, karty, znaczniki, kolejka tur i komunikaty
 var _stage: BattleStage  # postacie, arena, tło i kamera na mapie
 var _effects: BattleEffects
-var _sparks: SparkDuel  # iskry i korzeń, tylko w walce z bossem, który ma arenę
+var _rage: RageRule  # druga część walki, tylko z bossem, który ma BattlerStats.rage
+var _guests: Array[Battler] = []  # kto dołączył w trakcie (BattleGuest); nie należy do drużyny
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
@@ -116,20 +118,18 @@ func _run() -> void:
 	var names := ", ".join(_enemies.map(func(e: Battler) -> String: return e.display_name()))
 	await _hud.say(tr("BATTLE_APPEARS") % names, 1.0)
 	await DialogueService.play(_intro_hint)  # pusty = nic
-	if _sparks:
-		await _sparks.begin()
 	while true:
-		if _sparks:
-			_sparks.field.start_round()
 		await _regrow_guards()
-		for battler in TurnOrder.round(_party, _enemies):
+		for battler in TurnOrder.round(_side(), _enemies):
 			if not battler.is_alive():
 				continue  # padł wcześniej w tej rundzie
 			_show_turn(battler)
 			if battler.status.has(StatusSet.Kind.SNARED):
 				await _hud.say(tr("BATTLE_SNARE_HELD") % battler.display_name(), MESSAGE_TIME)
-			elif not _party.has(battler):
+			elif _enemies.has(battler):
 				await _enemy_turn(battler)
+			elif _guests.has(battler):
+				await _guest_turn(battler)
 			elif await _hero_turn(battler):
 				await _end(Result.FLED)
 				return
@@ -138,20 +138,52 @@ func _run() -> void:
 			if outcome != BattleRules.Outcome.ONGOING:
 				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
 				return
-			if _sparks:
-				await _sparks.check_rage()
-				_refresh()
+			if _rage and _rage.check():
+				await _enrage()
+
+
+## Drużyna i sojusznicy, którzy dołączyli w trakcie walki.
+func _side() -> Array[Battler]:
+	var side: Array[Battler] = []
+	side.append_array(_party)
+	side.append_array(_guests)
+	return side
+
+
+## Boss wpada w szał, a czasem ktoś wtedy przychodzi z pomocą: wbiega, od razu uderza i dopiero potem mówi.
+func _enrage() -> void:
+	var boss := _enemies[0]
+	_refresh()
+	Sound.play(&"warning")
+	_effects.shake(RAGE_SHAKE)
+	await _hud.say(tr("BATTLE_RAGE") % boss.display_name(), WARNING_TIME)
+	var ally := _rage.rage.guest
+	if ally == null:
+		return
+	var guest := Battler.newcomer(ally.stats)
+	Sound.play(&"dodge")
+	await _stage.join(guest, ally.look.instantiate() as GuestFighter)
+	_guests.append(guest)
+	await _guest_turn(guest)
+	await DialogueService.play(ally.intro)
+
+
+## Sojusznik bije bossa po swojemu, gracz nim nie kieruje.
+func _guest_turn(guest: Battler) -> void:
+	var foe := BattleRules.standing(_enemies)[0]
+	await _attack(guest, foe, BattleGuest.choose_skill(guest, foe))
 
 
 ## Tura potwora: zwykły atak, zapowiedź mocnego ciosu, sam mocny cios albo stracona tura po przełamaniu.
 func _enemy_turn(enemy: Battler) -> void:
 	var action := enemy.charge.next(_rng) if enemy.charge else Charge.Action.ATTACK
 	_refresh()
-	if action == Charge.Action.RELEASE and _sparks and await _sparks.trips(enemy):
-		_refresh()
-		return
 	match action:
 		Charge.Action.CHARGE:
+			if _rage and _rage.gores_while_charging():
+				await _attack(enemy, BattleRules.enemy_target(_party, _rng), null, false)
+				if not enemy.is_charging() or BattleRules.outcome(_party, _enemies) != BattleRules.Outcome.ONGOING:
+					return
 			Sound.play(&"warning")
 			await _hud.say(tr(enemy.charge.move.announce) % enemy.display_name(), WARNING_TIME)
 			if not _explained.has(enemy.charge.move):
@@ -174,15 +206,10 @@ func _hero_turn(member: Battler) -> bool:
 	member.defending = false  # obrona trwa do następnej własnej tury
 	_stage.relax(member)
 	member.status.remove(StatusSet.Kind.COUNTER)  # kontra czeka tylko do następnej własnej tury
-	if _sparks:
-		_sparks.field.start_turn()
 	var cursor_on := ""
 	while true:
 		var choice := await _choose_command(member, cursor_on)
 		match choice[0]:
-			FlowerMenu.CMD_SPARK:
-				await _sparks.choose()
-				continue
 			FlowerMenu.CMD_EQUIP:
 				await _hud.say(tr("BATTLE_EQUIPS") % member.display_name(), MESSAGE_TIME)
 			FlowerMenu.CMD_DEFEND:
@@ -228,7 +255,7 @@ func _hero_turn(member: Battler) -> bool:
 ## zmieniono (inaczej kwiat otwiera się znowu).
 func _choose_command(member: Battler, cursor_on := "") -> Array:
 	while true:
-		var choice := await _hud.choose(member, inventory, _can_flee, cursor_on, _sparks != null and _sparks.field.has_move())
+		var choice := await _hud.choose(member, inventory, _can_flee, cursor_on)
 		if choice[0] != FlowerMenu.CMD_EQUIP or await _change_equipment(member):
 			_refresh()
 			return choice
@@ -417,8 +444,6 @@ func _end_turn(battler: Battler) -> void:
 		_refresh()
 		await _hud.say(tr("BATTLE_POISON_HURTS") % [battler.display_name(), poisoned], MESSAGE_TIME)
 	var burned := FireRules.burn_tick(battler)
-	if _sparks:
-		burned += _sparks.burns(battler)
 	if burned > 0:
 		Sound.play(&"fire")
 		_effects.number(_stage.actor(battler), burned, BattleEffects.COLOR_SKILL)
@@ -478,6 +503,8 @@ func _strike(target: Battler, hit: StrikeResult, strong: bool, toward: Vector2, 
 func _hit_kind(attacker: Battler, look: SkillLook) -> StringName:
 	if look and look.effect:
 		return &""
+	if _guests.has(attacker):
+		return &"slash"
 	var weapon := attacker.equipment.weapon if _party.has(attacker) else null
 	return &"slash" if weapon and weapon.weapon_kind == Item.WeaponKind.BLADE else &"spark"
 
@@ -524,8 +551,6 @@ func _regrow_guards() -> void:
 
 func _end(result: Result) -> void:
 	_over = true
-	if _sparks:
-		_sparks.finish()
 	if result != Result.FLED:
 		Sound.play(&"victory" if result == Result.WON else &"defeat")
 	_hud.hide_order()
@@ -538,6 +563,8 @@ func _end(result: Result) -> void:
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
+		if not _guests.is_empty():
+			await DialogueService.play(_rage.rage.guest.farewell)
 	BattleRules.restore_sp(_party)  # po nagrodach, żeby awans nie miał czego nadpisywać
 	_hud.close()
 	await _stage.leave()
@@ -579,6 +606,8 @@ func _knock_out(battler: Battler) -> void:
 	_refresh()
 	await _stage.fall(battler)
 	if not _party.has(battler):
+		if battler.stats.rage and battler.stats.rage.stays_down:
+			return
 		await _effects.dissolve(_stage.actor(battler))  # potwór znika piksel po pikselu
 		return
 	var tween := create_tween()
@@ -598,9 +627,9 @@ func _build() -> void:
 	_hud.name = "Hud"
 	add_child(_hud)
 	_hud.build(_party, _enemies, _stage)
-	if _enemies[0].stats.arena:
-		_sparks = SparkDuel.new(_party[0], _enemies[0], _hud, _stage, _effects)
-		add_child(_sparks)
+	if _enemies[0].stats.rage:
+		_rage = RageRule.new(_enemies[0])
+		_stage.guest_slots = 1 if _rage.rage.guest else 0
 	_hud.skill_hovered.connect(func(skill: Skill) -> void: _hud.show_hints(_hints(skill) if skill else {}))
 	_refresh()
 
@@ -612,5 +641,5 @@ func _refresh() -> void:
 
 
 func _show_turn(current: Battler) -> void:
-	_hud.show_turn(TurnOrder.round(_party, _enemies), _stage.heads(), current)
+	_hud.show_turn(TurnOrder.round(_side(), _enemies), _stage.heads(), current)
 	_stage.show_guards()

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BossRage" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/boss_rage.gd" id="1_rage"]
+[ext_resource type="Resource" path="res://data/bosses/rival_guest.tres" id="2_guest"]
+
+[resource]
+script = ExtResource("1_rage")
+stays_down = true
+guest = ExtResource("2_guest")

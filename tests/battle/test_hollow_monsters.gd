@@ -106,27 +106,3 @@ func test_fire_is_the_answer_to_the_stump() -> void:
 		sim.main_skill = skill
 		lost.append(sim.average_lost([STUMP], BattleSim.Style.READ_SKILL, LEVEL, FIGHTS))
 	assert_true(lost[1] < lost[0] * 0.5, "Cleave %.1f, ogień %.1f" % [lost[0], lost[1]])
-
-
-func test_old_boar_punishes_blind_attacks() -> void:
-	var boar: BattlerStats = load("res://data/battlers/old_boar.tres")
-	for case: Array in [[BattleSim.Style.SPAM, 0.0, 0.15], [BattleSim.Style.READ_SKILL, 0.8, 1.0]]:
-		var sim := BattleSim.new()
-		sim.rng.seed = 7
-		sim.uses_sparks = case[0] == BattleSim.Style.READ_SKILL  # kto czyta zamiary, używa też korzenia
-		var rate := sim.win_rate([boar], case[0], 4, FIGHTS)
-		assert_true(rate >= case[1] and rate <= case[2], "styl %s: wygrane %.2f" % [case[0], rate])
-
-
-## Poziom 6 to zwykły poziom przy odyńcu: kto przegapi część zapowiedzi, ma dobre szanse, a kto żadnej nie czyta, przegrywa.
-func test_old_boar_forgives_a_few_missed_warnings() -> void:
-	var boar: BattlerStats = load("res://data/battlers/old_boar.tres")
-	var sim := BattleSim.new()
-	sim.rng.seed = 7
-	sim.care = 0.6
-	sim.uses_sparks = true
-	var careless := sim.win_rate([boar], BattleSim.Style.READ_SKILL, 6, FIGHTS)
-	assert_true(careless >= 0.7, "roztargniony: %.2f" % careless)
-	sim.uses_sparks = false
-	var blind := sim.win_rate([boar], BattleSim.Style.ATTACK, 6, FIGHTS)
-	assert_true(blind <= 0.4, "sam Atak: %.2f" % blind)

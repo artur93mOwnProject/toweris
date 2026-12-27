@@ -5,14 +5,9 @@
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
-speaker = "NAME_HERO"
-text = "SPARKS_INTRO_1"
-
-[sub_resource type="Resource" id="Line_1"]
-script = ExtResource("2_line")
-speaker = "NAME_HERO"
-text = "SPARKS_INTRO_2"
+speaker = "NAME_CANDIDATE"
+text = "SWORDSMAN_DRIVEN_1"
 
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_0")])

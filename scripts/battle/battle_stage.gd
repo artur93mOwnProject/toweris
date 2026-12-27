@@ -7,10 +7,13 @@ extends Node
 ## Użycie: place() przy ustawianiu walki, cast() gdy znane są drużyny, potem enter() ... leave().
 
 const RUN_SPEED := 220.0  ## bieg na arenę i z powrotem (piksele na sekundę)
+const CRAWL_TIME := 1.0
+const GUEST_SPEED := 620.0
 const HOP_HEIGHT := 6.0  ## potwór skacze w biegu
 const HOP_TIME := 0.2
 const ACTOR_Z := 90  ## walczący nad przyciemnieniem mapy
 const BACKDROP_Z := 80
+const GUEST_ENTRY := 260.0  ## z tak daleka (piksele za drużyną) wbiega sojusznik, który dołącza w trakcie walki
 const FX_Z := 100  ## efekty, liczby i znaczniki nad wszystkim
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  ## potwór w całym pancerzu jest chłodniejszy, „lśniący”
 const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  ## i przebiega po nim połysk
@@ -18,6 +21,10 @@ const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  ## i prze
 var camera: CameraDirector  ## w walce kamera stoi nad areną zamiast iść za bohaterem
 var fx_root: Node2D  ## warstwa efektów na mapie, nad walczącymi
 
+var guest_slots := 0  ## tyle miejsc za drużyną czeka na sojuszników (join); ustaw przed enter()
+
+var _world: Node2D
+var _guests: Array[Battler] = []
 var _heroes: Array[Hero] = []
 var _monsters: Array[Monster] = []
 var _can_stand := Callable()  # (cell: Vector2i) -> bool: czy na kratce można stanąć (arena omija drzewa)
@@ -36,6 +43,7 @@ var _arena: BattleArena
 ## `can_stand`: (cell: Vector2i) -> bool, gdzie wolno stanąć. Na mapie pojawiają się (jeszcze niewidoczne)
 ## tło walki i warstwa efektów.
 func place(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_stand: Callable) -> void:
+	_world = world
 	_heroes = heroes
 	_monsters = monsters
 	_can_stand = can_stand
@@ -86,7 +94,7 @@ func heads() -> Dictionary:
 func enter() -> void:
 	var view := get_viewport().get_visible_rect().size
 	_arena = BattleArena.layout(actor(_party[0]).feet(), actor(_enemies[0]).feet(), camera.map_rect(), view,
-			_can_stand, _party.size(), _enemies.size())
+			_can_stand, _party.size() + guest_slots, _enemies.size())
 	_backdrop.show_at(_arena.center, view, (_arena.hero_spots[0] + _arena.monster_spots[0]) / 2.0, _arena.vertical)
 	_hide_bystanders()
 	_clear_field()
@@ -102,6 +110,19 @@ func enter() -> void:
 		face_opponents(b)
 
 
+## Do drużyny dołącza `guest` (postać `node`, jeszcze nie na mapie): wbiega zza niej na swoje miejsce.
+func join(guest: Battler, node: GuestFighter) -> void:
+	assert(_guests.size() < guest_slots, "Najpierw guest_slots")
+	var spot := _arena.hero_spots[_party.size() + _guests.size()]
+	node.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie
+	_world.add_child(node, true)
+	node.global_position = spot - Vector2(_arena.hero_facing()) * GUEST_ENTRY
+	_guests.append(guest)
+	_add_actor(guest, node)
+	await run_to(guest, spot, GUEST_SPEED)
+	face_opponents(guest)
+
+
 ## Po walce: wszyscy (bez pokonanych potworów) wracają na swoje kratki, kamera do bohatera, mapa się
 ## rozjaśnia, obiekty wracają, tło i efekty znikają z mapy.
 func leave() -> void:
@@ -110,6 +131,9 @@ func leave() -> void:
 	var uncover := create_tween().set_parallel()
 	uncover.tween_interval(BattleBackdrop.FADE_TIME)
 	_cover.uncover(uncover)
+	for enemy in _enemies:
+		if not enemy.is_alive() and actor(enemy).node.visible:  # leży (BossRage.stays_down): wlecze się na swoje miejsce
+			uncover.tween_property(actor(enemy).node, "global_position", _homes[enemy], CRAWL_TIME)
 	var runs: Array[Array] = []
 	for b: Battler in _actors:
 		if b.is_alive() and returns_home(b, _party):  # pokonany leży do końca, nie biegnie
@@ -127,6 +151,8 @@ func leave() -> void:
 			a.visual.material = null
 	for hero in _heroes:
 		hero.set_battle_look(false)
+	for guest in _guests:
+		actor(guest).node.queue_free()
 	_heroes[0].face(facing_after(_homes[_party[0]], _homes[_enemies[0]]))
 	camera.release()
 	for node in _hidden:
@@ -157,15 +183,15 @@ func swing(battler: Battler, motion := Motion.ATTACK) -> void:
 ## Zaczyna ruch walki postaci i zwraca jego czas (0 = postać go nie ma).
 func play(battler: Battler, motion: StringName) -> float:
 	var a := actor(battler)
-	if a.node is Hero:
-		return (a.node as Hero).play_motion(motion)
+	if a.node is Fighter:
+		return (a.node as Fighter).play_motion(motion)
 	return MonsterLook.play_motion(a.visual as AnimatedSprite2D, motion) if a.visual is AnimatedSprite2D else 0.0
 
 
 ## W którą stronę postać ma wrogów (jednostkowy wektor na mapie).
 func forward(battler: Battler) -> Vector2:
 	var side := Vector2(_arena.hero_facing())
-	return side if _party.has(battler) else -side
+	return -side if _enemies.has(battler) else side
 
 
 ## Trafiona postać krzywi się z bólu; zasłonięty obroną bohater zostaje w swojej pozie.
@@ -184,15 +210,15 @@ func fall(battler: Battler) -> void:
 ## Koniec pozy obrony.
 func relax(battler: Battler) -> void:
 	var a := actor(battler)
-	if a.node is Hero:
-		(a.node as Hero).relax()
+	if a.node is Fighter:
+		(a.node as Fighter).relax()
 
 
 ## Postać patrzy na drugą stronę areny: w poziomie na boki, w pionie bohater w górę (potwory są rysowane przodem).
 func face_opponents(battler: Battler) -> void:
 	var a := actor(battler)
-	if a.node is Hero:
-		(a.node as Hero).face(_arena.hero_facing())
+	if a.node is Fighter:
+		(a.node as Fighter).face(_arena.hero_facing())
 	elif a.visual is AnimatedSprite2D:
 		(a.visual as AnimatedSprite2D).flip_h = _arena.hero_facing() != Vector2i.LEFT  # potwory domyślnie patrzą w prawo
 
@@ -266,8 +292,8 @@ func _run(a: BattleActor, to: Vector2, speed: float) -> void:
 	var distance := a.feet().distance_to(to)
 	if distance < 1.0:
 		return
-	if a.node is Hero:
-		await (a.node as Hero).run_to(to, speed)
+	if a.node is Fighter:
+		await (a.node as Fighter).run_to(to, speed)
 		return
 	var time := distance / speed
 	var hops := hops_for(time)

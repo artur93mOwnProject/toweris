@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleGuest" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_guest.gd" id="1_guest"]
+[ext_resource type="Resource" path="res://data/battlers/rival.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://scenes/battle/guests/rival.tscn" id="3_look"]
+[ext_resource type="Resource" path="res://data/dialogues/rival_joins.tres" id="4_intro"]
+[ext_resource type="Resource" path="res://data/dialogues/rival_leaves.tres" id="5_farewell"]
+
+[resource]
+script = ExtResource("1_guest")
+stats = ExtResource("2_stats")
+look = ExtResource("3_look")
+intro = ExtResource("4_intro")
+farewell = ExtResource("5_farewell")

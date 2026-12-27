@@ -15,6 +15,6 @@ facing = Vector2i(1, 0)
 flags = Array[String](["prologue_done", "king_slime_defeated", "quest_firewood", "firewood_collected", "axe_taken", "interact_tutorial_seen", "battle_tutorial_seen", "map_tutorial_seen", "quest_parcel", "parcel_delivered", "quest_boar", "quest_amber", "hollow_roots_seen", "heart_intro_seen"])
 items = Array[ExtResource("3_item")]([ExtResource("4_potion"), ExtResource("4_potion"), ExtResource("4_potion")])
 equip = Array[ExtResource("3_item")]([ExtResource("2_axe")])
-xp = 190
+xp = 60
 gold = 40
 skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave")])

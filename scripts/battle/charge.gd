@@ -11,6 +11,7 @@ const BROKEN_MULTIPLIER := 1.5  ## tyle razy mocniej dostaje przełamany
 var move: EnemyMove
 var charging := false
 var broken := false
+var gets_up_fast := false  ## przełamany nie traci tury, tylko wstaje i od razu bije (BossRage)
 var _skip_next := false
 var _resting := false
 
@@ -38,9 +39,9 @@ func next(rng: RandomNumberGenerator) -> Action:
 	return Action.ATTACK
 
 
-## Przełamanie: szykowany cios przepada, potwór traci następną turę.
+## Przełamanie: szykowany cios przepada, potwór traci następną turę (`gets_up_fast`: następna to zwykły cios).
 func shatter() -> void:
 	charging = false
 	broken = true
-	_skip_next = true
-	_resting = false
+	_skip_next = not gets_up_fast
+	_resting = gets_up_fast
