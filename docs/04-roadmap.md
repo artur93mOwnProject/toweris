@@ -113,7 +113,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] ~~Próba: iskry i korzeń w walce ze Starym Odyńcem~~ (odrzucone przez projektanta); druga faza bossa zostaje
 - [x] Rywal dołącza do walki ze Starym Odyńcem (do oceny projektanta)
 - [x] Wnętrza wszystkich domów w Erabarze i Kohaku (7 nowych), z rzeczami do obejrzenia i skrzyniami
-- [ ] Szablony eksportu Godota 4.7.2 i zbudowanie trzech wersji
+- [x] Szablony eksportu Godota 4.7.2 i trzy wersje dema; wersja na Maca uruchomiona, Windows i Linux jeszcze nie sprawdzone na prawdziwym komputerze
 - [ ] Sprawdzenie wersji na Windows i Linux na prawdziwym komputerze
 - [ ] Przejście całego dema przez człowieka od nowej gry
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
