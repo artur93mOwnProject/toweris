@@ -100,7 +100,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Dwa nowe poziomy sztolni (woda i zastawki, światło i lustra), nowa fabuła odyńca, wybory w rozmowach
 - [ ] Ocena nowych poziomów i fabuły przez projektanta
 - [ ] Zadania poboczne w Kohaku
-- [ ] Imię lub nazwa twórcy w napisach (`data/credits/demo.tres`)
+- [x] Nazwa twórcy w napisach: Sunbloom Games (`data/credits/demo.tres`)
 - [x] Dźwięk: 10 utworów, 30 efektów, odgłosy miejsc, osobna głośność muzyki i efektów
 - [ ] Odsłuch muzyki i efektów przez projektanta, poprawki
 - [x] Obsługa pada od menu do walki, podpowiedzi pokazują przyciski pada

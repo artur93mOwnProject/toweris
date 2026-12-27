@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://scripts/intro/credits.gd" id="1_credits"]
 [ext_resource type="Script" path="res://scripts/intro/credits_section.gd" id="2_section"]
 
+[sub_resource type="Resource" id="Section_studio"]
+script = ExtResource("2_section")
+heading = "CREDITS_STUDIO"
+lines = Array[String](["Sunbloom Games"])
+
 [sub_resource type="Resource" id="Section_0"]
 script = ExtResource("2_section")
 heading = "CREDITS_ENGINE"
@@ -30,4 +35,4 @@ lines = Array[String](["CREDITS_THANKS_1"])
 
 [resource]
 script = ExtResource("1_credits")
-sections = Array[ExtResource("2_section")]([SubResource("Section_0"), SubResource("Section_1"), SubResource("Section_2"), SubResource("Section_3"), SubResource("Section_4")])
+sections = Array[ExtResource("2_section")]([SubResource("Section_studio"), SubResource("Section_0"), SubResource("Section_1"), SubResource("Section_2"), SubResource("Section_3"), SubResource("Section_4")])

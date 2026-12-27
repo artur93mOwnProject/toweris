@@ -37,10 +37,10 @@ Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo
 
 ### Credits
 
-Made with Godot Engine. Font: m6x11plus by Daniel Linssen. Some tiles: Ninja Adventure Asset Pack by Pixel-boy and AAA (CC0). Much of the pixel art was generated with PixelLab, and AI tools helped with the code, text and audio.
+A game by Sunbloom Games. Made with Godot Engine. Font: m6x11plus by Daniel Linssen. Some tiles: Ninja Adventure Asset Pack by Pixel-boy and AAA (CC0). Much of the pixel art was generated with PixelLab, and AI tools helped with the code, text and audio.
 
 ## Do zaznaczenia przy publikacji
 
 - itch.io pyta o treści tworzone przez AI: zaznacz **Yes** (grafika, dźwięk, tekst, kod).
-- Dopisz autora: `data/credits/demo.tres` i opis powyżej.
+- Autor: **Sunbloom Games** (nazwa konta albo strony twórcy na itch.io).
 - Pliki po `sh tools/export_demo.sh`: `build/toweris-demo-1.0-{windows,macos,linux}.zip`.

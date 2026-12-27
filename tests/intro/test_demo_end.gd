@@ -66,6 +66,7 @@ func test_ending_has_texts_and_required_credits() -> void:
 	for section in ending.credits.sections:
 		assert_translated(section.heading, "nagłówek")
 		lines.append_array(section.lines)
+	assert_eq(lines[0], "Sunbloom Games", "autor na początku napisów")
 	assert_true("Daniel Linssen" in lines, "licencja czcionki wymaga podania autora")
 	assert_true(ResourceLoader.exists(ending.title_scene))
 	ending.free()
