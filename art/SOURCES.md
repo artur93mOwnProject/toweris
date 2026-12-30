@@ -104,3 +104,7 @@
 | `assets/rooms/guild/*` | sala złożona z pokoi sklepu, domu i pokoju bohatera (PixelLab) skryptem `tools/art/make_guild_room.py`, 2026-12-30; tymczasowe | wygenerowane |
 | `assets/world/{wakaba,arena}_terrain.png` | pień Hanataki: `tools/art/paint_places.py`, 2026-12-30 | własne |
 | `assets/world/blossom_terrain.png` | skały wzgórza: `tools/art/paint_places.py blossom`, 2026-12-27 | własne |
+| `assets/sprites/asebi/*`, `assets/sprites/higan_2/{east,north,west}.png`, `assets/ui/portraits/{asebi,suzu,candidate_green_shirt}.png` | postacie i portrety z PixelLab przebarwione skryptem `tools/art/make_exam_people.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/ui/bubble/*`, `assets/ui/marker/*` | ramki i znaki nad głowami: `tools/art/make_bubbles.py`, 2026-12-30 | własne |
+| `assets/ui/skills/*` | ikony umiejętności: `tools/art/make_skill_icons.py`, 2026-12-31 | własne |
+| `assets/ui/system/*`, `assets/items/{potion,throwing_stone,firewood,needles}.png` | ikony ustawień i brakujących przedmiotów: `tools/art/make_menu_icons.py`, 2026-12-31 | własne |

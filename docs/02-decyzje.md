@@ -441,3 +441,12 @@
 - **Przyjaciel z egzaminu to chłopak**, więc drużynę zaczyna dwóch chłopaków (projektant). Nazywa się **Asebi**; szczegóły w `06-plan-poziom-1.md`.
 - **Agenci w osobnych sesjach mogą commitować na własnych gałęziach** (projektant). `main` i push nadal należą tylko do projektanta.
 - **Plan od stolicy do końca pierwszego poziomu zatwierdzony w całości** (propozycja AI, zatwierdzona): stolica Wakaba, trzy części egzaminu, „Las w pniu”, boss Kabuto, pierwsza strona dziennika, przeskok czasu po pierwszym poziomie, amulet Tomy zwalnia miejsce Przypinki. Zamyka to otwarte pytania o te sprawy.
+
+## 2026-12-31 (gałąź `exam`: egzamin, część 1, walka i menu)
+- **Wszystko nad głowami postaci jest w ramkach, każdy znak ma swój symbol** (projektant): w walce spokojny zamiar, groźny cios, przełamanie i osłona, na mapie cel główny, poboczny, oddanie zadania, walka, odpoczynek i nowina.
+- **Na ciosy wrogów odpowiada się różnie, nie tylko Obroną** (projektant). Nietoperz i chrząszcz: Obrona już nie wystarcza, zamach przerywa mocny cios. [?] Liczby: nietoperz 18–20, chrząszcz 21–23 obrażeń.
+- **Menu, umiejętności i kupowanie mają wyglądać jak w dużej produkcji** (projektant), a całe menu trzyma się stylu ekranu umiejętności (projektant). Każda umiejętność i każdy przedmiot ma ikonę na kolorowym kafelku, każda rzecz ma kartę ze wstążką w swoim kolorze, a nowa umiejętność swoją scenę.
+- **Sklep ma zakładki** (projektant). [?] Szczegóły: Wszystko, Broń, Ubiór, Zapasy; pokazują się tylko, gdy towary są co najmniej dwóch rodzajów.
+- [?] **Fabuła części 1:** kandydat z młotem to brat brodatego zamordowanego w obozie; nerwowy chłopak nazywa się Suzu; pary dobiera się po głosie dzwonu (najgłębszy z najcieńszym: Torika i Suzu, najgłośniejszy z milczącym: Asebi i bohater); Torika mówi o Suzu „wróci w jednym kawałku”, a wieczorem stoi przy nim Higan.
+- [?] **Przegrana próba uczy:** poniżej 7. poziomu daje 25 PD, żeby nikt nie utknął w Wakabie. Próbę można powtarzać od razu.
+- [?] Bohater mówi w Gildii o morderstwie w obozie i o czerwonym płatku.

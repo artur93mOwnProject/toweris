@@ -163,6 +163,7 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Dziewczyna w kapturze w pojedynku | stoi nieruchomo (jedna klatka) | animacje: postawa, cios, zbieranie cienia, wielki cios z cieniem całego obozu, trafienie |
 | Namioty i czerwony płatek | narysowane skryptem | 2–3 namioty w stylu gry, płatek czerwonej lilii pajęczej |
 | Rzeźba i skrzynie w ruinach | zwykły głaz, skrzynia ze sztolni | płyta z kręgiem ludzi i kwiatem o pazurach, stara kamienna skrzynia, złamane kolumny |
+| Suzu | portret chłopca z Kohaku przebarwiony skryptem, postać z tła stolicy | własna postać i portret (zniknie w części 2, więc ma być zapamiętany) |
 
 **Kolejność po resecie 1 stycznia [?]** (27.12 zostało 0 z 2000 generacji):
 1. Dziewczyna w kapturze: animacje pojedynku.

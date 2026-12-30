@@ -123,8 +123,9 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 
 ## Etap 3: egzamin gildii
-- [ ] Stolica i Gildia Cruxerów
-- [ ] Część 1: pomiar siły i walki między kandydatami
+- [x] Stolica Wakaba, Gildia Cruxerów i plac egzaminu (2026-12-31, gałąź `exam`; do przejścia przez projektanta)
+- [x] Część 1: dzwon i dwie walki z kandydatami, Asebi dołącza (2026-12-31, gałąź `exam`; szczegóły [?])
+- [x] Menu, sklep i nauka umiejętności w jednym stylu (2026-12-31, gałąź `exam`)
 - [ ] Część 2 i 3 (do zaprojektowania), łączenie w grupy
 - [ ] Przyjaciel dołącza do drużyny, pojawia się główny wróg
 - [ ] Licencja Cruxera
