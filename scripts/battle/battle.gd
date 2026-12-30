@@ -561,8 +561,7 @@ func _learn_from_guard(hero: Battler, enemy: Battler, dialogue: Dialogue) -> voi
 	if lesson:
 		await DialogueService.play(dialogue)
 		hero.learn(lesson)
-		Sound.play(&"quest")
-		await _hud.say(tr("BATTLE_LEARNED") % [hero.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
+		await SkillReveal.present(self, lesson)
 
 
 ## Początek rundy: rozbite pancerze, którym minął czas, odrastają.

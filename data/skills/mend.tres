@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Skill" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/ui/skills/mend.png" id="icon"]
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
 [ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="look_script"]
 [ext_resource type="Resource" path="res://data/effects/mend.tres" id="effect"]
@@ -11,6 +12,7 @@ effect = ExtResource("effect")
 
 [resource]
 script = ExtResource("1_skill")
+icon = ExtResource("icon")
 display_name = "SKILL_MEND"
 description = "SKILL_MEND_DESC"
 sound = "heal"

@@ -22,6 +22,7 @@ const SCROLL_ARROW := [Vector2(-3, 2), Vector2(4, 2), Vector2(0.5, -2)]  ## tró
 
 const COLOR_WINDOW := Color("f1e3bf")  # papier
 const COLOR_BORDER := Color("164c2d")  # łodyżka
+const COLOR_ROW := Color("e4cd96")  # podświetlony wiersz listy
 const COLOR_INK := Color("3d2b1f")  # tekst na papierze
 const COLOR_INK_HIGHLIGHT := Color("b8361e")  # aktywny wybór na papierze, imię mówcy
 const COLOR_INK_DISABLED := Color("a89478")
@@ -93,6 +94,18 @@ static func add_outline(label: Label, size := OUTLINE_SIZE) -> void:
 static func paint_choice(label: Label, active: bool, usable := true) -> void:
 	var color := COLOR_INK_HIGHLIGHT if active else COLOR_INK
 	label.add_theme_color_override("font_color", color if usable else COLOR_INK_DISABLED)
+
+
+## Podświetlenie wybranego wiersza listy: ciemniejszy papier z czerwoną kreską z lewej, szeroki na `width`.
+static func make_row_highlight(width: float) -> Panel:
+	var style := StyleBoxFlat.new()
+	style.bg_color = COLOR_ROW
+	style.border_color = COLOR_INK_HIGHLIGHT
+	style.border_width_left = 2
+	var panel := Panel.new()
+	panel.add_theme_stylebox_override("panel", style)
+	panel.size = Vector2(width, LINE_HEIGHT)
+	return panel
 
 
 ## Pasek (HP, SP) w prostokącie `rect` wnętrza: ciemna ramka 1 px dookoła, puste tło, wypełnienie `part` (0–1).

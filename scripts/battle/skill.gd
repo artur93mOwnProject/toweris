@@ -6,6 +6,7 @@ extends Resource
 enum Target { ENEMY, SELF, PARTY, WOUNDED_ALLY }
 
 @export var display_name := ""  ## klucz tłumaczenia, np. SKILL_CLEAVE
+@export var icon: Texture2D  ## 16×16 na kafelku w kolorze płatka (tools/art/make_skill_icons.py)
 @export var description := ""  ## klucz tłumaczenia opisu (widać go w menu walki)
 @export var sp_cost := 0
 @export var power := 1.0  ## mnożnik obrażeń zwykłego ataku

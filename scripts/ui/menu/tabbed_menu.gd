@@ -9,8 +9,12 @@ signal closed
 const LAYER := 50
 const PANEL := Rect2(8, 8, 464, 254)
 const PAGE := Rect2(0, 22, 464, 214)  ## wewnątrz okna, pod paskiem zakładek
-const HINT_Y := 234.0
-const MARGIN := 10.0
+const HINT_Y := 230.0  ## nad listkami dolnej ramki
+const FRAME_EDGE := 8.0  ## ramka z pąkami sięga dokładnie do brzegu ekranu
+const OPEN_TIME := 0.16  ## okno wsuwa się od dołu
+const PAGE_TIME := 0.1  ## nowa zakładka
+const SLIDE := 8.0
+const MARGIN := 14.0
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.6)
 
 ## Zapis gry w miejscu bohatera: funkcja () -> bool; ustawia mapa przed open().
@@ -49,10 +53,14 @@ func open(start := MenuTabs.Tab.HERO) -> void:
 	dim.size = get_viewport().get_visible_rect().size
 	add_child(dim)
 	_window = UiStyle.make_panel(PANEL)
+	var frame := UiStyle.window_style(true)
+	frame.set_expand_margin_all(FRAME_EDGE)
+	_window.add_theme_stylebox_override("panel", frame)
 	add_child(_window)
+	_slide_in(_window, OPEN_TIME)
 	_bar = MenuTabBar.new(PANEL.size.x)
 	_window.add_child(_bar)
-	_hint = UiStyle.make_label("", UiStyle.COLOR_INK_DISABLED)
+	_hint = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
 	_hint.position = Vector2(MARGIN, HINT_Y)
 	_hint.size.x = PANEL.size.x - MARGIN * 2
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -112,8 +120,17 @@ func _show_page() -> void:
 	_page.position = PAGE.position
 	_page.size = PAGE.size
 	_window.add_child(_page)
+	_slide_in(_page, PAGE_TIME)
 	_bar.show_current(_tabs.current)
 	_hint.text = _page.hint()
+
+
+## Wsuwa `item` o kilka pikseli od dołu i odsłania go.
+func _slide_in(item: Control, time: float) -> void:
+	var target := item.position.y
+	var tween := item.create_tween().set_parallel()  # znika razem z zakładką przy szybkim przełączaniu
+	tween.tween_method(func(y: float) -> void: item.position.y = roundf(y), target + SLIDE, target, time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(item, "modulate:a", 1.0, time).from(0.0)
 
 
 func _make_page() -> MenuPage:

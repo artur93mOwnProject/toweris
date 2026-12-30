@@ -52,18 +52,16 @@ const POP := 4.0  ## płatek na górze wysuwa się tyle pikseli na zewnątrz
 const TURN_TIME := 0.15  ## obrót kwiatu o jeden płatek (sekundy)
 const NAME_RISE := 68  ## podpis wybranego płatka tyle pikseli nad środkiem kwiatu
 const CLOSED := Color(0.6, 0.6, 0.6, 0.55)  ## niedostępny płatek: przygaszony i półprzezroczysty
-const ROW_HEIGHT := 16.0
+const ROW_HEIGHT := 18.0
 const LIST_WIDTH := 134.0  ## najwęższa lista; dłuższa nazwa ją poszerza (list_width)
 const LIST_MAX_WIDTH := 186.0  ## dalej lista wyszłaby za lewą krawędź ekranu
 const COST_GAP := 8.0  ## najmniejszy odstęp nazwy od kosztu SP
 const LIST_BOTTOM := 8.0  ## miejsce pod listą na strzałkę przewijania
 const MAX_ROWS := 8  ## tyle umiejętności widać naraz, reszta po przewinięciu (ListScroll)
-const MARK_SPACE := 10.0  ## miejsce na listek płatka (PetalMark) przed nazwą umiejętności
+const MARK_SPACE := 20.0  ## miejsce na ikonę umiejętności przed nazwą
 const ELEMENT_GAP := 3.0  ## odstęp ikony żywiołu (ElementMark) od nazwy
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
-const CURSOR := "> "
-const NO_CURSOR := "  "
 
 var _member: Battler
 var _inventory: Inventory
@@ -83,7 +81,8 @@ var _name: Label
 var _list_panel: Panel
 var _rows: Array[Label] = []
 var _costs: Array[Label] = []
-var _marks: Array[PetalMark] = []
+var _marks: Array[TextureRect] = []  # ikony umiejętności
+var _highlight: Panel
 var _elements: Array[ElementMark] = []  # ikony żywiołu za nazwami
 var _scroll := ListScroll.new(MAX_ROWS)
 var _more_up: Polygon2D
@@ -113,6 +112,8 @@ func _ready() -> void:
 	_command_cursor.count = BattleCommand.ORDER.size()
 	_list_panel = UiStyle.make_panel(Rect2(0, 0, LIST_WIDTH, ROW_HEIGHT + PADDING.y * 2))
 	add_child(_list_panel)
+	_highlight = UiStyle.make_row_highlight(LIST_WIDTH)
+	_list_panel.add_child(_highlight)
 	_more_up = UiStyle.make_scroll_arrow(_list_panel, true)
 	_more_down = UiStyle.make_scroll_arrow(_list_panel, false)
 	_info = MessageBox.new()
@@ -305,7 +306,7 @@ static func petal_offset(petal: PackedVector2Array, center: PackedVector2Array, 
 static func list_width(skills: Array[Skill]) -> float:
 	var width := LIST_WIDTH
 	for skill in skills:
-		var name_width := _text_width(CURSOR + TranslationServer.translate(skill.display_name))
+		var name_width := _text_width(TranslationServer.translate(skill.display_name))
 		var cost_width := _text_width(TranslationServer.translate("SKILL_COST") % skill.sp_cost)
 		width = maxf(width, PADDING.x * 2 + MARK_SPACE + name_width + element_space(skill) + COST_GAP + cost_width)
 	return ceilf(width)
@@ -320,17 +321,17 @@ static func _text_width(text: String) -> float:
 	return UiStyle.FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.FONT_SIZE).x
 
 
-## Lista umiejętności (z listkiem płatka) po lewej stronie kwiatu, karta wybranej (SkillCard) u góry; najwyżej MAX_ROWS wierszy,
+## Lista umiejętności (z ikonami) po lewej stronie kwiatu, karta wybranej (SkillCard) u góry; najwyżej MAX_ROWS wierszy,
 ## resztę przewija ListScroll, a strzałki na brzegach mówią, że jest więcej.
 func _refresh_actions() -> void:
 	var count := _scroll.shown(_actions.size())
 	while _rows.size() < count:
-		var mark := PetalMark.new()
-		mark.position = PADDING + Vector2(0, _rows.size() * ROW_HEIGHT + (ROW_HEIGHT - PetalMark.SIZE.y) / 2.0 - 2)
+		var mark := TextureRect.new()
+		mark.position = PADDING + Vector2(0, _rows.size() * ROW_HEIGHT + 1.0)
 		_list_panel.add_child(mark)
 		_marks.append(mark)
 		var element := ElementMark.new()
-		element.position.y = mark.position.y - 1.0
+		element.position.y = mark.position.y + 2.0
 		_list_panel.add_child(element)
 		_elements.append(element)
 		var row := _row(_rows.size(), HORIZONTAL_ALIGNMENT_LEFT)
@@ -360,9 +361,13 @@ func _refresh_actions() -> void:
 			continue
 		var index := _scroll.top + i
 		var skill := _actions[index]
-		_marks[i].petal = skill.petal
+		_marks[i].texture = skill.icon
 		var usable := _member.can_use(skill)
-		_rows[i].text = (CURSOR if index == _action_cursor.index else NO_CURSOR) + tr(skill.display_name)
+		_marks[i].modulate = Color.WHITE if usable else CLOSED
+		if index == _action_cursor.index:
+			_highlight.position = Vector2(2, PADDING.y + i * ROW_HEIGHT)
+			_highlight.size.x = width - 4.0
+		_rows[i].text = tr(skill.display_name)
 		UiStyle.paint_choice(_rows[i], index == _action_cursor.index, usable)
 		_elements[i].element = skill.element
 		_elements[i].position.x = ceilf(_rows[i].position.x + _text_width(_rows[i].text) + ELEMENT_GAP)

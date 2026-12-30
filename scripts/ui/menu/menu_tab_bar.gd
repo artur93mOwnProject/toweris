@@ -6,8 +6,8 @@ extends Control
 
 const TITLES: Array[String] = ["TAB_HERO", "TAB_EQUIPMENT", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
 const COLORS: Array[Color] = [Color("b8361e"), Color("6a4a8a"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
-const SIDE := 22.0  ## miejsce na literę klawisza z każdej strony
-const KEY_INSET := 10.0
+const SIDE := 28.0  ## miejsce na literę klawisza z każdej strony
+const KEY_INSET := 17.0  ## litery obok listków ramki, nie na nich
 const KEY_TOP := 2.0
 const MAX_GAP := 16.0  ## przy krótkich napisach wstążki nie rozjeżdżają się dalej
 const RIBBON_PAD := 7.0  ## wstążka szersza od napisu o tyle z każdej strony
@@ -153,7 +153,7 @@ func _refresh_keys() -> void:
 
 
 func _add_key(key: String, x: float) -> void:
-	var label := UiStyle.make_label(ControlNames.fill(key), UiStyle.COLOR_INK_DISABLED)
+	var label := UiStyle.make_label(ControlNames.fill(key), UiStyle.COLOR_INK_NARRATION)
 	_keys[label] = key
 	label.position = Vector2(x, KEY_TOP)
 	add_child(label)
