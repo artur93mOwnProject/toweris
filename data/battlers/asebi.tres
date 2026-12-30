@@ -12,7 +12,7 @@
 script = ExtResource("1_stats")
 display_name = "NAME_ASEBI"
 max_hp = 24
-attack = 2
+attack = 0
 damage_min = 1
 damage_max = 2
 max_sp = 12

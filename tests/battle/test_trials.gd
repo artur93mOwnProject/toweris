@@ -116,7 +116,8 @@ func test_second_trial_is_clearly_harder() -> void:
 
 func test_one_answer_to_everything_loses() -> void:
 	for style: BattleSim.Style in [BattleSim.Style.ATTACK, BattleSim.Style.ALWAYS_BRACE]:
-		assert_true(_rate(HAMMER, style) <= 0.25, "młot, styl %d" % style)
+		assert_true(_rate(HAMMER, style) <= 0.1, "młot, styl %d" % style)
+	assert_true(_rate(HAMMER, BattleSim.Style.SPAM) <= 0.5, "młot: cięcie w kółko kończy SP przed kolejnym zamachem")
 	for style: BattleSim.Style in [BattleSim.Style.ATTACK, BattleSim.Style.ALWAYS_BRACE, BattleSim.Style.SPAM, BattleSim.Style.ALWAYS_STRONG,
 			BattleSim.Style.ALWAYS_SNARE]:
 		assert_true(_rate(ARCHER, style) <= 0.4, "łucznik, styl %d" % style)

@@ -7,9 +7,9 @@
 script = ExtResource("1_move")
 announce = "MOVE_CANDIDATE_HAMMER"
 hint = "HINT_CANDIDATE_HAMMER"
-damage_min = 38
-damage_max = 42
+damage_min = 46
+damage_max = 50
 chance = 0.7
 breaks_on_brace = false
-breaks_on_damage = 0.126
+breaks_on_damage = 0.079
 icon = ExtResource("2_icon")

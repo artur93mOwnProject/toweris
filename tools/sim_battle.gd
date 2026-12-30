@@ -11,7 +11,8 @@ extends SceneTree
 ##   3. rozdział Kohaku: walki na drodze, nocleg, walki w sztolni i Stary Odyniec (jaki poziom ma wtedy gracz i czy wygra),
 ##   4. Starego Odyńca dla graczy, którzy przegapiają część zapowiedzi,
 ##   5. dwie próby kandydatów na poziomach, z którymi gracz kończy demo: uważny gracz, roztargniony i style, które mają przegrać,
-##   6. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
+##   6. bohatera z Asebim: samo bicie i osłabianie wrogów (DuoSim),
+##   7. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
 
 const TABLE_PATH := "res://data/encounters/region_1.tres"  ## wczytywana po starcie: sceny potworów używają autoloadu Game
 const SLIME := preload("res://data/battlers/slime.tres")
@@ -52,6 +53,8 @@ const TRIAL_PLAYERS := {  ## kto próbuje: [styl, jaką część zapowiedzi zauw
 	"tylko mocne": [BattleSim.Style.ALWAYS_STRONG, 1.0],
 	"tylko sidła": [BattleSim.Style.ALWAYS_SNARE, 1.0],
 }
+const DUO_LEVEL := 6
+const DUO_GROUPS: Array[Array] = [[WOLF, WOLF], [STUMP, WOLF], [BEETLE, BEETLE], [BOAR, BOAR, BOAR], [WOLF, WOLF, BEETLE]]
 const SHOP_GEAR: Array[Item] = [preload("res://data/items/wooden_shield.tres"), preload("res://data/items/leather_cap.tres"),
 	preload("res://data/items/leather_jerkin.tres"), preload("res://data/items/leather_boots.tres")]
 const LEVELS := 4
@@ -77,6 +80,7 @@ func _initialize() -> void:
 	_hollow()
 	_boss()
 	_trials()
+	_duo()
 	_fire()
 	quit()
 
@@ -223,6 +227,20 @@ func _trials() -> void:
 				print(_row("poz. %d%s" % [level, " + sklep" if dressed else ""], cells))
 	_sim.care = 1.0
 	_sim.gear.clear()
+
+
+## Bohater z Asebim; próby kandydatów stoją tu za silnego przeciwnika, w grze bohater walczy w nich sam.
+func _duo() -> void:
+	print("\nBOHATER I ASEBI, poziom %d (%d walk): %% wygranych / stracone HP / rundy" % [DUO_LEVEL, _fights])
+	print(_row("", ["samo bicie", "znak", "drętwe igły", "znak + igły"]))
+	for group: Array in DUO_GROUPS + [[TRIALS[0]], [TRIALS[1]]]:
+		var cells: Array[String] = []
+		for style: DuoSim.Style in DuoSim.Style.values():
+			var duo := DuoSim.new()
+			duo.rng.seed = SEED
+			var result := duo.average(group, style, DUO_LEVEL, _fights)
+			cells.append("%3d%% %4.1f %4.1f" % [roundi(result.won * 100.0), result.lost, result.rounds])
+		print(_row(_names(group), cells))
 
 
 func _boss_wins(style: BattleSim.Style, level: int, health: float) -> String:
