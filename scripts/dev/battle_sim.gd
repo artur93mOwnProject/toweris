@@ -148,6 +148,9 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	if style in [Style.ALWAYS_BRACE, Style.ALWAYS_SNARE] and target.is_charging() or notices and _should_brace(hero, alive, target, skill):
 		hero.defend()
 		return
+	if notices and style in [Style.READ, Style.READ_SKILL] and _braces_for_want_of_better(hero, target, skill):
+		hero.defend()
+		return
 	if hero.crux.is_full():
 		_strike(hero, target, hero.stats.crux_skill, party)
 		hero.crux.spend()
@@ -201,6 +204,17 @@ static func _should_brace(hero: Battler, alive: Array[Battler], target: Battler,
 			and Element.affinity(target.stats, skill.element) == Element.Affinity.WEAK:
 		return false  # cios w słabość sam przerywa szykowanie
 	return alive.size() > 1 or target.hp > _sure_damage(hero, target, skill)
+
+
+## Szykowany cios przerywa tylko mocne trafienie, a bohater nie ma teraz takiego (np. brakło SP): zostaje Obrona.
+static func _braces_for_want_of_better(hero: Battler, target: Battler, skill: Skill) -> bool:
+	if not target.is_charging() or hero.crux.is_full():
+		return false
+	var move := target.charge.move
+	if move.is_answered_by_brace() or move.pierces_brace or move.rally > 0.0 or move.breaks_on_damage <= 0.0:
+		return false
+	var damage := _sure_damage(hero, target, skill)
+	return damage < move.breaks_on_damage * target.max_hp() and damage < target.hp
 
 
 ## Najmniejsze obrażenia ciosu bez krytyka (tyle bohater może być pewny).

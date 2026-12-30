@@ -6,6 +6,8 @@
 script = ExtResource("1_move")
 announce = "MOVE_BEETLE_SLAM"
 hint = "HINT_BEETLE_SLAM"
-damage_min = 16
-damage_max = 18
+damage_min = 21
+damage_max = 23
 chance = 0.5
+breaks_on_brace = false
+breaks_on_damage = 0.25

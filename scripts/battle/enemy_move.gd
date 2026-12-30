@@ -23,6 +23,7 @@ extends Resource
 @export var icon: Texture2D  ## ikona zamiaru nad szykującym się potworem; puste = zwykły mocny cios
 
 
-## Czy Obrona jest dobrą odpowiedzią (przełamuje albo zatrzymuje dodatkowy skutek ciosu).
+## Czy Obrona jest najlepszą odpowiedzią: przełamuje albo zatrzymuje dodatkowy skutek, a cios bohatera nic by nie przerwał.
+## Gdy szykowanie przerywa cios, Obrona zostaje wyjściem awaryjnym (mniej boli, ale wróg nie jest przełamany).
 func is_answered_by_brace() -> bool:
-	return not pierces_brace and (breaks_on_brace or drain or snare_turns > 0)
+	return not pierces_brace and (breaks_on_brace or breaks_on_damage <= 0.0 and (drain or snare_turns > 0))

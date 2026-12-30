@@ -17,6 +17,7 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 @export var marker := Marker.NONE
 @export var side := false  ## zadanie poboczne: znacznik widać na miejscu, ale mapa nie prowadzi do niego z innych map
 @export var step := false  ## krok w trakcie zadania (np. świadek): „?” zachęca do rozmowy, ale nic się jeszcze nie kończy
+@export var news := false  ## ma coś nowego do powiedzenia, choć to nie zadanie: trzy kropki nad głową, bez celu na mapie
 @export var sets_flag := ""  ## ustawiana po rozmowie; pusta = nic
 @export var gives_item: Item  ## trafia do plecaka po rozmowie; puste = nic
 @export var takes_item: Item  ## zabierany z plecaka po rozmowie (np. drewno oddane mamie); puste = nic

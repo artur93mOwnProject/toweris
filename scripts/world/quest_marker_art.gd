@@ -1,6 +1,6 @@
 class_name QuestMarkerArt
 extends RefCounted
-## Piksele znaczników nad postacią lub przedmiotem („!”, „?”, błysk) i miejsce, w którym mają wisieć.
+## Piksele znaczników nad postacią lub przedmiotem („!”, kwiat, błysk) i miejsce, w którym mają wisieć.
 ## Sam kształt i obliczenia; rysuje QuestMarkerView.
 
 const GAP := 2  ## odstęp w pikselach między czubkiem obiektu a obrysem znacznika
@@ -21,15 +21,13 @@ const SHAPES := {
 		"###",
 	]],
 	TalkRule.Marker.TURN_IN: [[
-		".###.",
-		"##.##",
-		"...##",
-		"..##.",
-		"..#..",
-		"..#..",
-		".....",
-		"..#..",
-		"..#..",
+		"..#.#..",
+		".#####.",
+		"###.###",
+		".#...#.",
+		"###.###",
+		".#####.",
+		"..#.#..",
 	]],
 	TalkRule.Marker.PICKUP: [[
 		"...#...",

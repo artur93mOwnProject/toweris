@@ -1,7 +1,7 @@
 class_name BattlerTag
 extends Node2D
-## Znacznik potwora w walce na mapie: nad głową ikona zamiaru (EnemyIntent), przy rozbitym pancerzu tarcza
-## z licznikiem rund do odrośnięcia. Idzie za postacią (BattleActor). Nazwa i pasek HP (bez liczb) tylko
+## Znacznik potwora w walce na mapie: nad głową zamiar w dymku (EnemyIntent, IconBubble), przy rozbitym pancerzu niebieski dymek
+## z tarczą i licznikiem rund do odrośnięcia. Idzie za postacią (BattleActor). Nazwa i pasek HP (bez liczb) tylko
 ## przy wyborze celu (show_details), sam pasek chwilę po trafieniu (flash_bar). Wskazany cel ciosu
 ## (set_targeted): żółta nazwa i kołysząca się strzałka (ArrowBob) nad nią. Przy nazwie odkryta słabość (zielony
 ## trójkąt w górę) albo odporność (szary w dół) na żywioł wybranego ciosu.
@@ -18,7 +18,15 @@ const INTENT_ICONS := {
 	EnemyIntent.Kind.BROKEN: preload("res://assets/ui/intent_broken.png"),
 }
 const GUARD_ICON := preload("res://assets/ui/intent_guard.png")
-const INTENT_GAP := 8  ## środek ikony zamiaru tyle pikseli za paskiem HP
+const INTENT_FRAMES := {
+	EnemyIntent.Kind.ATTACK: IconBubble.Frame.CALM,
+	EnemyIntent.Kind.CHARGE: IconBubble.Frame.DANGER,
+	EnemyIntent.Kind.BROKEN: IconBubble.Frame.BROKEN,
+}
+const INTENT_GAP := 10  ## środek dymka tyle pikseli za paskiem HP
+const TIP_ABOVE_HEAD := 6  ## czubek ogonka względem znacznika: tuż nad głową
+const TIP_BESIDE_BAR := 16  ## obok paska dymek stoi niżej, żeby nie zasłaniał nazwy
+const GUARD_STEP := 16  ## dymek pancerza tyle pikseli za dymkiem zamiaru
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
 const FLASH_TIME := 1.0  ## tyle sekund widać pasek HP po trafieniu
@@ -32,8 +40,8 @@ const HINT_COLORS := {
 var actor: BattleActor
 var _battler: Battler
 var _name: Label
-var _intent: Sprite2D
-var _guard: Sprite2D
+var _intent: IconBubble
+var _guard: IconBubble
 var _guard_turns: Label
 var _targeted := false
 var _details := false
@@ -50,9 +58,9 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_name.size.x = 120
 	_name.visible = false
 	add_child(_name)
-	_intent = _icon()
-	_guard = _icon()
-	_guard.texture = GUARD_ICON
+	_intent = _bubble()
+	_guard = _bubble()
+	_guard.show_icon(IconBubble.Frame.GUARD, GUARD_ICON)
 	_guard_turns = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_guard_turns)
 	add_child(_guard_turns)
@@ -63,7 +71,7 @@ func refresh() -> void:
 	visible = _battler.is_alive()
 	var intent := EnemyIntent.kind(_battler)
 	var own_icon := _battler.charge.move.icon if intent == EnemyIntent.Kind.CHARGE else null
-	_intent.texture = own_icon if own_icon else INTENT_ICONS[intent]
+	_intent.show_icon(INTENT_FRAMES[intent], own_icon if own_icon else INTENT_ICONS[intent])
 	var turns := EnemyIntent.guard_returns_in(_battler)
 	_guard.visible = turns > 0
 	_guard_turns.visible = turns > 0
@@ -92,17 +100,17 @@ func set_targeted(on: bool) -> void:
 	queue_redraw()
 
 
-## Miejsce ikony zamiaru względem znacznika: nad głową potwora, a gdy widać nazwę i pasek HP, za paskiem.
+## Miejsce czubka dymka zamiaru względem znacznika: nad głową potwora, a gdy widać nazwę i pasek HP, za paskiem.
 static func intent_offset(beside_bar: bool) -> Vector2:
-	return Vector2(BAR_WIDTH / 2.0 + INTENT_GAP, 1) if beside_bar else Vector2(0, 1)
+	return Vector2(BAR_WIDTH / 2.0 + INTENT_GAP, TIP_BESIDE_BAR) if beside_bar else Vector2(0, TIP_ABOVE_HEAD)
 
 
 func _process(delta: float) -> void:
 	position = (actor.top() - Vector2(0, BAR_RISE)).round()
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
 	_intent.position = intent_offset(_details or _flash_left > 0.0)
-	_guard.position = _intent.position + Vector2(11, 0)
-	_guard_turns.position = _guard.position + Vector2(4, -10)
+	_guard.position = _intent.position + Vector2(GUARD_STEP, 0)
+	_guard_turns.position = _guard.position + Vector2(9, -18)
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
@@ -147,7 +155,7 @@ func _draw_hint() -> void:
 	draw_colored_polygon(PackedVector2Array([tip, back + Vector2(-half, 0), back + Vector2(half, 0)]), HINT_COLORS[_hint])
 
 
-func _icon() -> Sprite2D:
-	var icon := Sprite2D.new()
-	add_child(icon)
-	return icon
+func _bubble() -> IconBubble:
+	var bubble := IconBubble.new()
+	add_child(bubble)
+	return bubble
