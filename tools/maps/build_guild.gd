@@ -1,0 +1,60 @@
+extends SceneTree
+## Buduje salę Gildii Cruxerów (scenes/world/guild.tscn) z obrazu assets/rooms/guild/ (tools/art/make_guild_room.py):
+## na środku dzwon z drewna Hanataki (część 1 egzaminu), po lewej lada z urzędnikiem. Drzwi południowe = Wakaba
+## (build_wakaba.gd), łukowe drzwi w tylnej ścianie = plac egzaminu za budynkiem (build_arena.gd).
+##
+## Uruchomienie: godot --headless --path . --script res://tools/maps/build_guild.gd
+
+const SCENE_PATH := "res://scenes/world/guild.tscn"
+const DIR := "res://assets/rooms/guild"
+const TILESET := "res://scenes/world/guild_tileset.tres"
+const TALKS := "res://data/talks/%s.tres"
+const NPC := "res://scenes/world/npcs/%s.tscn"
+const OBJ := "res://scenes/world/objects/wakaba/%s.tscn"
+
+const WAKABA_MAP := "res://scenes/world/wakaba.tscn"
+const WAKABA_ARRIVAL := Vector2i(34, 18)  ## przed drzwiami Gildii
+const ARENA_MAP := "res://scenes/world/arena.tscn"
+const ARENA_ARRIVAL := Vector2i(22, 30)  ## przy południowym wejściu na plac (build_arena.gd wypisuje tę kratkę)
+
+const FRONT_DOOR := Rect2i(11, 15, 2, 1)
+const BACK_DOOR := Rect2i(17, 2, 2, 1)
+const ARRIVAL := Vector2i(11, 14)
+const WALKABLE_PX: Array[Rect2i] = [Rect2i(16, 48, 352, 192), Rect2i(176, 240, 32, 16), Rect2i(272, 32, 32, 16)]
+const BELL := Vector2i(11, 10)
+const FOOTPRINTS := {
+	"counter": Rect2i(3, 5, 5, 2), "bookshelf_left": Rect2i(1, 3, 2, 2), "bookshelf_right": Rect2i(3, 3, 2, 2),
+	"plant_left": Rect2i(1, 12, 2, 3), "plant_right": Rect2i(21, 12, 2, 3), "round_table": Rect2i(20, 8, 3, 2),
+}
+const PIECE_TALKS := {"bookshelf_left": "guild_shelf", "bookshelf_right": "guild_shelf", "round_table": "guild_table"}
+const BANNERS: Array[Vector2i] = [Vector2i(9, 3), Vector2i(14, 3)]
+const CLERK := ["wakaba_clerk", Vector2i(5, 4)]  ## za ladą, rozmowa przez blat
+const PEOPLE := [
+	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT]],
+	["wakaba_straw_hat", Vector2i(7, 10), [Vector2i.RIGHT]],
+	["wakaba_red_hood", Vector2i(17, 11), [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN]],
+]
+
+
+func _initialize() -> void:
+	PaintedRoomBuilder.save_tileset(DIR, TILESET)
+	var map := MapBuilder.new("Guild", PaintedRoomBuilder.map_size(DIR), 1, TILESET)
+	var room := PaintedRoomBuilder.new(map, DIR)
+	room.paint(WALKABLE_PX)
+	var talks := {}
+	for piece: String in PIECE_TALKS:
+		talks[piece] = load(TALKS % PIECE_TALKS[piece])
+	room.add_pieces(FOOTPRINTS, talks)
+	map.add_object(OBJ % "hanataka_bell", BELL)
+	for cell in BANNERS:
+		map.add_object(OBJ % "guild_banner", cell)
+	map.add_object(NPC % CLERK[0], CLERK[1])
+	for person: Array in PEOPLE:
+		var looks: Array[Vector2i] = []
+		looks.assign(person[2])
+		map.add_object(NPC % person[0], person[1]).set("looks", looks)
+	map.add_exit("ExitWakaba", FRONT_DOOR, WAKABA_MAP, WAKABA_ARRIVAL, Vector2i.DOWN)
+	map.add_exit("ExitArena", BACK_DOOR, ARENA_MAP, ARENA_ARRIVAL, Vector2i.UP)
+	map.add_hero(ARRIVAL)
+	map.save(SCENE_PATH)
+	quit()
