@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="look_script"]
+[ext_resource type="Resource" path="res://data/effects/needle.tres" id="projectile"]
+[ext_resource type="Resource" path="res://data/effects/numbing_needles.tres" id="effect"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("look_script")
+motion = &"cast"
+projectile = ExtResource("projectile")
+effect = ExtResource("effect")
+
+[resource]
+script = ExtResource("1_skill")
+display_name = "SKILL_NUMBING_NEEDLES"
+description = "SKILL_NUMBING_NEEDLES_DESC"
+sp_cost = 3
+power = 0.8
+petal = 3
+has_status = true
+status = 1
+status_turns = 2
+status_value = 0.3
+look = SubResource("look")

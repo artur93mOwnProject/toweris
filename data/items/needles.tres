@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="1_item"]
+[ext_resource type="Resource" path="res://data/effects/needle.tres" id="2_needle"]
+
+[resource]
+script = ExtResource("1_item")
+display_name = "ITEM_NEEDLES"
+description = "ITEM_NEEDLES_DESC"
+slot = 1
+attack_bonus = 1
+weapon_kind = 2
+projectile = ExtResource("2_needle")

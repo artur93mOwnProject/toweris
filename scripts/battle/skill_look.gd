@@ -9,5 +9,13 @@ extends Resource
 @export var forward := 0  ## efekt tyle pikseli przed postacią, w stronę wrogów (sadzonka obok bohatera)
 
 
+## Rzut bronią (igły): zwykły zamach i pocisk, bez efektu na celu.
+static func throwing(clip: BattleClip) -> SkillLook:
+	var look := SkillLook.new()
+	look.motion = Motion.ATTACK
+	look.projectile = clip
+	return look
+
+
 func is_ranged() -> bool:
 	return projectile != null

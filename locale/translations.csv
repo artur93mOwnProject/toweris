@@ -736,3 +736,10 @@ MOM_BLOSSOM_1,"Mom, I was at the pink tree. There are two marks on it.","Mamo, b
 MOM_BLOSSOM_2,"...It still stands? We carved them the day before he left.","...Ono jeszcze stoi? Wycięliśmy je dzień przed jego wyjazdem."
 MOM_BLOSSOM_3,"When I come back from the exam, we'll go there together.","Jak wrócę z egzaminu, pójdziemy tam razem."
 MOM_BLOSSOM_4,"Then I'll pack us dumplings. Three portions, just in case.","To zapakuję pierożki. Trzy porcje, na wszelki wypadek."
+NAME_ASEBI,Asebi,Asebi
+ITEM_NEEDLES,"Thorn Needles","Igły z cierni"
+ITEM_NEEDLES_DESC,"Thin needles for throwing. Asebi never runs out. +1 attack.","Cienkie igły do rzucania. Asebiemu nigdy się nie kończą. +1 do ataku."
+SKILL_NUMBING_NEEDLES,"Numbing Needles","Drętwe igły"
+SKILL_NUMBING_NEEDLES_DESC,"A light throw. The enemy hits softer for two turns.","Lekki rzut. Wróg bije słabiej przez dwie tury."
+TREE_HINT_PARTY,"{accept}: choose   {rank}: rank up   {party_next}: hero   {tabs}: tab","{accept}: wybierz   {rank}: ranga   {party_next}: postać   {tabs}: zakładka"
+BATTLE_AIMS_AT,"%s is aiming at %s!","%s celuje w: %s!"

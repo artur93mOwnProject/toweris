@@ -5,6 +5,7 @@ extends MenuPage
 ## płatka (aktywny zawsze na górze); w górę i w dół zmienia pierścień (SkillTreeCursor). Enter na otwartym
 ## miejscu otwiera listę (SkillPickList): znana umiejętność, która pasuje do miejsca, albo puste miejsce.
 ## Wszystko, co stoi w kwiecie, jest w walce. R podnosi rangę za punkty rozwoju, Esc wraca z listy do kwiatu.
+## Przy kilku osobach C przełącza postać.
 ## Zasady są w SkillTreeRules i SkillLoadout; tu tylko wyświetlanie i wejście.
 
 const FLOWER := Rect2(14, 10, 236, 204)
@@ -13,6 +14,7 @@ const PADDING := Vector2(8, 6)
 const STAGE_NAMES := ["BLOOM_SEED", "BLOOM_SPROUT", "BLOOM_BUD", "BLOOM_BLOOM"]
 const TURN_TIME := 0.25  ## obrót kwiatu o jeden płatek (sekundy)
 
+var _picker: PartyPicker
 var _user: Battler
 var _cursor := SkillTreeCursor.new()
 var _turn := 0.0  # docelowy obrót kwiatu (płatki, bez zawijania, żeby obrót szedł krótszą drogą)
@@ -25,8 +27,9 @@ var _info: ScrollText
 var _pick: SkillPickList
 
 
-func _init(user: Battler) -> void:
-	_user = user
+func _init(party: Array[Battler]) -> void:
+	_picker = PartyPicker.new(party)
+	_user = _picker.current()
 
 
 func _ready() -> void:
@@ -49,8 +52,10 @@ func handle(event: InputEvent) -> bool:
 		_message = ""
 	elif event.is_action_pressed("ui_accept"):
 		_open_pick()
-	elif event.is_action_pressed("rank_up"):
+	elif event.is_action_pressed("rank_up"):  # na padzie to też „poprzednia postać”, więc postać zmienia tylko „następna”
 		_raise()
+	elif event.is_action_pressed("party_next") and _picker.step(1):
+		_show_user()
 	else:
 		return false
 	_refresh()
@@ -62,7 +67,16 @@ func is_busy() -> bool:
 
 
 func hint() -> String:
-	return ControlNames.fill(tr("TREE_PICK_HINT")) if _pick.visible else ControlNames.fill(tr("TREE_HINT"))
+	if _pick.visible:
+		return ControlNames.fill(tr("TREE_PICK_HINT"))
+	return ControlNames.fill(tr("TREE_HINT_PARTY")) if _picker.can_switch() else ControlNames.fill(tr("TREE_HINT"))
+
+
+## Kwiat następnej postaci z drużyny.
+func _show_user() -> void:
+	_user = _picker.current()
+	_view.user = _user
+	_message = ""
 
 
 func _move_side(step: int) -> void:
@@ -119,6 +133,8 @@ func _current() -> Skill:
 
 func _refresh() -> void:
 	_header.text = tr("TREE_HEADER") % [tr(STAGE_NAMES[_user.bloom_stage]), _user.skill_points]
+	if _picker.can_switch():
+		_header.text = "%s   %s" % [_user.display_name(), _header.text]
 	_view.selected = Vector3i(_cursor.petal, _cursor.stage, _cursor.side)
 	_view.queue_redraw()
 	_info.text = _info_text()

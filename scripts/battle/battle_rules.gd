@@ -22,6 +22,30 @@ static func enemy_target(party: Array[Battler], rng: RandomNumberGenerator) -> B
 	return alive[rng.randi() % alive.size()] if not alive.is_empty() else null
 
 
+## Potwór zaczyna szykować mocny cios i od razu wybiera, w kogo: dzięki temu gracz wie, kto ma się bronić.
+static func aim(enemy: Battler, party: Array[Battler], rng: RandomNumberGenerator) -> Battler:
+	enemy.charge.target = enemy_target(party, rng)
+	return enemy.charge.target
+
+
+## Kogo trafia zapowiedziany cios: wskazanego przy zapowiedzi, a gdy ten już leży, losowego stojącego.
+static func heavy_target(enemy: Battler, party: Array[Battler], rng: RandomNumberGenerator) -> Battler:
+	var aimed := enemy.charge.target
+	enemy.charge.target = null
+	return aimed if aimed and aimed.is_alive() else enemy_target(party, rng)
+
+
+## W kogo z drużyny celują teraz szykowane ciosy (znak na karcie). Gdy stoi jeden bohater, nie ma czego wskazywać.
+static func threatened(party: Array[Battler], enemies: Array[Battler]) -> Array[Battler]:
+	var result: Array[Battler] = []
+	if standing(party).size() < 2:
+		return result
+	for enemy in enemies:
+		if enemy.is_alive() and enemy.is_charging() and enemy.charge.target and enemy.charge.target.is_alive():
+			result.append(enemy.charge.target)
+	return result
+
+
 ## Cios `attacker` w `target` (`skill` = null to zwykły atak): pancerz go odbija albo cios go rozbija,
 ## cel może zrobić unik (Szczęście), potem obrażenia: krytyk, słabość lub odporność na żywioł, Obrona
 ## celu (DamageRules), postawa obronna (cel traci HP). Koszt SP płaci się wcześniej, przy wyborze ciosu.
@@ -49,6 +73,9 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	if _interrupts(target, result):
 		target.break_stance(attacker)
 		result.interrupted = true
+	if skill and skill.has_status and target.is_alive():
+		SkillAction.inflict(attacker, skill, target)
+		result.status_landed = true
 	return result
 
 
@@ -67,8 +94,8 @@ static func _interrupts(target: Battler, result: StrikeResult) -> bool:
 static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGenerator) -> StrikeResult:
 	var result := StrikeResult.new()
 	var move := attacker.charge.move
-	var braced := target.is_braced()
-	_land(attacker, target, rng.randi_range(move.damage_min, move.damage_max), null, result)
+	var braced := target.is_braced() and not move.pierces_brace
+	_land(attacker, target, rng.randi_range(move.damage_min, move.damage_max), null, result, move.pierces_brace)
 	if move.poison > 0 and target.is_alive():
 		var dose := ceili(move.poison / 2.0) if braced else move.poison
 		target.status.add(StatusSet.Kind.POISONED, move.poison_turns, dose)
@@ -92,12 +119,13 @@ static func rally(caller: Battler, pack: Array[Battler]) -> void:
 
 
 ## Wspólny koniec ciosu: efekty obu stron, przełamanie celu, Obrona, HP i paski Crux.
-static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill, result: StrikeResult) -> void:
-	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier()
+static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill, result: StrikeResult,
+		pierced := false) -> void:
+	var modifiers := attacker.status.dealt_multiplier() * target.status.taken_multiplier(pierced)
 	if target.is_broken():
 		modifiers *= Charge.BROKEN_MULTIPLIER * (skill.broken_bonus if skill else 1.0)
 	damage = maxi(roundi(damage * modifiers), 1)
-	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, result.element)))
+	result.damage = target.take_damage(DamageRules.mitigate(damage, DamageRules.defense_against(target, result.element)), pierced)
 	attacker.crux.on_dealt(result.damage, target.max_hp())
 	target.crux.on_taken(result.damage, target.max_hp())
 	result.scorched = FireRules.scorch(attacker, target)
@@ -151,6 +179,12 @@ static func poison_tick(battler: Battler) -> int:
 static func restore_sp(party: Array[Battler]) -> void:
 	for member in party:
 		member.sp = member.max_sp()
+
+
+## Po wygranej i po ucieczce powaleni wstają z 1 HP, żeby nie chodzić po mapie nieprzytomnym.
+static func raise_fallen(party: Array[Battler]) -> void:
+	for member in party:
+		member.get_up()
 
 
 ## Stojący (żywi) walczący, w tej samej kolejności.

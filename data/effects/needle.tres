@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleClip" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_clip.gd" id="1_clip"]
+
+[sub_resource type="Gradient" id="steel"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3, 0.8)
+colors = PackedColorArray(0.29, 0.42, 0.32, 1, 0.66, 0.77, 0.7, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="needle"]
+gradient = SubResource("steel")
+width = 10
+height = 2
+
+[resource]
+script = ExtResource("1_clip")
+front = SubResource("needle")
+frames = 1
+anchor = Vector2i(5, 1)
+grounded = false

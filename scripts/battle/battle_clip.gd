@@ -9,6 +9,7 @@ extends Resource
 @export var fps := 12.0
 @export var anchor := Vector2i.ZERO  ## piksel klatki, który staje na postaci (stopy) albo na torze pocisku
 @export var loops := 1  ## ile razy zagrać całość
+@export var tint := Color.WHITE  ## kolor nałożony na klatki: ten sam rysunek dla innej umiejętności
 @export var grounded := true  ## true = zaczepiony o stopy postaci, false = o jej środek (pociski)
 
 

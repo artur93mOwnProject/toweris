@@ -20,7 +20,6 @@ const NAME_GAP := 8.0  ## nazwa płatka tyle pikseli za czubkiem
 const NAME_LIFT := 14.0  ## nazwa płatka z boku stoi nad czubkiem, żeby nie zasłaniać miejsca specjalnego
 const NAME_SIZE := Vector2(60, UiStyle.LINE_HEIGHT)
 const COLOR_RING := Color("a89478")
-const COLOR_CENTER := Color("ffaa50")  ## bohater: „chyba ogień” (słońce ujawni się później)
 const COLOR_SELECTED := Color("ffd24d")
 const EMPTY_FADE := 0.55  ## obrys wolnego miejsca: tyle koloru płatka ustępuje tłu okna
 
@@ -83,7 +82,7 @@ func _draw() -> void:
 			for side in SkillLoadout.RING_SLOTS[stage]:
 				_draw_slot(c, i, stage, side)
 	draw_circle(c, CENTER_RADIUS + 1, UiStyle.COLOR_INK)
-	draw_circle(c, CENTER_RADIUS, COLOR_CENTER)
+	draw_circle(c, CENTER_RADIUS, user.stats.bloom_color)
 
 
 func _draw_petal(c: Vector2, index: int) -> void:

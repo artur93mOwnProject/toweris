@@ -9,6 +9,8 @@ const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 ## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
 const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"), preload("res://data/quests/amber.tres")]
+## Towarzysze, którzy mogą dołączyć na stałe (po ustawieniu swojej flagi).
+const COMPANIONS: Array[Companion] = [preload("res://data/companions/asebi.tres")]
 const HUNTS: Array[HuntQuest] = [preload("res://data/quests/wash_up.tres"), preload("res://data/quests/breakfast.tres"),
 	preload("res://data/quests/ask_shopkeeper.tres"), preload("res://data/quests/parcel.tres"),
 	preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres"),
@@ -55,7 +57,13 @@ func has_flag(flag: String) -> bool:
 
 func set_flag(flag: String) -> void:
 	flags[flag] = true
+	gather_party()
 	flag_set.emit(flag)
+
+
+## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster).
+func gather_party() -> void:
+	PartyRoster.gather(party, COMPANIONS, has_flag)
 
 
 ## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.

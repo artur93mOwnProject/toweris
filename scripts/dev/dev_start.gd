@@ -14,7 +14,7 @@ const ARG_PREFIX := "--"
 @export var flags: Array[String] = []  ## co już się wydarzyło (np. zebrane drewno)
 @export var items: Array[Item] = []  ## do plecaka
 @export var equip: Array[Item] = []  ## do plecaka i od razu na bohatera
-@export var xp := 0  ## PD bohatera (10 = 2. poziom)
+@export var xp := 0  ## PD każdego w drużynie (10 = 2. poziom)
 @export var gold := 0  ## złoto w portfelu
 @export var skills: Array[Skill] = []  ## poznane umiejętności bohatera
 @export var monsters: Array[PackedScene] = []  ## walka od razu po wejściu na mapę (sceny z scenes/monsters/)
@@ -48,7 +48,7 @@ func apply_story(set_flag: Callable, inventory: Inventory) -> void:
 		inventory.add(item)
 
 
-## Bohater po wejściu na mapę (drużynę tworzy mapa): broń z plecaka, PD i umiejętności.
+## Drużyna po wejściu na mapę (tworzy ją mapa): PD dla wszystkich, broń z plecaka i umiejętności dla bohatera.
 func apply_party(party: Array[Battler], inventory: Inventory) -> void:
 	if party.is_empty():
 		return
@@ -56,6 +56,7 @@ func apply_party(party: Array[Battler], inventory: Inventory) -> void:
 	for item in equip:
 		hero.equipment.equip(item, inventory)
 	if xp > 0:
-		hero.gain_xp(xp)
+		for member in party:
+			member.gain_xp(xp)
 	for skill in skills:
 		hero.learn(skill)

@@ -22,6 +22,7 @@ speed = 5
 luck = 5
 battle_texture = ExtResource("2_tex")
 menu_frames = ExtResource("4_menu")
+weapon_kinds = Array[int]([1])
 crux_skill = ExtResource("3_crux")
 innate_skills = Array[ExtResource("5_skill")]([ExtResource("6_ember")])
 bloom_elements = Array[int]([1])

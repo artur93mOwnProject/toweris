@@ -53,6 +53,7 @@ func _ready() -> void:
 	if Game.party.is_empty():
 		for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
 			Game.party.append(Battler.newcomer(stats))
+	Game.gather_party()
 	for child in get_children():
 		if child is Hero or child is Monster or child is Townsperson:
 			child.process_mode = Node.PROCESS_MODE_PAUSABLE
