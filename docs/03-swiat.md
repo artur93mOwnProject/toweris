@@ -243,7 +243,7 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
 - **Słoneczne ruiny** (projektant wybrał, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata przed Kohaku: soczewka łapie
   słońce, a cztery bursztynowe lustra otwierają jedną z dwóch wnęk (mikstura albo 60 złota i rzeźba). Rzeźba pokazuje kogoś
   z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już dawno przed Higanem kradł bloomy (projektant zatwierdził). Kto ją widział, poznaje potem czerwony płatek.
-- **Kwitnące Wzgórze** (projektant zlecił, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata obok Erabary: spokojne miejsce
+- **Kwitnące Wzgórze** (projektant zlecił, 2026-12-27; obietnica ojca zatwierdzona, pozostałe szczegóły [?]), nieobowiązkowe, na mapie świata obok Erabary: spokojne miejsce
   bez walk, z ławką do odpoczynku. Na pniu różowego drzewa jest znak taty (liść i kreska), kwiatek mamy i zdanie: „Kiedy wrócę,
   przyprowadzę tu was oboje”. Rodzice wycięli je dzień przed jego wyjazdem. Mamie można o tym opowiedzieć. Nie mówi, co się
   z ojcem stało, a strony dziennika nadal leżą dopiero na Hanatace.

@@ -118,7 +118,7 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Przejście całego dema przez projektanta od nowej gry i poprawki po nim (2026-12-27)
 - [x] Obóz kandydatów między Kohaku a stolicą: próba nie do wygrania, śmierć kandydata, czerwony płatek (2026-12-27)
 - [x] Słoneczne ruiny na mapie świata: zagadka z lustrami (2026-12-27; szczegóły [?])
-- [x] Kwitnące Wzgórze na mapie świata: znaki rodziców na drzewie (2026-12-27; szczegóły [?])
+- [x] Kwitnące Wzgórze na mapie świata: znaki rodziców na drzewie (2026-12-27; obietnica ojca zatwierdzona, reszta szczegółów [?])
 - [ ] [?] Kolejne miejsce na mapie świata: źródło
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 

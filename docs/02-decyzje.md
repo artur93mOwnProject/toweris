@@ -435,4 +435,8 @@
 - **Ktoś kradł bloomy już dawno przed Higanem** (projektant zatwierdził, 2026-12-27): pokazuje to rzeźba w słonecznych ruinach. Kto to był i co go łączy z Higanem, zostaje otwarte.
 - **Ruiny na mapie świata da się zwiedzać** (projektant, 2026-12-27). [?] Szczegóły: zagadka z lustrami, dwie skrzynie i rzeźba o kradzieży kwiatów.
 - **Lampa w przejściu pod korzeniem** stoi na swoim miejscu, ale obrócona ramieniem do drogi (projektant, 2026-12-27).
-- **Kwitnące drzewo na mapie świata ze śladem ojca** (projektant, 2026-12-27). [?] Szczegóły: znaki obojga rodziców na pniu, obietnica ojca, że przyprowadzi tu mamę i bohatera, ławka do odpoczynku i krótka rozmowa z mamą.
+- **Kwitnące drzewo na mapie świata ze śladem ojca** (projektant, 2026-12-27). Obietnica ojca wycięta na pniu („Kiedy wrócę, przyprowadzę tu was oboje”) zostaje (propozycja AI, zatwierdzona 2026-12-27). [?] Pozostałe szczegóły: kwiatek mamy obok znaku taty, ławka do odpoczynku i krótka rozmowa z mamą.
+
+## 2026-12-30 (plan pierwszego poziomu)
+- **Przyjaciel z egzaminu to chłopak**, więc drużynę zaczyna dwóch chłopaków (projektant). Imię i szczegóły [?] w `06-plan-poziom-1.md`.
+- **Agenci w osobnych sesjach mogą commitować na własnych gałęziach** (projektant). `main` i push nadal należą tylko do projektanta.
