@@ -2,12 +2,63 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/wakaba_nervous.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_paired.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_evening.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_later.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_thanks_breath.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_thanks_shake.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_hall.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/suzu_meet.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/wakaba_nervous.tres" id="r7"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
+requires_flags = Array[String](["asebi_joined"])
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["candidate_archer_beaten"])
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["suzu_thanked"])
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
+requires_flags = Array[String](["bell_watched", "suzu_calm_breath"])
+missing_flags = Array[String](["suzu_thanked"])
+sets_flag = "suzu_thanked"
+news = true
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r4")
+requires_flags = Array[String](["bell_watched"])
+missing_flags = Array[String](["suzu_thanked"])
+sets_flag = "suzu_thanked"
+news = true
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r5")
+requires_flags = Array[String](["suzu_calmed"])
+
+[sub_resource type="Resource" id="Rule_6"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r6")
+requires_flags = Array[String](["asebi_met"])
+marker = 2
+sets_flag = "suzu_calmed"
+step = true
+
+[sub_resource type="Resource" id="Rule_7"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r7")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6"), SubResource("Rule_7")])

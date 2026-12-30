@@ -20,6 +20,7 @@ signal battle_finished(monster: Monster, result: Battle.Result)
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const HERO_STATS := preload("res://data/battlers/hero.tres")
+const TRIAL_LESSON := preload("res://data/dialogues/trial_lesson.tres")
 const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
 const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
 const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
@@ -124,6 +125,10 @@ func _is_monster_at(cell: Vector2i) -> bool:
 
 
 func _on_hero_stepped(cell: Vector2i) -> void:
+	for moment: WalkAwayMoment in get_tree().get_nodes_in_group("walk_away_moments"):
+		if moment.is_due(cell, Game.has_flag):
+			await moment.play(_hero)
+			return
 	var exit := _exit_at(cell)
 	if exit == null:
 		_roll_encounter()
@@ -237,6 +242,16 @@ func _duel(rival: Interactable, rule: TalkRule) -> void:
 	if words:
 		rival.attend(_hero.cell)
 		await DialogueService.play(words)
+	if not won and rule.duel_lost:
+		await _learn_from_loss()
+
+
+## Przegrana próba: trochę PD dla słabszego bohatera (TrialLesson).
+func _learn_from_loss() -> void:
+	var xp := TrialLesson.xp_for(party[0].level)
+	if xp > 0:
+		party[0].gain_xp(xp)
+		await DialogueService.play(TRIAL_LESSON)
 
 
 ## Okno sklepu albo nauki; kupuje i uczy się pierwszy bohater, świat stoi do zamknięcia.

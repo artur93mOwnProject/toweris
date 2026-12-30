@@ -1,0 +1,32 @@
+class_name StoryNodes
+extends RefCounted
+## Węzły fabuły dokładane do budowanej mapy: dialog po wejściu (SceneIntro), wieczór (EveningLight)
+## i zdarzenie za plecami bohatera (WalkAwayMoment).
+
+const INTRO := "res://scripts/world/scene_intro.gd"
+const EVENING := "res://scripts/world/evening_light.gd"
+const WALK_AWAY := "res://scripts/world/walk_away_moment.gd"
+const DIALOGUE := "res://data/dialogues/%s.tres"
+
+
+static func add_intro(root: Node2D, dialogue: String, once_flag: String, needs_flag := "") -> void:
+	_add(root, once_flag.to_pascal_case() + "Intro", INTRO, {dialogue = load(DIALOGUE % dialogue), once_flag = once_flag, needs_flag = needs_flag})
+
+
+static func add_evening(root: Node2D, from_flag: String) -> void:
+	_add(root, "EveningLight", EVENING, {from_flag = from_flag})
+
+
+static func add_walk_away(root: Node2D, spot: Vector2i, dialogue: String, sound: String, needs_flag: String, sets_flag: String) -> void:
+	_add(root, sets_flag.to_pascal_case(), WALK_AWAY,
+			{spot = spot, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag})
+
+
+static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:
+	var node := Node.new()
+	node.name = node_name
+	node.set_script(load(script))
+	for key: String in values:
+		node.set(key, values[key])
+	root.add_child(node)
+	node.owner = root

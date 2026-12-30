@@ -108,6 +108,7 @@ func test_garlands_hang_over_and_ring_lies_under_people() -> void:
 
 
 func test_ring_fits_fights_across_and_along() -> void:
+	_clear_ring()
 	var reach := _reach(ARENA)
 	var opponent := Grid.to_position(OPPONENT)
 	assert_true(reach.has(OPPONENT), "miejsce przeciwnika jest wolne")
@@ -127,6 +128,7 @@ func test_ring_fits_fights_across_and_along() -> void:
 
 
 func test_fight_starts_in_the_ring_from_every_side() -> void:
+	_clear_ring()
 	var reach := _reach(ARENA)
 	var bounds := MapCollision.new(_maps[ARENA]).bounds
 	var rect := Rect2(bounds.position * Grid.TILE_SIZE, bounds.size * Grid.TILE_SIZE)
@@ -166,6 +168,13 @@ func test_every_line_is_translated() -> void:
 					assert_translated(line.text, child.name)
 					if not line.speaker.is_empty():
 						assert_translated(line.speaker, child.name)
+
+
+## Rywale czekają na środku ringu; na czas walki każdego zastępuje potwór, więc nie zajmują miejsca.
+func _clear_ring() -> void:
+	for child: Node in _maps[ARENA].get_children():
+		if child is Townsperson and Grid.to_cell(child.position) == OPPONENT:
+			child.free()
 
 
 func _assert_audience_outside(field: Rect2, what: String) -> void:

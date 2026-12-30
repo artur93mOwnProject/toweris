@@ -1,0 +1,9 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/east.png" id="east"]
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/north.png" id="north"]
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/south.png" id="south"]
+[ext_resource type="Texture2D" path="res://assets/sprites/higan_2/west.png" id="west"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("north")}], "loop": true, "name": &"idle_north", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("south")}], "loop": true, "name": &"idle_south", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("west")}], "loop": true, "name": &"idle_west", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("east")}], "loop": true, "name": &"idle_east", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("north")}], "loop": true, "name": &"walk_north", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("south")}], "loop": true, "name": &"walk_south", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("west")}], "loop": true, "name": &"walk_west", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("east")}], "loop": true, "name": &"walk_east", "speed": 5.0}]

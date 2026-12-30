@@ -74,15 +74,16 @@ const PROPS := [
 ]
 ## Kolejka na egzamin schodzi od drzwi przez plac i skręca na wschód; koniec (QUEUE_END) czeka na fabułę.
 const QUEUE_END := Vector2i(47, 28)
+const EVENING := "candidate_archer_beaten"
 const PEOPLE := [
 	["wakaba_warden", [Vector2i(38, 18)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN], "", ""],
-	["wakaba_archer", [Vector2i(35, 20)], [Vector2i.UP, Vector2i.UP, Vector2i.DOWN], "", ""],
-	["wakaba_axeman", [Vector2i(35, 23)], [Vector2i.UP], "", ""],
-	["wakaba_sash", [Vector2i(35, 26)], [Vector2i.UP, Vector2i.UP, Vector2i.RIGHT], "", ""],
-	["wakaba_miners_child", [Vector2i(36, 29)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP], "", ""],
-	["wakaba_lutist", [Vector2i(39, 28)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", ""],
-	["wakaba_nervous", [Vector2i(42, 28)], [Vector2i.LEFT, Vector2i.RIGHT], "", ""],
-	["wakaba_moss_hood", [Vector2i(45, 27)], [Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP], "", ""],
+	["wakaba_archer", [Vector2i(35, 20)], [Vector2i.UP, Vector2i.UP, Vector2i.DOWN], "", "queue_moved"],
+	["wakaba_axeman", [Vector2i(35, 23)], [Vector2i.UP], "", "queue_moved"],
+	["wakaba_sash", [Vector2i(35, 26)], [Vector2i.UP, Vector2i.UP, Vector2i.RIGHT], "", "queue_moved"],
+	["wakaba_miners_child", [Vector2i(36, 29)], [Vector2i.UP, Vector2i.LEFT, Vector2i.UP], "", "queue_moved"],
+	["wakaba_lutist", [Vector2i(39, 28)], [Vector2i.LEFT, Vector2i.DOWN, Vector2i.LEFT], "", "queue_moved"],
+	["wakaba_nervous", [Vector2i(42, 28)], [Vector2i.LEFT, Vector2i.RIGHT], "", "queue_moved"],
+	["wakaba_moss_hood", [Vector2i(45, 27)], [Vector2i.LEFT, Vector2i.LEFT, Vector2i.UP], "", "queue_moved"],
 	["wakaba_vendor", [Vector2i(26, 21)], [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.DOWN], "", ""],  # przy swoim straganie
 	["wakaba_merchant", [Vector2i(43, 21)], [Vector2i.DOWN, Vector2i.LEFT, Vector2i.DOWN], "", ""],
 	["wakaba_elder", [Vector2i(18, 28)], [Vector2i.UP, Vector2i.RIGHT], "", ""],  # przy ławce, patrzy na przybyszów
@@ -96,6 +97,17 @@ const PEOPLE := [
 	["wakaba_green_dress", [Vector2i(27, 28), Vector2i(33, 27), Vector2i(41, 30)], [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP], "", ""],  # woda ze studni do kolejki
 	["wakaba_porter", [Vector2i(27, 38), Vector2i(34, 36), Vector2i(33, 20)], [Vector2i.RIGHT, Vector2i.UP, Vector2i.UP], "", ""],  # ławki ze składu do Gildii
 	["wakaba_girl", [Vector2i(12, 30), Vector2i(14, 38), Vector2i(20, 40), Vector2i(12, 40)], [], "", ""],
+	# Fabuła egzaminu: kolejka przed dzwonem (do `queue_moved`), wieczór po walkach (od `candidate_archer_beaten`).
+	["wakaba_asebi", [Vector2i(48, 29)], [Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN], "", "queue_moved"],
+	["wakaba_hammer", [Vector2i(51, 30)], [Vector2i.LEFT], "", "queue_moved"],
+	["wakaba_asebi", [Vector2i(33, 28)], [Vector2i.UP, Vector2i.UP, Vector2i.LEFT], EVENING, "asebi_joined"],
+	["wakaba_nervous", [Vector2i(41, 24)], [Vector2i.LEFT, Vector2i.DOWN], EVENING, ""],
+	["wakaba_torika", [Vector2i(38, 24)], [Vector2i.DOWN, Vector2i.RIGHT], EVENING, ""],
+	["wakaba_higan", [Vector2i(22, 25)], [Vector2i.RIGHT, Vector2i.UP], EVENING, ""],
+	["wakaba_miners_child", [Vector2i(38, 29)], [Vector2i.LEFT, Vector2i.UP], EVENING, ""],
+	["wakaba_axeman", [Vector2i(12, 24)], [Vector2i.LEFT, Vector2i.RIGHT], EVENING, ""],
+	["wakaba_archer", [Vector2i(10, 27)], [Vector2i.RIGHT, Vector2i.UP], EVENING, ""],
+	["wakaba_hammer", [Vector2i(7, 26)], [Vector2i.LEFT, Vector2i.UP], EVENING, ""],
 	["wakaba_kid", [Vector2i(12, 40), Vector2i(12, 30), Vector2i(14, 38), Vector2i(20, 40)], [], "", ""],  # goni ją po tej samej pętli
 ]
 const WOODS := [
@@ -143,6 +155,9 @@ func _initialize() -> void:
 	map.report_leaks(start, [west] as Array[Rect2i])
 	print("Przybycie z obozu: ", start, "; pod Gildią: ", GUILD + Vector2i.DOWN, "; koniec kolejki: ", QUEUE_END)
 	map.add_ambience(true)
+	StoryNodes.add_evening(map.root, EVENING)
+	StoryNodes.add_intro(map.root, "wakaba_arrival", "wakaba_reached")
+	StoryNodes.add_intro(map.root, "queue_moved", "queue_moved_seen", "queue_moved")
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()

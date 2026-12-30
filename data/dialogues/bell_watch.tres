@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue.gd" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/wakaba/clerk.png" id="p0"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "BELL_WATCH_1"
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_2"
+sound = "bell_low"
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_3"
+sound = "bell_thin"
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("2_line")
+speaker = "NAME_GUILD_CLERK"
+text = "BELL_WATCH_4"
+portrait = ExtResource("p0")
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_5"
+sound = "bell_deep"
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("2_line")
+speaker = "NAME_GUILD_CLERK"
+text = "BELL_WATCH_6"
+portrait = ExtResource("p0")
+
+[sub_resource type="Resource" id="Line_6"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_7"
+sound = "bell_cut"
+
+[sub_resource type="Resource" id="Line_7"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "BELL_WATCH_8"
+
+[sub_resource type="Resource" id="Line_8"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_9"
+
+[sub_resource type="Resource" id="Line_9"]
+script = ExtResource("2_line")
+text = "BELL_WATCH_10"
+sound = "bell_boom"
+
+[sub_resource type="Resource" id="Line_10"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "BELL_WATCH_11"
+
+[sub_resource type="Resource" id="Line_11"]
+script = ExtResource("2_line")
+speaker = "NAME_GUILD_CLERK"
+text = "BELL_WATCH_12"
+portrait = ExtResource("p0")
+
+[sub_resource type="Resource" id="Line_12"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "BELL_WATCH_13"
+
+[resource]
+script = ExtResource("1_dialogue")
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6"), SubResource("Line_7"), SubResource("Line_8"), SubResource("Line_9"), SubResource("Line_10"), SubResource("Line_11"), SubResource("Line_12")])

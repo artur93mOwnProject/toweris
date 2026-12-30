@@ -63,6 +63,29 @@ def tune(play, notes: str, step: float, level=0.5) -> np.ndarray:
 
 
 # nazwa: (dźwięk, głośność szczytu)
+def bell(note: float, seconds: float, wobble=0.0, thump=0.5) -> np.ndarray:
+    """Dzwon z drewna: ciepły, głuchy, z krótkim stuknięciem i cichymi składowymi, które gasną szybciej niż ton."""
+    t = np.arange(int(seconds * RATE)) / RATE
+    bend = 1 + wobble * np.sin(2 * np.pi * 5.5 * t) * 0.01
+    phase = 2 * np.pi * np.cumsum(note * bend) / RATE
+    tone = sum(level * np.sin(ratio * phase) * np.exp(-fall * t / seconds)
+               for ratio, level, fall in ((1, 1, 4), (0.5, 0.35, 3), (2.02, 0.45, 7), (3.9, 0.2, 14), (6.7, 0.08, 26)))
+    tone *= np.minimum(t / 0.004, 1) * np.minimum((seconds - t) / 0.05, 1)
+    return inst.reverb_loop(np.stack([mix((0, tone, 1), (0, sweep(note * 2.6, note, 0.07, 14), thump))] * 2), 0.25, 1.4)[0]
+
+
+def bells() -> dict:
+    """Głosy dzwonu Hanataki na egzaminie: każdy kandydat brzmi inaczej."""
+    clean = bell(523.3, 1.6)
+    cut = clean[:int(0.42 * RATE)] * np.minimum(np.arange(int(0.42 * RATE), 0, -1) / (0.012 * RATE), 1)
+    answer = mix((0, bell(98, 5, 0, 0), 1), (0.05, bell(196, 5, 0.3, 0), 0.6), (0.4, bell(293.7, 4.4, 0.4, 0), 0.4), (0.8, bell(392, 4, 0.4, 0), 0.3))
+    return {
+        "low": (bell(110, 1.8, 0.8), 0.5), "thin": (bell(880, 1.6, 0.9, 0.2), 0.3), "deep": (bell(146.8, 2.4), 0.5),
+        "cut": (cut, 0.45), "boom": (mix((0, bell(55, 3.4, 0, 1), 1), (0, bell(82.4, 3, 0.3, 1), 0.8), (0, noise(40, 300, 1.2, 4), 0.4)), 0.8),
+        "answer": (answer, 0.6), "silent": (sweep(150, 70, 0.09, 12), 0.35),
+    }
+
+
 def effects() -> dict:
     thud = mix((0, sweep(170, 55, 0.18, 16), 1), (0, noise(200, 2500, 0.1, 34), 0.8))
     chime = tune(inst.bell, "E5:1 G5:1 C6:2", 0.07)
@@ -92,6 +115,7 @@ def effects() -> dict:
         "item": (chime, 0.36),
         "equip": (mix((0, noise(700, 4000, 0.07, 34), 0.7), (0.07, inst.bell(hz("G5"), 0.05)[:int(0.3 * RATE)] * fade(0.3, 13), 0.6)), 0.32),
         "save": (tune(inst.bell, "G5:1 C6:1 E6:2", 0.1), 0.3),
+        **{f"bell_{name}": sound for name, sound in bells().items()},
         "quest": (tune(inst.brass, "G4+E4:1 C5+E4:1 E5+G4+C5:4", 0.13, 0.4), 0.42),
         "level_up": (tune(inst.brass, "C5+E4:1 C5+E4:1 C5+E4:1 E5+G4:2 D5+G4:1 G5+C5+E5:5", 0.11, 0.4), 0.46),
         "victory": (tune(inst.brass, "G4+E4:1 G4+E4:1 G4+E4:1 C5+G4+E4:3 Bb4+F4+D4:3 D5+G4+B4:2 E5+C5+G4:7", 0.12, 0.4), 0.5),

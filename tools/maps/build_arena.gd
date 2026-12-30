@@ -51,6 +51,10 @@ const CROWD := [
 	["wakaba_fan_maid", Vector2i(4, 16), [Vector2i.RIGHT], []],  # przy ławkach po bokach
 	["wakaba_fan_grandpa", Vector2i(5, 21), [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.UP], []],
 	["wakaba_fan_aunt", Vector2i(40, 16), [Vector2i.LEFT], []],
+	# Fabuła egzaminu: rywale na środku ringu i Asebi przy linie.
+	["wakaba_hammer", OPPONENT, [Vector2i.DOWN], [], "ring_open", "candidate_hammer_beaten"],
+	["arena_red_hood", OPPONENT, [Vector2i.DOWN], [], "ring_break", ""],
+	["arena_asebi", Vector2i(26, 20), [Vector2i.UP, Vector2i.LEFT], [], "ring_open", "candidate_archer_beaten"],
 	["wakaba_fan_tiny", Vector2i(39, 21), [Vector2i.LEFT, Vector2i.UP], []],
 ]
 const WOODS := [
@@ -92,6 +96,7 @@ func _initialize() -> void:
 	map.report_leaks(start, [south] as Array[Rect2i])
 	print("Przybycie z Gildii: ", start, "; miejsce przeciwnika: ", OPPONENT)
 	map.add_ambience(true)
+	StoryNodes.add_evening(map.root, "candidate_archer_beaten")
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()
@@ -105,7 +110,7 @@ func _add_stands(map: HillMapBuilder) -> void:
 	for prop: Array in PROPS:
 		_add_in_view(map, prop[0], prop[1])
 	for person: Array in CROWD:
-		map.add_person([person[0], [person[1]], person[2], "", ""])
+		map.add_person([person[0], [person[1]], person[2], person[4] if person.size() > 4 else "", person[5] if person.size() > 5 else ""])
 		var reach: Array[Vector2i] = []
 		reach.assign(person[3])
 		map.root.get_child(-1).set("reach_cells", reach)

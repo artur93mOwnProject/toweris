@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/scene_actor.gd" id="1_actor"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/asebi_frames.tres" id="2_frames"]
-[ext_resource type="Texture2D" path="res://assets/sprites/candidates/teal_boy_south.png" id="3_sprite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asebi/south.png" id="3_sprite"]
 [ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="4_shadow"]
 
 [node name="Asebi" type="Node2D"]

@@ -59,8 +59,11 @@ func test_talk_rule_flag_is_enough() -> void:
 	assert_eq(party.size(), 2)
 
 
-func test_nothing_in_the_game_brings_asebi_yet() -> void:
-	for dir: String in ["res://data/talks/", "res://data/quests/", "res://data/intro/"]:
-		for file in ResourceLoader.list_directory(dir):
-			if file.ends_with(".tres"):
-				assert_false(FileAccess.get_file_as_string(dir + file).contains(ASEBI.join_flag), file)
+func test_only_the_list_of_pairs_brings_asebi() -> void:
+	var bringing: Array[String] = []
+	for file in ResourceLoader.list_directory("res://data/talks/"):
+		if file.ends_with(".tres"):
+			for rule in (load("res://data/talks/" + file) as Talk).rules:
+				if rule.sets_flag == ASEBI.join_flag:
+					bringing.append(file)
+	assert_eq(bringing, ["wakaba_notice.tres"] as Array[String])

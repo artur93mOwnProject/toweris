@@ -29,10 +29,16 @@ const FOOTPRINTS := {
 const PIECE_TALKS := {"bookshelf_left": "guild_shelf", "bookshelf_right": "guild_shelf", "round_table": "guild_table"}
 const BANNERS: Array[Vector2i] = [Vector2i(9, 3), Vector2i(14, 3)]
 const CLERK := ["wakaba_clerk", Vector2i(5, 4)]  ## za ladą, rozmowa przez blat
+## Postacie: [scena, kratka, spojrzenia, jest od flagi, znika od flagi].
 const PEOPLE := [
-	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT]],
-	["wakaba_straw_hat", Vector2i(7, 10), [Vector2i.RIGHT]],
-	["wakaba_red_hood", Vector2i(17, 11), [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN]],
+	["guild_asebi", Vector2i(15, 8), [Vector2i.LEFT, Vector2i.DOWN], "queue_moved", "candidate_archer_beaten"],
+	["wakaba_nervous", Vector2i(8, 12), [Vector2i.RIGHT, Vector2i.UP], "queue_moved", "candidate_archer_beaten"],
+	["wakaba_hammer", Vector2i(17, 13), [Vector2i.LEFT, Vector2i.UP], "queue_moved", "ring_open"],
+	["wakaba_torika", Vector2i(15, 5), [Vector2i.DOWN, Vector2i.LEFT], "queue_moved", "candidate_archer_beaten"],
+	["wakaba_higan", Vector2i(18, 7), [Vector2i.LEFT, Vector2i.DOWN], "queue_moved", "candidate_archer_beaten"],
+	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT], "", ""],
+	["wakaba_straw_hat", Vector2i(7, 10), [Vector2i.RIGHT], "", ""],
+	["wakaba_red_hood", Vector2i(17, 11), [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN], "", "ring_break"],
 ]
 
 
@@ -52,7 +58,11 @@ func _initialize() -> void:
 	for person: Array in PEOPLE:
 		var looks: Array[Vector2i] = []
 		looks.assign(person[2])
-		map.add_object(NPC % person[0], person[1]).set("looks", looks)
+		var node := map.add_object(NPC % person[0], person[1])
+		node.set("looks", looks)
+		node.set("appears_with", person[3])
+		node.set("leaves_with", person[4])
+	StoryNodes.add_walk_away(map.root, BELL, "bell_answers", "bell_answer", "bell_struck", "bell_rang")
 	map.add_exit("ExitWakaba", FRONT_DOOR, WAKABA_MAP, WAKABA_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitArena", BACK_DOOR, ARENA_MAP, ARENA_ARRIVAL, Vector2i.UP)
 	map.add_hero(ARRIVAL)

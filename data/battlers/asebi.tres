@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BattlerStats" format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/candidates/teal_boy_west.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asebi/west.png" id="2_tex"]
 [ext_resource type="SpriteFrames" path="res://data/sprites/asebi_frames.tres" id="3_menu"]
 [ext_resource type="PackedScene" path="res://scenes/battle/party/asebi.tscn" id="4_fighter"]
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="5_skill"]

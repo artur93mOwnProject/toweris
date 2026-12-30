@@ -6,4 +6,5 @@
 script = ExtResource("1_quest")
 active_flag = "boar_rewarded"
 done_flag = "capital_reached"
+outrun_by = "wakaba_reached"
 goal_text = "QUEST_CAPITAL_GOAL"

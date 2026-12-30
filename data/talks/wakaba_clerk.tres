@@ -2,12 +2,46 @@
 
 [ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
 [ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
-[ext_resource type="Resource" path="res://data/dialogues/wakaba_clerk.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/clerk_later.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/clerk_ring.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/clerk_bell.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/clerk_sign.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/clerk_wait.tres" id="r4"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
+requires_flags = Array[String](["ring_open"])
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["bell_rang"])
+marker = 1
+sets_flag = "ring_open"
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["bell_struck"])
+marker = 1
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+requires_flags = Array[String](["exam_signed"])
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
+requires_flags = Array[String](["queue_moved"])
+marker = 1
+sets_flag = "exam_signed"
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r4")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5")])

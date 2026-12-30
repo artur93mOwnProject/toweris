@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/red_beaten.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/red_challenge.tres" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/candidate_archer.tscn" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/red_after.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/red_lost.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/dialogues/wakaba_red_hood.tres" id="r5"]
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r0")
+requires_flags = Array[String](["candidate_archer_beaten"])
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["ring_break"])
+marker = 1
+duel = ExtResource("r2")
+after_duel = ExtResource("r3")
+duel_lost = ExtResource("r4")
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r5")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2")])
