@@ -4,14 +4,14 @@ extends Panel
 
 signal closed
 
-const LIST_RECT := Rect2(110, 46, 260, 178)
-const SHEET_RECT := Rect2(22, 24, 436, 222)  ## ściąga ma trzy kolumny
+const LIST_RECT := Rect2(110, 36, 260, 200)
+const LIST := Rect2(10, 32, 240, 156)
+const SHEET_RECT := Rect2(8, 24, 464, 222)  ## ściąga ma trzy kolumny
 const PADDING := Vector2(18, 8)
-const CURSOR := "> "
-const NO_CURSOR := "   "
 
 var _cursor := MenuCursor.new()
-var _labels: Array[Label] = []
+var _back: StripedPanel
+var _list: IconList
 var _heading: Label
 var _sheet: ControlsSheet  ## otwarta ściąga; null = lista
 
@@ -28,11 +28,10 @@ func _ready() -> void:
 	_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_heading)
 	_place(LIST_RECT)
-	for i in _cursor.count:
-		var label := UiStyle.make_label("")
-		label.position = PADDING + Vector2(0, UiStyle.LINE_HEIGHT * (i + 1.5))
-		add_child(label)
-		_labels.append(label)
+	_back = StripedPanel.new(LIST, _cursor.count, IconList.ROW_HEIGHT)
+	add_child(_back)
+	_list = IconList.new(LIST.position + Vector2.ONE, LIST.size.x - 2.0, _cursor.count)
+	add_child(_list)
 	_refresh()
 
 
@@ -73,8 +72,8 @@ func _show_sheet(open: bool) -> void:
 		_sheet = null
 	_place(SHEET_RECT if open else LIST_RECT)
 	_heading.visible = not open
-	for label in _labels:
-		label.visible = not open
+	_back.visible = not open
+	_list.visible = not open
 
 
 func _place(rect: Rect2) -> void:
@@ -84,10 +83,13 @@ func _place(rect: Rect2) -> void:
 
 func _refresh() -> void:
 	_heading.text = tr("TITLE_OPTIONS")
-	for i in _labels.size():
-		var active := i == _cursor.index
-		var text := tr("SYSTEM_BACK") if i == _labels.size() - 1 else tr("SYSTEM_CONTROLS")
-		if i < SettingRows.ALL.size():
-			text = SettingRows.text(SettingRows.ALL[i])
-		_labels[i].text = (CURSOR if active else NO_CURSOR) + text
-		UiStyle.paint_choice(_labels[i], active)
+	var entries: Array[IconList.Entry] = []
+	for setting in SettingRows.ALL:
+		entries.append(IconList.Entry.new(_icon(SettingRows.ICONS[setting]), SettingRows.title(setting), SettingRows.value(setting)))
+	entries.append(IconList.Entry.new(_icon("controls"), tr("SYSTEM_CONTROLS")))
+	entries.append(IconList.Entry.new(_icon("quit_game"), tr("SYSTEM_BACK")))
+	_list.show_entries(entries, _cursor.index)
+
+
+func _icon(file: String) -> Texture2D:
+	return load(SystemPage.ICONS % file)

@@ -10,10 +10,12 @@ const ROWS: Array[Array] = [
 	["CONTROLS_MAP", "map"], ["CONTROLS_CRUX", "crux"], ["CONTROLS_RANK", "rank"], ["CONTROLS_FLEE", "flee"],
 	["CONTROLS_SPEED", "speed"], ["CONTROLS_SLOW", "slow"], ["CONTROLS_SCREEN", "screen"],
 ]
+const TABLE := Rect2(-6, UiStyle.LINE_HEIGHT - 1.0, 440, UiStyle.LINE_HEIGHT * 11 + 2.0)  ## tło pod wierszami
 const HEIGHT := UiStyle.LINE_HEIGHT * 12
 
 
 func _ready() -> void:
+	add_child(StripedPanel.new(TABLE, ROWS.size()))
 	for column in COLUMNS.size():
 		_add(tr(HEADERS[column]), column, 0, UiStyle.COLOR_INK_HIGHLIGHT)
 	for i in ROWS.size():

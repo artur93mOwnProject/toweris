@@ -443,6 +443,7 @@
 - **Plan od stolicy do końca pierwszego poziomu zatwierdzony w całości** (propozycja AI, zatwierdzona): stolica Wakaba, trzy części egzaminu, „Las w pniu”, boss Kabuto, pierwsza strona dziennika, przeskok czasu po pierwszym poziomie, amulet Tomy zwalnia miejsce Przypinki. Zamyka to otwarte pytania o te sprawy.
 
 ## 2026-12-31 (gałąź `exam`: egzamin, część 1, walka i menu)
+- **Wygląd Wakaby** (projektant, 2026-12-30): nad ulicami girlandy z liści tych, którzy wyruszyli na szczyt, plac egzaminu w kręgu korzeni, dzwon na plastrze pnia w Gildii.
 - **Wszystko nad głowami postaci jest w ramkach, każdy znak ma swój symbol** (projektant): w walce spokojny zamiar, groźny cios, przełamanie i osłona, na mapie cel główny, poboczny, oddanie zadania, walka, odpoczynek i nowina.
 - **Na ciosy wrogów odpowiada się różnie, nie tylko Obroną** (projektant). Nietoperz i chrząszcz: Obrona już nie wystarcza, zamach przerywa mocny cios. [?] Liczby: nietoperz 18–20, chrząszcz 21–23 obrażeń.
 - **Menu, umiejętności i kupowanie mają wyglądać jak w dużej produkcji** (projektant), a całe menu trzyma się stylu ekranu umiejętności (projektant). Każda umiejętność i każdy przedmiot ma ikonę na kolorowym kafelku, każda rzecz ma kartę ze wstążką w swoim kolorze, a nowa umiejętność swoją scenę.
@@ -450,3 +451,8 @@
 - [?] **Fabuła części 1:** kandydat z młotem to brat brodatego zamordowanego w obozie; nerwowy chłopak nazywa się Suzu; pary dobiera się po głosie dzwonu (najgłębszy z najcieńszym: Torika i Suzu, najgłośniejszy z milczącym: Asebi i bohater); Torika mówi o Suzu „wróci w jednym kawałku”, a wieczorem stoi przy nim Higan.
 - [?] **Przegrana próba uczy:** poniżej 7. poziomu daje 25 PD, żeby nikt nie utknął w Wakabie. Próbę można powtarzać od razu.
 - [?] Bohater mówi w Gildii o morderstwie w obozie i o czerwonym płatku.
+- **Mapy do kupienia** (pomysł projektanta): bardzo drogie mapy odkrywają ukryte miejsca, jaskinie i znajdźki, żeby zdobywane złoto dużo znaczyło.
+  - [?] Mapa nie pokazuje kropki, tylko rysunek miejsca albo zagadkę; gracz sam musi je rozpoznać.
+  - [?] W ukrytym miejscu zawsze jest coś, czego nie da się kupić: umiejętność, przypinka, ślad ojca albo wymagający boss. Nigdy samo złoto.
+  - [?] Mapy nie są potrzebne do głównej fabuły.
+  - [?] Sprzedaje je kartograf w Wakabie; pierwsza mapa prowadzi do źródła na mapie świata. Ceny po policzeniu, ile złota gracz naprawdę zarabia.

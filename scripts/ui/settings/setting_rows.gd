@@ -18,11 +18,6 @@ const TEXTS: Dictionary[Setting, String] = {
 const VALUE := "< %s >"
 
 
-## Cały wiersz: „Muzyka: < 7 >”.
-static func text(setting: Setting) -> String:
-	return "%s: %s" % [title(setting), value(setting)]
-
-
 static func title(setting: Setting) -> String:
 	return _tr(TEXTS[setting])
 

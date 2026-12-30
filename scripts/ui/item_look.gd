@@ -6,12 +6,13 @@ extends RefCounted
 
 const SIDE := 18
 const STORY := Color("d9a23a")
+const WEAR := Color("cfa676")  ## jasna skóra, żeby ciemne buty i czapka się odcinały
 const SLOT_COLORS := {
 	Item.Slot.WEAPON: Petal.COLORS[Petal.Kind.BLADE],
 	Item.Slot.SHIELD: Petal.COLORS[Petal.Kind.SHIELD],
-	Item.Slot.HELMET: Petal.COLORS[Petal.Kind.ROOT],
-	Item.Slot.ARMOR: Petal.COLORS[Petal.Kind.ROOT],
-	Item.Slot.BOOTS: Petal.COLORS[Petal.Kind.ROOT],
+	Item.Slot.HELMET: WEAR,
+	Item.Slot.ARMOR: WEAR,
+	Item.Slot.BOOTS: WEAR,
 	Item.Slot.BADGE: Petal.COLORS[Petal.Kind.THORN],
 }
 

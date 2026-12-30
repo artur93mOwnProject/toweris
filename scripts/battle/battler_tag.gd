@@ -25,7 +25,7 @@ const INTENT_FRAMES := {
 }
 const INTENT_GAP := 10  ## środek dymka tyle pikseli za paskiem HP
 const TIP_ABOVE_HEAD := 6  ## czubek ogonka względem znacznika: tuż nad głową
-const TIP_BESIDE_BAR := 16  ## obok paska dymek stoi niżej, żeby nie zasłaniał nazwy
+const TIP_BESIDE_BAR := 32  ## obok paska dymek stoi przy tułowiu, żeby nie zasłaniał nazwy swojej ani sąsiada
 const GUARD_STEP := 16  ## dymek pancerza tyle pikseli za dymkiem zamiaru
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)

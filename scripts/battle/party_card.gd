@@ -4,7 +4,7 @@ extends Panel
 ## obronie, przy truciźnie jej ikona i liczba tur do końca, znak ostrzegawczy, gdy celuje w nią mocny cios. Postać, która teraz wybiera, ma złote imię.
 
 const SIZE := Vector2(156, 50)
-const COMPACT_SIZE := Vector2(156, 29)  ## przy kilku osobach: imię po lewej, paski obok, żeby karty nie zasłaniały walczących
+const COMPACT_SIZE := Vector2(168, 29)  ## przy kilku osobach: imię po lewej, paski obok, żeby karty nie zasłaniały walczących
 const BAR_HEIGHT := 4
 const LABEL_RISE := 8  ## napis tyle pikseli nad paskiem: środek wielkich liter na wysokości paska
 const COLOR_POISON := Color("9b5fc0")  ## pasek HP otrutego
@@ -41,8 +41,8 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel", UiStyle.window_style())
 	size = size_for(_compact)
 	var bar := _bar_rect(0)
-	var value_x := 116.0 if _compact else 98.0
-	var label_x := 50.0 if _compact else 8.0
+	var value_x := 128.0 if _compact else 98.0
+	var label_x := 62.0 if _compact else 8.0
 	_name = _label(Vector2(8, 1))
 	_hp = _label(Vector2(value_x, bar.position.y - LABEL_RISE))
 	_sp = _label(Vector2(value_x, _bar_rect(1).position.y - LABEL_RISE))
@@ -85,7 +85,7 @@ func _draw() -> void:
 
 ## Pasek nr `row` (0 = HP, 1 = SP): z odstępem od napisu „HP”/„SP”.
 func _bar_rect(row: int) -> Rect2:
-	return Rect2(68, 9 + row * 11, 44, BAR_HEIGHT) if _compact else Rect2(26, 24 + row * 14, 66, BAR_HEIGHT)
+	return Rect2(80, 9 + row * 11, 44, BAR_HEIGHT) if _compact else Rect2(26, 24 + row * 14, 66, BAR_HEIGHT)
 
 
 func _bar(row: int, part: float, color: Color) -> void:

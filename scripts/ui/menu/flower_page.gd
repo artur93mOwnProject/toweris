@@ -176,6 +176,9 @@ func _empty_text(petal_name: String, stage_name: String) -> String:
 func _build() -> void:
 	_header = UiStyle.make_label("")
 	_header.position = Vector2(INFO.position.x, INFO.position.y - UiStyle.LINE_HEIGHT)  # nad opisem, z dala od nazw płatków
+	_header.size.x = INFO.size.x
+	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_header.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # z imieniem jest dłuższy: rośnie w lewo, nie na ramkę
 	add_child(_header)
 	_view = SkillFlowerView.new()
 	_view.user = _user
