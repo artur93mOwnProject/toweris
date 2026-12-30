@@ -10,7 +10,8 @@ extends SceneTree
 ##      (tylko awans leczy, jak w grze),
 ##   3. rozdział Kohaku: walki na drodze, nocleg, walki w sztolni i Stary Odyniec (jaki poziom ma wtedy gracz i czy wygra),
 ##   4. Starego Odyńca dla graczy, którzy przegapiają część zapowiedzi,
-##   5. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
+##   5. dwie próby kandydatów na poziomach, z którymi gracz kończy demo: uważny gracz, roztargniony i style, które mają przegrać,
+##   6. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
 
 const TABLE_PATH := "res://data/encounters/region_1.tres"  ## wczytywana po starcie: sceny potworów używają autoloadu Game
 const SLIME := preload("res://data/battlers/slime.tres")
@@ -39,6 +40,19 @@ const STYLES := {
 	BattleSim.Style.READ_SKILL: "czyta+cl",
 }
 const CARES: Array[float] = [0.4, 0.6, 0.8, 1.0]  ## gracz roztargniony … gracz, który się nie myli
+const TRIALS := [preload("res://data/battlers/candidate_hammer.tres"), preload("res://data/battlers/candidate_archer.tres")]
+const TRIAL_LEVELS: Array[int] = [5, 6, 7]
+const TRIAL_PLAYERS := {  ## kto próbuje: [styl, jaką część zapowiedzi zauważa]
+	"uważny": [BattleSim.Style.SAVE_SKILL, 1.0],
+	"zauważa 80%": [BattleSim.Style.SAVE_SKILL, 0.8],
+	"zauważa 60%": [BattleSim.Style.SAVE_SKILL, 0.6],
+	"atak": [BattleSim.Style.ATTACK, 1.0],
+	"cleave": [BattleSim.Style.SPAM, 1.0],
+	"tylko obrona": [BattleSim.Style.ALWAYS_BRACE, 1.0],
+	"tylko mocne": [BattleSim.Style.ALWAYS_STRONG, 1.0],
+}
+const SHOP_GEAR: Array[Item] = [preload("res://data/items/wooden_shield.tres"), preload("res://data/items/leather_cap.tres"),
+	preload("res://data/items/leather_jerkin.tres"), preload("res://data/items/leather_boots.tres")]
 const LEVELS := 4
 const DEFAULT_FIGHTS := 1000
 const SEED := 11
@@ -61,6 +75,7 @@ func _initialize() -> void:
 	_chapter()
 	_hollow()
 	_boss()
+	_trials()
 	_fire()
 	quit()
 
@@ -185,6 +200,24 @@ func _boss() -> void:
 				cells.append(" ".join(CAVE_LEVELS[-1].map(func(level: int) -> String: return _boss_wins(style, level, health))))
 			print(_row("%s, HP %d%%" % [STYLES[style], roundi(health * 100.0)], cells))
 	_sim.care = 1.0
+
+
+## Próby kandydatów: sam bohater, bez przedmiotów, od pełnego zdrowia.
+func _trials() -> void:
+	for stats: BattlerStats in TRIALS:
+		print("\nPRÓBA %s (%d walk): %% wygranych" % [_names([stats]), _fights])
+		print(_row("", TRIAL_PLAYERS.keys()))
+		for level in TRIAL_LEVELS:
+			for dressed: bool in [false, true]:
+				_sim.gear.assign(SHOP_GEAR if dressed else [])
+				var cells: Array[String] = []
+				for player: Array in TRIAL_PLAYERS.values():
+					_sim.rng.seed = SEED
+					_sim.care = player[1]
+					cells.append(_percent(roundi(_sim.win_rate([stats], player[0], level, _fights) * _fights), _fights))
+				print(_row("poz. %d%s" % [level, " + sklep" if dressed else ""], cells))
+	_sim.care = 1.0
+	_sim.gear.clear()
 
 
 func _boss_wins(style: BattleSim.Style, level: int, health: float) -> String:

@@ -28,7 +28,8 @@ enum Marker { NONE, QUEST, TURN_IN, PICKUP }
 ## Pojedynek zaraz po rozmowie: postać staje do walki jako ten potwór, a potem wraca na swoje miejsce.
 ## Wygraną zapamiętuje Monster.defeat_flag; ucieczka i przegrana niczego nie zmieniają.
 @export var duel: PackedScene
-@export var after_duel: Dialogue  ## kwestia po pojedynku, bez względu na wynik
+@export var after_duel: Dialogue  ## kwestia po pojedynku; bez `duel_lost` niezależna od wyniku
+@export var duel_lost: Dialogue  ## kwestia po przegranym pojedynku (próba do powtórzenia)
 @export var passes_night := false  ## ekran gaśnie i jest rano: `sets_flag` ustawia się dopiero w ciemności (Game.pass_night)
 @export var chapter_end := ""  ## klucz tytułu planszy końca rozdziału (np. CHAPTER_END_PROLOGUE); pusty = nic
 
@@ -42,6 +43,11 @@ func applies(context: TalkContext) -> bool:
 		if context.has_flag(flag):
 			return false
 	return requires_equipped == null or context.is_equipped(requires_equipped)
+
+
+## Kwestia po pojedynku (null = cisza).
+func words_after_duel(won: bool) -> Dialogue:
+	return duel_lost if duel_lost and not won else after_duel
 
 
 ## Czy ta rozmowa kończy zadanie albo rozdział (wtedy gra robi autozapis).

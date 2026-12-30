@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/candidates/green_shirt_east.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/candidate_hammer_frames.tres" id="3_frames"]
+[ext_resource type="Resource" path="res://data/moves/candidate_hammer.tres" id="4_move"]
+
+[resource]
+script = ExtResource("1_stats")
+is_boss = true
+display_name = "NAME_CANDIDATE_HAMMER"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("3_frames")
+heavy = ExtResource("4_move")
+max_hp = 100
+attack = 5
+damage_min = 4
+damage_max = 6
+defense = 4
+magic_defense = 2
+speed = 4
+luck = 2
+xp_reward = 0

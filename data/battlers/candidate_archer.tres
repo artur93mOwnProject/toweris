@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/candidates/red_hood_east.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/candidate_archer_frames.tres" id="3_frames"]
+[ext_resource type="Resource" path="res://data/moves/candidate_knife.tres" id="4_knife"]
+[ext_resource type="Resource" path="res://data/moves/candidate_arrow.tres" id="5_arrow"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="6_move"]
+
+[resource]
+script = ExtResource("1_stats")
+is_boss = true
+display_name = "NAME_CANDIDATE_RED_HOOD"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("3_frames")
+heavy = ExtResource("4_knife")
+other_heavies = Array[ExtResource("6_move")]([ExtResource("5_arrow")])
+max_hp = 130
+attack = 3
+damage_min = 4
+damage_max = 6
+defense = 3
+magic_defense = 3
+speed = 10
+luck = 8
+xp_reward = 0
