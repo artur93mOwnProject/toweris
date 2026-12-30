@@ -759,7 +759,7 @@ WAKABA_STRAW_HAT_1,I walked here for nineteen days. I can wait nineteen more min
 WAKABA_RED_HOOD_1,It's only a bell. That's what I keep telling my hands.,To tylko dzwon. Ciągle powtarzam to swoim rękom.
 WAKABA_VENDOR_1,Buns for the candidates! Nobody passes on an empty stomach!,Bułki dla kandydatów! Z pustym brzuchem nikt jeszcze nie zdał!
 WAKABA_MERCHANT_1,Three hundred scarves sold since morning. Everyone wants to look like a Cruxer.,Od rana sprzedałem trzysta szali. Każdy chce wyglądać jak Cruxer.
-WAKABA_ELDER_1,Every year the young come here for their Leaf. That is why the city is called Wakaba: young leaves.,Co roku młodzi przychodzą tu po swój Liść. Dlatego miasto nazywa się Wakaba: młode liście.
+WAKABA_ELDER_1,Every year the young come here for their Leaf. That is why the city is called Wakaba: young leaves.,"Co roku młodzi przychodzą tu po swój Liść. Dlatego miasto nazywa się Wakaba: młode liście."
 WAKABA_GREEN_DRESS_1,I bring water to the queue. Nobody wants to lose their place for a drink.,Noszę wodę do kolejki. Nikt nie chce stracić miejsca dla jednego łyka.
 WAKABA_PORTER_1,The Guild ordered more benches. Watch your toes!,Gildia zamówiła więcej ławek. Uwaga na palce!
 WAKABA_KID_1,I'm a Cruxer and she's the monster!,"Ja jestem Cruxerem, a ona potworem!"
@@ -773,7 +773,7 @@ WAKABA_MASON_1,I laid this square stone by stone. Please don't duel on it.,Uło�
 WAKABA_CAT_1,Mrrrp.,Mrrau.
 WAKABA_WARDEN_1,"Candidates in line, spectators to the ring behind the Guild.","Kandydaci do kolejki, widzowie na plac za Gildią."
 WAKABA_CLERK_1,"Name, age, home town. And please don't lean on the bell.","Imię, wiek, skąd pochodzisz. I proszę nie opierać się o dzwon."
-WAKABA_RING_WARDEN_1,The ring is through this door. Mind the step.,Plac jest za tymi drzwiami. Uwaga na próg.
+WAKABA_RING_WARDEN_1,"The ring is through this door: one old root, cut flat. Our bell was carved from the same wood.","Ring jest za tymi drzwiami: jeden stary korzeń, ścięty na płasko. Nasz dzwon jest z tego samego drewna."
 WAKABA_FAN_APRON_1,I left the bread in the oven for this.,Zostawiłam dla tego chleb w piecu.
 WAKABA_FAN_SHAWL_1,I haven't missed a single exam in fifty years.,Od pięćdziesięciu lat nie opuściłam ani jednego egzaminu.
 WAKABA_FAN_BOY_1,"When I grow up, I'll stand in there. Not here. In THERE!","Jak urosnę, będę stał tam. Nie tu. TAM!"
@@ -791,5 +791,4 @@ GUILD_BELL_1,"A bell carved out of Hanataka's wood. It's still warm, like a tree
 GUILD_SHELF_1,"Lists of candidates, year after year. These books are thicker than my arm.","Spisy kandydatów, rok po roku. Te księgi są grubsze niż moja ręka."
 GUILD_TABLE_1,Blank forms. Someone has drawn a cat on the top one.,Puste formularze. Na pierwszym ktoś narysował kota.
 LOCKED_WAKABA_ROAD_1,The camp is behind me. The exam is right here. I'm not turning back.,"Obóz mam za sobą, a egzamin przed sobą. Nie zawracam."
-LOCKED_WAKABA_HOUSE_1,Nobody's home. Everyone must be watching the exam.,Nikogo nie ma. Pewnie wszyscy oglądają egzamin.
-LOCKED_WAKABA_SHOP_1,"A note on the door: ""Back after the exam.""","Kartka na drzwiach: ""Wracam po egzaminie."""
+WAKABA_MAST_1,"Cloth leaves on strings, a name on every one. One for each candidate who ever passed. There's still room.","Liście z płótna na sznurach, na każdym imię. Po jednym za każdego, kto kiedyś zdał. Jest jeszcze miejsce."

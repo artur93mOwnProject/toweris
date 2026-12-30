@@ -1,5 +1,6 @@
 extends SceneTree
-## Buduje plac egzaminu za Gildią (scenes/world/arena.tscn): ubity owal pod pniem Hanataki, szeroki na walkę w poziomie
+## Buduje plac egzaminu za Gildią (scenes/world/arena.tscn): ring na jednym starym korzeniu Hanataki,
+## ściętym na płasko (widać słoje), szeroki na walkę w poziomie
 ## i głęboki na walkę w pionie (BattleFormation), a za płotem widownia. Walki kandydatów dochodzą osobno:
 ## na OPPONENT nic nie stoi. Wyjście: południe = tylne drzwi sali Gildii (build_guild.gd).
 ##
@@ -20,6 +21,7 @@ const TRUNK := [[Vector2(22, -5), Vector2(34, 8)]]
 const TRUNK_AXES := [[[Vector2(22, 10), Vector2(22, 0), Vector2(22, -20)], 56.0, 50.0]]
 const RING_CENTER := Vector2i(22, 16)  ## wierzchołki
 const RING_RADIUS := Vector2i(16, 5)
+const RING_PICTURE := "res://assets/objects/wakaba/root_ring.png"
 const OPPONENT := Vector2i(22, 15)  ## tu stanie przeciwnik; bohater podchodzi z dołu
 const ENTRANCE: Array[Vector2i] = [Vector2i(22, 34), Vector2i(22, 27), Vector2i(22, 20)]
 const ENTRANCE_WIDTH := 3.0
@@ -75,6 +77,8 @@ func _initialize() -> void:
 	map.settle_paths()
 	map.paint_ground()
 	PlacePainting.dress(map, "arena", TRUNK_AXES)
+	var picture: Vector2 = (load(RING_PICTURE) as Texture2D).get_size()
+	map.add_floor_picture("RootRing", RING_PICTURE, (Vector2(RING_CENTER * Grid.TILE_SIZE) - picture / 2.0).round())
 	_add_stands(map)
 	map.reserve(Rect2i(RING_CENTER - RING_RADIUS, RING_RADIUS * 2))  # dookoła ringu nic nie rośnie
 	var south := map.edge_area(Vector2i.DOWN)

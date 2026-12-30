@@ -1,6 +1,6 @@
 extends TestCase
 ## Stolica Wakaba, sala Gildii i plac egzaminu: przejścia tam i z powrotem, dojście do dzwonu i tablicy, miejsce na walki
-## w poziomie i w pionie, domy z drzwiami, tłumaczenia. Demo kończy się tam, gdzie dotąd.
+## w poziomie i w pionie, drzwi tylko tam, gdzie da się wejść, tłumaczenia. Demo kończy się tam, gdzie dotąd.
 
 const WAKABA := "res://scenes/world/wakaba.tscn"
 const GUILD := "res://scenes/world/guild.tscn"
@@ -82,17 +82,29 @@ func test_capital_is_bigger_and_busier_than_kohaku() -> void:
 	assert_true(here > _maps[KOHAKU].get_children().filter(now).size(), "mieszkańców: %d" % here)
 
 
-## Do każdych drzwi, do których da się podejść, prowadzi przejście: otwarte albo zamknięte z wyjaśnieniem.
-func test_no_door_is_silent() -> void:
+## Drzwi widać tylko tam, gdzie da się wejść: każdy otwór w ścianie w zasięgu bohatera to otwarte przejście.
+func test_every_door_can_be_entered() -> void:
 	var reach := _reach(WAKABA)
-	var doors := {}
+	var open := {}
 	for child: Node in _maps[WAKABA].get_children():
 		if child is MapExit:
 			assert_true(not child.is_locked() or child.locked_dialogue != null, "%s milczy" % child.name)
-			doors[Grid.to_cell(child.position)] = true
+			if not child.is_locked():
+				open[Grid.to_cell(child.position)] = true
 	for child: Node in _maps[WAKABA].get_children():
 		if child is MapObject and not child.openings.is_empty() and reach.has(child.cell + Vector2i.DOWN):
-			assert_true(doors.has(child.cell), "%s: pusty otwór w ścianie" % child.name)
+			assert_true(open.has(child.cell), "%s: drzwi, które nic nie otwierają" % child.name)
+
+
+## Obrazy na ziemi leżą pod postaciami, a girlandy nad nimi.
+func test_garlands_hang_over_and_ring_lies_under_people() -> void:
+	assert_true((_maps[WAKABA].get_node("LeafMast/Garlands") as Sprite2D).z_index > 0, "girlandy nad głowami")
+	for pair: Array in [[WAKABA, "GarlandsShadow"], [ARENA, "RootRing"]]:
+		var picture := _maps[pair[0]].get_node(pair[1]) as Sprite2D
+		assert_eq(picture.position, Vector2.ZERO, "%s sortuje się pod postaciami" % picture.name)
+		assert_eq(picture.z_index, 0)
+	var ring := _maps[ARENA].get_node("RootRing") as Sprite2D
+	assert_true(Rect2(ring.offset, ring.texture.get_size()).has_point(Grid.to_position(OPPONENT)), "przeciwnik stoi na ringu")
 
 
 func test_ring_fits_fights_across_and_along() -> void:

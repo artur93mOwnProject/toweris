@@ -1,6 +1,8 @@
 extends SceneTree
 ## Buduje stolicę Wakaba (scenes/world/wakaba.tscn), miasto u stóp Hanataki: na północy pień drzewa, przed nim budynek
 ## Gildii i brukowany plac z kolejką na egzamin, dookoła ulice z domami; południowe kamienice wystają zza brzegu mapy.
+## Pomysł miejsca: „młode liście”. Z masztu na placu rozchodzą się girlandy, jeden liść za każdego, kto zdał egzamin.
+## Drzwi ma tylko budynek, do którego da się wejść; domy bez wnętrz stoją tyłem (make_wakaba.py).
 ## Wyjścia: drzwi Gildii = sala (build_guild.gd), zachód = droga do obozu (zamknięta: obóz nadal kończy demo).
 ## Scenka stolicy z końca dema (build_capital.gd) to osobna scena; stąd tylko bruk i kandydaci.
 ##
@@ -22,8 +24,6 @@ const GUILD_ARRIVAL := Vector2i(11, 14)  ## tuż za drzwiami (build_guild.gd)
 const CAMP_MAP := "res://scenes/world/camp.tscn"
 const CAMP_ARRIVAL := Vector2i(38, 16)  ## przy wschodnim brzegu obozu (build_camp.gd wypisuje tę kratkę)
 const LOCKED_ROAD := "res://data/dialogues/locked_wakaba_road.tres"
-const LOCKED_HOUSE := "res://data/dialogues/locked_wakaba_house.tres"
-const LOCKED_SHOP := "res://data/dialogues/locked_wakaba_shop.tres"
 
 ## Pień Hanataki: [środek, półosie]; na boki rozchodzą się korzenie.
 const TRUNK := [[Vector2(34, -4), Vector2(24, 10)], [Vector2(8, -3), Vector2(16, 7)], [Vector2(60, -3), Vector2(16, 7)]]
@@ -41,28 +41,33 @@ const STREETS := [
 	[Vector2i(13, 26), Vector2i(13, 40)], [Vector2i(56, 26), Vector2i(56, 40)],  # przecznice
 ]
 const STREET_WIDTH := 3.0
-## Domy: [scena, kratka drzwi]; drzwi czekają na wnętrza, na razie są zamknięte kwestią bohatera.
+## Domy: [scena, kratka pośrodku dolnej ściany]. Kto dorabia wnętrze, bierze dom z drzwiami i dodaje przejście.
 const HOUSES := [
 	["wakaba_house_red", Vector2i(7, 21)], ["wakaba_house_stone", Vector2i(17, 21)],
-	["wakaba_house_jeweller", Vector2i(53, 21)], ["wakaba_house_ochre", Vector2i(61, 21)],
-	["wakaba_house_miners", Vector2i(7, 37)], ["wakaba_shop", Vector2i(23, 37)],
+	["wakaba_house_plum", Vector2i(53, 21)], ["wakaba_house_ochre", Vector2i(61, 21)],
+	["wakaba_house_miners", Vector2i(7, 37)], ["wakaba_house_blue", Vector2i(23, 37)],
 	["wakaba_house_wood", Vector2i(46, 37)], ["wakaba_house_stone", Vector2i(61, 37)],
 ]
-## Kamienice za południowym brzegiem mapy: widać tylko dachy, więc nie ma drzwi, do których nie da się dojść.
+## Kamienice za południowym brzegiem mapy: widać tylko dachy, więc nie widać drzwi.
 const ROOFS := [
 	["wakaba_house_jeweller", Vector2i(5, 50)], ["wakaba_house_ochre", Vector2i(13, 50)], ["wakaba_house_red", Vector2i(21, 50)],
 	["wakaba_house_wood", Vector2i(29, 50)], ["wakaba_house_miners", Vector2i(38, 50)], ["wakaba_house_red", Vector2i(47, 50)],
 	["wakaba_house_stone", Vector2i(55, 50)], ["wakaba_house_jeweller", Vector2i(63, 50)],
 ]
-const DOOR_LANE := 5  ## długość dróżki od drzwi do ulicy (wierzchołki)
+const DOOR_LANE := 5  ## długość dróżki od drzwi Gildii na plac (wierzchołki)
+## Maszt z girlandami; przesunięcia słupków i obrazów jak w make_wakaba.py (GARLAND_POSTS, CANOPY_AT).
+const MAST := Vector2i(31, 25)
+const GARLAND_POSTS: Array[Vector2i] = [Vector2i(-11, -2), Vector2i(-3, 7), Vector2i(2, 8), Vector2i(19, -2)]
+const CANOPY_AT := Vector2(192, 226)
+const GARLANDS_SHADOW := "res://assets/objects/wakaba/garlands_shadow.png"
 const PROPS := [
 	[OBJ + "exam_board", Vector2i(30, 19)],
 	[OBJ + "guild_banner", Vector2i(32, 18)], [OBJ + "guild_banner", Vector2i(36, 18)],
 	[VILLAGE + "market_stall", Vector2i(23, 21)], [VILLAGE + "amber_stall", Vector2i(46, 21)],
 	[VILLAGE + "well", Vector2i(25, 29)],
-	[VILLAGE + "flower_bed", Vector2i(30, 25)], [VILLAGE + "flower_bed", Vector2i(30, 33)], [VILLAGE + "flower_bed", Vector2i(40, 33)],
+	[VILLAGE + "flower_bed", Vector2i(30, 33)],
 	[VILLAGE + "bench", Vector2i(28, 30)], [VILLAGE + "bench", Vector2i(20, 28)], [VILLAGE + "bench", Vector2i(51, 28)],
-	[VILLAGE + "lantern", Vector2i(21, 22)], [VILLAGE + "lantern", Vector2i(49, 22)], [VILLAGE + "lantern", Vector2i(32, 36)],
+	[VILLAGE + "lantern", Vector2i(32, 36)],
 	[VILLAGE + "lantern", Vector2i(16, 28)], [VILLAGE + "lantern", Vector2i(53, 38)], [VILLAGE + "lantern", Vector2i(17, 38)],
 	[VILLAGE + "barrels", Vector2i(28, 37)], [VILLAGE + "hay_cart", Vector2i(51, 33)], [VILLAGE + "garden_plot", Vector2i(26, 44)],
 	[VILLAGE + "fence", Vector2i(3, 28)],
@@ -121,6 +126,7 @@ func _initialize() -> void:
 	map.paint_ground()
 	PlacePainting.dress(map, "wakaba", TRUNK_AXES)
 	_add_buildings(map)
+	_add_garlands(map)
 	for prop: Array in PROPS:
 		_add_in_view(map, prop[0], prop[1])
 	for person: Array in PEOPLE:
@@ -158,23 +164,25 @@ func _add_streets(map: HillMapBuilder) -> void:
 		map.add_path(typed, STREET_WIDTH)
 	map.add_plaza(PLAZA_CENTER, PLAZA_RADIUS)
 	map.add_walkway(Rect2i(GUILD + Vector2i.DOWN - Vector2i(3, 0), Vector2i(8, DOOR_LANE)))
-	for house: Array in HOUSES:
-		map.add_walkway(Rect2i((house[1] as Vector2i) + Vector2i.DOWN, Vector2i(2, DOOR_LANE)))
 	map.settle_paths()
 
 
 func _add_buildings(map: HillMapBuilder) -> void:
 	_add_in_view(map, OBJ + "guild_hall", GUILD)
 	map.reserve(Rect2i(GUILD - Vector2i(7, ROOF_ROWS), Vector2i(15, ROOF_ROWS)))
-	for i in HOUSES.size():
-		var scene: String = HOUSES[i][0]
-		var door: Vector2i = HOUSES[i][1]
-		_add_in_view(map, OBJ + scene, door)
-		map.reserve(Rect2i(door - Vector2i(3, ROOF_ROWS), Vector2i(7, ROOF_ROWS)))
-		map.add_exit("DoorHouse%d" % (i + 1), Rect2i(door, Vector2i.ONE), "", Vector2i.ZERO, Vector2i.DOWN,
-				LOCKED_SHOP if scene.ends_with("shop") else LOCKED_HOUSE)
+	for house: Array in HOUSES:
+		var cell: Vector2i = house[1]
+		_add_in_view(map, OBJ + house[0], cell)
+		map.reserve(Rect2i(cell - Vector2i(3, ROOF_ROWS), Vector2i(7, ROOF_ROWS)))
 	for roof: Array in ROOFS:
 		map.add_object(OBJ + (roof[0] as String) + ".tscn", roof[1])
+
+
+func _add_garlands(map: HillMapBuilder) -> void:
+	_add_in_view(map, OBJ + "leaf_mast", MAST)
+	for post in GARLAND_POSTS:
+		_add_in_view(map, OBJ + "garland_post", MAST + post)
+	map.add_floor_picture("GarlandsShadow", GARLANDS_SHADOW, Grid.to_position(MAST) - CANOPY_AT)
 
 
 ## Obiekt, którego drzewa posadzone później nie zasłonią.
