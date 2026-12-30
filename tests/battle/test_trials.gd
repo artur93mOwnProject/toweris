@@ -9,8 +9,10 @@ const ARROW := preload("res://data/moves/candidate_arrow.tres")
 const CLEAVE := preload("res://data/skills/cleave.tres")
 const EMBER := preload("res://data/skills/ember_slash.tres")
 const GUARD_STANCE := preload("res://data/skills/guard_stance.tres")
+const SNARE := preload("res://data/skills/snare.tres")
 const POTION := preload("res://data/items/potion.tres")
-const DEMO_END_LEVEL := 5  ## z tym poziomem gracz zwykle kończy demo (tools/sim_battle.gd)
+const DEMO_END_LEVEL := 6  ## najniższy poziom, z którym gracz kończy demo (tools/sim_battle.gd, rozdział Kohaku)
+const SHOP_GEAR: Array[String] = ["wooden_shield", "leather_cap", "leather_jerkin", "leather_boots"]
 const FIGHTS := 300
 
 var rng := RandomNumberGenerator.new()
@@ -20,8 +22,10 @@ func before_each() -> void:
 	rng.seed = 3
 
 
-func _rate(stats: BattlerStats, style: BattleSim.Style, care := 1.0) -> float:
+func _rate(stats: BattlerStats, style: BattleSim.Style, care := 1.0, dressed := false) -> float:
 	var sim := BattleSim.new()
+	if dressed:
+		sim.gear.assign(SHOP_GEAR.map(SaveAssets.item))
 	sim.rng.seed = 7
 	sim.care = care
 	return sim.win_rate([stats], style, DEMO_END_LEVEL, FIGHTS)
@@ -77,6 +81,17 @@ func test_arrow_pierces_every_guard() -> void:
 	assert_eq(damage.stance, damage.open, "Postawa obronna też")
 
 
+func test_snares_hold_the_knife_and_the_hammer_but_not_the_bow() -> void:
+	var hero := BattleSim.hero_at(DEMO_END_LEVEL)
+	for data: Array in [[HAMMER, HAMMER.heavy, true], [ARCHER, KNIFE, true], [ARCHER, ARROW, false]]:
+		var rival := _charging(data[0], data[1])
+		assert_eq(SkillAction.is_wasted(SNARE, rival), not data[2])
+		SkillAction.apply(hero, SNARE, [rival])
+		assert_eq(rival.is_broken(), data[2])
+		assert_eq(rival.is_charging(), not data[2])
+		assert_false(rival.status.has(StatusSet.Kind.SNARED), "tury nie traci w żadnym z tych przypadków")
+
+
 func test_archer_uses_both_tells_and_they_look_different() -> void:
 	var archer := Battler.new(ARCHER)
 	var seen := {}
@@ -102,8 +117,10 @@ func test_second_trial_is_clearly_harder() -> void:
 func test_one_answer_to_everything_loses() -> void:
 	for style: BattleSim.Style in [BattleSim.Style.ATTACK, BattleSim.Style.ALWAYS_BRACE]:
 		assert_true(_rate(HAMMER, style) <= 0.25, "młot, styl %d" % style)
-	for style: BattleSim.Style in [BattleSim.Style.ATTACK, BattleSim.Style.ALWAYS_BRACE, BattleSim.Style.SPAM, BattleSim.Style.ALWAYS_STRONG]:
-		assert_true(_rate(ARCHER, style) <= 0.45, "łucznik, styl %d" % style)
+	for style: BattleSim.Style in [BattleSim.Style.ATTACK, BattleSim.Style.ALWAYS_BRACE, BattleSim.Style.SPAM, BattleSim.Style.ALWAYS_STRONG,
+			BattleSim.Style.ALWAYS_SNARE]:
+		assert_true(_rate(ARCHER, style) <= 0.4, "łucznik, styl %d" % style)
+		assert_true(_rate(ARCHER, style, 1.0, true) <= 0.5, "łucznik, styl %d, bohater w pełnym ekwipunku" % style)
 
 
 func test_trial_counts_only_when_won() -> void:
@@ -160,3 +177,4 @@ func test_new_texts_are_translated() -> void:
 	for move: EnemyMove in [HAMMER.heavy, KNIFE, ARROW]:
 		assert_translated(move.announce)
 		assert_translated(move.hint)
+	assert_translated("BATTLE_SNARE_WASTED")

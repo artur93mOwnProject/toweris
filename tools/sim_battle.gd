@@ -41,7 +41,7 @@ const STYLES := {
 }
 const CARES: Array[float] = [0.4, 0.6, 0.8, 1.0]  ## gracz roztargniony … gracz, który się nie myli
 const TRIALS := [preload("res://data/battlers/candidate_hammer.tres"), preload("res://data/battlers/candidate_archer.tres")]
-const TRIAL_LEVELS: Array[int] = [5, 6, 7]
+const TRIAL_LEVELS: Array[int] = [5, 6, 7, 8]
 const TRIAL_PLAYERS := {  ## kto próbuje: [styl, jaką część zapowiedzi zauważa]
 	"uważny": [BattleSim.Style.SAVE_SKILL, 1.0],
 	"zauważa 80%": [BattleSim.Style.SAVE_SKILL, 0.8],
@@ -50,6 +50,7 @@ const TRIAL_PLAYERS := {  ## kto próbuje: [styl, jaką część zapowiedzi zauw
 	"cleave": [BattleSim.Style.SPAM, 1.0],
 	"tylko obrona": [BattleSim.Style.ALWAYS_BRACE, 1.0],
 	"tylko mocne": [BattleSim.Style.ALWAYS_STRONG, 1.0],
+	"tylko sidła": [BattleSim.Style.ALWAYS_SNARE, 1.0],
 }
 const SHOP_GEAR: Array[Item] = [preload("res://data/items/wooden_shield.tres"), preload("res://data/items/leather_cap.tres"),
 	preload("res://data/items/leather_jerkin.tres"), preload("res://data/items/leather_boots.tres")]
@@ -153,7 +154,7 @@ func _road() -> void:
 
 ## Rozdział Kohaku od początku; `n` walk na każdym poziomie sztolni przed odyńcem (reszta ominięta).
 func _chapter() -> void:
-	print("\nROZDZIAŁ KOHAKU (%d prób): %% dojścia do odyńca / śr. poziom przy nim / %% wygranych z nim" % _fights)
+	print("\nROZDZIAŁ KOHAKU (%d prób): %% dojścia do odyńca / śr. poziom przy nim / %% wygranych z nim / śr. poziom na końcu dema" % _fights)
 	var counts := [2, 4, 7]
 	print(_row("walki na poziom:", counts.map(func(n: int) -> String: return str(n))))
 	for style: BattleSim.Style in STYLES:
@@ -163,14 +164,18 @@ func _chapter() -> void:
 			var arrived := 0
 			var levels := 0
 			var wins := 0
+			var last_levels := 0
 			for i in _fights:
 				var hero := _hero_after_prologue()
 				if not _survives(hero, style, count):
 					continue
 				arrived += 1
 				levels += hero.level
-				wins += int(_sim.fight(hero, [OLD_BOAR], style).won)
-			cells.append("%s %.1f %s" % [_percent(arrived, _fights), float(levels) / maxi(arrived, 1), _percent(wins, arrived)])
+				if _sim.fight(hero, [OLD_BOAR], style).won:
+					wins += 1
+					last_levels += hero.level
+			cells.append("%s %.1f %s %.1f" % [_percent(arrived, _fights), float(levels) / maxi(arrived, 1), _percent(wins, arrived),
+					float(last_levels) / maxi(wins, 1)])
 		print(_row(STYLES[style], cells))
 
 

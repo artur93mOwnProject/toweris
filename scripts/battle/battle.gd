@@ -398,12 +398,15 @@ func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	Sound.play(BattleSound.of_action(skill))
 	await _show_skill(user, skill, targets)
 	var was_charging := targets[0].is_charging()
+	var wasted := SkillAction.is_wasted(skill, targets[0])
 	var healed := SkillAction.apply(user, skill, targets)
 	_refresh()
 	await get_tree().create_timer(MESSAGE_TIME).timeout
 	if skill.heal_ratio > 0.0:
 		_effects.number(_stage.actor(targets[0]), healed, BattleEffects.COLOR_HEAL)
 		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
+	elif wasted:
+		await _hud.say(tr("BATTLE_SNARE_WASTED") % targets[0].display_name(), MESSAGE_TIME)
 	elif was_charging and targets[0].is_broken():
 		await _hud.say(tr("BATTLE_BREAK") % targets[0].display_name(), MESSAGE_TIME)
 		await _learn_from_guard(user, targets[0], targets[0].stats.guard_break_dialogue)

@@ -6,6 +6,6 @@
 script = ExtResource("1_move")
 announce = "MOVE_CANDIDATE_KNIFE"
 hint = "HINT_CANDIDATE_KNIFE"
-damage_min = 50
-damage_max = 54
+damage_min = 54
+damage_max = 58
 chance = 0.8

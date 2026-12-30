@@ -2,7 +2,7 @@ class_name BattleSim
 extends RefCounted
 ## Walka rozegrana bez sceny na prawdziwych regułach (BattleRules, Charge, Guard, TurnOrder), żeby liczyć
 ## balans tysiącami prób. Korzystają z niej testy (test_balance.gd) i tools/sim_battle.gd.
-## Kolejność zdarzeń jest taka jak w Battle; ucieczki, przedmiotów i umiejętności bez ciosu tu nie ma.
+## Kolejność zdarzeń jest taka jak w Battle; ucieczki, przedmiotów i umiejętności bez ciosu (poza sidłami w stylu ALWAYS_SNARE) tu nie ma.
 
 ## Jak gra gracz. Wszyscy od razu używają pełnego paska Crux i tną pancerz, gdy znają cięcie.
 enum Style {
@@ -13,11 +13,13 @@ enum Style {
 	SAVE_SKILL,  ## Atak, a `main_skill` dopiero na szykowanie, które przerywa mocny cios (EnemyMove.breaks_on_damage)
 	ALWAYS_BRACE,  ## Atak, a na każdą zapowiedź Obrona, nawet gdy nic nie da
 	ALWAYS_STRONG,  ## Atak, a na każdą zapowiedź `main_skill`; nigdy się nie broni
+	ALWAYS_SNARE,  ## Atak, a na każdą zapowiedź sidła, póki starcza SP, potem Obrona
 }
 
 const HERO := preload("res://data/battlers/hero.tres")
 const AXE := preload("res://data/items/axe.tres")
 const EMBER := preload("res://data/skills/ember_slash.tres")
+const SNARE := preload("res://data/skills/snare.tres")
 const CLEAVE := preload("res://data/skills/cleave.tres")
 const MAX_ROUNDS := 200  ## bezpiecznik: dłuższa walka liczy się jako przegrana
 
@@ -139,7 +141,11 @@ func _hero_turn(hero: Battler, party: Array[Battler], enemies: Array[Battler], s
 	var target := _pick_target(alive, style)
 	var notices := _reads(style) and _notices()
 	var skill := _pick_skill(hero, target, style, notices)
-	if style == Style.ALWAYS_BRACE and target.is_charging() or notices and _should_brace(hero, alive, target, skill):
+	if style == Style.ALWAYS_SNARE and target.is_charging() and hero.sp >= SNARE.sp_cost:
+		hero.spend_sp(SNARE)
+		SkillAction.apply(hero, SNARE, [target])
+		return
+	if style in [Style.ALWAYS_BRACE, Style.ALWAYS_SNARE] and target.is_charging() or notices and _should_brace(hero, alive, target, skill):
 		hero.defend()
 		return
 	if hero.crux.is_full():
