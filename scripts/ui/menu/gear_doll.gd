@@ -2,8 +2,8 @@ class_name GearDoll
 extends Control
 ## Prawa połowa zakładki Ekwipunek: wyblakła sylwetka człowieka z zaciśniętymi dłońmi i ramki na rzeczy
 ## ułożone na częściach ciała (jak w Diablo): hełm na głowie, zbroja na klatce, broń i tarcza w dłoniach,
-## jedna ramka na obie nogi. Obok postaci po prawej wyblakły liść z ramką na przypinkę do szala (Liść
-## Hanataki, później kwiaty i odznaki). W ramce ikona założonej rzeczy; wybrana ramka ma czerwony brzeg.
+## jedna ramka na buty. Obok postaci po prawej wyblakły liść z ramką na przypinkę do szala (Liść
+## Hanataki, później kwiaty i odznaki). W ramce kafelek założonej rzeczy (ItemLook), puste miejsce to gniazdo w kolorze rodzaju; wybrane ma złotą ramkę jak w kwiecie.
 ## Tylko rysuje; kolejność skoków kursora jest w GearSlotGrid.
 
 const SILHOUETTE := preload("res://assets/ui/gear/silhouette.png")
@@ -14,15 +14,13 @@ const LEAF_BLADE := Vector2i(14, 27)  ## środek najszerszej części liścia w 
 ## Ramki w pikselach sylwetki (77x196), zmierzone na grafice: środkowy piksel i rozmiar. Rozmiary
 ## nieparzyste, żeby ramka miała tyle samo pikseli po obu stronach środka.
 const BOXES: Dictionary[int, Rect2i] = {
-	Item.Slot.HELMET: Rect2i(38, 13, 29, 29),
-	Item.Slot.ARMOR: Rect2i(38, 64, 29, 29),
+	Item.Slot.HELMET: Rect2i(38, 18, 37, 37),
+	Item.Slot.ARMOR: Rect2i(38, 64, 37, 37),
 	Item.Slot.WEAPON: Rect2i(5, 102, 37, 37),
 	Item.Slot.SHIELD: Rect2i(71, 102, 37, 37),
-	Item.Slot.BOOTS: Rect2i(38, 180, 31, 31),  ## jedna ramka na obie stopy (dół ramki = dół sylwetki)
+	Item.Slot.BOOTS: Rect2i(38, 177, 37, 37),  ## jedna ramka na obie stopy (dół ramki = dół sylwetki)
 	Item.Slot.BADGE: Rect2i(94 + 14, 14 + 27, 21, 21),  ## na liściu: LEAF_OFFSET + LEAF_BLADE
 }
-const ICON_ROOM := 24.0  ## ikona powiększana całkowicie, póki mieści się w tylu pikselach
-const BOX_FILL := Color(UiStyle.COLOR_WINDOW, 0.85)
 
 var _equipment: Equipment
 var _selected := Item.Slot.WEAPON
@@ -40,26 +38,27 @@ func box_rect(slot: Item.Slot) -> Rect2:
 	return Rect2(Vector2(_origin() + box.position - box.size / 2), Vector2(box.size))
 
 
+func _process(_delta: float) -> void:
+	queue_redraw()  # pulsowanie wybranej ramki
+
+
 func _draw() -> void:
 	draw_texture(SILHOUETTE, Vector2(_origin()), SILHOUETTE_COLOR)
 	draw_texture(LEAF, Vector2(_origin() + LEAF_OFFSET), SILHOUETTE_COLOR)
 	for slot in Equipment.SLOTS:
 		var rect := box_rect(slot)
-		draw_rect(rect, BOX_FILL)
-		var active := slot == _selected
-		draw_rect(rect, UiStyle.COLOR_INK_HIGHLIGHT if active else UiStyle.COLOR_INK_DISABLED, false, 2.0 if active else 1.0)
 		var item := _equipment.item_in(slot) if _equipment else null
-		if item and item.icon:
-			_draw_icon(item.icon, rect)
+		if item:
+			_draw_tile(ItemLook.tile(item), rect)
+		else:
+			UiStyle.draw_socket(self, rect, ItemLook.SLOT_COLORS[slot])
+	UiStyle.draw_selection(self, box_rect(_selected))
 
 
-## Ikona na środku ramki w całkowitej skali (pixel art bez rozmycia).
-func _draw_icon(icon: Texture2D, rect: Rect2) -> void:
-	var icon_size := icon.get_size()
-	var room := minf(ICON_ROOM, minf(rect.size.x, rect.size.y) - 4.0)
-	var zoom := maxf(1.0, floorf(room / maxf(icon_size.x, icon_size.y)))
-	var drawn := icon_size * zoom
-	draw_texture_rect(icon, Rect2((rect.get_center() - drawn / 2.0).floor(), drawn), false)
+## Kafelek na środku ramki w całkowitej skali (pixel art bez rozmycia).
+func _draw_tile(tile: Texture2D, rect: Rect2) -> void:
+	var drawn := tile.get_size() * maxf(1.0, floorf(rect.size.x / tile.get_width()))
+	draw_texture_rect(tile, Rect2((rect.get_center() - drawn / 2.0).floor(), drawn), false)
 
 
 ## Lewy górny róg sylwetki: postać z liściem na środku kontrolki, w całych pikselach.

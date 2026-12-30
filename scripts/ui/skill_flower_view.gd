@@ -15,7 +15,6 @@ const RESTING := 0.42  ## tyle papieru w kolorze płatków, które nie są wybra
 const SIDE_SPREAD := 9.0  ## lewe i prawe miejsce tyle pikseli od osi płatka
 const SLOT := 16.0  ## bok ikony w miejscu
 const SPECIAL_RADIUS := 13.0  ## romb za miejscem umiejętności specjalnej
-const PULSE_TIME := 0.9  ## złota ramka rośnie i maleje o piksel
 const COLOR_SPECIAL := Color("c98a1a")
 const CENTER_RADIUS := 14.0
 const NAME_GAP := 8.0  ## nazwa płatka tyle pikseli za czubkiem
@@ -115,22 +114,13 @@ func _draw_slot(c: Vector2, index: int, stage: int, side: int) -> void:
 			draw_rect(dot.grow(1), UiStyle.COLOR_OUTLINE)
 			draw_rect(dot, COLOR_SELECTED if r < rank else COLOR_RING)
 	elif is_open(stage):
-		_draw_socket(tile.grow(-1), color)
+		UiStyle.draw_socket(self, tile.grow(-1), color)
 	else:
 		draw_rect(Rect2(at - Vector2(2, 3), Vector2(4, 6)), color.darkened(0.5))
 		draw_rect(Rect2(at - Vector2(3, 2), Vector2(6, 4)), color.darkened(0.5))
 		draw_rect(Rect2(at - Vector2(1, 2), Vector2(1, 2)), color.lightened(0.4))
 	if Vector3i(index, stage, side) == selected:
-		var pulse := 1 if fmod(Time.get_ticks_msec() / 1000.0, PULSE_TIME) < PULSE_TIME / 2.0 else 2
-		draw_rect(tile.grow(pulse + 0.5), UiStyle.COLOR_OUTLINE, false, 3.0)
-		draw_rect(tile.grow(pulse + 0.5), COLOR_SELECTED, false, 1.0)
-
-
-## Puste gniazdo: zagłębienie w płatku, w które wkłada się umiejętność.
-func _draw_socket(tile: Rect2, color: Color) -> void:
-	draw_rect(tile, color.darkened(0.55))
-	draw_rect(tile.grow(-1), color.lerp(UiStyle.COLOR_WINDOW, 0.7))
-	draw_rect(Rect2(tile.position + Vector2.ONE, Vector2(tile.size.x - 2, 2)), color.lerp(UiStyle.COLOR_WINDOW, 0.35))
+		UiStyle.draw_selection(self, tile)
 
 
 ## Miejsce na umiejętność specjalną wyróżnia złoty romb za gniazdem.

@@ -215,10 +215,10 @@ MENU_HINT_MAP,{tabs}: tab   {map}/{cancel}: close,{tabs}: zakładka   {map}/{can
 BAG_EMPTY,Your bag is empty.,Plecak jest pusty.
 BAG_ATTACK_BONUS,ATK +%d,Atak +%d
 LANGUAGE_NAME,English,Polski
-SYSTEM_LANGUAGE,Language: < %s >,Język: < %s >
-SYSTEM_BATTLES,Random battles: < %s >,Losowe walki: < %s >
-SYSTEM_MUSIC,Music: < %d >,Muzyka: < %d >
-SYSTEM_EFFECTS,Sound effects: < %d >,Efekty: < %d >
+SYSTEM_LANGUAGE,Language,Język
+SYSTEM_BATTLES,Random battles,Losowe walki
+SYSTEM_MUSIC,Music,Muzyka
+SYSTEM_EFFECTS,Sound effects,Efekty
 HUD_BATTLES,{battles}  Battles: %s,{battles}  Walki: %s
 SYSTEM_ON,On,wł.
 SYSTEM_OFF,Off,wył.
@@ -525,7 +525,7 @@ MINER_MAN_SILENT_1,"The lamps are lit, but the roots still twitch at night. Don'
 BARD_FREED_1,"New song: ""The Kid Who Healed the Boar"". Nobody believes it, so it must be true!","Nowa pieśń: ""Dzieciak, co uleczył odyńca"". Nikt nie wierzy, więc to musi być prawda!"
 LIFT_JAMMED_1,"An old lift. The rope is jammed somewhere far below.","Stara winda. Lina zaklinowała się gdzieś głęboko na dole."
 OLD_BOAR_DEFEATED_2,"Iron. Like that wedge over there, driven into the living root. Miners did this.","Żelazo. Jak tamten klin, wbity w żywy korzeń. To robota górników."
-SYSTEM_SCREEN,"Screen: < %s >","Ekran: < %s >"
+SYSTEM_SCREEN,"Screen","Ekran"
 SYSTEM_FULLSCREEN,"Fullscreen","pełny"
 SYSTEM_WINDOW,"Window","okno"
 SYSTEM_CONTROLS,"Controls","Sterowanie"
@@ -985,3 +985,20 @@ QUEST_EXAM_ARCHER,"Win the second fight on the ring","Wygraj drugą walkę na ri
 QUEST_EXAM_LEAVES,"Find Asebi under the leaves","Znajdź Asebiego pod liśćmi"
 QUEST_EXAM_PAIRS,"Read the list of pairs","Przeczytaj listę par"
 SKILL_REVEAL_TITLE,"New skill!","Nowa umiejętność!"
+ITEM_KIND_USABLE,"Used up","Do zużycia"
+ITEM_KIND_STORY,"Keepsake","Rzecz z podróży"
+MAP_GOALS,"Goals","Cele"
+SYSTEM_INFO_SAVE,"Keeps the game exactly where you stand.","Zapamiętuje grę dokładnie tu, gdzie stoisz."
+SYSTEM_INFO_LANGUAGE,"Changes every text in the game right away.","Od razu zmienia wszystkie teksty w grze."
+SYSTEM_INFO_SCREEN,"Play in a window or on the whole screen.","Gra w oknie albo na całym ekranie."
+SYSTEM_INFO_BATTLES,"Monsters may jump out of the grass on the world map. Bosses and story fights always stay.","Na mapie świata potwory mogą wyskoczyć z trawy. Bossowie i walki z fabuły zostają zawsze."
+SYSTEM_INFO_MUSIC,"Volume of the music. 0 turns it off.","Głośność muzyki. 0 ją wyłącza."
+SYSTEM_INFO_EFFECTS,"Volume of blows, steps and bells. 0 turns them off.","Głośność ciosów, kroków i dzwonów. 0 je wyłącza."
+SYSTEM_INFO_CONTROLS,"All keys and gamepad buttons on one page.","Wszystkie klawisze i przyciski pada na jednej stronie."
+SYSTEM_INFO_TITLE,"Saves the game and goes back to the title screen.","Zapisuje grę i wraca do ekranu tytułowego."
+SYSTEM_INFO_QUIT_GAME,"Saves the game and closes it.","Zapisuje grę i ją zamyka."
+SHELF_ALL,"All","Wszystko"
+SHELF_WEAPONS,"Weapons","Broń"
+SHELF_WEAR,"Clothing","Ubiór"
+SHELF_SUPPLIES,"Supplies","Zapasy"
+TRADE_HINT_TABS,"{accept}: buy   {tabs}: shelf   {cancel}: leave","{accept}: kup   {tabs}: półka   {cancel}: wyjdź"

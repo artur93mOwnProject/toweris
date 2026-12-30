@@ -142,6 +142,7 @@ def main():
             higan(side).save(f"assets/sprites/higan_2/{side}.png")
     asebi_portrait().save("assets/ui/portraits/asebi.png")
     suzu_portrait().save("assets/ui/portraits/suzu.png")
+    suzu_portrait().save("assets/ui/portraits/wakaba/nervous.png")  # to on, zanim się przedstawi
     green_shirt().save("assets/ui/portraits/candidate_green_shirt.png")
 
 

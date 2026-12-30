@@ -1,6 +1,6 @@
 class_name MenuTabBar
 extends Control
-## Pasek zakładek u góry menu: Q i E po bokach, zakładki jak wstążki z książki zwisające z górnej krawędzi
+## Pasek zakładek u góry menu i sklepu: Q i E po bokach, zakładki jak wstążki z książki zwisające z górnej krawędzi
 ## papieru. Nieaktywne są krótkie i wyblakłe, aktywna zjeżdża niżej w pełnym kolorze, a po niej co chwilę
 ## przelatuje błysk (ruch o całe piksele).
 
@@ -20,6 +20,8 @@ const GLINT_PERIOD := 2.4  ## co ile sekund przelatuje błysk
 const GLINT_TIME := 0.45  ## jak długo leci
 const GLINT_COLOR := Color(1, 1, 0.85, 0.45)
 
+var _titles: Array[String]
+var _colors: Array[Color]
 var _labels: Array[Label] = []
 var _widths: Array[float] = []
 var _lefts: Array[float] = []
@@ -29,7 +31,10 @@ var _clock := 0.0
 var _keys: Dictionary[Label, String] = {}  # napis z klawiszem -> jego znacznik (ControlNames)
 
 
-func _init(width: float) -> void:
+## Bez `titles` i `colors` to zakładki głównego menu; sklep podaje swoje półki.
+func _init(width: float, titles: Array[String] = TITLES, colors: Array[Color] = COLORS) -> void:
+	_titles = titles
+	_colors = colors
 	size = Vector2(width, LONG + 2.0)
 
 
@@ -37,7 +42,7 @@ func _ready() -> void:
 	Controls.device_changed.connect(_refresh_keys)
 	_add_key("{tab_prev}", KEY_INSET)
 	_add_key("{tab_next}", size.x - KEY_INSET - 6.0)
-	for i in TITLES.size():
+	for i in _titles.size():
 		var label := UiStyle.make_label("")
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(label)
@@ -46,7 +51,7 @@ func _ready() -> void:
 
 
 ## Zaznacza zakładkę `tab`; napisy tłumaczy od nowa (po zmianie języka).
-func show_current(tab: MenuTabs.Tab) -> void:
+func show_current(tab: int) -> void:
 	if tab != _current:
 		_drop = 0.0
 		_clock = 0.0
@@ -58,7 +63,7 @@ func show_current(tab: MenuTabs.Tab) -> void:
 func _measure() -> void:
 	var titles: Array[String] = []
 	for i in _labels.size():
-		_labels[i].text = tr(TITLES[i])
+		_labels[i].text = tr(_titles[i])
 		titles.append(_labels[i].text)
 	_widths = ribbon_widths(titles)
 	_lefts = ribbon_lefts(_widths, size.x)
@@ -82,9 +87,9 @@ func _layout() -> void:
 
 
 func _draw() -> void:
-	for i in TITLES.size():
+	for i in _titles.size():
 		var rect := _ribbon(i)
-		var color: Color = COLORS[i] if i == _current else COLORS[i].lerp(UiStyle.COLOR_WINDOW, FADE)
+		var color: Color = _colors[i] if i == _current else _colors[i].lerp(UiStyle.COLOR_WINDOW, FADE)
 		var points := _ribbon_points(rect)
 		draw_colored_polygon(points, color)
 		points.append(points[0])

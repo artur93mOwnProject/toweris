@@ -18,13 +18,28 @@ func title() -> String:
 
 func info() -> String:
 	var lines := PackedStringArray([tr(item.description)])
-	var in_bag := tr("SHOP_IN_BAG") % _inventory.count(item)
-	lines.append(item.effect_text() + "   " + in_bag if item.is_usable() else in_bag)
+	if item.is_usable():
+		lines.append(item.effect_text())
+	lines.append(tr("SHOP_IN_BAG") % _inventory.count(item))
 	return "\n".join(lines)
 
 
+func shelf() -> Shelf:
+	if item.slot == Item.Slot.WEAPON:
+		return Shelf.WEAPONS
+	return Shelf.WEAR if item.is_equippable() else Shelf.SUPPLIES
+
+
 func icon() -> Texture2D:
-	return item.icon
+	return ItemLook.tile(item)
+
+
+func tint() -> Color:
+	return ItemLook.tint(item)
+
+
+func subtitle() -> String:
+	return tr(ItemLook.kind_key(item))
 
 
 func done_text() -> String:

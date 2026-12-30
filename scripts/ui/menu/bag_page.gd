@@ -1,28 +1,20 @@
 class_name BagPage
 extends MenuPage
-## Zakładka Plecak: lista przedmiotów (te same w jednym wierszu z liczbą sztuk), opis wskazanego
-## i złoto drużyny w rogu opisu.
+## Zakładka Plecak: lista przedmiotów z ikonami (te same w jednym wierszu z liczbą sztuk), karta wskazanego
+## i złoto drużyny pod kartą. Kolory kafelków daje ItemLook.
 
-const LIST := Rect2(12, 4, 220, 200)
-const INFO := Rect2(240, 4, 212, 200)
-const PADDING := Vector2(8, 8)
-const LINE_HEIGHT := UiStyle.LINE_HEIGHT
-const ICON_BOX := Vector2(14, 14)
-const TEXT_X := 22.0
-const BIG_ICON_SCALE := 3
+const LIST := Rect2(10, 4, 232, 200)
+const ROWS := 9
+const CARD := Rect2(250, 4, 204, 170)
+const GOLD := Rect2(250, 180, 204, 24)
+const GOLD_TINT := ItemLook.STORY
 
 var _inventory: Inventory
 var _wallet: Wallet
 var _items: Array[Item] = []
 var _cursor := MenuCursor.new()
-var _scroll: ListScroll
-
-var _icons: Array[TextureRect] = []
-var _rows: Array[Label] = []
-var _arrow_up: Polygon2D
-var _arrow_down: Polygon2D
-var _big_icon: TextureRect
-var _info: ScrollText
+var _list: IconList
+var _card: DetailCard
 
 
 func _init(inventory: Inventory, wallet: Wallet) -> void:
@@ -33,13 +25,20 @@ func _init(inventory: Inventory, wallet: Wallet) -> void:
 func _ready() -> void:
 	_items = _inventory.unique()
 	_cursor.count = _items.size()
-	_build()
+	add_child(StripedPanel.new(LIST, ROWS, IconList.ROW_HEIGHT))
+	_list = IconList.new(LIST.position + Vector2.ONE, LIST.size.x - 2.0, ROWS)
+	add_child(_list)
+	_card = DetailCard.new(CARD)
+	add_child(_card)
+	var purse := DetailCard.new(GOLD, DetailCard.Layout.SLIM)
+	purse.show_entry(null, tr("BAG_GOLD") % _wallet.gold, "", GOLD_TINT, "")
+	add_child(purse)
 	_refresh()
 
 
 func handle(event: InputEvent) -> bool:
 	var step := MenuCursor.step_from(event)
-	if step == 0:
+	if step == 0 or _items.is_empty():
 		return false
 	_cursor.move(step)
 	_refresh()
@@ -47,77 +46,17 @@ func handle(event: InputEvent) -> bool:
 
 
 func _refresh() -> void:
-	_scroll.follow(_cursor.index, _items.size())
-	for i in _rows.size():
-		var shown := i < _scroll.shown(_items.size())
-		_rows[i].visible = shown
-		_icons[i].visible = shown
-		if not shown:
-			continue
-		var index := _scroll.top + i
-		var item := _items[index]
+	var entries: Array[IconList.Entry] = []
+	for item in _items:
 		var count := _inventory.count(item)
-		_rows[i].text = tr(item.display_name) + ("  ×%d" % count if count > 1 else "")
-		_icons[i].texture = item.icon
-		UiStyle.paint_choice(_rows[i], index == _cursor.index)
-	_arrow_up.visible = _scroll.more_above()
-	_arrow_down.visible = _scroll.more_below(_items.size())
-	_show_info()
-
-
-func _show_info() -> void:
+		entries.append(IconList.Entry.new(ItemLook.tile(item), tr(item.display_name), "×%d" % count if count > 1 else ""))
+	_list.show_entries(entries, _cursor.index)
 	if _items.is_empty():
-		_big_icon.texture = null
-		_info.text = tr("BAG_EMPTY")
+		_card.show_entry(null, tr("BAG_EMPTY"), "", UiStyle.COLOR_BORDER, "")
 		return
-	var item := _items[_cursor.index]
-	_big_icon.texture = item.icon
-	if item.icon:
-		_big_icon.size = item.icon.get_size() * BIG_ICON_SCALE
-		_big_icon.position = Vector2(floorf((INFO.size.x - _big_icon.size.x) / 2.0), PADDING.y)
-	var lines := PackedStringArray([tr(item.display_name)])
-	if not item.effect_text().is_empty():
-		lines.append(item.effect_text())
-	lines.append("")
-	lines.append(tr(item.description))
-	_info.text = "\n".join(lines)
-
-
-func _build() -> void:
-	var list := UiStyle.make_panel(LIST)
-	add_child(list)
-	_scroll = ListScroll.new(int((LIST.size.y - PADDING.y * 2) / LINE_HEIGHT))
-	for i in _scroll.visible:
-		var y := PADDING.y + i * LINE_HEIGHT
-		var icon := _make_icon()
-		icon.position = Vector2(PADDING.x, y)
-		icon.size = ICON_BOX
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		list.add_child(icon)
-		_icons.append(icon)
-		var row := UiStyle.make_label("")
-		row.position = Vector2(TEXT_X + PADDING.x, y)
-		list.add_child(row)
-		_rows.append(row)
-	_arrow_up = UiStyle.make_scroll_arrow(list, true)
-	_arrow_down = UiStyle.make_scroll_arrow(list, false)
-
-	var info_panel := UiStyle.make_panel(INFO)
-	add_child(info_panel)
-	_big_icon = _make_icon()
-	_big_icon.stretch_mode = TextureRect.STRETCH_SCALE
-	info_panel.add_child(_big_icon)
-	_info = ScrollText.new(Rect2(PADDING.x, 64, INFO.size.x - PADDING.x * 2, INFO.size.y - 72 - LINE_HEIGHT),
-			UiStyle.COLOR_INK_NARRATION)
-	info_panel.add_child(_info)
-	var gold := UiStyle.make_label(tr("BAG_GOLD") % _wallet.gold, UiStyle.COLOR_INK_HIGHLIGHT)
-	gold.position = Vector2(PADDING.x, INFO.size.y - PADDING.y - LINE_HEIGHT)
-	gold.size.x = INFO.size.x - PADDING.x * 2
-	gold.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	info_panel.add_child(gold)
-
-
-func _make_icon() -> TextureRect:
-	var icon := TextureRect.new()
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	return icon
+	var shown := _items[_cursor.index]
+	var lines := PackedStringArray()
+	if not shown.effect_text().is_empty():
+		lines.append(shown.effect_text())
+	lines.append(tr(shown.description))
+	_card.show_entry(ItemLook.tile(shown), tr(shown.display_name), tr(ItemLook.kind_key(shown)), ItemLook.tint(shown), "\n".join(lines))

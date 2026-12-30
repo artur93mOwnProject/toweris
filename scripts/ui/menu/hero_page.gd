@@ -19,7 +19,6 @@ const VITAL_VALUE_X := 122.0
 const BAR_X := 176.0
 const BAR_SIZE := Vector2(150, 6)
 const COLUMNS := [Rect2(8, 91, 218, 116), Rect2(230, 91, 226, 116)]  ## tło pod statystykami
-const STRIPE := 0.5  ## co drugi wiersz statystyk na ciemniejszym papierze
 const BAR_DROP := 7.0  ## pasek tyle pikseli pod górą wiersza: na wysokości środka liter
 const COMBAT_LINE := 5
 
@@ -61,11 +60,6 @@ func hint() -> String:
 
 
 func _draw() -> void:
-	for column: Rect2 in COLUMNS:
-		draw_rect(column, UiStyle.COLOR_ROW.lerp(UiStyle.COLOR_WINDOW, 0.35))
-		draw_rect(column, UiStyle.COLOR_INK_DISABLED, false, 1.0)
-		for i in range(0, HeroSheet.ROWS_PER_COLUMN, 2):
-			draw_rect(Rect2(column.position.x + 1, _line_y(COMBAT_LINE + i), column.size.x - 2, LINE_HEIGHT), Color(UiStyle.COLOR_ROW, STRIPE))
 	for i in _bars.size():
 		var part := _bars[i].part
 		var fill := UiStyle.hp_bar_color(part) if i == 0 else UiStyle.COLOR_BAR_SP
@@ -98,6 +92,8 @@ func _fill(labels: Array[Label], rows: Array[HeroSheet.Row]) -> void:
 
 
 func _build() -> void:
+	for column: Rect2 in COLUMNS:
+		add_child(StripedPanel.new(column, HeroSheet.ROWS_PER_COLUMN, LINE_HEIGHT, _line_y(COMBAT_LINE) - column.position.y))
 	var arrow_color := UiStyle.COLOR_INK_HIGHLIGHT if _picker.can_switch() else UiStyle.COLOR_INK_DISABLED
 	add_child(UiStyle.make_border(PORTRAIT))
 	_portrait = TextureRect.new()

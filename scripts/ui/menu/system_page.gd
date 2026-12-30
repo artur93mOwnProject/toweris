@@ -8,21 +8,24 @@ signal language_changed
 enum Row { SAVE, CONTROLS, TITLE, QUIT }
 
 const ORIGIN := Vector2(12, 4)
-const LINE_HEIGHT := UiStyle.LINE_HEIGHT
-const CURSOR := "> "
-const NO_CURSOR := "   "
+const LIST := Rect2(10, 4, 248, 200)
+const CARD := Rect2(266, 4, 188, 200)
+const TINT := Color("4a6ca0")  ## jak kafelki ikon
+const ICONS := "res://assets/ui/system/%s.png"
 const TITLE_SCENE := "res://scenes/title/title.tscn"
 const TEXTS: Dictionary[Row, String] = {
 	Row.SAVE: "SYSTEM_SAVE", Row.CONTROLS: "SYSTEM_CONTROLS", Row.TITLE: "SYSTEM_TITLE", Row.QUIT: "SYSTEM_QUIT",
 }
 const ASKS: Dictionary[Row, String] = {Row.TITLE: "SYSTEM_TITLE_ASK", Row.QUIT: "SYSTEM_QUIT_ASK"}
 const ASK_HINTS: Dictionary[Row, String] = {Row.TITLE: "SYSTEM_TITLE_HINT", Row.QUIT: "SYSTEM_QUIT_HINT"}
+const ROW_ICONS: Dictionary[Row, String] = {Row.SAVE: "save", Row.CONTROLS: "controls", Row.TITLE: "title", Row.QUIT: "quit_game"}
 const FIRST_SETTING := 1  ## pod zapisem gry
 
 var _cursor := MenuCursor.new()
 var _confirming := false  ## pytanie przed wyjściem z gry
-var _labels: Array[Label] = []
-var _question: Label
+var _back: StripedPanel
+var _list: IconList
+var _card: DetailCard
 var _message := ""  ## klucz wyniku ostatniego zapisu
 var _save_game: Callable  ## funkcja () -> bool
 var _sheet: ControlsSheet  ## otwarta ściąga; null = lista
@@ -34,14 +37,12 @@ func _init(save_game: Callable) -> void:
 
 func _ready() -> void:
 	_cursor.count = SettingRows.ALL.size() + Row.size()
-	for i in _cursor.count:
-		var label := UiStyle.make_label("")
-		label.position = ORIGIN + Vector2(0, LINE_HEIGHT * i)
-		add_child(label)
-		_labels.append(label)
-	_question = UiStyle.make_label("", UiStyle.COLOR_INK_NARRATION)
-	_question.position = ORIGIN + Vector2(0, LINE_HEIGHT * (_cursor.count + 0.5))
-	add_child(_question)
+	_back = StripedPanel.new(LIST, _cursor.count, IconList.ROW_HEIGHT)
+	add_child(_back)
+	_list = IconList.new(LIST.position + Vector2.ONE, LIST.size.x - 2.0, _cursor.count)
+	add_child(_list)
+	_card = DetailCard.new(CARD)
+	add_child(_card)
 	_refresh()
 
 
@@ -141,20 +142,29 @@ func _show_sheet(open: bool) -> void:
 	else:
 		_sheet.queue_free()
 		_sheet = null
-	for label in _labels:
-		label.visible = not open
-	_question.visible = not open
+	for part: Control in [_back, _list, _card]:
+		part.visible = not open
 
 
 func _refresh() -> void:
-	for i in _labels.size():
-		var active := i == _cursor.index
+	var entries: Array[IconList.Entry] = []
+	for i in _cursor.count:
 		var setting := i - FIRST_SETTING
-		var text: String
 		if setting >= 0 and setting < SettingRows.ALL.size():
-			text = SettingRows.text(SettingRows.ALL[setting])
+			var kind := SettingRows.ALL[setting]
+			entries.append(IconList.Entry.new(_icon(SettingRows.ICONS[kind]), SettingRows.title(kind), SettingRows.value(kind)))
 		else:
-			text = tr(TEXTS[(0 if i < FIRST_SETTING else i - SettingRows.ALL.size()) as Row])
-		_labels[i].text = (CURSOR if active else NO_CURSOR) + text
-		UiStyle.paint_choice(_labels[i], active)
-	_question.text = tr(ASKS[_row()]) if _confirming else tr(_message)
+			var row := (0 if i < FIRST_SETTING else i - SettingRows.ALL.size()) as Row
+			entries.append(IconList.Entry.new(_icon(ROW_ICONS[row]), tr(TEXTS[row])))
+	_list.show_entries(entries, _cursor.index)
+	var current := entries[_cursor.index]
+	var body := tr("SYSTEM_INFO_" + (SettingRows.ICONS[_setting()] if _setting() >= 0 else ROW_ICONS[_row()]).to_upper())
+	if _confirming:
+		body = tr(ASKS[_row()])
+	elif _message != "":
+		body = tr(_message)
+	_card.show_entry(current.icon, current.text, current.value, TINT, body)
+
+
+func _icon(file: String) -> Texture2D:
+	return load(ICONS % file)

@@ -38,6 +38,7 @@ const COLOR_BAR_EMPTY := Color("3a2030")  # puste tło pasków HP i SP
 const COLOR_BAR_HP := Color("6cd05a")
 const COLOR_BAR_HP_LOW := Color("e8504a")
 const COLOR_BAR_SP := Color("5aa8f0")
+const PULSE_TIME := 0.9  ## ramka wyboru
 const BAR_LOW_HP := 0.3  ## poniżej tej części HP pasek robi się czerwony
 
 
@@ -106,6 +107,20 @@ static func make_row_highlight(width: float) -> Panel:
 	panel.add_theme_stylebox_override("panel", style)
 	panel.size = Vector2(width, LINE_HEIGHT)
 	return panel
+
+
+## Puste gniazdo na rzecz albo umiejętność: zagłębienie w kolorze `color`.
+static func draw_socket(item: CanvasItem, rect: Rect2, color: Color) -> void:
+	item.draw_rect(rect, color.darkened(0.55))
+	item.draw_rect(rect.grow(-1), color.lerp(COLOR_WINDOW, 0.7))
+	item.draw_rect(Rect2(rect.position + Vector2.ONE, Vector2(rect.size.x - 2, 2)), color.lerp(COLOR_WINDOW, 0.35))
+
+
+## Złota ramka wybranego miejsca; rośnie i maleje o piksel, więc trzeba ją rysować co klatkę.
+static func draw_selection(item: CanvasItem, rect: Rect2) -> void:
+	var grown := rect.grow((1 if fmod(Time.get_ticks_msec() / 1000.0, PULSE_TIME) < PULSE_TIME / 2.0 else 2) + 0.5)
+	item.draw_rect(grown, COLOR_OUTLINE, false, 3.0)
+	item.draw_rect(grown, COLOR_HIGHLIGHT, false, 1.0)
 
 
 ## Pasek (HP, SP) w prostokącie `rect` wnętrza: ciemna ramka 1 px dookoła, puste tło, wypełnienie `part` (0–1).

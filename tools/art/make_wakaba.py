@@ -18,6 +18,8 @@ VILLAGE = "assets/objects/village/"
 OUT = "assets/objects/wakaba/"
 SPRITES = "assets/sprites/wakaba/"
 PORTRAITS = "assets/ui/portraits/"
+FACE_PATCH = 40  # największa plama na twarzy (piksele), którą cofamy
+FACE_SKIN = 0.4  # tyle jej brzegu musi stykać się ze skórą
 FRAMES = "data/sprites/npc_wakaba_%s_frames.tres"
 DIRECTIONS = ("south", "east", "north", "west")
 WALK_FRAMES = 8
@@ -323,6 +325,32 @@ def _dress(source, target, name, turn, saturation):
     img.save(target)
 
 
+def _is_skin(c):
+    h, l, s = colorsys.rgb_to_hls(*[v / 255 for v in c[:3]])
+    return c[3] > 0 and l > 0.5 and s > 0.3 and (h * 360 < 38 or h * 360 > 345)
+
+
+def _keep_face(source, target):
+    """Usta, policzki i cienie twarzy zostają w swoich kolorach: małe plamy otoczone głównie skórą wracają do oryginału."""
+    old, new = Image.open(source).convert("RGBA"), Image.open(target).convert("RGBA")
+    todo = {(x, y) for y in range(old.height) for x in range(old.width) if old.getpixel((x, y)) != new.getpixel((x, y))}
+    while todo:
+        patch, border, queue = [], [], [todo.pop()]
+        while queue:
+            x, y = queue.pop()
+            patch.append((x, y))
+            for spot in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if spot in todo:
+                    todo.remove(spot)
+                    queue.append(spot)
+                elif 0 <= spot[0] < old.width and 0 <= spot[1] < old.height and spot not in patch:
+                    border.append(_is_skin(old.getpixel(spot)))
+        if len(patch) <= FACE_PATCH and sum(border) >= len(border) * FACE_SKIN:
+            for spot in patch:
+                new.putpixel(spot, old.getpixel(spot))
+    new.save(target)
+
+
 def portraits():
     """Twarze w tych samych barwach co postacie na mapie."""
     os.makedirs(PORTRAITS + "wakaba", exist_ok=True)
@@ -330,6 +358,7 @@ def portraits():
     faces.update({name: CANDIDATES[candidate] for name, candidate in CAPITAL_CANDIDATES.items()})
     for name, (person, turn, saturation) in faces.items():
         _dress(f"{PORTRAITS}{person}.png", f"{PORTRAITS}wakaba/{name}.png", name, turn, saturation)
+        _keep_face(f"{PORTRAITS}{person}.png", f"{PORTRAITS}wakaba/{name}.png")
 
 
 def people():
