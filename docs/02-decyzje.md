@@ -438,5 +438,6 @@
 - **Kwitnące drzewo na mapie świata ze śladem ojca** (projektant, 2026-12-27). Obietnica ojca wycięta na pniu („Kiedy wrócę, przyprowadzę tu was oboje”) zostaje (propozycja AI, zatwierdzona 2026-12-27). [?] Pozostałe szczegóły: kwiatek mamy obok znaku taty, ławka do odpoczynku i krótka rozmowa z mamą.
 
 ## 2026-12-30 (plan pierwszego poziomu)
-- **Przyjaciel z egzaminu to chłopak**, więc drużynę zaczyna dwóch chłopaków (projektant). Imię i szczegóły [?] w `06-plan-poziom-1.md`.
+- **Przyjaciel z egzaminu to chłopak**, więc drużynę zaczyna dwóch chłopaków (projektant). Nazywa się **Asebi**; szczegóły w `06-plan-poziom-1.md`.
 - **Agenci w osobnych sesjach mogą commitować na własnych gałęziach** (projektant). `main` i push nadal należą tylko do projektanta.
+- **Plan od stolicy do końca pierwszego poziomu zatwierdzony w całości** (propozycja AI, zatwierdzona): stolica Wakaba, trzy części egzaminu, „Las w pniu”, boss Kabuto, pierwsza strona dziennika, przeskok czasu po pierwszym poziomie, amulet Tomy zwalnia miejsce Przypinki. Zamyka to otwarte pytania o te sprawy.

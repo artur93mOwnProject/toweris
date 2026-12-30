@@ -25,7 +25,7 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 - **Bohater:** ok. 14-letni, energiczny chłopak (później przeskok o 2–3 lata treningu), imię nadaje gracz. Nosi szal ojca (z pustym miejscem po Liściu ojca); kasztanowe włosy, zielono-brązowy strój, czerwony szal. Ojciec był Cruxerem i zostawił dziennik. Marzenie bohatera: jako pierwszy zdobyć szczyt.
 - **Prolog:** mała wioska **Erabara** w lesie. Mama wysyła bohatera po drewno, w lesie są slime'y (samouczek), a potem atakuje King Slime.
 - **Główny rywal, Higan:** ma ten sam cel co bohater, ale idzie po trupach, bez zasad. Najpierw pomaga (walka ze Starym Odyńcem), potem okazuje się zły na swój sposób i rywalizują. Z każdym spotkaniem zło zmienia go coraz bardziej, także fizycznie (twarz, włosy, oczy). To główny wróg gry. Zabija ludzi i kradnie im bloomy, i na tym żeruje; na początku nikt o tym nie wie. Nie jest pierwszy: ktoś kradł bloomy już dawno przed nim.
-- **Egzamin:** otwarty i popularny, w trzech częściach (pierwsza w stolicy). Tam poznajemy przyjaciela ze znanego klanu i znów spotykamy Higana, już odmienionego.
+- **Egzamin:** otwarty i popularny, w trzech częściach (pierwsza w stolicy, Wakabie). Tam poznajemy przyjaciela: Asebiego, chłopaka z klanu o trującym kwiecie i znów spotykamy Higana, już odmienionego.
 
 ## Moc: bloom
 - Każdy ma wrodzony bloom. Etapy: nasiono, kiełek, pąk, rozkwit. Rozkwit daje w każdym płatku jedno miejsce na umiejętność specjalną.
@@ -37,5 +37,3 @@ Tylko zatwierdzone, najważniejsze decyzje, w skrócie. Szczegóły: `03-swiat.m
 
 ## Otwarte
 - Tajemnica szczytu i co się stało z ojcem.
-- Przyjaciel (imię, klan).
-- Nazwa stolicy.
