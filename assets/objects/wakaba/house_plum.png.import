@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsaph3dagawqy"
-path="res://.godot/imported/shop.png-b0215b87a48a61b7914a12ece911435e.ctex"
+uid="uid://de21owqt4oxrq"
+path="res://.godot/imported/house_plum.png-cc6af5d9317babad18acf8b2e3fbf7d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/wakaba/shop.png"
-dest_files=["res://.godot/imported/shop.png-b0215b87a48a61b7914a12ece911435e.ctex"]
+source_file="res://assets/objects/wakaba/house_plum.png"
+dest_files=["res://.godot/imported/house_plum.png-cc6af5d9317babad18acf8b2e3fbf7d0.ctex"]
 
 [params]
 

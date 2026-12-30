@@ -1,16 +1,18 @@
 """Grafika tymczasowa stolicy Wakaba (art/TODO.md), zrobiona z plików, które już są w grze:
 budynek Gildii (karczma z dodatkowymi skrzydłami, zielonym dachem i liściem), domy z innymi kolorami dachów,
-dzwon z drewna Hanataki, sztandar Gildii oraz mieszkańcy i kandydaci w innych kolorach ubrań.
+dzwon z drewna Hanataki, sztandar Gildii, maszt z girlandami liści, ring ze ściętego korzenia oraz mieszkańcy i kandydaci w innych kolorach ubrań.
 
 Uruchomienie z katalogu projektu: python3 tools/art/make_wakaba.py
 """
 import colorsys
 import math
 import os
+import random
 
 from PIL import Image, ImageDraw
 
 from make_capital import CANDIDATES, recolor
+from tree_rings import cut_wood
 
 VILLAGE = "assets/objects/village/"
 OUT = "assets/objects/wakaba/"
@@ -24,16 +26,39 @@ LEAF = [(38, 82, 44), (74, 140, 52), (132, 190, 72), (190, 226, 120)]
 WOOD = [(44, 18, 14), (86, 40, 26), (128, 66, 38), (168, 98, 54), (204, 138, 82), (230, 178, 118)]
 GOLD = [(120, 78, 30), (214, 160, 62)]
 INK = (30, 14, 18)
-# dom: (barwy dachu od, do, najmniejsze nasycenie, najniższy rząd pikseli, nowa barwa, mnożnik nasycenia)
+# dom u nas: (dom z wiosek, barwy dachu od, do, najmniejsze nasycenie, najniższy rząd pikseli, nowa barwa, mnożnik nasycenia)
 HOUSES = {
-    "house_stone": (180, 240, 0.30, 999, 112, 0.75),
-    "house_red": (330, 370, 0.40, 95, 172, 0.70),
-    "house_miners": (20, 60, 0.45, 78, 100, 0.70),
-    "house_jeweller": (150, 200, 0.30, 70, 268, 0.60),
-    "house_wood": (150, 200, 0.20, 84, 12, 1.10),
-    "shop": (0, 40, 0.45, 72, 205, 0.70),
-    "house_ochre": (150, 190, 0.40, 999, 350, 0.90),
+    "house_stone": ("house_stone", 180, 240, 0.30, 999, 112, 0.75),
+    "house_red": ("house_red", 330, 370, 0.40, 95, 172, 0.70),
+    "house_miners": ("house_miners", 20, 60, 0.45, 78, 100, 0.70),
+    "house_jeweller": ("house_jeweller", 150, 200, 0.30, 70, 268, 0.60),
+    "house_wood": ("house_wood", 150, 200, 0.20, 84, 12, 1.10),
+    "house_blue": ("house_red", 330, 370, 0.40, 95, 212, 0.75),
+    "house_plum": ("house_miners", 20, 60, 0.45, 78, 285, 0.40),
+    "house_ochre": ("house_ochre", 150, 190, 0.40, 999, 350, 0.90),
 }
+# Domy bez wnętrz stoją do nas tyłem: w miejscu drzwi ściana i okno, żeby drzwi zawsze znaczyły „tu można wejść”.
+# dom z wiosek: [(wzór ściany, zasypywany prostokąt)], (dom z oknem, okno, gdzie je wstawić)
+BACKS = {
+    "house_stone": ([((36, 98, 46, 108), (46, 98, 80, 108)), ((31, 108, 42, 141), (47, 108, 79, 141))], None),
+    "house_red": ([((50, 95, 52, 120), (52, 95, 77, 120)), ((26, 120, 51, 132), (52, 120, 77, 132))],
+        ("house_red", (36, 94, 49, 114), (58, 94))),
+    "house_miners": ([((47, 84, 48, 134), (49, 84, 79, 134))], ("house_miners", (29, 96, 47, 116), (55, 96))),
+    "house_wood": ([((62, 92, 66, 120), (36, 92, 62, 120)), ((63, 120, 88, 132), (36, 120, 61, 132))],
+        ("house_wood", (67, 87, 90, 114), (39, 87))),
+    "house_ochre": ([((40, 98, 46, 136), (46, 98, 83, 136))], ("house_wood", (67, 87, 90, 114), (53, 102))),
+}
+# Girlandy: piksele względem środka kratki masztu (LeafMast w build_wakaba.gd); słupki stoją na GARLAND_POSTS.
+MAST_TOP = (0, -136)
+POST_HEIGHT = 72
+GARLAND_POSTS = [(-11, -2), (-3, 7), (2, 8), (19, -2)]  # kratki względem masztu
+GUILD_EAVES = [(-54, -201), (148, -201)]  # rogi dachu Gildii
+SAG = 14
+LEAF_GAP = 11
+LEAF_EDGE = (28, 58, 34)
+CANOPY = (512, 336)  # rozmiar obrazu girland...
+CANOPY_AT = (192, 226)  # ...i miejsce masztu na nim
+RING = (252, 76, 9)  # półosie ringu i wysokość ściętego brzegu
 TUNICS = {"warden": (39, 58, 0.45, 48, 135, 0.6)}  # żółty strój strażniczki jest w barwach pomijanych przez recolor
 # postać: (mieszkaniec, przesunięcie barwy ubrania, nasycenie, czy chodzi)
 PEOPLE = {
@@ -188,9 +213,88 @@ def banner():
     img.save(OUT + "guild_banner.png")
 
 
+def mast():
+    """Maszt na placu i słupki na brzegach: ta sama okorowana żerdź z wiechą liści."""
+    for name, height, width in (("leaf_mast", -MAST_TOP[1], 5), ("garland_post", POST_HEIGHT, 3)):
+        img = Image.new("RGBA", (32, height + 16))
+        draw = ImageDraw.Draw(img)
+        _post(draw, 16 - width // 2, 10, img.height - 4, width)
+        draw.ellipse((9, img.height - 9, 22, img.height - 1), WOOD[1], INK)
+        draw.arc((10, img.height - 8, 21, img.height - 3), 180, 360, WOOD[3])
+        if name == "leaf_mast":
+            for y in range(24, img.height - 12, 22):
+                draw.line((14, y, 18, y - 3), GOLD[1])
+        _leaf(draw, 16, 8, 7 if name == "leaf_mast" else 4)
+        img.save(f"{OUT}{name}.png")
+
+
+def _small_leaf(draw, x, y, tones, lean):
+    """Liść z płótna: ciemny obrys, jaśniejsza lewa strona i nerw."""
+    for dy, spread in enumerate((0, 1, 2, 3, 3, 3, 2, 1, 0)):
+        shift = lean if dy > 5 else 0
+        for dx in range(-spread - 1, spread + 2):
+            edge = abs(dx) > spread
+            tone = LEAF_EDGE if edge else tones[0] if dx == 0 else tones[2] if dx < 0 else tones[1]
+            draw.point((x + dx + shift, y + dy), tone)
+    draw.point((x + lean, y + 9), LEAF_EDGE)
+
+
+def garlands():
+    """Sznury od masztu do słupków i dachu Gildii: jeden liść = jedna osoba, która zdała. Osobno cień na bruku."""
+    dice = random.Random(5)
+    leaves, shadow = Image.new("RGBA", CANOPY), Image.new("RGBA", CANOPY)
+    draw, dark = ImageDraw.Draw(leaves), ImageDraw.Draw(shadow)
+    ends = [((x * 16, y * 16 - POST_HEIGHT), y * 16) for x, y in GARLAND_POSTS]
+    ends += [(point, -112) for point in GUILD_EAVES]
+    palettes = [LEAF[1:4]] * 5 + [LEAF[0:3]] * 3 + [[(150, 120, 38), (196, 164, 58), (232, 208, 104)]]
+    for (x1, y1), ground in ends:
+        x0, y0 = MAST_TOP
+        length = math.hypot(x1 - x0, y1 - y0)
+        steps = round(length)
+        for i in range(steps + 1):
+            t = i / steps
+            x = round(CANOPY_AT[0] + x0 + (x1 - x0) * t)
+            y = round(CANOPY_AT[1] + y0 + (y1 - y0) * t + SAG * 4 * t * (1 - t))
+            draw.point((x, y), WOOD[1])
+            if i % LEAF_GAP == LEAF_GAP // 2 and 6 < i < steps - 5:
+                _small_leaf(draw, x, y + 1, dice.choice(palettes), dice.choice((-1, 0, 1)))
+                floor = round(CANOPY_AT[1] + ground * t) + 6
+                if t < 0.8 or ground > -112:  # pod okapem Gildii nie ma już bruku
+                    dark.ellipse((x - 3, floor, x + 3, floor + 2), (24, 30, 44, 70))
+    leaves.save(OUT + "garlands.png")
+    shadow.save(OUT + "garlands_shadow.png")
+
+
+def ring():
+    """Ring: jeden stary korzeń Hanataki ścięty na płasko."""
+    cut_wood(*RING, seed=4).save(OUT + "root_ring.png")
+
+
+def _window(house, box):
+    """Okno wycięte ze ściany: tło w rogach (aż do obrysu) jest przezroczyste."""
+    window = Image.open(f"{VILLAGE}{house}.png").convert("RGBA").crop(box)
+    corners = [(0, 0), (window.width - 1, 0), (0, window.height - 1), (window.width - 1, window.height - 1)]
+    for corner in corners:
+        ImageDraw.floodfill(window, corner, (0, 0, 0, 0), thresh=60)
+    return window
+
+
+def _turn_back(house, image):
+    fills, window = BACKS[house]
+    for source, target in fills:
+        pattern = image.crop(source)
+        for x in range(target[0], target[2], pattern.width):
+            image.paste(pattern.crop((0, 0, min(pattern.width, target[2] - x), pattern.height)), (x, target[1]))
+    if window:
+        image.alpha_composite(_window(*window[:2]), window[2])
+
+
 def houses():
-    for name, change in HOUSES.items():
-        _hue_swap(Image.open(f"{VILLAGE}{name}.png").convert("RGBA"), *change).save(f"{OUT}{name}.png")
+    for name, (house, *change) in HOUSES.items():
+        image = Image.open(f"{VILLAGE}{house}.png").convert("RGBA")
+        if house in BACKS:
+            _turn_back(house, image)
+        _hue_swap(image, *change).save(f"{OUT}{name}.png")
 
 
 def _frames(name, walks):
@@ -244,6 +348,9 @@ if __name__ == "__main__":
     guild_hall()
     bell()
     banner()
+    mast()
+    garlands()
+    ring()
     houses()
     people()
     portraits()

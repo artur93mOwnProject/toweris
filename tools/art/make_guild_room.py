@@ -1,17 +1,20 @@
 """Sala Gildii Cruxerów w Wakabie (assets/rooms/guild/): pusty sklep z Erabary poszerzony o połowę, z drzwiami na plac
-egzaminu (drzwi z parteru domu bohatera) i meblami z naszych pokoi. Bez kredytów; tymczasowe (art/TODO.md).
+egzaminu (drzwi z parteru domu bohatera), kręgiem słojów pod dzwonem i meblami z naszych pokoi. Bez kredytów; tymczasowe (art/TODO.md).
 
 Uruchomienie z katalogu projektu: python3 tools/art/make_guild_room.py
 """
 from PIL import Image, ImageDraw
 
 import furnish_rooms as rooms
+from tree_rings import cut_wood
 
 ROOM = "guild"
 STRIP = (16, 80)  # kolumny bez okien; podłoga powtarza się co 32 px, więc wstawki pasują do siebie
 INSERTS = (80, 176)  # przed oknami i za nimi
 DOOR = (47, 13, 81, 50)  # łukowe drzwi na obrazie parteru
 DOOR_AT = (271, 12)  # kratki 17-18, dolny brzeg na podłodze
+BELL_FLOOR = (192, 158)  # środek kręgu słojów pod dzwonem (BELL w build_guild.gd)
+BELL_FLOOR_SIZE = (92, 46)  # półosie
 # (pokój, nazwa w layers.json, nazwa u nas, x, y)
 PIECES = [
     ("shop", "counter with treasure chest and bell", "counter", 47, 80),
@@ -46,6 +49,8 @@ def arched_door():
 def main():
     picture = widen(rooms._decode(rooms._layers("shop")["lit"]).convert("RGBA"))
     picture.alpha_composite(arched_door(), DOOR_AT)
+    circle = cut_wood(*BELL_FLOOR_SIZE, side=0, seed=9, ring_gap=8.0)
+    picture.alpha_composite(circle, (BELL_FLOOR[0] - circle.width // 2, BELL_FLOOR[1] - circle.height // 2))
     pieces = []
     for source, layer, name, x, y in PIECES:
         sprite = next(s for s in rooms._layers(source)["sprites"] if s["name"] == layer)
