@@ -156,6 +156,19 @@ func add_object(scene_path: String, cell: Vector2i) -> MapObject:
 	return obj
 
 
+## Obraz leżący na ziemi (ring, cień): nad podłożem, pod postaciami. `corner` = lewy górny róg w pikselach.
+func add_floor_picture(picture_name: String, texture_path: String, corner: Vector2) -> void:
+	var picture := Sprite2D.new()
+	picture.name = picture_name
+	picture.texture = load(texture_path)
+	picture.centered = false
+	picture.offset = corner  # węzeł zostaje na (0, 0), więc sortowanie w pionie kładzie go pod wszystkim
+	root.add_child(picture)
+	var painting := root.get_node_or_null("PlacePainting")
+	root.move_child(picture, (painting if painting != null else obstacles).get_index() + 1)
+	picture.owner = root
+
+
 ## Stawia potwora (scena z Monster) na kratce; chodzi po warstwach tej mapy.
 ## Typ Node2D, nie Monster: skrypt narzędzia kompiluje się bez autoloadów (Game), od których zależy Monster.
 func add_monster(scene_path: String, node_name: String, cell: Vector2i) -> Node2D:

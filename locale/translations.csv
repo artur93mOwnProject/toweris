@@ -736,3 +736,59 @@ MOM_BLOSSOM_1,"Mom, I was at the pink tree. There are two marks on it.","Mamo, b
 MOM_BLOSSOM_2,"...It still stands? We carved them the day before he left.","...Ono jeszcze stoi? Wycięliśmy je dzień przed jego wyjazdem."
 MOM_BLOSSOM_3,"When I come back from the exam, we'll go there together.","Jak wrócę z egzaminu, pójdziemy tam razem."
 MOM_BLOSSOM_4,"Then I'll pack us dumplings. Three portions, just in case.","To zapakuję pierożki. Trzy porcje, na wszelki wypadek."
+MAP_WAKABA,Wakaba,Wakaba
+MAP_GUILD,Cruxer Guild,Gildia Cruxerów
+MAP_ARENA,Exam Ring,Plac egzaminu
+NAME_CONTENDER_MAN,Candidate,Kandydat
+NAME_CONTENDER_WOMAN,Candidate,Kandydatka
+NAME_CITIZEN_MAN,Townsperson,Mieszkaniec stolicy
+NAME_CITIZEN_WOMAN,Townsperson,Mieszkanka stolicy
+NAME_WAKABA_KID,Child,Dziecko
+NAME_WAKABA_VENDOR,Vendor,Przekupka
+NAME_PORTER,Porter,Tragarka
+NAME_GUILD_WARDEN,Guild Guard,Strażniczka Gildii
+NAME_GUILD_CLERK,Guild Clerk,Urzędnik Gildii
+WAKABA_ARCHER_1,You made it! I kept looking back at the road for you.,Dotarłeś! Ciągle oglądałem się za tobą na drogę.
+WAKABA_AXEMAN_1,"Half of us go home after today. I only brought one clean shirt, so it had better not be me.","Po dzisiejszym dniu połowa z nas wraca do domu. Mam tylko jedną czystą koszulę, więc lepiej, żebym to nie był ja."
+WAKABA_SASH_1,"I tried last year, too. This year I know which shoes to wear.","W zeszłym roku też próbowałam. W tym wiem już, jakie buty założyć."
+WAKABA_MINERS_CHILD_1,So many people! Back home we don't have this many pickaxes.,Ile ludzi! U nas nie ma nawet tylu kilofów.
+WAKABA_LUTIST_1,I'm writing a song about this queue. It is a very long song.,Piszę piosenkę o tej kolejce. To bardzo długa piosenka.
+WAKABA_NERVOUS_1,"Don't push! ...Oh. You weren't. Sorry, I'm nervous.","Nie pchaj się! ...A, nie pchałeś. Przepraszam, denerwuję się."
+WAKABA_MOSS_HOOD_1,"Is this the end of the queue? It was the end an hour ago, too.",Czy to koniec kolejki? Godzinę temu też tu był.
+WAKABA_STRAW_HAT_1,I walked here for nineteen days. I can wait nineteen more minutes.,Szedłem tu dziewiętnaście dni. Poczekam jeszcze dziewiętnaście minut.
+WAKABA_RED_HOOD_1,It's only a bell. That's what I keep telling my hands.,To tylko dzwon. Ciągle powtarzam to swoim rękom.
+WAKABA_VENDOR_1,Buns for the candidates! Nobody passes on an empty stomach!,Bułki dla kandydatów! Z pustym brzuchem nikt jeszcze nie zdał!
+WAKABA_MERCHANT_1,Three hundred scarves sold since morning. Everyone wants to look like a Cruxer.,Od rana sprzedałem trzysta szali. Każdy chce wyglądać jak Cruxer.
+WAKABA_ELDER_1,Every year the young come here for their Leaf. That is why the city is called Wakaba: young leaves.,"Co roku młodzi przychodzą tu po swój Liść. Dlatego miasto nazywa się Wakaba: młode liście."
+WAKABA_GREEN_DRESS_1,I bring water to the queue. Nobody wants to lose their place for a drink.,Noszę wodę do kolejki. Nikt nie chce stracić miejsca dla jednego łyka.
+WAKABA_PORTER_1,The Guild ordered more benches. Watch your toes!,Gildia zamówiła więcej ławek. Uwaga na palce!
+WAKABA_KID_1,I'm a Cruxer and she's the monster!,"Ja jestem Cruxerem, a ona potworem!"
+WAKABA_GIRL_1,I'm the monster! And he can't catch me!,Ja jestem potworem! I wcale mnie nie złapie!
+WAKABA_READER_1,"I read the notice every year. The rules change, the queue doesn't.","Co roku czytam to ogłoszenie. Zasady się zmieniają, kolejka nie."
+WAKABA_GARDENER_1,Everything grows faster in Hanataka's shade. Even the weeds.,W cieniu Hanataki wszystko rośnie szybciej. Chwasty też.
+WAKABA_NEIGHBOUR_1,My house stands on one of its roots. On windy nights it hums.,"Mój dom stoi na jednym z jej korzeni. W wietrzne noce słychać, jak mruczy."
+WAKABA_SEAMSTRESS_1,What a lovely old scarf! They don't weave them like that anymore.,"Jaki piękny, stary szal! Dziś już się takich nie tka."
+WAKABA_COOK_1,Losers eat for half price tonight. Winners pay double. Guess who tips better.,"Kto dziś odpadnie, je za pół ceny. Kto zda, płaci podwójnie. Zgadnij, kto daje lepsze napiwki."
+WAKABA_MASON_1,I laid this square stone by stone. Please don't duel on it.,Ułożyłem ten plac kamień po kamieniu. Proszę się na nim nie pojedynkować.
+WAKABA_CAT_1,Mrrrp.,Mrrau.
+WAKABA_WARDEN_1,"Candidates in line, spectators to the ring behind the Guild.","Kandydaci do kolejki, widzowie na plac za Gildią."
+WAKABA_CLERK_1,"Name, age, home town. And please don't lean on the bell.","Imię, wiek, skąd pochodzisz. I proszę nie opierać się o dzwon."
+WAKABA_RING_WARDEN_1,"The ring is through this door: one old root, cut flat. Our bell was carved from the same wood.","Ring jest za tymi drzwiami: jeden stary korzeń, ścięty na płasko. Nasz dzwon jest z tego samego drewna."
+WAKABA_FAN_APRON_1,I left the bread in the oven for this.,Zostawiłam dla tego chleb w piecu.
+WAKABA_FAN_SHAWL_1,I haven't missed a single exam in fifty years.,Od pięćdziesięciu lat nie opuściłam ani jednego egzaminu.
+WAKABA_FAN_BOY_1,"When I grow up, I'll stand in there. Not here. In THERE!","Jak urosnę, będę stał tam. Nie tu. TAM!"
+WAKABA_FAN_BRAIDS_1,I'm cheering for everyone. That way I always win.,Kibicuję wszystkim. Wtedy zawsze wygrywam.
+WAKABA_FAN_FARMER_1,My neighbour's son fought here once. He still talks about it at every harvest.,Syn sąsiada kiedyś tu walczył. Opowiada o tym na każdych żniwach.
+WAKABA_FAN_DRESS_1,"Stand closer to the fence, you'll see better.","Stań bliżej płotu, lepiej zobaczysz."
+WAKABA_FAN_SMITH_1,"I look at the weapons, not the fighters. I made half of them.","Patrzę na broń, nie na walczących. Połowę sam wykułem."
+WAKABA_FAN_MAID_1,My brother is in the queue. Don't tell him I'm nervous.,"Mój brat stoi w kolejce. Nie mów mu, że się denerwuję."
+WAKABA_FAN_GRANDPA_1,In my day the ring was twice as big. Or I was twice as small.,Za moich czasów plac był dwa razy większy. Albo ja dwa razy mniejszy.
+WAKABA_FAN_TINY_1,"I can't see anything! ...Oh, it hasn't started.","Nic nie widzę! ...A, jeszcze się nie zaczęło."
+WAKABA_FAN_AUNT_1,"If you're going in there, tie that scarf properly.","Jeśli tam wchodzisz, zawiąż porządnie ten szal."
+WAKABA_FAN_SCRIBE_1,I write down every fight. My hand hurts more than theirs.,Zapisuję każdą walkę. Ręka boli mnie bardziej niż ich.
+WAKABA_NOTICE_1,"THE GUILD EXAM. Part one, today: the bell in the Guild hall, then the ring.","EGZAMIN GILDII. Część pierwsza, dzisiaj: dzwon w sali Gildii, potem plac."
+GUILD_BELL_1,"A bell carved out of Hanataka's wood. It's still warm, like a tree in the sun.","Dzwon wydrążony z drewna Hanataki. Wciąż ciepły, jak drzewo w słońcu."
+GUILD_SHELF_1,"Lists of candidates, year after year. These books are thicker than my arm.","Spisy kandydatów, rok po roku. Te księgi są grubsze niż moja ręka."
+GUILD_TABLE_1,Blank forms. Someone has drawn a cat on the top one.,Puste formularze. Na pierwszym ktoś narysował kota.
+LOCKED_WAKABA_ROAD_1,The camp is behind me. The exam is right here. I'm not turning back.,"Obóz mam za sobą, a egzamin przed sobą. Nie zawracam."
+WAKABA_MAST_1,"Cloth leaves on strings, a name on every one. One for each candidate who ever passed. There's still room.","Liście z płótna na sznurach, na każdym imię. Po jednym za każdego, kto kiedyś zdał. Jest jeszcze miejsce."

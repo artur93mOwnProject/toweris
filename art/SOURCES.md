@@ -99,4 +99,8 @@
 | `assets/ui/portraits/candidate_*.png` | portrety mieszkańców (PixelLab) przebarwione skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/world/ruins_terrain.png` | skały ruin: `tools/art/paint_places.py ruins`, 2026-12-27; reszta ruin to grafiki już użyte w grze (słupy, głazy, lustra, soczewka, skrzynia) | własne |
 | `assets/objects/blossom/*` | różowe drzewo: `assets/objects/village/swing_oak.png` (PixelLab) bez huśtawki, przebarwione, ze znakami na pniu; płatki narysowane; skrypt `tools/art/make_blossom.py`, 2026-12-27 | wygenerowane + własne |
+| `assets/objects/wakaba/*` | budynek Gildii z karczmy z Kohaku, domy z Erabary i Kohaku (PixelLab) z innymi kolorami dachów; w domach bez wnętrz drzwi zamienione na ścianę i okno; dzwon, sztandar, maszt z girlandami i ring ze ściętego korzenia (`tools/art/tree_rings.py`) narysowane; skrypt `tools/art/make_wakaba.py`, 2026-12-30; tymczasowe | wygenerowane + własne |
+| `assets/sprites/wakaba/*`, `assets/ui/portraits/wakaba/*` | mieszkańcy (PixelLab) przebarwieni skryptem `tools/art/make_wakaba.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/rooms/guild/*` | sala złożona z pokoi sklepu, domu i pokoju bohatera (PixelLab) skryptem `tools/art/make_guild_room.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/world/{wakaba,arena}_terrain.png` | pień Hanataki: `tools/art/paint_places.py`, 2026-12-30 | własne |
 | `assets/world/blossom_terrain.png` | skały wzgórza: `tools/art/paint_places.py blossom`, 2026-12-27 | własne |
