@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_howl.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="3_look"]
+[ext_resource type="Resource" path="res://data/effects/needle.tres" id="4_arrow"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("3_look")
+projectile = ExtResource("4_arrow")
+
+[resource]
+script = ExtResource("1_move")
+announce = "MOVE_CANDIDATE_ARROW"
+hint = "HINT_CANDIDATE_ARROW"
+damage_min = 32
+damage_max = 36
+chance = 0.8
+breaks_on_brace = false
+pierces_brace = true
+ignores_snare = true
+breaks_on_damage = 0.077
+look = SubResource("look")
+icon = ExtResource("2_icon")

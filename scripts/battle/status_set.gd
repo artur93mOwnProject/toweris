@@ -76,6 +76,6 @@ func dealt_multiplier() -> float:
 	return (1.0 + value(Kind.POWER_UP)) * (1.0 - value(Kind.WEAKENED))
 
 
-## Mnożnik obrażeń, które właściciel dostaje.
-func taken_multiplier() -> float:
-	return (1.0 + value(Kind.MARKED)) * (1.0 - value(Kind.PROTECTED))
+## Mnożnik obrażeń, które właściciel dostaje; `pierced` = cios przebija postawę obronną.
+func taken_multiplier(pierced := false) -> float:
+	return (1.0 + value(Kind.MARKED)) * (1.0 - (0.0 if pierced else value(Kind.PROTECTED)))

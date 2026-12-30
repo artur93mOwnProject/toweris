@@ -11,7 +11,7 @@ signal skill_hovered(skill: Skill)
 const ORDER_TOP := 6.0
 const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
 const SPEED_POS := Vector2(440, 4)  ## tempo walki: prawy górny róg
-const CARD_GAP := 2.0  ## odstęp między kartami jedna nad drugą
+const CARD_GAP := 0.0  ## karty stoją ramka przy ramce, żeby nie wchodziły na walczących
 
 var _tags := {}  # Battler (potwór) -> BattlerTag
 var _cards := {}  # Battler (bohater) -> PartyCard
@@ -31,8 +31,8 @@ func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -
 		_tags[enemy] = tag
 	var view := get_viewport().get_visible_rect().size
 	for i in party.size():
-		var card := PartyCard.create(party[i])
-		card.position = card_position(view, i)
+		var card := PartyCard.create(party[i], party.size() > 1)
+		card.position = card_position(view, i, party.size())
 		add_child(card)
 		_cards[party[i]] = card
 	_order_bar = TurnOrderBar.new()
@@ -56,6 +56,12 @@ func refresh(current: Battler = null) -> void:
 		_cards[b].refresh(b == current)
 	for b: Battler in _tags:
 		_tags[b].refresh()
+
+
+## Znak na kartach bohaterów, w których celują szykowane ciosy.
+func mark_threatened(targets: Array[Battler]) -> void:
+	for b: Battler in _cards:
+		_cards[b].threatened = targets.has(b)
 
 
 ## Kolejka tur rundy (`order`, głowy z `heads`) z zaznaczonym `current`; karta bohatera, którego tura.
@@ -132,6 +138,7 @@ static func _reads_before(a: Vector2, b: Vector2) -> bool:
 	return a.x < b.x or (is_equal_approx(a.x, b.x) and a.y < b.y)
 
 
-## Miejsce karty bohatera nr `index`: pierwsza w prawym dolnym rogu, kolejne nad nią.
-static func card_position(view: Vector2, index: int) -> Vector2:
-	return view - CARD_MARGIN - PartyCard.SIZE - Vector2(0, index * (PartyCard.SIZE.y + CARD_GAP))
+## Miejsce karty bohatera nr `index` z drużyny `count` osób: ostatnia w prawym dolnym rogu, wcześniejsze nad nią.
+static func card_position(view: Vector2, index: int, count := 1) -> Vector2:
+	var card := PartyCard.size_for(count > 1)
+	return view - CARD_MARGIN - card - Vector2(0, (count - 1 - index) * (card.y + CARD_GAP))

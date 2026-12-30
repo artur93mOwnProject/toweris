@@ -23,6 +23,13 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 @export var menu_frames: SpriteFrames
 @export var breathing := 0.0  ## o ile potwór rozpłaszcza się przy oddechu (0 = bez oddechu), na mapie i w walce
 
+## Bohaterowie: jaką bronią umieją walczyć; pusta = każdą. Klatki broni (Item.battle_frames) są rysowane dla jednej postaci.
+@export var weapon_kinds: Array[Item.WeaponKind] = []
+@export var shows_gear := true  ## bohaterowie: założone rzeczy widać na postaci w zakładce Ekwipunek (warstwy pasują do jej sylwetki)
+@export var bloom_color := Color("ffaa50")  ## bohaterowie: środek kwiatu w zakładce Kwiat; bohater: „chyba ogień” (słońce ujawni się później)
+## Bohaterowie poza pierwszym: postać na mapie na czas walki (SceneActor), bo na mapie widać tylko pierwszego.
+@export var fighter: PackedScene
+
 ## Bohaterowie: cios Crux, gdy pasek Crux jest pełny (null = postać nie ma ciosu Crux).
 @export var crux_skill: Skill
 
@@ -46,6 +53,7 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 
 @export_group("Zamiary")
 @export var heavy: EnemyMove  ## potwory: mocny cios z zapowiedzią (null = tylko zwykłe ataki)
+@export var other_heavies: Array[EnemyMove] = []  ## kolejne mocne ciosy: za każdym razem szykuje losowy z nich i z `heavy`
 @export var soft_when_broken := false  ## twarda skóra: przełamany traci Obronę i Obronę magiczną (dzik)
 
 @export var rage: BossRage  ## bossowie: druga część walki, gdy ranny wpada w szał (null = bez niej)

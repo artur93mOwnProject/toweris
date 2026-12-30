@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/candidates/teal_boy_west.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/asebi_frames.tres" id="3_menu"]
+[ext_resource type="PackedScene" path="res://scenes/battle/party/asebi.tscn" id="4_fighter"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="5_skill"]
+[ext_resource type="Resource" path="res://data/skills/thorn_mark.tres" id="6_mark"]
+[ext_resource type="Resource" path="res://data/skills/numbing_needles.tres" id="7_needles"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "NAME_ASEBI"
+max_hp = 24
+attack = 0
+damage_min = 1
+damage_max = 2
+max_sp = 12
+defense = 1
+magic_defense = 2
+power = 1
+speed = 8
+luck = 10
+battle_texture = ExtResource("2_tex")
+menu_frames = ExtResource("3_menu")
+weapon_kinds = Array[int]([2])
+shows_gear = false
+bloom_color = Color(0.48, 0.75, 0.4, 1)
+fighter = ExtResource("4_fighter")
+innate_skills = Array[ExtResource("5_skill")]([ExtResource("6_mark"), ExtResource("7_needles")])
+hp_per_level = 5
+attack_per_level = 1
+sp_per_level = 2
+defense_per_level = 0.5
+magic_defense_per_level = 0.5
+power_per_level = 0.5
+speed_per_level = 0.75
+luck_per_level = 0.5

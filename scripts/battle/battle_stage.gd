@@ -25,6 +25,7 @@ var guest_slots := 0  ## tyle miejsc za drużyną czeka na sojuszników (join); 
 
 var _world: Node2D
 var _guests: Array[Battler] = []
+var _companions: Array[Battler] = []  # członkowie drużyny, których na mapie nie widać (BattlerStats.fighter)
 var _heroes: Array[Hero] = []
 var _monsters: Array[Monster] = []
 var _can_stand := Callable()  # (cell: Vector2i) -> bool: czy na kratce można stanąć (arena omija drzewa)
@@ -63,14 +64,15 @@ func place(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_sta
 	world.add_child(fx_root)
 
 
-## Kto walczy: `party` i `enemies` w kolejności postaci z place(). Zapamiętuje ich miejsca na mapie.
+## Kto walczy: `party` i `enemies` w kolejności postaci z place(). Zapamiętuje ich miejsca na mapie. Członek
+## drużyny bez postaci na mapie pojawia się obok pierwszego bohatera tylko na czas walki.
 func cast(party: Array[Battler], enemies: Array[Battler]) -> void:
-	assert(party.size() == _heroes.size() and enemies.size() == _monsters.size(),
+	assert(party.size() >= _heroes.size() and enemies.size() == _monsters.size(),
 		"Tylu walczących, ile postaci na mapie z place()")
 	_party = party
 	_enemies = enemies
 	for i in party.size():
-		_add_actor(party[i], _heroes[i])
+		_add_actor(party[i], _heroes[i] if i < _heroes.size() else _summon(party[i]))
 		arm(party[i])
 	for i in enemies.size():
 		_add_actor(enemies[i], _monsters[i])
@@ -151,7 +153,7 @@ func leave() -> void:
 			a.visual.material = null
 	for hero in _heroes:
 		hero.set_battle_look(false)
-	for guest in _guests:
+	for guest in _guests + _companions:
 		actor(guest).node.queue_free()
 	_heroes[0].face(facing_after(_homes[_party[0]], _homes[_enemies[0]]))
 	camera.release()
@@ -170,7 +172,7 @@ func run_to(battler: Battler, to: Vector2, speed: float) -> void:
 ## Bohater bierze do ręki broń, którą ma założoną (na początku walki i po zmianie ekwipunku).
 func arm(battler: Battler) -> void:
 	var weapon := battler.equipment.weapon
-	(actor(battler).node as Hero).hold(weapon.battle_frames if weapon else null)
+	(actor(battler).node as Fighter).hold(weapon.battle_frames if weapon else null)
 
 
 ## Zamach przed ciosem (`motion`: cios albo rzucanie ognia); wraca, gdy cios dosięga celu.
@@ -264,6 +266,17 @@ static func longest(distances: Array[float]) -> int:
 
 
 # --- Na mapie ---
+
+## Postać członka drużyny w miejscu pierwszego bohatera; po walce tam wraca i znika.
+func _summon(member: Battler) -> Fighter:
+	assert(member.stats.fighter != null, "Członek drużyny potrzebuje postaci na czas walki (BattlerStats.fighter)")
+	var node: Fighter = member.stats.fighter.instantiate()
+	node.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie
+	_world.add_child(node, true)
+	node.global_position = _heroes[0].global_position
+	_companions.append(member)
+	return node
+
 
 func _add_actor(battler: Battler, map_node: Node2D) -> void:
 	var a := BattleActor.new(map_node)

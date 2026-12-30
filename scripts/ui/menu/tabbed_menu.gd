@@ -121,7 +121,7 @@ func _make_page() -> MenuPage:
 		MenuTabs.Tab.EQUIPMENT:
 			return GearPage.new(_party, _inventory)
 		MenuTabs.Tab.FLOWER:
-			return FlowerPage.new(_party[0])
+			return FlowerPage.new(_party)
 		MenuTabs.Tab.BAG:
 			return BagPage.new(_inventory, _wallet)
 		MenuTabs.Tab.MAP:

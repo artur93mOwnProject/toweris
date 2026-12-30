@@ -262,7 +262,7 @@ func _refresh() -> void:
 	_crux_hint.text = ControlNames.fill(tr("BATTLE_CRUX_HINT"))
 	_crux_hint.visible = _mode == Mode.COMMANDS and _can_crux()
 	if _member:
-		(_center.material as ShaderMaterial).set_shader_parameter("fill", _member.crux.fill())
+		(_center.material as ShaderMaterial).set_shader_parameter("fill", _member.crux_fill())
 	_flee_hint.blocked = not _can_flee
 	_flee.reset()
 	_flee_hint.progress = 0.0

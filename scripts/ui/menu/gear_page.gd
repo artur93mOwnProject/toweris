@@ -103,7 +103,7 @@ func _handle_list(event: InputEvent) -> bool:
 
 func _open_list() -> void:
 	_choosing = true
-	_choices = _hero().equipment.choices(_grid.current, _inventory)
+	_choices = _hero().gear_choices(_grid.current, _inventory)
 	_cursor.count = _choices.size()
 	_cursor.index = 0
 
@@ -157,7 +157,8 @@ func _refresh() -> void:
 	_slot_title.text = tr("GEAR_SLOT_ITEM") % [tr(_slot_key(slot)), _item_name(worn)]
 	_description.text = tr(candidate.description) if candidate else ""
 	_doll.show_gear(hero.equipment, slot)
-	_show_gear_layers(hero.equipment)
+	if hero.stats.shows_gear:
+		_show_gear_layers(hero.equipment)
 	_refresh_list()
 
 

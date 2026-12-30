@@ -67,11 +67,11 @@ func unequip(slot: Item.Slot, inventory: Inventory) -> bool:
 
 
 ## Wybór w menu dla miejsca: pasujące rzeczy z plecaka (bez powtórzeń), a na końcu null = „zdejmij”,
-## gdy coś jest założone.
-func choices(slot: Item.Slot, inventory: Inventory) -> Array[Item]:
+## gdy coś jest założone. `fits`: (item: Item) -> bool, czy postać umie tego używać; pusty = wszystko pasuje.
+func choices(slot: Item.Slot, inventory: Inventory, fits := Callable()) -> Array[Item]:
 	var result: Array[Item] = []
 	for item in inventory.for_slot(slot):
-		if not result.has(item):
+		if not result.has(item) and (not fits.is_valid() or fits.call(item)):
 			result.append(item)
 	if item_in(slot):
 		result.append(null)

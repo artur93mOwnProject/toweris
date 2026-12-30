@@ -19,7 +19,7 @@ enum Target { ENEMY, SELF, PARTY, WOUNDED_ALLY }
 
 @export var sound := ""  ## efekt z assets/audio/effects/ na początku działania; pusty = zamach
 @export var look: SkillLook  ## ruch, pocisk i efekt w walce; null = zwykły cios
-@export_group("Działanie bez ciosu")
+@export_group("Działanie bez ciosu")  # efekt (status) może mieć też cios: nakłada go, gdy trafi
 @export var target := Target.ENEMY
 @export var heal_ratio := 0.0  ## leczy taką część max HP
 @export var has_status := false

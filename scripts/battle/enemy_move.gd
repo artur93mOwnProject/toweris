@@ -17,9 +17,12 @@ extends Resource
 @export var rally_turns := 0
 ## Szykowanie przerywa jeden cios za co najmniej taką część max HP potwora (0 = nie przerywa).
 @export_range(0.0, 1.0) var breaks_on_damage := 0.0
+@export var pierces_brace := false  ## przebija osłonę: Obrona i Postawa obronna nic nie dają
+@export var ignores_snare := false  ## sidła nie przerywają szykowania (łucznik stoi w miejscu, a ręce ma wolne)
+@export var look: SkillLook  ## ruch, pocisk i efekt tego ciosu; null = zwykły doskok
 @export var icon: Texture2D  ## ikona zamiaru nad szykującym się potworem; puste = zwykły mocny cios
 
 
 ## Czy Obrona jest dobrą odpowiedzią (przełamuje albo zatrzymuje dodatkowy skutek ciosu).
 func is_answered_by_brace() -> bool:
-	return breaks_on_brace or drain or snare_turns > 0
+	return not pierces_brace and (breaks_on_brace or drain or snare_turns > 0)
