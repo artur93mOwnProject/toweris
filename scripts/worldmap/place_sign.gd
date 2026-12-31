@@ -6,6 +6,7 @@ extends Node2D
 
 const FULL := 5.0  ## bliżej niż tyle kratek: podpis w pełni widoczny
 const NONE := 8.0  ## dalej: nie widać go wcale
+const PLATE := Vector2(7, 2)  ## tabliczka z papieru jak okienka gry: margines z boku i odstęp od strzałki
 const ARROW: Array[Vector2] = [Vector2(-4, 0), Vector2(4, 0), Vector2(0, 5)]
 const ARROW_GAP := 2.0
 const SWAY := 0.5  ## sekund: co tyle strzałka przeskakuje o piksel
@@ -23,11 +24,12 @@ func _ready() -> void:
 	z_index = ORDER
 	process_mode = Node.PROCESS_MODE_ALWAYS  # w walce i dialogu (świat w pauzie) podpis ma zniknąć
 	_hero = get_parent().get_node_or_null("Hero") as Hero
-	var label := UiStyle.make_label(tr(place_key), Color.WHITE)
-	UiStyle.add_outline(label)
-	add_child(label)
+	var label := UiStyle.make_label(tr(place_key))
 	var size := label.get_minimum_size()
-	label.position = Vector2(-roundf(size.x / 2.0), -lift - size.y)
+	var plate := UiStyle.make_panel(Rect2(-roundf(size.x / 2.0) - PLATE.x, -lift - size.y - PLATE.y, size.x + PLATE.x * 2.0, size.y))
+	label.position = Vector2(PLATE.x, -1.0)
+	plate.add_child(label)
+	add_child(plate)
 
 
 func _process(delta: float) -> void:

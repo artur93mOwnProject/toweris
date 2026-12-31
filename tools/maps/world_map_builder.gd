@@ -11,6 +11,11 @@ const ENCOUNTERS_SCRIPT := "res://scripts/encounters/random_encounters.gd"
 const VIEW_SCRIPT := "res://scripts/worldmap/landmark_view.gd"
 const SIGN_SCRIPT := "res://scripts/worldmap/place_sign.gd"
 const HUD_SCRIPT := "res://scripts/worldmap/world_hud.gd"
+const FLOCK_SCRIPT := "res://scripts/worldmap/bird_flock.gd"
+const SMOKE_SCRIPT := "res://scripts/worldmap/chimney_smoke.gd"
+const LEAVES_SCENE := "res://scenes/world/ambience/crown_leaves.tscn"
+const LEAVES_LIFT := 270  ## tyle pikseli nad stopą pnia zaczynają opadać liście (wysokość chmur)
+const SMOKE_PHASE := 1.3  ## sekund między kominami
 const ICON_SIZE := 2  ## ikona lasu i gór zajmuje 2×2 kratki
 
 ## Najniższa kratka ściany korzenia w kolumnie `x`, w rzędach `rows` (x = od, y = do); -1, gdy jej tam nie ma.
@@ -36,6 +41,13 @@ func scatter_icons(scene_name: String, area: Rect2i, step: int, chance: float, m
 			var cell := Vector2i(x + rng.randi() % step, y + rng.randi() % step)
 			if rng.randf() < chance:
 				place_icon(scene_name, cell, margin)
+
+
+## Niewidoczna przeszkoda pod czymś, co jest tylko na obrazie terenu; `source` = teren (góry).
+func block_cell(cell: Vector2i, source: int) -> void:
+	obstacles.set_cell(cell, source, Vector2i.ZERO)
+	_blocked[cell] = true
+	_solid[cell] = true
 
 
 ## Nazwa miejsca nad wejściem w `cell`, widoczna z bliska (PlaceSign); `lift` = ile pikseli nad kratką.
@@ -74,6 +86,27 @@ func add_world_hud(landmark: Vector2i) -> void:
 	view.set("landmark", landmark)
 	root.add_child(view)
 	view.owner = root
+
+
+## Życie na mapie: ptaki w kadrze, dym z kominów `chimneys` (piksele mapy) i liście z korony nad `landmark`.
+func add_life(landmark: Vector2i, chimneys: Array) -> void:
+	_add_scripted("BirdFlock", FLOCK_SCRIPT, Vector2.ZERO)
+	for i in chimneys.size():
+		_add_scripted("Smoke%d" % (i + 1), SMOKE_SCRIPT, chimneys[i]).set("phase", i * SMOKE_PHASE)
+	var leaves: Node2D = (load(LEAVES_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	leaves.position = Grid.to_position(landmark) + Vector2.UP * LEAVES_LIFT
+	root.add_child(leaves)
+	leaves.owner = root
+
+
+func _add_scripted(node_name: String, script: String, at: Vector2) -> Node2D:
+	var node := Node2D.new()
+	node.name = node_name
+	node.set_script(load(script))
+	node.position = at
+	root.add_child(node)
+	node.owner = root
+	return node
 
 
 ## Mały bohater mapy świata; `offset` stawia jego stopy na kratce.

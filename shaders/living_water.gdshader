@@ -11,13 +11,16 @@ uniform vec4 light_color : source_color = vec4(0.45, 0.83, 1.0, 1.0);
 uniform vec4 foam_color : source_color = vec4(0.98, 0.98, 0.97, 1.0);
 uniform vec4 reflection_color : source_color = vec4(0.05, 0.36, 0.52, 1.0);  // brzeg odbity w wodzie
 uniform float deep_from_px = 26.0;  // od tylu pikseli od brzegu jest najgłębiej
+uniform float mask_range = 63.75;  // ile pikseli znaczy G i B maski równe 1 (WaterMask.SCALE)
+uniform float dither_width = 1.0;  // szerokość ditheringu między tonami: mniej = czystsze plamy
+uniform float shelf_px = 12.0;  // jak mocno falują granice tonów
+uniform vec4 abyss_color : source_color = vec4(0.01, 0.27, 0.66, 1.0);  // otwarte morze (mapa świata)
+uniform float abyss_from_px = 100000.0;  // od tylu pikseli od brzegu; domyślnie nigdy
 uniform float reflection_px = 8.0;  // jak daleko sięga odbicie brzegu
 uniform float steps_per_second = 8.0;
 uniform vec2 fall_px = vec2(-1000.0);  // gdzie wodospad wpada do wody (piksele mapy)
 uniform float rings_px = 78.0;  // zasięg kręgów pod wodospadem
 uniform float churn_px = 34.0;  // zasięg kipieli: piany, która rozpływa się od wodospadu
-
-const float MASK_RANGE = 63.75;
 
 float bayer4(vec2 p) {
 	int i = int(mod(p.x, 4.0)) + int(mod(p.y, 4.0)) * 4;
@@ -87,14 +90,18 @@ void fragment() {
 	vec4 mask = texture(TEXTURE, UV);
 	vec2 px = floor(UV / TEXTURE_PIXEL_SIZE);
 	float t = floor(TIME * steps_per_second) / steps_per_second;
-	float shore = mask.g * MASK_RANGE;
-	float bank_above = mask.b * MASK_RANGE;
+	float shore = mask.g * mask_range;
+	float bank_above = mask.b * mask_range;
 	float dither = bayer4(px);
 
 	float swell = noise(px / vec2(26.0, 12.0) + vec2(t * 0.12, t * 0.05)) - 0.5;
-	float depth = clamp((shore + swell * 12.0) / deep_from_px, 0.0, 1.0) * 2.0;
-	float tone = floor(depth + dither * 0.999);
+	float depth = clamp((shore + swell * shelf_px) / deep_from_px, 0.0, 1.0) * 2.0;
+	float tone = floor(depth + 0.5 + (dither * 0.999 - 0.5) * dither_width);
 	vec3 color = tone < 0.5 ? shallow_color.rgb : (tone < 1.5 ? middle_color.rgb : deep_color.rgb);
+	float abyss = (shore + (noise(px / vec2(90.0, 60.0)) - 0.5) * abyss_from_px * 0.7) / abyss_from_px - 1.0;
+	if (abyss * 6.0 > (dither - 0.5) * dither_width) {
+		color = abyss_color.rgb;
+	}
 
 	float reach = reflection_px + floor(2.0 * sin(px.x * 0.4 + t * 2.0));
 	if (bank_above < reach && dither < 1.0 - 0.7 * bank_above / reach) {

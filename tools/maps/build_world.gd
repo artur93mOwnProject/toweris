@@ -28,6 +28,11 @@ const HERO_SHADOW := Vector2i(12, 4)
 
 const LAND_RADIUS := Vector2(69, 50)
 const COAST_WAVES := 0.16
+## Kraina 1 zachowuje dawny brzeg (te same przejścia); dalsze krainy mają łagodniejsze zatoki i półwyspy.
+const HOME_COAST := Rect2i(0, 61, 110, 60)  ## wierzchołki
+const FAR_RADIUS := Vector2(68, 46)
+const FAR_WAVES := 0.2
+const FAR_FREQUENCY := 0.028
 ## Korzenie od pnia do morza (czubki giną w wodzie): [punkty].
 const ROOT_WIDTH := Vector2(9, 3.5)  ## przy pniu i na końcu
 const ROOTS := [
@@ -60,19 +65,17 @@ const FORESTS := [
 	[Vector2(24, 76), Vector2(9, 5)], [Vector2(30, 92), Vector2(8, 6)], [Vector2(46, 96), Vector2(4, 6)],
 	[Vector2(70, 96), Vector2(9, 5)], [Vector2(72, 75), Vector2(6, 4)], [Vector2(88, 98), Vector2(7, 6)],
 	[Vector2(24, 48), Vector2(10, 6)], [Vector2(44, 44), Vector2(8, 7)], [Vector2(128, 78), Vector2(10, 6)],
-	[Vector2(122, 98), Vector2(8, 5)],
+	[Vector2(122, 98), Vector2(8, 5)], [Vector2(62, 14), Vector2(5, 3)], [Vector2(92, 41), Vector2(3, 4)], [Vector2(28, 20), Vector2(5, 4)],
+	[Vector2(142, 71), Vector2(6, 3)],
 ]
 const CLIFFS := [
 	[Vector2(37, 72), Vector2(5, 2.6)], [Vector2(66, 86), Vector2(4, 2.6)], [Vector2(80, 88), Vector2(5, 3)], [Vector2(20, 84), Vector2(3, 2.4)],
-	[Vector2(116, 40), Vector2(8, 5)], [Vector2(134, 46), Vector2(6, 5)], [Vector2(74, 24), Vector2(6, 3)],
-	[Vector2(144, 84), Vector2(5, 3)],
-]
-const LAKES := [[Vector2(30, 34), Vector2(6, 4)], [Vector2(54, 52), Vector2(4, 3)], [Vector2(16, 40), Vector2(4, 3)],
-		[Vector2(42, 53), Vector2(3, 2)], [Vector2(38, 36), Vector2(3, 3)], [Vector2(134, 90), Vector2(5, 3)]]
+]  ## góry dalszych krain stawia malarz i sam zajmuje ich kratki (WorldPainting.CELLS)
+const LAKES := [[Vector2(54, 52), Vector2(5, 3)], [Vector2(42, 53), Vector2(3, 2)], [Vector2(28, 33), Vector2(5, 3)],
+		[Vector2(134, 98), Vector2(5, 3)], [Vector2(141, 52), Vector2(3, 2)]]
 const SNOW := [[Vector2(80, 22), Vector2(26, 28)]]
 const WASTE := [[Vector2(132, 38), Vector2(34, 26)]]
 const LOOSE_TREES := [Rect2i(10, 64, 96, 46), 5, 0.3]  ## obszar, siatka, szansa
-const LOOSE_CRAGS := [Rect2i(100, 14, 52, 42), 7, 0.5]
 ## Ciekawe miejsca krainy 1; do ruin i pod kwitnące drzewo da się wejść, reszta na razie tylko do oglądania. [ikona, kratka]
 const SIGN_LIFT := 74  ## ile pikseli nad wejściem wisi nazwa
 const RUINS_DOOR := Vector2i(62, 79)
@@ -83,6 +86,8 @@ const BLOSSOM_MAP := "res://scenes/world/blossom.tscn"
 const BLOSSOM_ARRIVAL := Vector2i(14, 20)  # południowy brzeg wzgórza (build_blossom.gd wypisuje tę kratkę)
 const SIGHT_SIGN_LIFT := 40
 const CLEARING := 4  ## wolny pas (wierzchołki) między korzeniem, górami i lasem, żeby się nie zlewały
+## Kominy na obrazie terenu (piksele mapy): Erabara, Kohaku, stolica w dali.
+const CHIMNEYS := [Vector2(613, 1262), Vector2(682, 1289), Vector2(1425, 1294), Vector2(1513, 1321), Vector2(1778, 1142)]
 const SIGHTS := [
 	["blossom_tree", BLOSSOM_DOOR], ["ruins", RUINS_DOOR],
 	["hills", Vector2i(35, 78)], ["hills", Vector2i(47, 80)], ["hills", Vector2i(51, 72)], ["hills", Vector2i(62, 73)],
@@ -126,7 +131,6 @@ func _initialize() -> void:
 	for sight: Array in SIGHTS:
 		map.add_checked(ICONS + sight[0] + ".tscn", sight[1])
 	map.scatter_icons("grove", LOOSE_TREES[0], LOOSE_TREES[1], LOOSE_TREES[2])
-	map.scatter_icons("mountain", LOOSE_CRAGS[0], LOOSE_CRAGS[1], LOOSE_CRAGS[2])
 	map.add_exit("ExitVillage", Rect2i(VILLAGE_DOOR, Vector2i.ONE), VILLAGE_MAP, VILLAGE_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitKohaku", Rect2i(KOHAKU_DOOR, Vector2i.ONE), KOHAKU_MAP, KOHAKU_ARRIVAL, Vector2i.UP,
 			LOCKED_ROAD, "quest_parcel")
@@ -136,6 +140,7 @@ func _initialize() -> void:
 	print("Przybycie z wioski: ", START, "; z Kohaku: ", KOHAKU_DOOR + Vector2i.DOWN, "; most: ", bridge)
 	map.add_encounters(ENCOUNTERS)
 	map.add_ambience()
+	map.add_life(HANATAKA, CHIMNEYS)
 	map.add_mini_hero(START, HERO_OFFSET, HERO_SHADOW)
 	map.add_world_hud(HANATAKA)
 	map.add_place_sign("MAP_VILLAGE", VILLAGE_DOOR, SIGN_LIFT)
@@ -168,6 +173,10 @@ func _add_roots(map: WorldMapBuilder) -> Dictionary:
 ## Morze wokół lądu razem z rzeką i jeziorami: ten sam teren, więc ujście rzeki łączy się bez szwu.
 func _add_sea(map: WorldMapBuilder, noise: FastNoiseLite) -> void:
 	var land := TerrainShape.blob(Vector2(HANATAKA), LAND_RADIUS, noise, COAST_WAVES, map.vertices())
+	for v: Vector2i in land.keys():
+		if not HOME_COAST.has_point(v):
+			land.erase(v)
+	land.merge(_far_land(map.vertices()))
 	TerrainShape.drop_specks(land, WorldMapBuilder.MIN_PATCH)
 	var sea := TerrainShape.inverted(land, map.vertices())
 	TerrainShape.drop_specks(sea, WorldMapBuilder.MIN_PATCH)
@@ -176,7 +185,20 @@ func _add_sea(map: WorldMapBuilder, noise: FastNoiseLite) -> void:
 	map.add_terrain("sea", sea)
 
 
-## Kratka przejścia: najniższy rząd ściany korzenia w kolumnie PASSAGE_X.
+## Ląd poza krainą 1: szum o dużych falach daje zatoki i przylądki zamiast ząbków.
+func _far_land(bounds: Rect2i) -> Dictionary:
+	var waves := FastNoiseLite.new()
+	waves.seed = SEED
+	waves.frequency = FAR_FREQUENCY
+	waves.fractal_octaves = 3
+	var land := TerrainShape.blob(Vector2(HANATAKA), FAR_RADIUS, waves, FAR_WAVES, bounds)
+	for v: Vector2i in land.keys():
+		if HOME_COAST.has_point(v):
+			land.erase(v)
+	return land
+
+
+## Drogi z kafelków pod malowaną drogą: teren je omija.
 func _add_paths(map: WorldMapBuilder) -> void:
 	var door := VILLAGE_DOOR
 	var bridge := Vector2i(RIVER[2].x, BRIDGE_ROW + 1)

@@ -6,19 +6,18 @@ extends CanvasLayer
 const LAYER := 10
 const ACTION := "toggle_battles"
 const MARGIN := 8.0
+const PICTURE := preload("res://assets/world/world_mini.png")  ## świat z malowanego obrazu (tools/art/worldpaint/minimap.py)
+const FRAME_INSET := Vector2(13, 12)  ## róg ekranu – minimapa: rama z pąkami wystaje poza obraz
 const LINE := UiStyle.LINE_HEIGHT - 2.0
 const LABEL_WIDTH := 140.0
 const BLINK := 0.4  ## sekund: znacznik bohatera miga, żeby go łatwo znaleźć
 const MARK := Vector2.ONE * 3.0
-const TRUNK := Vector2(3, 7)  ## pół szerokości i wysokość pnia Hanataki na minimapie
-const TRUNK_COLOR := Color("c07f4e")
-const CLOUDS: Array[Rect2] = [Rect2(-6, -9, 12, 3), Rect2(-4, -10, 8, 1)]
-const PLACE_COLOR := Color("d8402f")
 
 ## Kratka Hanataki: widać ją zawsze, nawet w nieodkrytej krainie.
 @export var landmark := Vector2i.ZERO
 
-var _cover: ImageTexture
+var _open: Image  # maska odkrytych krain
+var _cover: ImageTexture  # powstaje dopiero przy otwarciu zakładki Mapa
 var _hero: Hero
 var _marks: Control
 var _battles: Label
@@ -50,6 +49,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Chmury nad nieodkrytymi krainami, także dla zakładki Mapa.
 func cover_texture() -> Texture2D:
+	if _cover == null:
+		_cover = ImageTexture.create_from_image(WorldClouds.cover(_open, WorldClouds.BANK.get_image()))
 	return _cover
 
 
@@ -60,19 +61,21 @@ func _build(map: Node) -> void:
 	if not chart.is_discovered(_hero.cell):
 		Game.world_visits.append(_hero.cell)
 		chart.discover(_hero.cell)
-	var cover := chart.cloud_cover(landmark)
-	_cover = ImageTexture.create_from_image(cover)
+	_open = chart.reveal_mask(landmark)
 	var picture := TextureRect.new()
-	picture.texture = ImageTexture.create_from_image(chart.mini_image(cover))
-	picture.size = picture.texture.get_size()
-	picture.position = Vector2(get_viewport().get_visible_rect().size.x - MARGIN - picture.size.x, MARGIN)
-	add_child(UiStyle.make_border(Rect2(picture.position, picture.size)))
+	picture.texture = PICTURE
+	picture.size = PICTURE.get_size()
+	picture.position = Vector2(get_viewport().get_visible_rect().size.x - FRAME_INSET.x - picture.size.x, FRAME_INSET.y)
+	add_child(UiStyle.make_panel(Rect2(picture.position, picture.size), true))
 	add_child(picture)
+	var clouds := TextureRect.new()
+	clouds.texture = ImageTexture.create_from_image(WorldClouds.cover(_open, WorldClouds.MINI_BANK.get_image()))
+	picture.add_child(clouds)
 	_marks = Control.new()
 	_marks.draw.connect(_draw_marks)
 	picture.add_child(_marks)
 	_battles = UiStyle.make_label("")
-	_add_line(_battles, picture.position.y + picture.size.y + 3.0)
+	_add_line(_battles, picture.position.y + picture.size.y + FRAME_INSET.y - 4.0)
 	_refresh_battles()
 	Controls.device_changed.connect(_refresh_battles)
 	visibility_changed.connect(_refresh_battles)  # wyłącznik mógł się zmienić w menu System
@@ -98,13 +101,9 @@ func _notification(what: int) -> void:
 
 
 func _draw_marks() -> void:
-	var foot := Vector2(WorldChart.mini_point(landmark))
-	_marks.draw_rect(Rect2(foot - TRUNK, Vector2(TRUNK.x * 2.0, TRUNK.y)), TRUNK_COLOR)
-	for puff in CLOUDS:  # szczyt Hanataki zawsze w chmurach
-		_marks.draw_rect(Rect2(foot + puff.position, puff.size), WorldChart.CLOUD_LIGHT)
 	for exit: MapExit in get_tree().get_nodes_in_group("map_exits"):
 		if not exit.target_map.is_empty():
-			_draw_mark(exit.cell, PLACE_COLOR)
+			WorldMarks.draw(_marks, WorldMarks.for_map(exit.target_map), Vector2(WorldChart.mini_point(exit.cell)))
 	if _time < BLINK:
 		_draw_mark(_hero.cell, Color.WHITE)
 
