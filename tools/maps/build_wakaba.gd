@@ -100,16 +100,19 @@ const PEOPLE := [
 	# Fabuła egzaminu: kolejka przed dzwonem (do `queue_moved`), wieczór po walkach (od `candidate_archer_beaten`).
 	["wakaba_asebi", [Vector2i(48, 29)], [Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN], "", "queue_moved"],
 	["wakaba_hammer", [Vector2i(51, 30)], [Vector2i.LEFT], "", "queue_moved"],
-	["wakaba_asebi", [Vector2i(33, 28)], [Vector2i.UP, Vector2i.UP, Vector2i.LEFT], EVENING, "asebi_joined"],
-	["wakaba_nervous", [Vector2i(41, 24)], [Vector2i.LEFT, Vector2i.DOWN], EVENING, ""],
-	["wakaba_torika", [Vector2i(38, 24)], [Vector2i.DOWN, Vector2i.RIGHT], EVENING, ""],
-	["wakaba_higan", [Vector2i(22, 25)], [Vector2i.RIGHT, Vector2i.UP], EVENING, ""],
-	["wakaba_miners_child", [Vector2i(38, 29)], [Vector2i.LEFT, Vector2i.UP], EVENING, ""],
-	["wakaba_axeman", [Vector2i(12, 24)], [Vector2i.LEFT, Vector2i.RIGHT], EVENING, ""],
-	["wakaba_archer", [Vector2i(10, 27)], [Vector2i.RIGHT, Vector2i.UP], EVENING, ""],
-	["wakaba_hammer", [Vector2i(7, 26)], [Vector2i.LEFT, Vector2i.UP], EVENING, ""],
+	["wakaba_asebi", [Vector2i(33, 28)], [Vector2i.UP, Vector2i.UP, Vector2i.LEFT], EVENING, "exam_dawn"],
+	["wakaba_nervous", [Vector2i(41, 24)], [Vector2i.LEFT, Vector2i.DOWN], EVENING, "exam_dawn"],
+	["wakaba_torika", [Vector2i(38, 24)], [Vector2i.DOWN, Vector2i.RIGHT], EVENING, "exam_dawn"],
+	["wakaba_higan", [Vector2i(22, 25)], [Vector2i.RIGHT, Vector2i.UP], EVENING, "exam_dawn"],
+	["wakaba_miners_child", [Vector2i(38, 29)], [Vector2i.LEFT, Vector2i.UP], EVENING, "exam_dawn"],
+	["wakaba_axeman", [Vector2i(12, 24)], [Vector2i.LEFT, Vector2i.RIGHT], EVENING, "exam_dawn"],
+	["wakaba_archer", [Vector2i(10, 27)], [Vector2i.RIGHT, Vector2i.UP], EVENING, "exam_dawn"],
+	["wakaba_hammer", [Vector2i(7, 26)], [Vector2i.LEFT, Vector2i.UP], EVENING, "exam_dawn"],
 	["wakaba_kid", [Vector2i(12, 40), Vector2i(12, 30), Vector2i(14, 38), Vector2i(20, 40)], [], "", ""],  # goni ją po tej samej pętli
 ]
+## Asebi biegnie przodem do tablicy z listą par i tam czeka na noc: [nazwa węzła, flaga, kratka].
+const RUNNER := ["WakabaAsebi2", "leaves_seen", Vector2i(32, 20)]
+const DAWN := "exam_dawn"
 const WOODS := [
 	[Vector2(3, 11), Vector2(4, 3)], [Vector2(13, 10), Vector2(4, 2.6)], [Vector2(65, 11), Vector2(4, 3)], [Vector2(56, 9), Vector2(4, 2.4)],
 	[Vector2(1, 32), Vector2(2.4, 4)], [Vector2(67, 30), Vector2(2.6, 6)], [Vector2(24, 11), Vector2(3, 2)], [Vector2(45, 11), Vector2(3, 2)],
@@ -143,6 +146,9 @@ func _initialize() -> void:
 		_add_in_view(map, prop[0], prop[1])
 	for person: Array in PEOPLE:
 		map.add_person(person)
+	var runner := map.root.get_node(RUNNER[0] as String)
+	runner.set("moves_with", RUNNER[1])
+	runner.set("moves_to", RUNNER[2])
 	map.reserve(Rect2i(QUEUE_END - Vector2i.ONE, Vector2i.ONE * 3))
 	var west := map.edge_area(Vector2i.LEFT)
 	map.add_exit("ExitGuild", Rect2i(GUILD, Vector2i.ONE), GUILD_MAP, GUILD_ARRIVAL, Vector2i.UP)
@@ -155,7 +161,10 @@ func _initialize() -> void:
 	map.report_leaks(start, [west] as Array[Rect2i])
 	print("Przybycie z obozu: ", start, "; pod Gildią: ", GUILD + Vector2i.DOWN, "; koniec kolejki: ", QUEUE_END)
 	map.add_ambience(true)
-	StoryNodes.add_evening(map.root, EVENING)
+	StoryNodes.add_evening(map.root, EVENING, DAWN)
+	StoryNodes.add_dawn(map.root, DAWN, "labyrinth_entered")
+	StoryNodes.add_place_swap(map.root, RUNNER[1])
+	StoryNodes.add_intro(map.root, "dawn_morning", "dawn_seen", DAWN)
 	StoryNodes.add_intro(map.root, "wakaba_arrival", "wakaba_reached")
 	StoryNodes.add_intro(map.root, "queue_moved", "queue_moved_seen", "queue_moved")
 	map.add_hero(start)

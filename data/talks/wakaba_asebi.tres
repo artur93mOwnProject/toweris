@@ -9,6 +9,17 @@
 [ext_resource type="Resource" path="res://data/dialogues/asebi_wait.tres" id="r4"]
 [ext_resource type="Resource" path="res://data/dialogues/asebi_go_on.tres" id="r5"]
 [ext_resource type="Resource" path="res://data/dialogues/queue_meet.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/dawn_bed.tres" id="d_dawn_bed"]
+
+[sub_resource type="Resource" id="Rule_dawn_bed"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("d_dawn_bed")
+requires_flags = Array[String](["asebi_joined"])
+missing_flags = Array[String](["exam_dawn"])
+marker = 1
+sets_flag = "exam_dawn"
+rests = true
+passes_night = true
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
@@ -60,4 +71,4 @@ sets_flag = "asebi_met"
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_dawn_bed"), SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4"), SubResource("Rule_5"), SubResource("Rule_6")])

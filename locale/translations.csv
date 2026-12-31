@@ -1007,3 +1007,80 @@ SHELF_WEAPONS,"Weapons","Broń"
 SHELF_WEAR,"Clothing","Ubiór"
 SHELF_SUPPLIES,"Supplies","Zapasy"
 TRADE_HINT_TABS,"{accept}: buy   {tabs}: shelf   {cancel}: leave","{accept}: kup   {tabs}: półka   {cancel}: wyjdź"
+DAWN_BED_1,"Candidates sleep above the hall. Twelve beds, and one of them snores.",Kandydaci śpią nad salą. Dwanaście łóżek i jedno z nich chrapie.
+DAWN_BED_2,What if I can't fall asleep?,A jeśli nie zasnę?
+DAWN_BED_3,Then lie still and look asleep. That's my whole method.,To leż spokojnie i udawaj. To cała moja metoda.
+DAWN_BED_4,Someone upstairs hums a camp song. After a while the humming stops.,Ktoś na górze nuci piosenkę z obozu. Po chwili nucenie cichnie.
+DAWN_MORNING_1,The first light touches the leaves over the square.,Pierwsze światło dotyka liści nad placem.
+DAWN_MORNING_2,The pairs meet at the ring. Asebi must be there already!,Pary zbierają się przy ringu. Asebi na pewno już tam jest!
+DAWN_WARDEN_GOAL_1,Stand with your partner.,Stań przy osobie ze swojej pary.
+DAWN_GREETING_1,"Good morning, candidates. Behind me is the oldest root of Hanataka.","Dzień dobry, kandydaci. Za mną jest najstarszy korzeń Hanataki."
+DAWN_GREETING_2,"Go in, find the way through, come out at the Door. You have until the next dawn.","Wejdźcie, znajdźcie drogę i wyjdźcie przy Drzwiach. Macie czas do następnego świtu."
+DAWN_GREETING_3,The labyrinth does not care how strong you are. It only checks if there are two of you.,"Labirynt nie sprawdza, jak jesteście silni. Sprawdza tylko, czy jest was dwoje."
+DAWN_GREETING_4,And... if there's one of us?,A... jeśli jest jedno?
+DAWN_GREETING_5,Then you have failed. Bring each other back.,To nie zdaliście. Przyprowadźcie siebie nawzajem.
+DAWN_PAIR_HIGAN_1,Third door I knock on in two years. Wish me luck!,"Trzecie drzwi, do których pukam przez dwa lata. Trzymajcie kciuki!"
+DAWN_PAIR_HIGAN_2,After you. I insist.,Proszę przodem. Nalegam.
+DAWN_PAIR_GORO_1,"Roots, dark, narrow... It's just like home!","Korzenie, ciemno, ciasno... Zupełnie jak w domu!"
+DAWN_PAIR_GORO_2,Is this the end of the queue?,Czy to koniec kolejki?
+DAWN_PAIR_SUZU_1,"I took buns for both of us. And two more, in case we meet you inside!","Mam bułki dla nas dwojga. I jeszcze dwie, gdybyśmy się spotkali w środku!"
+DAWN_PAIR_SUZU_2,...Stay behind me. One step. Not two.,...Trzymaj się za mną. Jeden krok. Nie dwa.
+DAWN_PAIR_SUZU_3,One step!,Jeden krok!
+DAWN_LAST_1,Everyone's in. That leaves us.,Wszyscy weszli. Zostaliśmy my.
+DAWN_LAST_2,Then let's catch up with them!,To ich dogonimy!
+DAWN_READY_1,Ready when you are. I've already said goodbye to the sky.,Kiedy tylko chcesz. Z niebem już się pożegnałem.
+DAWN_GATE_SHUT_1,The roots hold each other like fingers. They will open when the pairs are ready.,"Korzenie trzymają się jak splecione palce. Otworzą się, gdy pary będą gotowe."
+DAWN_NO_RETURN_1,The next dawn is on the other side.,Następny świt jest po drugiej stronie.
+MAZE_ARRIVAL_1,"The roots close behind you. It gets dark, and then, slowly, it stops being dark.","Korzenie zamykają się za wami. Robi się ciemno, a potem, powoli, przestaje być ciemno."
+MAZE_ARRIVAL_2,It glows! The whole root glows from inside!,To świeci! Cały korzeń świeci od środka!
+MAZE_ARRIVAL_3,"That's sap. It climbs all night, from here up to the crown.","To sok. Płynie całą noc, stąd aż do korony."
+MAZE_ARRIVAL_4,Listen. No other footsteps. It has split us all up already.,Posłuchaj. Żadnych kroków. Już nas wszystkich rozdzielił.
+MAZE_ARRIVAL_5,Not all of us.,Nie wszystkich.
+MAZE_PAIR_CALL_1,Hello? Is this the end of the... No. Help! Please!,Halo? Czy to koniec... Nie. Pomocy! Proszę!
+MAZE_PAIR_MEET_1,"Don't come close, the root moves when you step on it! It has my leg.","Nie podchodźcie, ten korzeń rusza się pod nogami! Trzyma mnie za nogę."
+MAZE_PAIR_MEET_2,"I've pulled for an hour. It takes three people. There are two of us, and one is under it.","Ciągnę od godziny. Tu trzeba trzech osób. Jest nas dwóch, a jeden leży pod spodem."
+MAZE_PAIR_MEET_3,"If we lift it, everything that sleeps in this root wakes up. And the night isn't getting any longer.","Jeśli go podniesiemy, obudzi się wszystko, co śpi w tym korzeniu. A noc się nie wydłuży."
+MAZE_PAIR_MEET_PICK_1,We're lifting. On three!,Podnosimy. Na trzy!
+MAZE_PAIR_MEET_PICK_2,We'll send help from the other side.,Przyślemy pomoc z drugiej strony.
+MAZE_PAIR_HELP_1,I knew you'd say that. I've already put my sleeves up.,"Wiedziałem, że to powiesz. Już podwinąłem rękawy."
+MAZE_PAIR_HELP_2,One... two...,Raz... dwa...
+MAZE_PAIR_LEAVE_1,That's fair. It's an exam.,Uczciwie. To w końcu egzamin.
+MAZE_PAIR_LEAVE_2,Go on. I'm staying with him.,Idźcie. Ja z nim zostaję.
+MAZE_PAIR_FREE_1,It let go! I can feel my toes! All of them!,Puścił! Czuję palce! Wszystkie!
+MAZE_PAIR_FREE_2,We passed someone from Higan's pair back there. We called. Nobody came.,Mijaliśmy tu kogoś z pary Higana. Wołaliśmy. Nikt nie przyszedł.
+MAZE_PAIR_FREE_3,"He'll have been in a hurry. Here, this is from my father's mine. You need it more.","Pewnie się spieszył. Masz, to z kopalni mojego taty. Tobie się bardziej przyda."
+MAZE_PAIR_FREE_4,See you at the Door. Both of you.,Do zobaczenia przy Drzwiach. Z wami dwoma.
+MAZE_PAIR_AFTER_HELP_1,Give us a minute. I'm teaching my leg to walk again.,Dajcie nam chwilę. Uczę nogę chodzić od nowa.
+MAZE_PAIR_AFTER_LEAVE_1,Don't look like that. Go.,Nie patrz tak. Idź.
+MAZE_PAIR_LATE_HELP_1,No. We're not going anywhere. On three!,Nie. Nigdzie nie idziemy. Na trzy!
+MAZE_PAIR_LATE_HELP_2,One... two...,Raz... dwa...
+LOST_TORIKA_1,...Suzu.,...Suzu.
+LOST_TORIKA_2,SUZU!,SUZU!
+LOST_TORIKA_3,"Only the root answers, very quietly, with the same name.","Odpowiada tylko korzeń, cichutko, tym samym imieniem."
+LOST_TORIKA_4,Torika! Where is he?,Torika! Gdzie on jest?
+LOST_TORIKA_5,One step behind me. He was talking about buns. Then he wasn't.,Jeden krok za mną. Mówił o bułkach. A potem przestał.
+LOST_TORIKA_6,I turned around. One breath. There was only this.,Odwróciłam się. Jeden oddech. Było tylko to.
+LOST_PETAL_1,"A long red petal, bent like a claw. Next to it a paper bag. The buns are still warm.","Długi czerwony płatek, zagięty jak pazur. Obok papierowa torba. Bułki są jeszcze ciepłe."
+LOST_PETAL_2,The same petal. From the camp.,Ten sam płatek. Z obozu.
+LOST_PETAL_3,...,...
+LOST_PETAL_4,Asebi? Do you know this flower?,Asebi? Znasz ten kwiat?
+LOST_PETAL_5,No. ...No. Let's look for him.,Nie. ...Nie. Poszukajmy go.
+LOST_GOODBYE_1,No. You two go on. I know this kind of silence.,Nie. Wy idźcie dalej. Znam taką ciszę.
+LOST_GOODBYE_2,"But if you come out alone, you fail the exam!","Ale jeśli wyjdziesz sama, nie zdasz egzaminu!"
+LOST_GOODBYE_3,...I said I would bring him back in one piece. I didn't say it to the Guild.,"...Powiedziałam, że wróci cały. Nie Gildii to powiedziałam."
+LOST_GOODBYE_4,"When I find him, ask me why I wear this hood. I'll answer then.","Gdy go znajdę, zapytajcie, czemu noszę kaptur. Wtedy odpowiem."
+LOST_GOODBYE_5,"She picks up the bag of buns, carefully, and walks back into the dark.",Ostrożnie podnosi torbę z bułkami i wraca w ciemność.
+LOST_AFTER_1,Side by side from now on. Not one step behind.,Od teraz ramię w ramię. Ani kroku z tyłu.
+LOST_AFTER_2,Side by side.,Ramię w ramię.
+LOST_SPOT_1,This is where he was. We'll tell everyone at the Door.,Tu był. Powiemy o tym wszystkim przy Drzwiach.
+MAZE_GUARDIAN_1,The whole wall of the chamber takes a breath.,Cała ściana komory bierze oddech.
+MAZE_GUARDIAN_2,"That wall was asleep a moment ago, right?","Ta ściana przed chwilą spała, prawda?"
+MAZE_GUARDIAN_3,It only lets pairs through. So let's show it a pair!,Przepuszcza tylko pary. To pokażmy mu parę!
+NAME_GORO,"Goro","Goro"
+NAME_MOKU,"Moku","Moku"
+NAME_SAYO,"Sayo","Sayo"
+QUEST_DAWN_SLEEP,"Get some sleep: Asebi waits by the Guild door","Idź spać: Asebi czeka przy drzwiach Gildii"
+QUEST_DAWN_GATHER,"Meet the pairs at the ring behind the Guild","Dołącz do par przy ringu za Gildią"
+QUEST_DAWN_ENTER,"Enter the root labyrinth with Asebi","Wejdź z Asebim do labiryntu"
+QUEST_DAWN_MAZE,"Find the way through the labyrinth, together","Znajdźcie razem drogę przez labirynt"
+DAWN_WARDEN_AFTER_1,"Go on. This night has only one way out, and it is up.","Ruszajcie. Ta noc ma tylko jedno wyjście i jest ono na górze."

@@ -6,6 +6,14 @@
 [ext_resource type="Resource" path="res://data/dialogues/asebi_cheer_2.tres" id="r1"]
 [ext_resource type="Resource" path="res://data/dialogues/asebi_buns.tres" id="r2"]
 [ext_resource type="Resource" path="res://data/dialogues/asebi_cheer.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/dawn_ready.tres" id="d_dawn_ready"]
+
+[sub_resource type="Resource" id="Rule_dawn_ready"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("d_dawn_ready")
+requires_flags = Array[String](["labyrinth_open"])
+marker = 1
+step = true
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
@@ -31,4 +39,4 @@ dialogue = ExtResource("r3")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_dawn_ready"), SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3")])
