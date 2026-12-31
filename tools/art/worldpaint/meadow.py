@@ -12,7 +12,7 @@ FIELDS = [
     (43.0, 82.6, 2.4, 1.5, "wheat"), (43.1, 84.3, 2.6, 1.5, "cabbage"),
     (94.6, 87.0, 2.5, 1.6, "wheat"), (94.4, 88.8, 2.9, 1.6, "soil"), (86.6, 88.0, 2.6, 1.6, "cabbage"),
 ]
-CROPS = {"wheat": ("c98f2f", "f0cf5a", "e0b040"), "cabbage": ("7a5230", "8fc24a", "5d9e33"), "soil": ("7a4a2a", "a66f42", "945f36")}
+CROPS = {"wheat": ("a87a2c", "f3dc83", "d9b04a"), "cabbage": ("6b4a2c", "4d9133", "80552f"), "soil": ("6b4128", "a87548", "8c5a35")}
 
 
 def grass(canvas: Canvas) -> None:
@@ -77,12 +77,19 @@ def fields(canvas: Canvas) -> None:
         u, v = xs - cx + (ys - cy) * tilt + wobble * 0.5, ys - cy - (xs - cx) * tilt + wobble * 0.5
         plot = (np.abs(u) < w * 8) & (np.abs(v) < h * 8) & ~canvas.water & ~canvas.road & ~canvas.blocked & ~canvas.sand
         dark, light, middle = (rgb([c])[0] for c in CROPS[crop])
-        row = (v.astype(int) + 400) % 4
-        dots = (u.astype(int) + 400) % 4
+        line = v.astype(int) + 400
+        row, along = line % 5, u.astype(int) + 400 + line // 5 % 2 * 3  # co drugi rząd przesunięty
+        clump = canvas.noise("crop clumps", 3)
         canvas.image[plot] = middle
-        canvas.image[plot & (row == 3)] = dark
-        canvas.image[plot & (row == 0) & ((dots < 3) if crop == "wheat" else (dots < 2))] = light
-        canvas.image[plot & ~ndimage.binary_erosion(plot)] = rgb(["5b7a2c"])[0]
+        canvas.image[plot & (row >= 3)] = dark
+        ears = {"wheat": (row < 3) & (clump > 0.52), "cabbage": (row < 3) & (along % 6 < 4), "soil": (row == 0) & (clump > 0.35)}[crop]
+        canvas.image[plot & ears] = light
+        if crop == "cabbage":
+            canvas.image[plot & (row == 0) & (along % 6 < 3)] = rgb(["9cc63b"])[0]  # główki łapią światło
+        canvas.darken(plot & (canvas.noise("crop light", 22) < 0.42), (0.90, 0.90, 0.94))
+        rim = plot & ~ndimage.binary_erosion(plot, iterations=2)
+        canvas.image[rim & (clump > 0.40)] = rgb(["5d9e33"])[0]  # trawiasta miedza zachodzi na zagon
+        canvas.image[rim & (clump > 0.62)] = rgb(["3d7e32"])[0]
         canvas.crops |= plot
 
 
@@ -104,6 +111,8 @@ def roads(canvas: Canvas, lines: list, width: float, trail: bool = False) -> Non
     canvas.image[mask] = canvas.pick(palette, value, 0.3)[mask]
     canvas.road |= mask
     if trail:
+        packed = mask & canvas.snow  # w śniegu ścieżka jest wydeptana, nie ziemna
+        canvas.image[packed] = canvas.pick(["93b2d8", "a9c5e6", "bfd6ee"], value, 0.3)[packed]
         return
     canvas.highway |= mask
     top = mask & ~np.roll(mask, 1, 0)

@@ -31,7 +31,7 @@ def paint(canvas: Canvas) -> None:
             tree = trees[int(rng.choice([1, 4], p=[0.72, 0.28]))]
         else:
             tree = trees[int(rng.choice(LEAFY[0], p=LEAFY[1]))]
-        if canvas.blocked[y, x] and before[y, x]:
+        if not area[y - int(tree.shape[0] * 0.7), x]:  # korona nie wchodzi na wolne kratki nad lasem
             continue
         canvas.stamp(_tinted(tree, hue[y, x], rng, bool(snowy[y, x])), x, y + 1)
     _fill(canvas, trees, rng, snowy)

@@ -68,8 +68,15 @@ def paint(canvas: Canvas) -> None:
 
 def _trunks(canvas: Canvas, strands: Strands, rng: np.random.Generator) -> np.ndarray:
     cells = canvas.cells(canvas.solid == ROOT).astype(float)
-    full = ndimage.gaussian_filter(cells, 9) + (canvas.noise("root edge", 34) - 0.5) * 0.42 \
-        + (canvas.noise("root bumps", 11) - 0.5) * 0.18 > 0.46
+    edge = ndimage.gaussian_filter(cells, 9) + (canvas.noise("root edge", 34) - 0.5) * 0.42 \
+        + (canvas.noise("root bumps", 11) - 0.5) * 0.18
+    free = canvas.solid == -1
+    for _ in range(8):  # cofa korę z kratek, po których da się chodzić
+        lying = free & (canvas.share(edge > 0.46) > 0.36)
+        if not lying.any():
+            break
+        edge -= ndimage.gaussian_filter(canvas.cells(lying.astype(float)), 6) * 0.25
+    full = edge > 0.46
     tapered = np.zeros(canvas.shape, bool)
     tips = np.zeros(canvas.shape, bool)
     grid = np.argwhere(full)[:, ::-1]
@@ -83,7 +90,8 @@ def _trunks(canvas: Canvas, strands: Strands, rng: np.random.Generator) -> np.nd
         radius = half[-taper:] * ((0.16 if to_sea else 0.42) + (0.84 if to_sea else 0.58) * keep) * 0.96
         canvas.brush(tapered, line[-taper:], radius)
         _fork(canvas, tapered, strands, line, half, to_sea, rng)
-    return (full & ~tips) | tapered
+    inland = ndimage.distance_transform_edt(canvas.cells(free)) > 5 + canvas.noise("root bumps", 11) * 5
+    return (full & ~tips) | (tapered & ~inland)
 
 
 def _fork(canvas: Canvas, mask: np.ndarray, strands: Strands, line, half, to_sea: bool, rng) -> None:
@@ -158,8 +166,9 @@ def _shade(canvas: Canvas, shape: np.ndarray, thin: np.ndarray, strands: Strands
     slope = np.sqrt(1 + gx[ys, xs] ** 2 + gy[ys, xs] ** 2)
     light = 0.55 + (gx[ys, xs] * 0.42 + gy[ys, xs] * 0.62) / slope * 0.52
     groove = np.where(bark < -1.0, -0.22, np.where(bark < -0.45, -0.09, np.where(bark > 1.05, 0.10, 0.0)))
+    groove = groove - np.where(ribs < -0.90, 0.13, 0.0) + np.where(ribs > 0.93, 0.05, 0.0)  # szczeliny między fałdami
     colors = canvas.pick(BARK, (light + groove).clip(0.02, 1), 0.22, (ys, xs))
-    colors = _moss(canvas, colors, ys, xs, light, groove, u)
+    colors = _moss(canvas, colors, (ys, xs), light, groove, lanes, along[i])
     canvas.image[ys, xs] = colors
     edge = shape & ~ndimage.binary_erosion(shape, border_value=1)
     canvas.image[edge] = rgb([BARK[0]])[0]
@@ -167,12 +176,15 @@ def _shade(canvas: Canvas, shape: np.ndarray, thin: np.ndarray, strands: Strands
     _tufts(canvas, shape)
 
 
-def _moss(canvas: Canvas, colors, ys, xs, light, groove, u) -> np.ndarray:
-    """Mech w podłużnych poduchach na oświetlonym grzbiecie; brzeg poduchy ma ciemną obwódkę."""
-    amount = canvas.noise("moss", 38)[ys, xs] * 0.62 + canvas.noise("moss fine", 9)[ys, xs] * 0.26 + light * 0.22 + u * 0.05
-    mossy, rim = amount > 0.80, (amount > 0.775) & (amount <= 0.80)
-    colors[mossy] = canvas.pick(MOSS, (light + groove * 0.4 + 0.04).clip(0.02, 0.95), 0.3, (ys, xs))[mossy]
-    colors[rim] = rgb([MOSS[0]])[0]
+def _moss(canvas: Canvas, colors, place, light, groove, lanes, along) -> np.ndarray:
+    """Mech w podłużnych smugach na oświetlonym grzbiecie: im gęstszy, tym jaśniejszy, na brzegu kępki."""
+    patch = canvas.rng("moss").random((64, 900))
+    broad = ndimage.map_coordinates(patch, [(lanes * 2.2 + 30) % 63, (along / 46) % 899], order=2, mode="wrap")
+    fine = canvas.noise("moss fine", 5)[place]
+    amount = broad * 0.62 + fine * 0.30 + light * 0.34 - np.abs(lanes) * 0.10
+    mossy = amount > 0.80
+    tone = (light * 0.72 + groove * 0.35 + (amount - 0.80) * 1.3 + (fine - 0.5) * 0.25).clip(0.05, 0.95)
+    colors[mossy] = canvas.pick(MOSS, tone, 0.2, place)[mossy]
     return colors
 
 

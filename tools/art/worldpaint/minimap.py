@@ -13,7 +13,7 @@ CHART = (243, 182)  # chmury na zakładce Mapa; minimapa dostaje własną, drobn
 TREE = (1288, 968)  # punkt Hanataki na mapie; przesunięcia jak w hanataka.tscn
 TRUNK_OFFSET = (-158, -292)
 CROWN = [(-70, -306), (56, -310), (-6, -318), (-118, -284), (104, -288), (-44, -276), (34, -278), (-4, -262)]
-CLOUD = ["a9c3e2", "c6d9ee", "dfeaf7", "f1f7fd", "ffffff"]
+CLOUD = ["9dbade", "bcd2eb", "d6e4f4", "ebf3fb", "ffffff"]
 
 
 def save(canvas: Canvas) -> None:

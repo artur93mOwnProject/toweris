@@ -12,7 +12,7 @@ SNOWY = [
     ("range_east", 97.0, 27.0, True) , ("range_west", 69.0, 27.5, True), ("range_middle", 82.0, 27.0, True),
 ]
 SCORCHED = [
-    ("range_west", 118.0, 33.5, False), ("range_east", 128.5, 38.0, False), ("range_middle", 124.0, 24.0, True),
+    ("range_west", 118.0, 33.5, False), ("range_east", 128.5, 38.0, False),
     ("range_west", 135.0, 46.0, True), ("range_middle", 117.0, 41.0, False),
 ]
 GREEN = [

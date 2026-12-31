@@ -45,12 +45,14 @@ def _without_crumbs(mask: np.ndarray, size: int) -> np.ndarray:
 
 
 def place(canvas: Canvas, name: str) -> None:
-    """Osada albo źródło na swoim miejscu, z krótkim cieniem."""
+    """Osada albo źródło na swoim miejscu, z krótkim cieniem (nie na drodze, która tu wchodzi)."""
     x, y = SPOTS[name]
     part = load(name)
     before = canvas.blocked.copy()
     canvas.stamp(part, x + part.shape[1] // 2, y + part.shape[0])
+    road = canvas.image[canvas.road].copy()
     canvas.shadow(canvas.blocked & ~before, 2)
+    canvas.image[canvas.road] = road
 
 
 def home_range(canvas: Canvas, name: str) -> None:

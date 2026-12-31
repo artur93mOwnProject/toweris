@@ -86,7 +86,8 @@ def cliffs(canvas: Canvas) -> None:
         below[edge] = step
     face = canvas.water & (below <= height)
     side = canvas.water & (ndimage.distance_transform_edt(~(face | (land & (steep > 0.5)))) < 2.6) & (steep > 0.5)
-    rock = face | side
+    rock = _without_specks(face | side, 120)
+    face &= rock
     if not rock.any():
         return
     strata = canvas.noise("strata", 7, (1.8, 0.7))
@@ -106,7 +107,8 @@ def sea_rocks(canvas: Canvas) -> None:
     rng = canvas.rng("sea rocks")
     depth = ndimage.distance_transform_edt(canvas.water)
     chance = canvas.noise("reefs", 90)
-    spots = np.argwhere((depth > 9) & (depth < 58) & (chance > 0.62) & (canvas.open_sea > 0.8))
+    clear = ndimage.distance_transform_edt(~canvas.bridge) > 70
+    spots = np.argwhere(clear & (depth > 9) & (depth < 58) & (chance > 0.62) & (canvas.open_sea > 0.8))
     placed: list[tuple[int, int]] = []
     for y, x in spots[rng.integers(0, len(spots), 330)]:
         if all((y - a) ** 2 + (x - b) ** 2 > 26 ** 2 for a, b in placed) or (placed and rng.random() < 0.02):
