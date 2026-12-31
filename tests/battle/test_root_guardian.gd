@@ -104,6 +104,7 @@ func test_guardian_never_asks_one_hero_for_what_takes_two() -> void:
 func test_second_half_brings_the_flare_and_no_repeats() -> void:
 	assert_false(boss.charge.moves().has(FLARE))
 	var rule := RageRule.new(boss)
+	boss.charge.has_charged = true  # w pierwszej części już coś szykował
 	boss.hp = boss.max_hp() / 2
 	assert_true(rule.check() and boss.charge.moves().has(FLARE))
 	var seen: Array[EnemyMove] = []

@@ -39,6 +39,7 @@ func switch_to(moves: Array[EnemyMove]) -> void:
 	_moves = moves.duplicate()
 	move = _moves[0]
 	_opening = _moves.size() > 1
+	has_charged = false  # z nowej listy jeszcze nic nie było, więc nic się nie powtarza
 
 
 func moves() -> Array[EnemyMove]:
