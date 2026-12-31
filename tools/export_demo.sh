@@ -10,8 +10,9 @@ godot --headless --path . --import >/dev/null 2>&1
 godot --headless --path . --script res://tools/write_licenses.gd -- build/LICENSES.txt
 for name in Windows macOS Linux; do
 	log=build/export_$name.log
-	if ! godot --headless --path . --export-release "$name" >"$log" 2>&1 || grep -q "^ERROR" "$log"; then
-		echo "Eksport $name się nie udał:"; grep "ERROR" "$log" | head -5; exit 1
+	# Przy zamykaniu eksportera Godot zgłasza niezwolnione zasoby („at exit”); to nie psuje paczki.
+	if ! godot --headless --path . --export-release "$name" >"$log" 2>&1 || grep "^ERROR" "$log" | grep -qv "at exit"; then
+		echo "Eksport $name się nie udał:"; grep "^ERROR" "$log" | grep -v "at exit" | head -5; exit 1
 	fi
 done
 for folder in windows macos linux; do cp build/LICENSES.txt "build/$folder/"; done
