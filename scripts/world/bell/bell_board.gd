@@ -6,6 +6,7 @@ const LAYER := 15  ## nad mapą, pod dialogiem
 const RECT := Rect2(160, 6, 160, 64)
 const BAR := Rect2(12, 49, 136, 5)
 const NUMBER_Y := 13.0
+const WILD_TIME := 1.5  ## tyle sekund licznik szaleje, zanim pokaże wynik bohatera
 const TICK := 7  ## co tyle punktów słychać licznik
 const COLOR_FILL := Color("e0a63a")
 const COLOR_PASS := Color("4f9d52")
@@ -17,7 +18,7 @@ var speed := 1.0
 
 var _score := 0
 var _time := 0.0
-var _unknown := false
+var _wild := false
 var _ticks := 0
 var _panel: Panel
 var _name: Label
@@ -59,23 +60,32 @@ func count(score: int) -> void:
 	set_process(true)
 	while _time < BellScore.COUNT_TIME:
 		await get_tree().process_frame
+	_settle(score)
+
+
+## Licznik się zatrzymuje: ostateczna liczba i wynik.
+func _settle(score: int) -> void:
 	set_process(false)
+	_wild = false
 	_show_points(score)
 	var passed := BellScore.passed(score)
 	_stamp_with("BELL_BOARD_PASS" if passed else ("BELL_BOARD_FAIL" if score > 0 else "BELL_BOARD_SILENT"), COLOR_PASS if passed else COLOR_FAIL)
 
 
-## Licznik wariuje i nie umie pokazać liczby (dzwon odpowiada bohaterowi).
-func go_wild(who: String) -> void:
+## Licznik szaleje, jakby nie umiał policzyć uderzenia, i nagle staje na `score` (dzwon odpowiada bohaterowi).
+func go_wild(who: String, score: int) -> void:
 	announce(who)
-	_unknown = true
+	_wild = true
 	set_process(true)
+	while _time < WILD_TIME:
+		await get_tree().process_frame
+	_settle(score)
 
 
 func _process(delta: float) -> void:
 	_time += delta * speed
-	if _unknown:
-		_number.text = "%03d" % randi_range(0, 999) if _time < BellScore.COUNT_TIME else "???"
+	if _wild:
+		_number.text = "%03d" % randi_range(0, 999)
 		_bar.queue_redraw()
 		return
 	var points := BellScore.shown(_score, _time)
@@ -89,7 +99,7 @@ func _reset(score: int) -> void:
 	_score = score
 	_time = 0.0
 	_ticks = 0
-	_unknown = false
+	_wild = false
 	_stamp.hide()
 	_show_points(0)
 
@@ -110,7 +120,7 @@ func _stamp_with(key: String, color: Color) -> void:
 
 
 func _paint_bar() -> void:
-	var part := randf() if _unknown and _time < BellScore.COUNT_TIME else (1.0 if _unknown else BellScore.bar_part(int(_number.text)))
+	var part := randf() if _wild else BellScore.bar_part(int(_number.text))
 	UiStyle.draw_bar(_bar, BAR, part, COLOR_PASS if part >= BellScore.bar_part(BellScore.PASS) else COLOR_FILL, UiStyle.COLOR_BAR_EMPTY)
 	var mark := BAR.position + Vector2(roundf(BAR.size.x * BellScore.bar_part(BellScore.PASS)), 0)
 	_bar.draw_rect(Rect2(mark + Vector2(-1, -4), Vector2(2, BAR.size.y + 8)), UiStyle.COLOR_INK_HIGHLIGHT)  # próg zaliczenia

@@ -34,6 +34,13 @@ func test_stronger_strike_sways_longer_and_ends_at_rest() -> void:
 		before = frames.size()
 
 
+func test_the_bell_lets_the_hero_pass() -> void:
+	var guild := GUILD.instantiate()
+	assert_true(BellScore.passed((guild.get_node("BellTrial") as BellTrial).hero_score))
+	assert_true((guild.get_node("BellRang") as WalkAwayMoment).lead_time > BellBoard.WILD_TIME, "wynik widać, zanim ruszy rozmowa")
+	guild.free()
+
+
 func test_who_fails_goes_home_and_the_hammer_goes_to_the_ring() -> void:
 	var guild := GUILD.instantiate()
 	var trial := guild.get_node("BellTrial") as BellTrial

@@ -22,7 +22,8 @@ const BACK_DOOR := Rect2i(17, 2, 2, 1)
 const ARRIVAL := Vector2i(11, 14)
 const WALKABLE_PX: Array[Rect2i] = [Rect2i(16, 48, 352, 192), Rect2i(176, 240, 32, 16), Rect2i(272, 32, 32, 16)]
 const BELL := Vector2i(11, 10)
-const ANSWER_TIME := 1.8  ## tyle widać dzwon, który odezwał się sam, zanim ruszy rozmowa
+const HERO_SCORE := 110
+const ANSWER_TIME := 2.8  ## tyle widać dzwon, który odezwał się sam, zanim ruszy rozmowa
 const TRIAL := "res://scripts/world/bell/bell_trial.gd"
 const TURNS := "res://data/bell/%s.tres"
 const TURN_ORDER: Array[String] = ["axeman", "hammer", "lutist", "suzu", "torika", "higan", "asebi"]  ## kto po kim uderza
@@ -90,6 +91,7 @@ func _add_bell_trial(root: Node2D) -> void:
 	trial.set("watch_flag", "bell_watched")
 	trial.set("strike_flag", "bell_struck")
 	trial.set("silent_dialogue", load("res://data/dialogues/bell_silence.tres"))
+	trial.set("hero_score", HERO_SCORE)
 	trial.set("arena_door", BACK_DOOR.position + Vector2i.DOWN)
 	trial.set("front_door", FRONT_DOOR.position + Vector2i.UP)
 	root.add_child(trial)

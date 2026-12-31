@@ -2,7 +2,7 @@ class_name BellTrial
 extends Node
 ## Próba dzwonu w Gildii: po fladze `watch_flag` kandydaci po kolei podchodzą, uderzają i odchodzą (BellTurn), licznik
 ## pokazuje punkty, a kto nie dobije do progu, wychodzi na miasto. Po `strike_flag` uderza bohater: dzwon milczy.
-## Gdy odezwie się za jego plecami (WalkAwayMoment), licznik wariuje. Świat stoi, dopóki trwa scena; Enter ją przyspiesza.
+## Gdy odezwie się za jego plecami (WalkAwayMoment), licznik szaleje i staje na `hero_score`. Świat stoi, dopóki trwa scena; Enter ją przyspiesza.
 
 const WINDUP := 0.3
 const HOLD := 0.9  ## tyle widać wynik
@@ -19,6 +19,7 @@ const FAST := 3.0
 @export var watch_flag := ""
 @export var strike_flag := ""
 @export var silent_dialogue: Dialogue  ## po uderzeniu bohatera
+@export var hero_score := 0  ## wynik, gdy dzwon w końcu mu odpowie
 @export var arena_door := Vector2i.ZERO  ## kratka przed drzwiami na plac egzaminu
 @export var front_door := Vector2i.ZERO  ## kratka przed wyjściem na miasto
 
@@ -152,7 +153,7 @@ func _lunge(who: Node2D, direction: Vector2i) -> void:
 func _on_answer(lead_time: float) -> void:
 	_bell.process_mode = Node.PROCESS_MODE_ALWAYS
 	_bell.ring(BellScore.POWERS.size())
-	_board.go_wild(Game.party[0].display_name())
+	_board.go_wild(Game.party[0].display_name(), hero_score)
 	await get_tree().create_timer(lead_time).timeout
 	_board.hide()
 	_bell.process_mode = Node.PROCESS_MODE_INHERIT

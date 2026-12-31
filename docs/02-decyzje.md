@@ -458,6 +458,6 @@
   - [?] Pierwszą mapę sprzedaje uczony z Erabary, nie kartograf w Wakabie: ze stolicy nie ma powrotu na mapę świata. Prowadzi do źródła; cena 120 zł. Opis: `03-swiat.md`, „Pierwsza mapa skarbu”.
   - [?] Zarobki w demie (z danych, 2026-12-31): zadania ok. 120 zł, dwaj bossowie 50, ruiny 60, zwykłe walki ok. 40, razem ok. 270. Wszystkie lekcje u nauczycieli kosztują 125.
 - **Próba dzwonu jest widowiskiem, nie dialogiem** (projektant): kandydaci podchodzą, uderzają i odchodzą, licznik pokazuje punkty, ktoś zdaje, a ktoś odpada. Dzwon bez liścia.
-  - [?] Próg to 100 punktów. Kandydat z toporem 64 i lutnista 97 odpadają; młot 142, Suzu 101, Torika 188, Higan równo 100, Asebi 999. Bohater ma 0, a gdy dzwon odzywa się za jego plecami, licznik pokazuje „???”.
+  - [?] Próg to 100 punktów. Kandydat z toporem 64 i lutnista 97 odpadają; młot 142, Suzu 101, Torika 188, Higan równo 100, Asebi 999. Bohater ma 0, a gdy dzwon odzywa się za jego plecami, licznik szaleje i staje na 110: zaliczone (110: projektant).
   - Przytrzymany Enter przyspiesza scenę.
 - **Z kandydatem z młotem walczy się tylko na arenie** (projektant): po próbie dzwonu wychodzi z sali tylnymi drzwiami i czeka na ringu.
