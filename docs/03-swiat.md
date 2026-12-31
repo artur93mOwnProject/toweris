@@ -258,4 +258,4 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   - **Miejsce:** źródło, które już widać na mapie świata na początku rzeki. Bez mapy bohater widzi tylko wodę, z mapą odchyla zasłonę z korzonków.
   - **Zagadka:** komora z kilkoma strumieniami. Płatki spływają tylko jednym z nich; trzy razy idzie się pod prąd za płatkami.
   - **Strażnik źródła:** co trzecią turę zaczyna się leczyć, a mocny cios to przerywa.
-  - **Nagroda:** Uleczenie (Mend). Nie uczy go dziś żaden nauczyciel. Do tego miejsce do odpoczynku i kubek uczonego przy wejściu.
+  - **Nagroda:** Opatrzenie (Mend). Nie uczy go dziś żaden nauczyciel. Do tego miejsce do odpoczynku i kubek uczonego przy wejściu.
