@@ -19,6 +19,7 @@ func _init(talk: Talk) -> void:
 
 
 func _ready() -> void:
+	add_to_group("quest_markers")
 	add_child(_bubble)
 	Game.flag_set.connect(_on_flag_set)  # połączenia z metodami znikają same, gdy węzeł zniknie
 	# Rozmowa może zależeć od założonego przedmiotu; odroczone, bo plecak zgłasza zmianę w połowie zakładania.

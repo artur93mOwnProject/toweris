@@ -19,6 +19,7 @@ const AFTER_TALK := 1.2
 @export var leaves_with := ""  ## od tej flagi już go nie ma
 
 var facing := Vector2i.DOWN
+var staged := false  ## prowadzi go scenka (set_staged), nie własny rytm dnia
 
 var _plan: StrollPlan
 var _walk: WalkCycle
@@ -57,7 +58,7 @@ func attend(from: Vector2i) -> void:
 
 
 func _process(delta: float) -> void:
-	if _moving or DialogueService.is_playing or Game.changing_map:
+	if staged or _moving or DialogueService.is_playing or Game.changing_map:
 		return
 	_pause -= delta
 	if _pause > 0.0:
@@ -75,6 +76,32 @@ func _process(delta: float) -> void:
 		face(facing)
 	else:
 		_step(direction)
+
+
+## Scenka przejmuje postać (`on`): chodzi tylko tam, gdzie każe go_to, także w pauzie świata.
+func set_staged(on: bool) -> void:
+	staged = on
+	process_mode = Node.PROCESS_MODE_ALWAYS if on else Node.PROCESS_MODE_PAUSABLE
+
+
+## Idzie najkrótszą drogą na kratkę `target`, omijając ludzi; gdy się nie da, przechodzi obok nich.
+func go_to(target: Vector2i) -> void:
+	if _walls.is_empty():
+		_walls = walls(get_tree().get_nodes_in_group("blockers"))
+	var path := StrollPlan.find_path(cell, target, func(c: Vector2i) -> bool: return _can_walk(c) and (c == target or _is_free(c)))
+	if path.is_empty():
+		path = StrollPlan.find_path(cell, target, _can_walk)
+	for next in path:
+		await _step(next - cell)
+	_walk.reset()
+	face(facing)
+
+
+## Wychodzi z mapy w stronę `direction` (drzwi) i na niej nie zostaje.
+func leave(direction: Vector2i) -> void:
+	create_tween().tween_property(self, "modulate:a", 0.0, step_time)
+	await _step(direction)
+	_remove()
 
 
 ## Kratki zajęte na stałe (`nodes`: obiekty i przejścia mapy); mieszkańcy się nie liczą, bo się ruszają.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqgil3g0bveih"
-path="res://.godot/imported/hanataka_bell.png-282537b517b0e14c401e87161f0c5f33.ctex"
+uid="uid://gkwtlqbeyvys"
+path="res://.godot/imported/bell_frame.png-5c9a84fcf7d2bfec404b060493075502.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/wakaba/hanataka_bell.png"
-dest_files=["res://.godot/imported/hanataka_bell.png-282537b517b0e14c401e87161f0c5f33.ctex"]
+source_file="res://assets/objects/wakaba/bell_frame.png"
+dest_files=["res://.godot/imported/bell_frame.png-5c9a84fcf7d2bfec404b060493075502.ctex"]
 
 [params]
 

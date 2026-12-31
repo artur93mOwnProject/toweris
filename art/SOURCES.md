@@ -108,3 +108,4 @@
 | `assets/ui/bubble/*`, `assets/ui/marker/*` | ramki i znaki nad głowami: `tools/art/make_bubbles.py`, 2026-12-30 | własne |
 | `assets/ui/skills/*` | ikony umiejętności: `tools/art/make_skill_icons.py`, 2026-12-31 | własne |
 | `assets/ui/system/*`, `assets/items/{potion,throwing_stone,firewood,needles}.png` | ikony ustawień i brakujących przedmiotów: `tools/art/make_menu_icons.py`, 2026-12-31 | własne |
+| `assets/objects/wakaba/{bell_frame,bell_sway}.png` | dzwon Gildii i jego kołysanie: `tools/art/make_wakaba.py` (`bell`), 2026-12-31 | własne |

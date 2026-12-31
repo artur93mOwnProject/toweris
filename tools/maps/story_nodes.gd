@@ -17,9 +17,9 @@ static func add_evening(root: Node2D, from_flag: String) -> void:
 	_add(root, "EveningLight", EVENING, {from_flag = from_flag})
 
 
-static func add_walk_away(root: Node2D, spot: Vector2i, dialogue: String, sound: String, needs_flag: String, sets_flag: String) -> void:
+static func add_walk_away(root: Node2D, spot: Vector2i, dialogue: String, sound: String, needs_flag: String, sets_flag: String, lead_time := 0.0) -> void:
 	_add(root, sets_flag.to_pascal_case(), WALK_AWAY,
-			{spot = spot, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag})
+			{spot = spot, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag, lead_time = lead_time})
 
 
 static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:

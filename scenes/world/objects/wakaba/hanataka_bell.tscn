@@ -1,9 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="1_obj"]
-[ext_resource type="Texture2D" path="res://assets/objects/wakaba/hanataka_bell.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/world/bell/hanataka_bell.gd" id="1_obj"]
+[ext_resource type="Texture2D" path="res://assets/objects/wakaba/bell_frame.png" id="2_tex"]
 [ext_resource type="Resource" path="res://data/talks/guild_bell.tres" id="3_talk"]
 [ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="4_shadow"]
+[ext_resource type="Texture2D" path="res://assets/objects/wakaba/bell_sway.png" id="5_sway"]
+[ext_resource type="Script" path="res://scripts/world/bell/bell_waves.gd" id="6_waves"]
+
+[sub_resource type="AtlasTexture" id="Sway"]
+resource_local_to_scene = true
+atlas = ExtResource("5_sway")
+region = Rect2(192, 0, 96, 96)
 
 [node name="HanatakaBell" type="Node2D"]
 script = ExtResource("1_obj")
@@ -15,7 +22,17 @@ position = Vector2(8, 6)
 script = ExtResource("4_shadow")
 size = Vector2i(84, 6)
 
+[node name="Body" type="Sprite2D" parent="."]
+texture = SubResource("Sway")
+centered = false
+offset = Vector2(-40, -87)
+
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
 centered = false
 offset = Vector2(-40, -87)
+
+[node name="Waves" type="Node2D" parent="."]
+z_index = 5
+position = Vector2(8, -36)
+script = ExtResource("6_waves")

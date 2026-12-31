@@ -22,6 +22,10 @@ const BACK_DOOR := Rect2i(17, 2, 2, 1)
 const ARRIVAL := Vector2i(11, 14)
 const WALKABLE_PX: Array[Rect2i] = [Rect2i(16, 48, 352, 192), Rect2i(176, 240, 32, 16), Rect2i(272, 32, 32, 16)]
 const BELL := Vector2i(11, 10)
+const ANSWER_TIME := 1.8  ## tyle widać dzwon, który odezwał się sam, zanim ruszy rozmowa
+const TRIAL := "res://scripts/world/bell/bell_trial.gd"
+const TURNS := "res://data/bell/%s.tres"
+const TURN_ORDER: Array[String] = ["axeman", "hammer", "lutist", "suzu", "torika", "higan", "asebi"]  ## kto po kim uderza
 const FOOTPRINTS := {
 	"counter": Rect2i(3, 5, 5, 2), "bookshelf_left": Rect2i(1, 3, 2, 2), "bookshelf_right": Rect2i(3, 3, 2, 2),
 	"plant_left": Rect2i(1, 12, 2, 3), "plant_right": Rect2i(21, 12, 2, 3), "round_table": Rect2i(20, 8, 3, 2),
@@ -33,9 +37,11 @@ const CLERK := ["wakaba_clerk", Vector2i(5, 4)]  ## za ladą, rozmowa przez blat
 const PEOPLE := [
 	["guild_asebi", Vector2i(15, 8), [Vector2i.LEFT, Vector2i.DOWN], "queue_moved", "candidate_archer_beaten"],
 	["wakaba_nervous", Vector2i(8, 12), [Vector2i.RIGHT, Vector2i.UP], "queue_moved", "candidate_archer_beaten"],
-	["wakaba_hammer", Vector2i(17, 13), [Vector2i.LEFT, Vector2i.UP], "queue_moved", "ring_open"],
+	["wakaba_hammer", Vector2i(17, 13), [Vector2i.LEFT, Vector2i.UP], "queue_moved", "bell_watched"],
 	["wakaba_torika", Vector2i(15, 5), [Vector2i.DOWN, Vector2i.LEFT], "queue_moved", "candidate_archer_beaten"],
 	["wakaba_higan", Vector2i(18, 7), [Vector2i.LEFT, Vector2i.DOWN], "queue_moved", "candidate_archer_beaten"],
+	["wakaba_axeman", Vector2i(14, 13), [Vector2i.UP, Vector2i.LEFT], "queue_moved", "bell_watched"],
+	["wakaba_lutist", Vector2i(5, 11), [Vector2i.RIGHT, Vector2i.UP], "queue_moved", "bell_watched"],
 	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT], "", ""],
 	["wakaba_straw_hat", Vector2i(7, 10), [Vector2i.RIGHT], "", ""],
 	["wakaba_red_hood", Vector2i(17, 11), [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN], "", "ring_break"],
@@ -62,9 +68,29 @@ func _initialize() -> void:
 		node.set("looks", looks)
 		node.set("appears_with", person[3])
 		node.set("leaves_with", person[4])
-	StoryNodes.add_walk_away(map.root, BELL, "bell_answers", "bell_answer", "bell_struck", "bell_rang")
+	StoryNodes.add_walk_away(map.root, BELL, "bell_answers", "bell_answer", "bell_struck", "bell_rang", ANSWER_TIME)
+	_add_bell_trial(map.root)
 	map.add_exit("ExitWakaba", FRONT_DOOR, WAKABA_MAP, WAKABA_ARRIVAL, Vector2i.DOWN)
 	map.add_exit("ExitArena", BACK_DOOR, ARENA_MAP, ARENA_ARRIVAL, Vector2i.UP)
 	map.add_hero(ARRIVAL)
 	map.save(SCENE_PATH)
 	quit()
+
+
+## Próba dzwonu: kandydaci w kolejności TURN_ORDER, potem bohater.
+func _add_bell_trial(root: Node2D) -> void:
+	var trial := Node.new()
+	trial.name = "BellTrial"
+	trial.set_script(load(TRIAL))
+	var turns: Array[BellTurn] = []
+	for who in TURN_ORDER:
+		turns.append(load(TURNS % who))
+	trial.set("turns", turns)
+	trial.set("strike_cell", BELL + Vector2i.DOWN)
+	trial.set("watch_flag", "bell_watched")
+	trial.set("strike_flag", "bell_struck")
+	trial.set("silent_dialogue", load("res://data/dialogues/bell_silence.tres"))
+	trial.set("arena_door", BACK_DOOR.position + Vector2i.DOWN)
+	trial.set("front_door", FRONT_DOOR.position + Vector2i.UP)
+	root.add_child(trial)
+	trial.owner = root

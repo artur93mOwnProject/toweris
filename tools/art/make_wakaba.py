@@ -28,6 +28,9 @@ LEAF = [(38, 82, 44), (74, 140, 52), (132, 190, 72), (190, 226, 120)]
 WOOD = [(44, 18, 14), (86, 40, 26), (128, 66, 38), (168, 98, 54), (204, 138, 82), (230, 178, 118)]
 GOLD = [(120, 78, 30), (214, 160, 62)]
 INK = (30, 14, 18)
+BRASS = [(74, 44, 24), (134, 88, 34), (196, 144, 58), (240, 206, 118)]
+BELL_FRAME = 96
+BELL_SWAY = (-5, -3, 0, 3, 5)  # wychylenie brzegu dzwonu w pikselach, klatka po klatce
 # dom u nas: (dom z wiosek, barwy dachu od, do, najmniejsze nasycenie, najniższy rząd pikseli, nowa barwa, mnożnik nasycenia)
 HOUSES = {
     "house_stone": ("house_stone", 180, 240, 0.30, 999, 112, 0.75),
@@ -168,9 +171,74 @@ def _post(draw, x, top, bottom, width):
     draw.rectangle((x - 1, top - 1, x + width, bottom), outline=INK)
 
 
+def _bell_half(t):
+    """Połowa szerokości dzwonu na wysokości t (0 = korona, 1 = brzeg)."""
+    dome = 21 * (1 - (1 - min(t / 0.34, 1)) ** 2) ** 0.5
+    return round(max(dome, 8) + max(t - 0.55, 0) ** 2 * 26)
+
+
+def bell_body():
+    """Sam dzwon, wydrążony z jednego kloca: słoje, wyrzeźbiony wieniec płatków i dwie wygięte obręcze."""
+    img = Image.new("RGBA", (BELL_FRAME, BELL_FRAME))
+    px = img.load()
+    top, bottom, middle = 21, 80, 48
+    for y in range(top, bottom + 1):
+        t = (y - top) / (bottom - top)
+        half = _bell_half(t)
+        for x in range(-half, half + 1):
+            side = x / (half + 0.5)
+            curve = y - 3.4 * (1 - side * side) ** 0.5  # poziome linie wyginają się jak na walcu
+            light = 0.80 - (side + 0.38) ** 2 * 0.52 - (0.10 if t > 0.94 else 0)
+            light += 0.05 if side > 0.90 else 0  # odbite światło na cieniu
+            turn = math.asin(max(-1, min(1, side))) * 21  # odległość po obwodzie
+            ring = int(curve + 1.5 * math.sin(turn * 0.16) + 100)
+            if ring % 5 == 0 and (turn * 0.5 + ring * 3.7) % 17 < 11:  # słoje z przerwami
+                light -= 0.13
+            tone = max(1, min(len(WOOD) - 1, int(light * len(WOOD))))
+            color = WOOD[tone]
+            for band in (33.5, 68.5):
+                if abs(curve - band) < 1.6:
+                    color = BRASS[max(0, min(3, int(light * 4.4) - (1 if curve > band + 0.5 else 0)))]
+            petal = _carved_petal(turn, curve - 56)
+            if petal:
+                color = WOOD[max(0, min(5, tone + petal))]
+            px[middle + x, y] = color + (255,)
+        for x in (-half - 1, half + 1):
+            px[middle + x, y] = INK + (255,)
+    half = _bell_half(1)
+    for x in range(-half, half + 1):  # brzeg wygięty ku dołowi, pod nim ciemne wnętrze
+        drop = round(3 * (1 - (x / half) ** 2) ** 0.5)
+        for y in range(bottom + 1, bottom + 1 + drop):
+            px[middle + x, y] = WOOD[2 if x < half * 0.4 else 1] + (255,)
+        px[middle + x, bottom + 1 + drop] = INK + (255,)
+    draw = ImageDraw.Draw(img)
+    draw.line((middle - 7, top - 1, middle + 7, top - 1), fill=INK)
+    draw.rectangle((middle - 4, 14, middle + 3, top - 1), BRASS[1], INK)
+    draw.line((middle - 2, 15, middle - 2, top - 2), BRASS[3])
+    return img
+
+
+def _carved_petal(turn, down):
+    """Wieniec płatków zwisających nad dolną obręczą: -2 = rowek, 1 = oświetlony brzeg pod nim, 0 = gładkie drewno."""
+    across = ((turn + 100) % 11 - 5.5) / 5.5
+    edge = 9 * (1 - across * across) ** 0.5
+    if 0 <= down < 9 and abs(down - edge) < 0.75:
+        return -2
+    return 1 if 0 <= down < edge and abs(across) < 0.12 else 0
+
+
+def _sway(body, amount):
+    """Dzwon wychylony w bok: rzędy przesunięte o całe piksele, tym dalej, im niżej."""
+    frame = Image.new("RGBA", body.size)
+    for y in range(body.height):
+        shift = round(amount * max(y - 15, 0) / 66)
+        frame.alpha_composite(body.crop((0, y, body.width, y + 1)).transform((body.width, 1), Image.Transform.AFFINE, (1, 0, -shift, 0, 1, 0)), (0, y))
+    return frame
+
+
 def bell():
-    """Dzwon wydrążony z drewna: słoje dookoła, złota obręcz i liść; wisi na ramie z dwóch słupów."""
-    img = Image.new("RGBA", (96, 96))
+    """Rama dzwonu i osobno dzwon w klatkach wychylenia (BELL_SWAY), żeby kołysał się po uderzeniu."""
+    img = Image.new("RGBA", (BELL_FRAME, BELL_FRAME))
     draw = ImageDraw.Draw(img)
     for x in (8, 80):
         _post(draw, x, 14, 90, 8)
@@ -181,25 +249,16 @@ def bell():
             grain = 0.12 if (x // 9 + y * 2) % 5 == 0 else 0.0
             draw.point((x, y), _shade(0.85 - (y - 6) / 10 * 0.55 - grain))
     draw.rectangle((1, 5, 94, 16), outline=INK)
-    draw.rectangle((44, 14, 51, 24), GOLD[0], INK)
-    draw.line((46, 15, 46, 23), GOLD[1])
-    for y in range(22, 80):
-        t = (y - 22) / 57
-        half = 9 + 13 * math.sqrt(min(t / 0.32, 1)) + (max(t - 0.62, 0) / 0.38) ** 2 * 8
-        half = round(min(half, 30) if t > 0.03 else 10)
-        for x in range(-half, half + 1):
-            side = x / half
-            light = 0.74 - (side + 0.45) ** 2 * 0.42
-            ring = 0.13 if (y + round(3 * side * side)) % 6 == 0 else 0.0  # słoje opadają ku brzegom
-            draw.point((48 + x, y), INK if abs(x) == half or y == 22 else _shade(light - ring))
-    for y, tone in ((70, 1), (71, 1), (72, 0), (33, 1), (34, 0)):
-        row = [x for x in range(96) if img.getpixel((x, y))[:3] != INK and img.getpixel((x, y))[3] and 14 < x < 82]
-        draw.line((min(row), y, max(row), y), GOLD[tone])
-    draw.line((19, 79, 77, 79), INK)
-    draw.ellipse((44, 76, 52, 84), WOOD[2], INK)
-    draw.point((46, 78), WOOD[5])
-    _leaf(draw, 48, 52, 11)
-    img.save(OUT + "hanataka_bell.png")
+    for x in (12, 84):  # okucia, na których belka leży na słupach
+        draw.rectangle((x - 5, 4, x + 4, 17), BRASS[1], INK)
+        draw.line((x - 4, 5, x + 3, 5), BRASS[3])
+        draw.point((x, 11), BRASS[0])
+    img.save(OUT + "bell_frame.png")
+    body = bell_body()
+    sheet = Image.new("RGBA", (BELL_FRAME * len(BELL_SWAY), BELL_FRAME))
+    for i, amount in enumerate(BELL_SWAY):
+        sheet.alpha_composite(_sway(body, amount), (BELL_FRAME * i, 0))
+    sheet.save(OUT + "bell_sway.png")
 
 
 def banner():

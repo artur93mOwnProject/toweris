@@ -52,7 +52,7 @@ const CROWD := [
 	["wakaba_fan_grandpa", Vector2i(5, 21), [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.UP], []],
 	["wakaba_fan_aunt", Vector2i(40, 16), [Vector2i.LEFT], []],
 	# Fabuła egzaminu: rywale na środku ringu i Asebi przy linie.
-	["wakaba_hammer", OPPONENT, [Vector2i.DOWN], [], "ring_open", "candidate_hammer_beaten"],
+	["wakaba_hammer", OPPONENT, [Vector2i.DOWN], [], "bell_watched", "candidate_hammer_beaten"],
 	["arena_red_hood", OPPONENT, [Vector2i.DOWN], [], "ring_break", ""],
 	["arena_asebi", Vector2i(26, 20), [Vector2i.UP, Vector2i.LEFT], [], "ring_open", "candidate_archer_beaten"],
 	["wakaba_fan_tiny", Vector2i(39, 21), [Vector2i.LEFT, Vector2i.UP], []],

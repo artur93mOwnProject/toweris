@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/dialogues/hammer_lost.tres" id="r7"]
 [ext_resource type="Resource" path="res://data/dialogues/hammer_hall.tres" id="r8"]
 
+[ext_resource type="Resource" path="res://data/dialogues/hammer_wait.tres" id="r9"]
+
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r0")
@@ -40,10 +42,15 @@ duel = ExtResource("r5")
 after_duel = ExtResource("r6")
 duel_lost = ExtResource("r7")
 
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r9")
+requires_flags = Array[String](["bell_watched"])
+
 [sub_resource type="Resource" id="Rule_4"]
 script = ExtResource("2_rule")
 dialogue = ExtResource("r8")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_4")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_5"), SubResource("Rule_4")])
