@@ -28,7 +28,7 @@ text = "MAZE_PAIR_MEET_3"
 [sub_resource type="Resource" id="Choice_0"]
 script = ExtResource("3_choice")
 text = "MAZE_PAIR_MEET_PICK_1"
-flag = "pair_helped"
+flag = "pair_lifting"
 reply = ExtResource("c0")
 
 [sub_resource type="Resource" id="Choice_1"]

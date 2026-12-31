@@ -1049,11 +1049,8 @@ MAZE_PAIR_LEAVE_2,Go on. I'm staying with him.,Idźcie. Ja z nim zostaję.
 MAZE_PAIR_FREE_1,It let go! I can feel my toes! All of them!,Puścił! Czuję palce! Wszystkie!
 MAZE_PAIR_FREE_2,We passed someone from Higan's pair back there. We called. Nobody came.,Mijaliśmy tu kogoś z pary Higana. Wołaliśmy. Nikt nie przyszedł.
 MAZE_PAIR_FREE_3,"He'll have been in a hurry. Here, this is from my father's mine. You need it more.","Pewnie się spieszył. Masz, to z kopalni mojego taty. Tobie się bardziej przyda."
-MAZE_PAIR_FREE_4,See you at the Door. Both of you.,Do zobaczenia przy Drzwiach. Z wami dwoma.
 MAZE_PAIR_AFTER_HELP_1,Give us a minute. I'm teaching my leg to walk again.,Dajcie nam chwilę. Uczę nogę chodzić od nowa.
 MAZE_PAIR_AFTER_LEAVE_1,Don't look like that. Go.,Nie patrz tak. Idź.
-MAZE_PAIR_LATE_HELP_1,No. We're not going anywhere. On three!,Nie. Nigdzie nie idziemy. Na trzy!
-MAZE_PAIR_LATE_HELP_2,One... two...,Raz... dwa...
 LOST_TORIKA_1,...Suzu.,...Suzu.
 LOST_TORIKA_2,SUZU!,SUZU!
 LOST_TORIKA_3,"Only the root answers, very quietly, with the same name.","Odpowiada tylko korzeń, cichutko, tym samym imieniem."
@@ -1084,3 +1081,9 @@ QUEST_DAWN_GATHER,"Meet the pairs at the ring behind the Guild","Dołącz do par
 QUEST_DAWN_ENTER,"Enter the root labyrinth with Asebi","Wejdź z Asebim do labiryntu"
 QUEST_DAWN_MAZE,"Find the way through the labyrinth, together","Znajdźcie razem drogę przez labirynt"
 DAWN_WARDEN_AFTER_1,"Go on. This night has only one way out, and it is up.","Ruszajcie. Ta noc ma tylko jedno wyjście i jest ono na górze."
+MAZE_PAIR_LOST_1,"It pulled back down. Catch your breath, it isn't going anywhere. Neither are we.","Znowu opadł. Złapcie oddech, on nigdzie nie ucieknie. My też nie."
+MAZE_PAIR_ROOT_1,"A root as thick as a barrel, and Goro's boot sticks out from under it.","Korzeń gruby jak beczka, a spod niego wystaje but Gora."
+MAZE_PAIR_READY_1,"Grab the root in the middle. When it lets go, it will be angry.","Złapcie korzeń pośrodku. Gdy puści, będzie zły."
+MAZE_PAIR_GIFT_1,Wait. Amber from my father's mine. He says it brings people home. You need it more than I do.,"Czekaj. Bursztyn z kopalni mojego taty. Mówi, że przyprowadza ludzi do domu. Tobie się bardziej przyda."
+MAZE_PAIR_GIFT_2,Thank you! See you at the Door!,Dziękuję! Do zobaczenia przy Drzwiach!
+NAME_TRAP_ROOT,"Trap Root","Korzeń-wnyk"

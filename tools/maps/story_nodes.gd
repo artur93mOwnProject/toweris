@@ -9,6 +9,8 @@ const WALK_AWAY := "res://scripts/world/walk_away_moment.gd"
 const LINE_UP := "res://scripts/world/ring/line_up.gd"
 const RING_ENTRANCE := "res://scripts/world/ring/ring_entrance.gd"
 const PLACE_SWAP := "res://scripts/world/ring/place_swap.gd"
+const LOST_FRIEND := "res://scripts/world/maze/lost_friend.gd"
+const APPROACH := "res://scripts/world/maze/approach_moment.gd"
 const SEND_OFF := "res://scripts/world/maze/send_off.gd"
 const DAWN := Color(1.0, 0.86, 0.8)  ## światło świtu
 const DIALOGUE := "res://data/dialogues/%s.tres"
@@ -60,6 +62,19 @@ static func add_send_off(root: Node2D, values: Dictionary) -> void:
 		pairs.append(PackedStringArray(pair))
 	ready.pairs = pairs
 	_add(root, "SendOff", SEND_OFF, ready)
+
+
+## Zniknięcie Suzu (LostFriend). `values`: pola węzła, w których dialogi są podane nazwą pliku.
+static func add_lost_friend(root: Node2D, values: Dictionary) -> void:
+	var ready := values.duplicate()
+	for key: String in ["calling", "finding", "goodbye", "after"]:
+		ready[key] = load(DIALOGUE % values[key])
+	_add(root, "LostFriend", LOST_FRIEND, ready)
+
+
+static func add_approach(root: Node2D, spot: Vector2i, distance: int, dialogue: String, sound: String, needs_flag: String, sets_flag: String) -> void:
+	_add(root, sets_flag.to_pascal_case(), APPROACH,
+			{spot = spot, distance = distance, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag})
 
 
 static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:

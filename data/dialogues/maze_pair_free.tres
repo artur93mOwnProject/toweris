@@ -23,11 +23,6 @@ speaker = "NAME_GORO"
 text = "MAZE_PAIR_FREE_3"
 portrait = ExtResource("p_GORO")
 
-[sub_resource type="Resource" id="Line_3"]
-script = ExtResource("2_line")
-speaker = "NAME_ASEBI"
-text = "MAZE_PAIR_FREE_4"
-
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2")])

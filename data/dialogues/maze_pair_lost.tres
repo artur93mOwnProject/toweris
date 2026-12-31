@@ -6,16 +6,10 @@
 
 [sub_resource type="Resource" id="Line_0"]
 script = ExtResource("2_line")
-speaker = "NAME_HERO"
-text = "MAZE_PAIR_LATE_HELP_1"
-mood = "resolve"
-
-[sub_resource type="Resource" id="Line_1"]
-script = ExtResource("2_line")
 speaker = "NAME_MOKU"
-text = "MAZE_PAIR_LATE_HELP_2"
+text = "MAZE_PAIR_LOST_1"
 portrait = ExtResource("p_MOKU")
 
 [resource]
 script = ExtResource("1_dialogue")
-lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1")])
+lines = Array[ExtResource("2_line")]([SubResource("Line_0")])
