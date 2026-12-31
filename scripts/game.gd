@@ -22,6 +22,7 @@ const HUNTS: Array[HuntQuest] = [preload("res://data/quests/wash_up.tres"), prel
 	preload("res://data/quests/exam_counter.tres"), preload("res://data/quests/exam_hammer.tres"),
 	preload("res://data/quests/exam_break.tres"), preload("res://data/quests/exam_archer.tres"),
 	preload("res://data/quests/exam_leaves.tres"), preload("res://data/quests/exam_pairs.tres"),
+	preload("res://data/quests/exam_leaf.tres"),
 	preload("res://data/quests/miners_lamp.tres"), preload("res://data/quests/bard_song.tres"), preload("res://data/quests/baker_rolls.tres")]
 
 var party: Array[Battler] = []

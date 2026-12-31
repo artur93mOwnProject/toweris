@@ -40,6 +40,11 @@ static func add_place_swap(root: Node2D, flag: String) -> void:
 	_add(root, "PlaceSwap", PLACE_SWAP, {flag = flag})
 
 
+## Dowolny węzeł ze skryptem `script` i wartościami jego pól.
+static func add_node(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:
+	_add(root, node_name, script, values)
+
+
 static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:
 	var node := Node.new()
 	node.name = node_name

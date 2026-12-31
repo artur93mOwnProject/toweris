@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue.gd" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_choice.gd" id="3_choice"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_take.tres" id="c0"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_give.tres" id="c1"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_together.tres" id="c2"]
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "DOOR3_OFFER_1"
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+speaker = "NAME_HERO"
+text = "DOOR3_OFFER_2"
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "DOOR3_OFFER_3"
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+speaker = "NAME_HERO"
+text = "DOOR3_OFFER_4"
+mood = "surprise"
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "DOOR3_OFFER_5"
+
+[sub_resource type="Resource" id="Choice_0"]
+script = ExtResource("3_choice")
+text = "DOOR3_CHOICE_TAKE"
+flag = "leaf_taken"
+reply = ExtResource("c0")
+
+[sub_resource type="Resource" id="Choice_1"]
+script = ExtResource("3_choice")
+text = "DOOR3_CHOICE_GIVE"
+flag = "leaf_given"
+reply = ExtResource("c1")
+
+[sub_resource type="Resource" id="Choice_2"]
+script = ExtResource("3_choice")
+text = "DOOR3_CHOICE_TOGETHER"
+flag = "leaf_together"
+reply = ExtResource("c2")
+
+[resource]
+script = ExtResource("1_dialogue")
+lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5")])
+choices = Array[ExtResource("3_choice")]([SubResource("Choice_0"), SubResource("Choice_1"), SubResource("Choice_2")])

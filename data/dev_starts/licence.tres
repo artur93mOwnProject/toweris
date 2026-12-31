@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="2_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="4_potion"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="6_skill"]
+[ext_resource type="Resource" path="res://data/skills/cleave.tres" id="s_cleave"]
+
+[ext_resource type="Resource" path="res://data/items/toma_charm.tres" id="i_charm"]
+[ext_resource type="Resource" path="res://data/items/leaf_pin.tres" id="i_leaf"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/wakaba.tscn"
+spawn = Vector2i(34, 20)
+facing = Vector2i(0, 1)
+flags = Array[String](["prologue_done", "king_slime_defeated", "quest_firewood", "firewood_collected", "axe_taken", "interact_tutorial_seen", "battle_tutorial_seen", "map_tutorial_seen", "quest_parcel", "parcel_delivered", "quest_boar", "old_boar_defeated", "boar_rewarded", "capital_road_open", "camp_reached", "hooded_beaten", "camp_night", "camp_morning_seen", "camp_flower_gone", "red_petal_seen", "wakaba_reached", "asebi_met", "suzu_calmed", "queue_moved", "exam_signed", "bell_watched", "bell_struck", "bell_rang", "ring_open", "ring_entered", "candidate_hammer_beaten", "ring_break", "candidate_archer_beaten", "leaves_seen", "asebi_joined", "exam_dawn", "labyrinth_open", "labyrinth_entered", "pair_met", "pair_helped", "suzu_lost", "root_guardian_beaten", "exam_part_2_done", "leaf_offered", "leaf_together", "leaf_shared", "licence_earned", "chapter_1_done"])
+items = Array[ExtResource("3_item")]([ExtResource("i_charm"), ExtResource("4_potion"), ExtResource("4_potion"), ExtResource("4_potion")])
+equip = Array[ExtResource("3_item")]([ExtResource("i_leaf"), ExtResource("2_axe")])
+xp = 120
+gold = 40
+skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave")])
