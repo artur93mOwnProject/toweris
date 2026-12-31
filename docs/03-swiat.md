@@ -250,4 +250,12 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   bez walk, z ławką do odpoczynku. Na pniu różowego drzewa jest znak taty (liść i kreska), kwiatek mamy i zdanie: „Kiedy wrócę,
   przyprowadzę tu was oboje”. Rodzice wycięli je dzień przed jego wyjazdem. Mamie można o tym opowiedzieć. Nie mówi, co się
   z ojcem stało, a strony dziennika nadal leżą dopiero na Hanatace.
-- [?] **Kolejne miejsce na mapie** (propozycja AI, 2026-12-27): źródło pod korzeniem (odpoczynek i mała historia).
+- [?] **Pierwsza mapa skarbu: źródło pod korzeniem** (pomysł map: projektant, 2026-12-31; szczegóły AI), nieobowiązkowe:
+  - **Sprzedawca:** uczony z Erabary, którego dotąd nie ma w domu (są jego rysunki Drzewa i książki o korzeniach). Wraca po
+    prologu i sprzedaje jeden rysunek za 120 zł. Sam znalazł wejście, ale nie odważył się wejść.
+  - **Mapa:** rysunek w Plecaku, bez znacznika na mapie świata. Uczony rysuje świat od strony Drzewa, więc mapa jest obrócona:
+    Hanataka jest na dole. Widać most, rzekę i miejsce, gdzie woda znika pod korzeniem.
+  - **Miejsce:** źródło, które już widać na mapie świata na początku rzeki. Bez mapy bohater widzi tylko wodę, z mapą odchyla zasłonę z korzonków.
+  - **Zagadka:** komora z kilkoma strumieniami. Płatki spływają tylko jednym z nich; trzy razy idzie się pod prąd za płatkami.
+  - **Strażnik źródła:** co trzecią turę zaczyna się leczyć, a mocny cios to przerywa.
+  - **Nagroda:** Uleczenie (Mend). Nie uczy go dziś żaden nauczyciel. Do tego miejsce do odpoczynku i kubek uczonego przy wejściu.

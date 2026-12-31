@@ -455,4 +455,5 @@
   - [?] Mapa nie pokazuje kropki, tylko rysunek miejsca albo zagadkę; gracz sam musi je rozpoznać.
   - [?] W ukrytym miejscu zawsze jest coś, czego nie da się kupić: umiejętność, przypinka, ślad ojca albo wymagający boss. Nigdy samo złoto.
   - [?] Mapy nie są potrzebne do głównej fabuły.
-  - [?] Sprzedaje je kartograf w Wakabie; pierwsza mapa prowadzi do źródła na mapie świata. Ceny po policzeniu, ile złota gracz naprawdę zarabia.
+  - [?] Pierwszą mapę sprzedaje uczony z Erabary, nie kartograf w Wakabie: ze stolicy nie ma powrotu na mapę świata. Prowadzi do źródła; cena 120 zł. Opis: `03-swiat.md`, „Pierwsza mapa skarbu”.
+  - [?] Zarobki w demie (z danych, 2026-12-31): zadania ok. 120 zł, dwaj bossowie 50, ruiny 60, zwykłe walki ok. 40, razem ok. 270. Wszystkie lekcje u nauczycieli kosztują 125.
