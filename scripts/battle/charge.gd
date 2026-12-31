@@ -17,6 +17,7 @@ var closed: Array[EnemyMove] = []  ## ciosy, których teraz nie wolno szykować 
 var struck_by: Array[Battler] = []  ## kto trafił potwora, odkąd szykuje obecny cios (TeamRules)
 var gets_up_fast := false  ## przełamany nie traci tury, tylko wstaje i od razu bije (BossRage)
 var _skip_next := false
+var _opening := false  # druga część walki: pierwszy szykowany cios to zawsze pierwszy z nowej listy, bez losowania
 var _resting := false
 var _moves: Array[EnemyMove] = []
 
@@ -37,6 +38,7 @@ func only(finisher: EnemyMove) -> void:
 func switch_to(moves: Array[EnemyMove]) -> void:
 	_moves = moves.duplicate()
 	move = _moves[0]
+	_opening = _moves.size() > 1
 
 
 func moves() -> Array[EnemyMove]:
@@ -57,15 +59,21 @@ func next(rng: RandomNumberGenerator) -> Action:
 		_resting = false
 		return Action.ATTACK
 	var open := _moves.filter(func(m: EnemyMove) -> bool: return not closed.has(m))
+	if _opening and open.has(_moves[0]):
+		_opening = false
+		return _start(_moves[0])
 	if not open.is_empty() and rng.randf() < move.chance:
-		charging = true
-		has_charged = true
-		struck_by.clear()
-		move = open[0]
-		if open.size() > 1:  # przy jednym ciosie bez dodatkowego losowania (powtarzalne testy)
-			move = open[rng.randi() % open.size()]
-		return Action.CHARGE
+		# przy jednym ciosie bez dodatkowego losowania (powtarzalne testy)
+		return _start(open[rng.randi() % open.size()] if open.size() > 1 else open[0])
 	return Action.ATTACK
+
+
+func _start(chosen: EnemyMove) -> Action:
+	charging = true
+	has_charged = true
+	struck_by.clear()
+	move = chosen
+	return Action.CHARGE
 
 
 ## Przełamanie: szykowany cios przepada, potwór traci następną turę (`gets_up_fast`: następna to zwykły cios).

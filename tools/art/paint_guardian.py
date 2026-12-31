@@ -220,10 +220,42 @@ SPEEDS = {"idle": 5, "idle_rage": 8, "raise": 8, "dig": 10, "flare": 8, "broken"
 LOOPS = {"idle", "idle_rage", "raise", "dig", "flare", "broken"}
 
 
+# Miniatura do kolejki tur 16x16: mech, maska i bursztynowe oczy (cała maska jest na to za duża).
+FACE = """
+..gggggggggggg..
+.gGgGGgGgGGgGgg.
+gGgggGggGgggGggg
+ddwwddwwwwddwwdd
+dwwwwddwwddwwwwd
+dwkkkwddddwkkkwd
+dwkaakkwwkkaakwd
+dwkaaakwwkaaakwd
+dwwkkkwwlwkkkwwd
+dwwwwwwwlwwwwwwd
+.dwwwwwwlwwwwwd.
+.dwkkkkkkkkkkwd.
+..dwwkwwwwkwwd..
+..dw.dwddwd.wd..
+...d..d..d..d...
+................
+""".split()
+FACE_INKS = {"g": "4d9133", "G": "a5cb3f", "d": "3a201a", "w": "8f6a48", "l": "b18d62", "k": "1a0a0e", "a": "ffbe3c"}
+
+
+def face() -> Image.Image:
+    image = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(FACE):
+        for x, mark in enumerate(row):
+            if mark != ".":
+                image.putpixel((x, y), rgb(FACE_INKS[mark]) + (255,))
+    return image
+
+
 def main() -> None:
     clips = {name: [paint(pose) for pose in poses] for name, poses in CLIPS.items()}
     save_frames(OUT, clips)
     clips["idle"][0].save(OUT / "south.png")
+    face().save("assets/ui/turn_root_guardian.png")
     write_sprite_frames(Path("data/sprites/root_guardian_frames.tres"), SPRITE, clips, SPEEDS, LOOPS)
 
 

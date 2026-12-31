@@ -5,11 +5,16 @@
 [ext_resource type="SpriteFrames" path="res://data/sprites/glow_moth_frames.tres" id="9_frames"]
 [ext_resource type="Resource" path="res://data/moves/moth_dust.tres" id="20_move"]
 
+[sub_resource type="AtlasTexture" id="face"]
+atlas = ExtResource("2_tex")
+region = Rect2(16, 18, 16, 16)
+
 [resource]
 script = ExtResource("1_stats")
 display_name = "NAME_GLOW_MOTH"
 battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")
+turn_icon = SubResource("face")
 heavy = ExtResource("20_move")
 max_hp = 60
 attack = 7

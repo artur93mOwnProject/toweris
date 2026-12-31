@@ -106,12 +106,15 @@ func test_second_half_brings_the_flare_and_no_repeats() -> void:
 	var rule := RageRule.new(boss)
 	boss.hp = boss.max_hp() / 2
 	assert_true(rule.check() and boss.charge.moves().has(FLARE))
+	var seen: Array[EnemyMove] = []
 	var last: EnemyMove = null
 	for i in 60:
 		boss.charge.closed = TeamRules.closed_moves(boss, party)
 		if boss.charge.next(rng) == Charge.Action.CHARGE:
 			assert_ne(boss.charge.move, last, "dwa razy z rzędu to samo")
 			last = boss.charge.move
+			seen.append(last)
+	assert_eq(seen[0], FLARE, "nowy cios zawsze od razu")
 
 
 func test_fallen_hero_does_not_end_the_fight() -> void:

@@ -8,10 +8,7 @@
 [ext_resource type="Resource" path="res://data/moves/guardian_grip.tres" id="30_move"]
 [ext_resource type="Resource" path="res://data/bosses/root_guardian_rage.tres" id="40_rage"]
 [ext_resource type="Resource" path="res://data/bosses/root_guardian_look.tres" id="50_look"]
-
-[sub_resource type="AtlasTexture" id="face"]
-atlas = ExtResource("2_tex")
-region = Rect2(60, 36, 16, 16)
+[ext_resource type="Texture2D" path="res://assets/ui/turn_root_guardian.png" id="51_face"]
 
 [resource]
 script = ExtResource("1_stats")
@@ -19,7 +16,7 @@ display_name = "NAME_ROOT_GUARDIAN"
 battle_texture = ExtResource("2_tex")
 battle_frames = ExtResource("9_frames")
 look = ExtResource("50_look")
-turn_icon = SubResource("face")
+turn_icon = ExtResource("51_face")
 heavy = ExtResource("20_move")
 other_heavies = Array[ExtResource("21_script")]([ExtResource("30_move")])
 rage = ExtResource("40_rage")
