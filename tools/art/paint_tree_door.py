@@ -218,8 +218,8 @@ def save_light(name, strength, box=None):
 
 def lights():
     lines, blade = emblem()
-    seam = np.exp(-np.abs(dx) / 1.6) * (0.72 + 0.28 * np.sin(ys / 9)) + 0.35 * np.exp(-np.abs(dx) / 7)
-    rim = np.exp(-np.maximum(in_door - 1, 0) / 1.8) * 0.75
+    seam = np.exp(-np.abs(dx) / 2.2) * (0.86 + 0.14 * np.sin(ys / 9)) + 0.5 * np.exp(-np.abs(dx) / 11)
+    rim = np.exp(-np.maximum(in_door - 1, 0) / 3.2) * 0.95
     sill = np.exp(-np.abs(ys - SILL) / 3.0)
     save_light("seams", np.maximum.reduce([seam, rim, sill * 0.9]) * opening)
     glow = ndimage.gaussian_filter(lines.astype(float), 3.0) * 1.1

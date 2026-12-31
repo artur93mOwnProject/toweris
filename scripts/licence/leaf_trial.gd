@@ -19,8 +19,8 @@ const WARDEN := "WakabaRingWarden"
 const PARTNER := "DoorAsebi"
 const DOOR := "TreeDoor"
 const ENDING := "ChapterEnding"
-const LEFT := Vector2i(15, 14)  ## tu staje para, twarzą do urzędnika
-const RIGHT := Vector2i(17, 14)
+const LEFT := Vector2i(15, 13)  ## tu staje para, twarzą do urzędnika
+const RIGHT := Vector2i(17, 13)
 const HERO_WAITS := Vector2i(15, 16)
 const PARTNER_WAITS := Vector2i(17, 16)
 const HERO_START := Vector2i(16, 24)
@@ -218,7 +218,7 @@ func _new_leaf() -> LeafGift:
 
 ## Punkt między osobami z pary, na wysokości rąk.
 func _middle() -> Vector2:
-	return (Grid.to_position(LEFT) + Grid.to_position(RIGHT)) / 2.0 + Vector2(0, -14)
+	return (Grid.to_position(LEFT) + Grid.to_position(RIGHT)) / 2.0 + Vector2(0, -20)
 
 
 func _person(person_name: String) -> Townsperson:

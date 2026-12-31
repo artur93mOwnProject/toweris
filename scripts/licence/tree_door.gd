@@ -7,7 +7,7 @@ const BREATH := 3.2  ## sekundy jednego oddechu światła
 const BREATH_DEPTH := 0.16
 const FLARE := 0.6
 const FLARE_TIME := 1.4
-const DIM := 0.42  ## jasność szpar bez Liścia
+const DIM := 0.7  ## jasność szpar bez Liścia
 
 @export var awake_flag := "licence_earned"
 
@@ -51,6 +51,6 @@ func flare() -> void:
 
 func _show() -> void:
 	var breath := sin(_time * TAU / BREATH) * BREATH_DEPTH
-	_seams.modulate.a = clampf(lerpf(DIM, 0.95, _power) + breath + _flare, 0.0, 1.0)
+	_seams.modulate.a = clampf(lerpf(DIM, 1.0, _power) + breath + _flare, 0.0, 1.0)
 	_leaf.modulate.a = clampf(_power * (0.85 + breath) + _flare * 0.7, 0.0, 1.0)
-	_pool.modulate.a = clampf(lerpf(0.22, 0.75, _power) + breath * 0.6 + _flare * 0.5, 0.0, 1.0)
+	_pool.modulate.a = clampf(lerpf(0.4, 0.9, _power) + breath * 0.6 + _flare * 0.5, 0.0, 1.0)

@@ -30,14 +30,14 @@ const LICENCE := "licence_earned"
 const PLAZA: Array[Vector2i] = [Vector2i(16, 14), Vector2i(17, 14)]
 const PLAZA_RADIUS := Vector2i(7, 3)
 const ROAD := Rect2i(15, 13, 4, 15)
-const PROPS := [[LANTERN, Vector2i(12, 11)], [LANTERN, Vector2i(20, 11)], [LANTERN, Vector2i(13, 21)], [LANTERN, Vector2i(20, 21)]]
+const PROPS := [[LANTERN, Vector2i(11, 11)], [LANTERN, Vector2i(21, 11)], [LANTERN, Vector2i(13, 21)], [LANTERN, Vector2i(20, 21)]]
 ## [scena, kratka, spojrzenia, od flagi, do flagi]
 const PEOPLE := [
-	["wakaba_clerk", Vector2i(16, 12), [Vector2i.DOWN], "", LICENCE],
-	["wakaba_ring_warden", Vector2i(18, 12), [Vector2i.DOWN, Vector2i.LEFT], "", LICENCE],
-	["wakaba_higan", Vector2i(10, 14), [Vector2i.RIGHT], "", LICENCE],
+	["wakaba_clerk", Vector2i(16, 11), [Vector2i.DOWN], "", LICENCE],
+	["wakaba_ring_warden", Vector2i(19, 11), [Vector2i.DOWN, Vector2i.LEFT], "", LICENCE],
+	["wakaba_higan", Vector2i(9, 14), [Vector2i.RIGHT], "", LICENCE],
 	["wakaba_sash", Vector2i(12, 14), [Vector2i.RIGHT, Vector2i.UP], "", LICENCE],
-	["wakaba_miners_child", Vector2i(21, 14), [Vector2i.LEFT, Vector2i.UP], "pair_helped", LICENCE],
+	["wakaba_miners_child", Vector2i(20, 14), [Vector2i.LEFT, Vector2i.UP], "pair_helped", LICENCE],
 	["wakaba_moss_hood", Vector2i(23, 14), [Vector2i.LEFT], "pair_helped", LICENCE],
 	["door_asebi", Vector2i(17, 24), [Vector2i.UP], "", "chapter_1_done"],
 ]
@@ -85,7 +85,7 @@ func _initialize() -> void:
 	_add_scene(map.root, LEAVES)
 	StoryNodes.add_node(map.root, "DawnLight", DAWN, {})
 	StoryNodes.add_node(map.root, "ChapterEnding", ENDING, {})
-	StoryNodes.add_node(map.root, "LeafTrial", TRIAL, {turns = TURNS.map(func(path: String) -> Resource: return load(path))})
+	StoryNodes.add_node(map.root, "LeafTrial", TRIAL, {turns = _turns()})
 	map.add_hero(START)
 	map.save(SCENE_PATH)
 	quit()
@@ -99,6 +99,13 @@ func _add_trunk(map: HillMapBuilder) -> void:
 	map.obstacles.self_modulate.a = 0.0
 	map.add_floor_picture("PlacePainting", PAINTING, Vector2.ZERO)
 	map.add_object(DOOR, DOOR_CELL)
+
+
+func _turns() -> Array[LeafTurn]:
+	var turns: Array[LeafTurn] = []
+	for path in TURNS:
+		turns.append(load(path))
+	return turns
 
 
 func _add_scene(root: Node2D, path: String) -> void:

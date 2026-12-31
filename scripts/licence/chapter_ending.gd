@@ -12,14 +12,15 @@ const PARTNER := "DoorAsebi"
 const HERO_SPOT := Vector2i(15, 13)
 const PARTNER_SPOT := Vector2i(17, 13)
 const ENTRY := Vector2i(16, 24)
-const TORIKA_SPOT := Vector2i(16, 16)
+const TORIKA_SPOT := Vector2i(16, 15)
 const VIEW_DOOR := Vector2(264, 135)
 const VIEW_TALK := Vector2(264, 206)
 const PAN_TIME := 1.8
 const SILENCE := 1.6
 const PETAL_FROM := Vector2(292, 96)
-const PETAL_TO := Vector2(264, 214)  ## między nimi, na progu
+const PETAL_TO := Vector2(264, 220)  ## między nimi, na progu
 const PETAL_TIME := 3.4
+const PETAL_LAYER := 5
 const PETAL_SWAY := 11.0
 const PETAL_SWINGS := 2.5
 
@@ -77,6 +78,7 @@ func _petal_falls() -> void:
 	petal.texture = PETAL
 	petal.process_mode = Node.PROCESS_MODE_ALWAYS
 	petal.position = PETAL_FROM
+	petal.z_index = PETAL_LAYER
 	get_parent().add_child(petal)
 	var tween := petal.create_tween()
 	tween.tween_method(func(t: float) -> void:
