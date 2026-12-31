@@ -67,9 +67,10 @@ func set_flag(flag: String) -> void:
 	flag_set.emit(flag)
 
 
-## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster).
+## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster), a ich wspólna technika przychodzi z własną flagą.
 func gather_party() -> void:
 	PartyRoster.gather(party, COMPANIONS, has_flag)
+	DuoStrike.teach(party, has_flag)
 
 
 ## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.

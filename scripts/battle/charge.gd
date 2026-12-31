@@ -11,7 +11,10 @@ const BROKEN_MULTIPLIER := 1.5  ## tyle razy mocniej dostaje przełamany
 var move: EnemyMove  ## szykowany (albo ostatni) mocny cios
 var target: Battler  ## kogo dosięgnie szykowany cios (BattleRules.aim); null = jeszcze nie wiadomo
 var charging := false
+var has_charged := false  ## czy już coś szykował (od tej pory `move` to ostatni cios)
 var broken := false
+var closed: Array[EnemyMove] = []  ## ciosy, których teraz nie wolno szykować (TeamRules.closed_moves)
+var struck_by: Array[Battler] = []  ## kto trafił potwora, odkąd szykuje obecny cios (TeamRules)
 var gets_up_fast := false  ## przełamany nie traci tury, tylko wstaje i od razu bije (BossRage)
 var _skip_next := false
 var _resting := false
@@ -27,8 +30,17 @@ func _init(heavy: EnemyMove, others: Array[EnemyMove] = []) -> void:
 
 ## Od teraz szykuje tylko ten cios (rywal, który przestał się oszczędzać).
 func only(finisher: EnemyMove) -> void:
-	_moves = [finisher]
-	move = finisher
+	switch_to([finisher])
+
+
+## Od teraz szykuje ciosy z tej listy (druga część walki z bossem).
+func switch_to(moves: Array[EnemyMove]) -> void:
+	_moves = moves.duplicate()
+	move = _moves[0]
+
+
+func moves() -> Array[EnemyMove]:
+	return _moves
 
 
 ## Co potwór robi w swojej turze (zmienia stan). Losowanie tylko, gdy może zacząć szykować.
@@ -44,10 +56,14 @@ func next(rng: RandomNumberGenerator) -> Action:
 	if _resting:
 		_resting = false
 		return Action.ATTACK
-	if rng.randf() < move.chance:
+	var open := _moves.filter(func(m: EnemyMove) -> bool: return not closed.has(m))
+	if not open.is_empty() and rng.randf() < move.chance:
 		charging = true
-		if _moves.size() > 1:  # przy jednym ciosie bez dodatkowego losowania (powtarzalne testy)
-			move = _moves[rng.randi() % _moves.size()]
+		has_charged = true
+		struck_by.clear()
+		move = open[0]
+		if open.size() > 1:  # przy jednym ciosie bez dodatkowego losowania (powtarzalne testy)
+			move = open[rng.randi() % open.size()]
 		return Action.CHARGE
 	return Action.ATTACK
 

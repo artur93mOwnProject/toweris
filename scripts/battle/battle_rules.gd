@@ -6,6 +6,8 @@ extends RefCounted
 
 enum Outcome { ONGOING, WON, LOST }
 
+const BLIND_MISS := 0.5  ## tak często pudłuje oślepiony
+
 
 ## Czy walka trwa, czy któraś strona już leży. Gdy ogień powali obie naraz, to przegrana: nie ma kto iść dalej.
 static func outcome(party: Array[Battler], enemies: Array[Battler]) -> Outcome:
@@ -60,6 +62,9 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	if not _sure_hit(attacker, skill) and DamageRules.happens(DamageRules.dodge_chance(target.luck()), rng):
 		result.dodged = true
 		return result
+	if not _sure_hit(attacker, skill) and DamageRules.happens(attacker.status.value(StatusSet.Kind.BLINDED) * 100.0, rng):
+		result.missed = true
+		return result
 	var damage := attacker.roll_damage(skill, rng)
 	if skill and skill.hits > 1:
 		damage = maxi(roundi(float(damage) / skill.hits), 1)
@@ -70,7 +75,7 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	result.affinity = Element.affinity(target.stats, result.element)
 	damage = Element.apply(damage, result.affinity)
 	_land(attacker, target, damage, skill, result)
-	if _interrupts(target, result):
+	if _interrupts(attacker, target, skill, result):
 		target.break_stance(attacker)
 		result.interrupted = true
 	if skill and skill.has_status and target.is_alive():
@@ -79,13 +84,15 @@ static func strike(attacker: Battler, target: Battler, skill: Skill, rng: Random
 	return result
 
 
-## Czy trafiony cios przerywa szykowanie celu: trafił w jego słabość albo był dość mocny dla tego ruchu
-## (EnemyMove.breaks_on_damage).
-static func _interrupts(target: Battler, result: StrikeResult) -> bool:
+## Czy trafiony cios przerywa szykowanie celu: trafił w jego słabość, był dość mocny dla tego ruchu
+## (EnemyMove.breaks_on_damage), doleciał z daleka (breaks_on_ranged) albo trafili już obaj bohaterowie (breaks_on_both).
+static func _interrupts(attacker: Battler, target: Battler, skill: Skill, result: StrikeResult) -> bool:
 	if not target.is_alive() or not target.is_charging():
 		return false
-	var needed := target.charge.move.breaks_on_damage
-	return result.affinity == Element.Affinity.WEAK or (needed > 0.0 and result.damage >= needed * target.max_hp())
+	var together := TeamRules.note_hit(attacker, target)
+	var move := target.charge.move
+	var needed := move.breaks_on_damage
+	return together or move.breaks_on_ranged and RangedRule.is_ranged(attacker, skill) or result.affinity == Element.Affinity.WEAK or (needed > 0.0 and result.damage >= needed * target.max_hp())
 
 
 ## Zapowiedziany mocny cios potwora: nie da się go uniknąć ani nie jest krytyczny (gracz wie, co go
@@ -105,17 +112,25 @@ static func heavy_strike(attacker: Battler, target: Battler, rng: RandomNumberGe
 	if move.snare_turns > 0 and not braced and target.is_alive():
 		target.status.add(StatusSet.Kind.SNARED, move.snare_turns)
 		result.snared = true
+	if move.blind_turns > 0 and not braced and target.is_alive():
+		target.status.add(StatusSet.Kind.BLINDED, move.blind_turns, BLIND_MISS)
+		result.blinded = true
 	if braced and move.breaks_on_brace and target.is_alive() and attacker.is_alive():
 		attacker.break_stance(target)
 		result.broke_stance = true
 	return result
 
 
-## Zapowiedziane wycie: wzmacnia `caller` i wszystkie stojące potwory z `pack`.
-static func rally(caller: Battler, pack: Array[Battler]) -> void:
+## Zapowiedziane wsparcie: wzmacnia albo leczy `caller` i wszystkie stojące potwory z `pack`; zwraca, kto ile HP odzyskał.
+static func rally(caller: Battler, pack: Array[Battler]) -> Dictionary:
+	var healed := {}
 	var move := caller.charge.move
 	for member in standing(pack):
-		member.status.add(StatusSet.Kind.POWER_UP, move.rally_turns, move.rally, member == caller)
+		if move.rally > 0.0:
+			member.status.add(StatusSet.Kind.POWER_UP, move.rally_turns, move.rally, member == caller)
+		if move.rally_heal > 0.0:
+			healed[member] = member.heal(ceili(member.max_hp() * move.rally_heal))
+	return healed
 
 
 ## Wspólny koniec ciosu: efekty obu stron, przełamanie celu, Obrona, HP i paski Crux.
@@ -131,9 +146,9 @@ static func _land(attacker: Battler, target: Battler, damage: int, skill: Skill,
 	result.scorched = FireRules.scorch(attacker, target)
 
 
-## Cios Crux zawsze trafia (nie da się przed nim zrobić uniku).
+## Cios Crux i wspólna technika zawsze trafiają (nie da się przed nimi zrobić uniku).
 static func _sure_hit(attacker: Battler, skill: Skill) -> bool:
-	return skill != null and skill == attacker.stats.crux_skill
+	return skill != null and (skill == attacker.stats.crux_skill or skill.partner != null)
 
 
 ## Czego bohater uczy się, gdy jego cios odbił się od pancerza `target` (null = niczego): ciosu

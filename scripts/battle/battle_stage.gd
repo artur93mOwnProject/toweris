@@ -14,6 +14,7 @@ const HOP_TIME := 0.2
 const ACTOR_Z := 90  ## walczący nad przyciemnieniem mapy
 const BACKDROP_Z := 80
 const GUEST_ENTRY := 260.0  ## z tak daleka (piksele za drużyną) wbiega sojusznik, który dołącza w trakcie walki
+const ROOTS_OFFSET := Vector2(0, -14)  ## korzenie sięgają bohaterowi do piersi
 const FX_Z := 100  ## efekty, liczby i znaczniki nad wszystkim
 const GUARD_TINT := Color(0.72, 0.85, 1.0)  ## potwór w całym pancerzu jest chłodniejszy, „lśniący”
 const GUARD_SHEEN := preload("res://data/materials/guard_sheen.tres")  ## i przebiega po nim połysk
@@ -22,6 +23,8 @@ var camera: CameraDirector  ## w walce kamera stoi nad areną zamiast iść za b
 var fx_root: Node2D  ## warstwa efektów na mapie, nad walczącymi
 
 var guest_slots := 0  ## tyle miejsc za drużyną czeka na sojuszników (join); ustaw przed enter()
+
+var raging := false  ## boss w drugiej części walki stoi inaczej (MonsterPose)
 
 var _world: Node2D
 var _guests: Array[Battler] = []
@@ -125,6 +128,29 @@ func join(guest: Battler, node: GuestFighter) -> void:
 	face_opponents(guest)
 
 
+## Korzenie `roots` (RootGrip) wyrastają na bohaterze `held`: osobny cel, rysowany przed nim.
+func bind_with(roots: Battler, held: Battler) -> void:
+	var node := Node2D.new()
+	node.name = "Roots"
+	node.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = "Sprite"
+	sprite.sprite_frames = roots.stats.battle_frames
+	sprite.offset = ROOTS_OFFSET
+	node.add_child(sprite)
+	_world.add_child(node, true)
+	node.global_position = actor(held).feet() + Vector2.DOWN  # przed bohaterem także przy sortowaniu po y
+	_add_actor(roots, node)
+	sprite.play(MonsterLook.IDLE)
+
+
+## Korzenie puściły: znikają z mapy.
+func unbind(roots: Battler) -> void:
+	actor(roots).node.queue_free()
+	for state: Dictionary in [_actors, _homes, _home_z]:
+		state.erase(roots)
+
+
 ## Po walce: wszyscy (bez pokonanych potworów) wracają na swoje kratki, kamera do bohatera, mapa się
 ## rozjaśnia, obiekty wracają, tło i efekty znikają z mapy.
 func leave() -> void:
@@ -225,13 +251,16 @@ func face_opponents(battler: Battler) -> void:
 		(a.visual as AnimatedSprite2D).flip_h = _arena.hero_facing() != Vector2i.LEFT  # potwory domyślnie patrzą w prawo
 
 
-## Żywe potwory wyglądają zgodnie ze swoim pancerzem: cały pancerz = chłodny odcień i połysk.
+## Żywe potwory wyglądają zgodnie ze swoim stanem: cały pancerz = chłodny odcień i połysk, do tego poza (MonsterPose).
 func show_guards() -> void:
 	for e in _enemies:
 		if e.is_alive():
 			var visual := actor(e).visual
 			visual.modulate = guard_tint(e)
 			visual.material = GUARD_SHEEN if e.has_guard_up() else null
+			if visual is AnimatedSprite2D:
+				var sprite := visual as AnimatedSprite2D
+				MonsterLook.stand(sprite, MonsterPose.of(e, raging, sprite.sprite_frames))
 
 
 # --- Obliczenia (bez węzłów) ---

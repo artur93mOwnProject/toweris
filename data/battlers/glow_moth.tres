@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_glow_moth/south.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/glow_moth_frames.tres" id="9_frames"]
+[ext_resource type="Resource" path="res://data/moves/moth_dust.tres" id="20_move"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "NAME_GLOW_MOTH"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
+heavy = ExtResource("20_move")
+max_hp = 60
+attack = 7
+damage_min = 2
+damage_max = 5
+speed = 7
+luck = 12
+xp_reward = 13
+gold_reward = 8
+weak_to = Array[int]([1])
+resists = Array[int]([4])
+magic_defense = 8
+defense = 4

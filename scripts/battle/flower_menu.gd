@@ -34,6 +34,9 @@ const COMMAND_KEYS := {
 const MISSING_TEXT := {
 	SkillCheck.Missing.SP: "SKILL_NOT_ENOUGH_SP",
 	SkillCheck.Missing.WEAPON: "SKILL_NEEDS_BLADE",
+	SkillCheck.Missing.PARTNER: "SKILL_NEEDS_PARTNER",
+	SkillCheck.Missing.PARTNER_SP: "SKILL_NEEDS_PARTNER_SP",
+	SkillCheck.Missing.MARK: "SKILL_NEEDS_MARK",
 }
 const FLOWER_CENTER := preload("res://assets/ui/flower/flower_center.png")
 const SELECTED := preload("res://data/materials/petal_selected.tres")
@@ -63,6 +66,7 @@ const ELEMENT_GAP := 3.0  ## odstęp ikony żywiołu (ElementMark) od nazwy
 const LIST_GAP := 50.0  ## lista ciosów tyle pikseli w lewo od środka kwiatu
 const PADDING := Vector2(8, 4)
 
+var extra_check := Callable()  ## (skill: Skill) -> SkillCheck.Missing: warunki poza samą postacią (BattleHud.extra_check)
 var _member: Battler
 var _inventory: Inventory
 var _can_flee := false
@@ -214,7 +218,7 @@ func _confirm() -> void:
 				_finish(COMMAND_KEYS[command], null)
 		Mode.ACTIONS:
 			var skill := _actions[_action_cursor.index]
-			if _member.can_use(skill):
+			if _missing(skill) == SkillCheck.Missing.NONE:
 				_finish(CMD_SKILL, skill)
 		Mode.ITEMS:
 			var item := _item_list.current()
@@ -362,7 +366,7 @@ func _refresh_actions() -> void:
 		var index := _scroll.top + i
 		var skill := _actions[index]
 		_marks[i].texture = skill.icon
-		var usable := _member.can_use(skill)
+		var usable := _missing(skill) == SkillCheck.Missing.NONE
 		_marks[i].modulate = Color.WHITE if usable else CLOSED
 		if index == _action_cursor.index:
 			_highlight.position = Vector2(2, PADDING.y + i * ROW_HEIGHT)
@@ -374,8 +378,16 @@ func _refresh_actions() -> void:
 		_costs[i].text = tr("SKILL_COST") % skill.sp_cost
 		UiStyle.paint_choice(_costs[i], false, usable)
 	var current := _actions[_action_cursor.index]
-	var missing := _member.missing_for(current)
+	var missing := _missing(current)
 	_card.show_skill(current, _member, MISSING_TEXT.get(missing, ""))
+
+
+## Czego brakuje do użycia umiejętności: najpierw postaci (SP, broń), potem warunki walki (extra_check).
+func _missing(skill: Skill) -> SkillCheck.Missing:
+	var missing := _member.missing_for(skill)
+	if missing != SkillCheck.Missing.NONE or not extra_check.is_valid():
+		return missing
+	return extra_check.call(skill)
 
 
 func _current_command() -> BattleCommand.Kind:

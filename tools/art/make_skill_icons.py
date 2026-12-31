@@ -211,6 +211,15 @@ def sapling(g):
     g.shape(BARK, 4, 13, 5, 12, 10, 12, 11, 13)
 
 
+def burning_thorn(g):
+    g.rows(5, 7, FLAME, {"r": RED, "f": FIRE, "y": SUN})
+    for side, x in ((1, 2), (-1, 13)):  # dwa ciernie splecione nad płomieniem
+        g.line(VIOLET, x, 12, x + side, 7, x + side * 3, 4, x + side * 7, 2)
+        g.line(WHITE, x + side * 3, 4, x + side * 5, 3)
+        g.dots(VIOLET, (x - side + side, 6), (x + side * 2, 2))
+    g.dots(SUN, (7, 5), (8, 5))
+
+
 def reset_points(g):
     g.pen.arc((3, 3, 12, 12), 40, 320, fill=rgb(SUN), width=2)
     g.shape(SUN, 10, 2, 14, 6, 9, 7)
@@ -223,7 +232,7 @@ ICONS = {
     "crux_strike": ("blade", crux_strike), "guard_stance": ("shield", guard_stance), "counter": ("shield", counter),
     "flame_shield": ("shield", flame_shield), "mend": ("source", mend), "bloom_aura": ("source", bloom_aura),
     "thorn_mark": ("thorn", thorn_mark), "numbing_needles": ("thorn", numbing_needles), "smoulder": ("thorn", smoulder),
-    "weaken": ("thorn", weaken), "snare": ("root", snare), "sapling": ("root", sapling),
+    "weaken": ("thorn", weaken), "burning_thorn": ("thorn", burning_thorn), "snare": ("root", snare), "sapling": ("root", sapling),
 }
 
 

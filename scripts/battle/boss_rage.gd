@@ -9,4 +9,5 @@ extends Resource
 @export var stays_down := false  ## pokonany leży na ziemi do końca walki, zamiast się rozpaść (rozmowa nad nim)
 ## Rywal nie do pokonania: od szału szykuje ten cios i nie spada poniżej 1 HP (null = zwykły boss).
 @export var finisher: EnemyMove
+@export var moves: Array[EnemyMove] = []  ## od szału szykuje te ciosy zamiast dotychczasowych (puste = bez zmian)
 @export var guest: BattleGuest  ## kto wtedy przychodzi z pomocą (null = nikt)

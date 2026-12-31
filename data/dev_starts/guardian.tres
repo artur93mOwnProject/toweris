@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DevStart" format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/dev_start.gd" id="1_start"]
+[ext_resource type="Resource" path="res://data/items/axe.tres" id="3_axe"]
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="4_item"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="5_potion"]
+[ext_resource type="Resource" path="res://data/skills/cleave.tres" id="s_cleave"]
+[ext_resource type="Resource" path="res://data/skills/guard_stance.tres" id="s_guard"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="6_skill"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/root_guardian.tscn" id="m_guardian"]
+
+[resource]
+script = ExtResource("1_start")
+map = "res://scenes/world/hollow_3.tscn"
+spawn = Vector2i(14, 44)
+facing = Vector2i(0, 1)
+flags = Array[String](["prologue_done", "king_slime_defeated", "quest_firewood", "axe_taken", "firewood_collected", "battle_tutorial_seen", "interact_tutorial_seen", "asebi_joined", "map_tutorial_seen", "hollow_roots_seen"])
+items = Array[ExtResource("4_item")]([ExtResource("5_potion"), ExtResource("5_potion")])
+equip = Array[ExtResource("4_item")]([ExtResource("3_axe")])
+xp = 215
+skills = Array[ExtResource("6_skill")]([ExtResource("s_cleave"), ExtResource("s_guard")])
+monsters = Array[PackedScene]([ExtResource("m_guardian")])

@@ -6,6 +6,7 @@ extends RefCounted
 const TRAIT_SEPARATOR := ", "  ## czcionka nie ma „·”
 const TRAIT_BREAKS_GUARD := "SKILL_TRAIT_BREAKS_GUARD"
 const TRAIT_FINISHER := "SKILL_TRAIT_FINISHER"  ## mocniejsza na przełamanego
+const TRAIT_PARTNER := "SKILL_TRAIT_PARTNER"  ## wspólna technika: z kim i ile SP dokłada
 const TRAIT_WEAPON := {  ## cecha „wymaga broni” dla rodzaju broni
 	Item.WeaponKind.BLADE: "SKILL_TRAIT_NEEDS_BLADE",
 }
@@ -49,4 +50,6 @@ static func traits_text(skill: Skill) -> String:
 	var names := PackedStringArray()
 	for key in traits(skill):
 		names.append(TranslationServer.translate(key))
+	if skill.partner:
+		names.append(TranslationServer.translate(TRAIT_PARTNER) % [TranslationServer.translate(skill.partner.display_name), skill.partner_sp])
 	return TRAIT_SEPARATOR.join(names)

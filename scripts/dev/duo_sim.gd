@@ -104,9 +104,9 @@ func _enemy_turn(enemy: Battler, party: Array[Battler], pack: Array[Battler]) ->
 	match action:
 		Charge.Action.ATTACK:
 			BattleRules.strike(enemy, BattleRules.enemy_target(party, rng), null, rng)
-		Charge.Action.CHARGE when enemy.charge.move.rally <= 0.0:
+		Charge.Action.CHARGE when not enemy.charge.move.is_support():
 			BattleRules.aim(enemy, party, rng)
-		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
+		Charge.Action.RELEASE when enemy.charge.move.is_support():
 			BattleRules.rally(enemy, pack)
 		Charge.Action.RELEASE:
 			BattleRules.heavy_strike(enemy, BattleRules.heavy_target(enemy, party, rng), rng)

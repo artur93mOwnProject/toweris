@@ -37,7 +37,12 @@ const HINT_COLORS := {
 	Element.Affinity.RESIST: Color("9aa0b5"),
 }
 
+const MARK_ICON := preload("res://assets/ui/intent_thorn.png")  ## Znak ciernia: potrzebny do wspólnej techniki
+const MARK_OFFSET := Vector2(-20, -9)  ## lewy górny róg względem czubka dymka zamiaru
+
 var actor: BattleActor
+var _shows_intent := true
+var _mark: Sprite2D
 var _battler: Battler
 var _name: Label
 var _intent: IconBubble
@@ -49,7 +54,8 @@ var _flash_left := 0.0
 var _hint := Element.Affinity.NORMAL
 
 
-func setup(battler: Battler, map_actor: BattleActor) -> void:
+func setup(battler: Battler, map_actor: BattleActor, shows_intent := true) -> void:
+	_shows_intent = shows_intent
 	_battler = battler
 	actor = map_actor
 	_name = UiStyle.make_label(battler.display_name(), UiStyle.COLOR_TEXT)
@@ -61,6 +67,10 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_intent = _bubble()
 	_guard = _bubble()
 	_guard.show_icon(IconBubble.Frame.GUARD, GUARD_ICON)
+	_mark = Sprite2D.new()
+	_mark.texture = MARK_ICON
+	_mark.centered = false
+	add_child(_mark)
 	_guard_turns = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_guard_turns)
 	add_child(_guard_turns)
@@ -69,6 +79,8 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 
 func refresh() -> void:
 	visible = _battler.is_alive()
+	_intent.visible = _shows_intent
+	_mark.visible = _battler.status.has(StatusSet.Kind.MARKED)
 	var intent := EnemyIntent.kind(_battler)
 	var own_icon := _battler.charge.move.icon if intent == EnemyIntent.Kind.CHARGE else null
 	_intent.show_icon(INTENT_FRAMES[intent], own_icon if own_icon else INTENT_ICONS[intent])
@@ -110,6 +122,7 @@ func _process(delta: float) -> void:
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
 	_intent.position = intent_offset(_details or _flash_left > 0.0)
 	_guard.position = _intent.position + Vector2(GUARD_STEP, 0)
+	_mark.position = _intent.position + MARK_OFFSET
 	_guard_turns.position = _guard.position + Vector2(9, -18)
 	if _flash_left > 0.0:
 		_flash_left -= delta

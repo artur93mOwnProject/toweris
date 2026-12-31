@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/skills/burning_thorn.png" id="icon"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="look_script"]
+[ext_resource type="Resource" path="res://data/effects/ember_wave.tres" id="projectile"]
+[ext_resource type="Resource" path="res://data/effects/burning_thorn.tres" id="effect"]
+[ext_resource type="Resource" path="res://data/battlers/asebi.tres" id="partner"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("look_script")
+motion = &"cast"
+projectile = ExtResource("projectile")
+effect = ExtResource("effect")
+
+[resource]
+script = ExtResource("1_skill")
+icon = ExtResource("icon")
+display_name = "SKILL_BURNING_THORN"
+description = "SKILL_BURNING_THORN_DESC"
+sound = "fire"
+sp_cost = 5
+power = 2.7
+element = 1
+petal = 3
+partner = ExtResource("partner")
+partner_sp = 2
+look = SubResource("look")

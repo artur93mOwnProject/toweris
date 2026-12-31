@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_roots.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/battlers/guardian_roots.tres" id="3_roots"]
+
+[resource]
+script = ExtResource("1_move")
+announce = "GUARD_GRIP"
+hint = "GUARD_GRIP_HINT"
+damage_min = 4
+damage_max = 6
+chance = 0.75
+breaks_on_brace = false
+pierces_brace = true
+grip = ExtResource("3_roots")
+grip_turns = 3
+grip_squeeze = 12
+icon = ExtResource("2_icon")
+pose = &"dig"
