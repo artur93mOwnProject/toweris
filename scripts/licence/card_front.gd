@@ -43,9 +43,10 @@ func _ready() -> void:
 	for i in lines.size():
 		_label(Vector2(TEXT_X, TEXT_Y + i * UiStyle.LINE_HEIGHT), lines[i], UiStyle.COLOR_INK_HIGHLIGHT if i == 0 else UiStyle.COLOR_INK)
 	if not _remark.is_empty():
-		var note := _label(Vector2(MARGIN, REMARK_Y), tr(_remark), UiStyle.COLOR_INK_NARRATION)
-		note.size.x = size.x - MARGIN * 2
+		var note := _label(Vector2(MARGIN, REMARK_Y), "", UiStyle.COLOR_INK_NARRATION)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.size.x = size.x - MARGIN * 2
+		note.text = tr(_remark)  # na końcu, bo długi tekst rozepchnąłby jeszcze niezłamaną etykietę
 	_label(Vector2(MARGIN, SEALS_Y), tr("CARD_SEALS"), UiStyle.COLOR_INK)
 
 

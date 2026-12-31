@@ -43,8 +43,8 @@ func _ready() -> void:
 	_name = _label(Vector2(DETAIL_X, DETAIL_Y), "", UiStyle.COLOR_INK_HIGHLIGHT)
 	for i in 2:
 		var fact := _label(Vector2(DETAIL_X, DETAIL_Y + (i + 1) * UiStyle.LINE_HEIGHT), "", UiStyle.COLOR_INK)
-		fact.size.x = size.x - DETAIL_X * 2
 		fact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fact.size.x = size.x - DETAIL_X * 2
 		_facts.append(fact)
 	_refresh()
 

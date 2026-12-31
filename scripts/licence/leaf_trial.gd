@@ -23,6 +23,8 @@ const LEFT := Vector2i(15, 13)  ## tu staje para, twarzą do urzędnika
 const RIGHT := Vector2i(17, 13)
 const HERO_WAITS := Vector2i(15, 16)
 const PARTNER_WAITS := Vector2i(17, 16)
+const HERO_ASIDE := Vector2i(13, 13)  ## robią miejsce odchodzącym
+const PARTNER_ASIDE := Vector2i(19, 13)
 const HERO_START := Vector2i(16, 24)
 const PARTNER_START := Vector2i(17, 24)
 const WAY_OUT := Vector2i(16, 24)
@@ -184,8 +186,7 @@ func _part_ways() -> void:
 			await DialogueService.play(turn.parting)
 		leaving.append_array(pair)
 	leaving.append_array(cast([CLERK, WARDEN]))
-	hero().stand(Vector2i.DOWN)
-	_person(PARTNER).face(Vector2i.DOWN)
+	await together([lead_hero.bind(HERO_ASIDE, Vector2i.RIGHT), send.bind(_person(PARTNER), PARTNER_ASIDE, Vector2i.LEFT)] as Array[Callable])
 	var moves: Array[Callable] = []
 	for i in leaving.size():
 		moves.append(_walk_away.bind(leaving[i], i * BETWEEN))
