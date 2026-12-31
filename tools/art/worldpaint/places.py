@@ -8,14 +8,14 @@ from scipy import ndimage
 from .canvas import ROCK, TILE, Canvas, rgb
 
 OBJECTS = Path("assets/objects")
-CITY = (109.7, 74.2)  # środek stolicy w kratkach
-CITY_RADIUS = (92, 58)  # półosie murów w pikselach
+CITY = (105.7, 72.4)  # środek stolicy w kratkach
+CITY_RADIUS = (84, 51)  # półosie murów w pikselach
 HOUSE_SCALE = 4.5
 # Domy stolicy: [plik, x, y stopy względem środka w pikselach]
 HOUSES = [
-    ("house_blue", -52, -24), ("house_miners", -26, -36), ("house_red", 40, -34), ("house_ochre", 60, -20), ("house_plum", -72, -4),
-    ("house_wood", 76, 0), ("house_jeweller", 50, 6), ("house_red", -48, 4), ("house_miners", 70, 24), ("house_blue", 44, 30),
-    ("house_ochre", 22, 40), ("house_wood", -22, 44),
+    ("house_blue", -47, -21), ("house_miners", -23, -32), ("house_red", 36, -30), ("house_ochre", 54, -18), ("house_plum", -65, -4),
+    ("house_wood", 68, 0), ("house_jeweller", 45, 5), ("house_red", -43, 4), ("house_miners", 63, 21), ("house_blue", 40, 26),
+    ("house_ochre", 20, 35), ("house_wood", -20, 39),
 ]
 INK = [42, 26, 24, 255]
 BONE = ["6b5644", "b39f80", "ddcfae", "f6efd8"]
@@ -78,7 +78,7 @@ def capital(canvas: Canvas) -> None:
     for x in (-34, 18):
         parts.append((27, x, drawn(["r.", "rr", "rr", "w.", "w.", "w.", "w.", "w.", "w.", "w."], {"r": "d8402f", "w": "c98f5a"})))
     tree = np.array(Image.open("art/pixellab/world/paint/tree_0.png").convert("RGBA")).astype(int)
-    parts += [(foot, x, tree) for foot, x in ((-34, -60), (16, -66), (40, 60), (-8, 34), (48, 0), (-44, 16))]
+    parts += [(foot, x, tree) for foot, x in ((-30, -54), (14, -59), (35, 53), (-7, 31), (42, 0), (-39, 14))]
     for foot, x, part in sorted(parts, key=lambda p: p[0]):
         low = canvas.image[cy + foot - 2:cy + foot + 2, cx + x - part.shape[1] // 2 + 1:cx + x + part.shape[1] // 2 + 2]
         low[:] = (low * [0.72, 0.72, 0.78]).astype(int)
