@@ -170,3 +170,10 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 2. Brodaty kandydat, potem dwoje pozostałych kandydatów, z chodem i portretami.
 3. Chłopiec z Kohaku, mieszkaniec przy studni i dziecko z Erabary.
 4. Namioty, czerwony płatek, rzeźba z ruin.
+
+## 12. Egzamin, części 2 i 3 (tymczasowe z kodu, do wygenerowania po 2027-01-01) [?]
+| Co | Teraz | Do zrobienia |
+|---|---|---|
+| Chód Asebiego | 4 klatki z kodu | animacja PixelLab |
+| Schowek w labiryncie | skrzynka z bursztynem | własna grafika |
+| Strażnik, ćma, korzonek | malowane kodem | potwory PixelLab |

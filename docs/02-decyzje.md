@@ -466,3 +466,14 @@
   - [?] Kto odpadł, wychodzi na miasto od razu. W sali zostają urzędnik, strażniczka i ciekawski w słomkowym kapeluszu, który nie zdaje.
   - [?] Drzwi na plac są zamknięte do końca próby. Czerwony kaptur też uderza w dzwon (121 punktów).
   - [?] Przerwa z bułkami jest przy ringu, nie w sali. Po niej młot schodzi, a czerwony kaptur wchodzi na ring na oczach gracza.
+
+## 2027-01-01 (gałąź `exam`: egzamin do końca)
+- **Egzamin ma być ukończony w całości, a mapa świata wyglądać jak w wersji premium** (projektant, 2026-12-31). To zdejmuje wstrzymanie części 2.
+- [?] **Noc i świt:** po liście par śpi się nad salą Gildii, o świcie pary zbierają się na ringu i wchodzą do bramy w korzeniu po kolei.
+- [?] **Labirynt:** trzy mapy, których samemu przejść się nie da. Asebi idzie za bohaterem; Enter przy płycie wysyła go na nią albo woła z powrotem. Wyjście w tył jest zawsze otwarte.
+- [?] **Para w kłopocie:** Goro przygnieciony korzeniem, Moku przy nim. Pomoc to walka z korzeniem we dwóch (przegrana nic nie kosztuje), potem 40 zł. Po odmowie można jeszcze wrócić.
+- [?] **Zniknięcie Suzu:** Torika wraca go szukać i przez to nie zdaje; zostają płatek i bułki. Asebi kłamie, że nie zna kwiatu.
+- [?] **Strażnik „Stary Splot"** (345 HP) wymaga trzech różnych odpowiedzi. Po nim wspólna technika „Płonący Cierń". Nowe potwory: Ćma Świetlna i Korzonek. Przegrana ze strażnikiem daje +25 PD.
+- [?] **Drzwi Hanataki:** jeden Liść na parę. Wziąć, oddać albo przeciąć na pół; każdy wybór ma dalszy ciąg. Potem Karta Cruxera z albumem potworów i koniec rozdziału.
+- [?] **Amulet Tomy** jest pamiątką w plecaku i działa stamtąd.
+- [?] Imiona: Goro (dziecko górnika), Moku (mchowy kaptur), Sayo (szarfa, partnerka albo partner Higana).

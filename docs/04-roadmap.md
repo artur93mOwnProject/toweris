@@ -129,6 +129,8 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [ ] Część 2 i 3 (do zaprojektowania), łączenie w grupy
 - [ ] Przyjaciel dołącza do drużyny, pojawia się główny wróg
 - [ ] Licencja Cruxera
+- [x] Część 2: noc, świt, labirynt (3 mapy), para w kłopocie, zniknięcie Suzu, strażnik (2027-01-01, gałąź `exam`; do przejścia przez projektanta)
+- [x] Część 3: Drzwi Hanataki, próba Liścia, Karta Cruxera, koniec rozdziału (2027-01-01, gałąź `exam`; do przejścia przez projektanta)
 
 ## Etap 4: Hanataka, poziom 1
 - [ ] Bloom: etapy i kwiat umiejętności z 5 płatkami
