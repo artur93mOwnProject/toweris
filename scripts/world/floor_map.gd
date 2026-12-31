@@ -427,7 +427,7 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	var battle: Battle = BATTLE_SCENE.instantiate()
 	battle.bestiary = Game.bestiary
 	battle.wallet = Game.wallet
-	var terms := FightTerms.new(monsters[0].spar, monsters[0].trial)
+	var terms := FightTerms.new(monsters[0].spar, monsters[0].trial, monsters[0].forgiving)
 	battle.inventory = terms.bag(Game.inventory)
 	if terms.is_free():
 		battle.spar = Spar.new(Game.inventory)

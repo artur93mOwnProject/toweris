@@ -47,7 +47,12 @@ func test_root_fights_back_and_a_loss_costs_nothing() -> void:
 	var rule := _pick("maze_trap")
 	var root := rule.duel.instantiate() as Monster
 	assert_eq(root.defeat_flag, "pair_helped")
-	assert_true(root.trial)
+	var terms := FightTerms.new(root.spar, root.trial, root.forgiving)
+	var party: Array[Battler] = [null, null]
+	assert_eq(terms.fighters(party).size(), 2, "podnoszą we dwóch")
+	assert_true(terms.is_free())
+	assert_false(terms.is_done(false), "po przegranej korzeń dalej trzyma")
+	assert_true(terms.is_done(true))
 	assert_true(rule.sets_flag.is_empty(), "liczy się tylko wygrana")
 	assert_true(rule.after_duel != null and rule.duel_lost != null)
 	root.free()
