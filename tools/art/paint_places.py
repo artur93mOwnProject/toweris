@@ -14,7 +14,7 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from paint_world import GRASS_TILE, MOSS, ROOT, TILE, Painter, noise, pick, rgb, rng
+from terrain_painter import GRASS_TILE, MOSS, ROOT, TILE, Painter, noise, pick, rgb, rng
 
 DIR = Path("art/pixellab/world/places")
 OUTPUT = Path("assets/world")
