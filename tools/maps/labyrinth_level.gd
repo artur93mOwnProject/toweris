@@ -191,7 +191,8 @@ func finish(map_name: String, start: Vector2i) -> void:
 	root.add_child(ambience)
 	ambience.owner = root
 	CavePainting.dress(self, map_name)
-	var partner := add_object(PARTNER, start)
+	assert(is_floor(start + Vector2i.LEFT))
+	var partner := add_object(PARTNER, start + Vector2i.LEFT)
 	partner.name = "Partner"
 	add_hero(start)
 	save("res://scenes/world/%s.tscn" % map_name)

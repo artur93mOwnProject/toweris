@@ -74,7 +74,7 @@ func is_moving() -> bool:
 
 
 func is_with_hero() -> bool:
-	return rules.is_with(_hero.cell)
+	return _hero != null and rules.is_with(_hero.cell)  # przed ustawieniem mapy jeszcze go nie ma
 
 
 ## Enter na płycie: czekający na niej wraca do bohatera, każdy inny idzie na nią stanąć.
