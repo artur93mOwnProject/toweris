@@ -172,15 +172,16 @@ func test_every_line_is_translated() -> void:
 
 
 ## Rywale czekają na środku ringu; na czas walki każdego zastępuje potwór, więc nie zajmują miejsca.
+## Pary na świt przychodzą dopiero po walkach.
 func _clear_ring() -> void:
 	for child: Node in _maps[ARENA].get_children():
-		if child is Townsperson and Grid.to_cell(child.position) == OPPONENT:
+		if child is Townsperson and (Grid.to_cell(child.position) == OPPONENT or child.appears_with == "exam_dawn"):
 			child.free()
 
 
 func _assert_audience_outside(field: Rect2, what: String) -> void:
 	for child: Node in _maps[ARENA].get_children():
-		if child is Townsperson:
+		if child is Townsperson and child.appears_with != "exam_dawn":  # pary zbierają się tu dopiero po walkach
 			assert_false(field.has_point(child.position), "%s: %s na polu walki" % [what, child.name])
 
 

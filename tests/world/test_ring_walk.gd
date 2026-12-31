@@ -6,7 +6,8 @@ const WAKABA := preload("res://scenes/world/wakaba.tscn")
 const GUILD := preload("res://scenes/world/guild.tscn")
 const ARENA := preload("res://scenes/world/arena.tscn")
 const DAY: Array[String] = ["wakaba_reached", "asebi_met", "suzu_calmed", "queue_moved", "exam_signed", "bell_watched", "bell_struck",
-		"bell_rang", "ring_open", "ring_entered", "candidate_hammer_beaten", "ring_break", "candidate_archer_beaten", "leaves_seen", "asebi_joined"]
+		"bell_rang", "ring_open", "ring_entered", "candidate_hammer_beaten", "ring_break", "candidate_archer_beaten", "leaves_seen", "asebi_joined",
+		"exam_dawn", "labyrinth_open", "labyrinth_entered"]
 const RING := Vector2i(22, 15)
 
 var _guild: Node

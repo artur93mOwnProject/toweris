@@ -28,6 +28,8 @@ enum WeaponKind { NONE, BLADE, NEEDLES }
 @export var weapon_kind := WeaponKind.NONE
 @export var projectile: BattleClip  ## broń do rzucania: zwykły atak leci do celu bez doskoku; null = cios z bliska
 @export var heal_amount := 0  ## tyle HP przywraca użycie (w walce); 0 = nie leczy
+## Pamiątka: nie zajmuje miejsca na ciele, a jej premie działają, dopóki leży w plecaku (Keepsakes).
+@export var keepsake := false
 ## Obrażenia rzuconego przedmiotu (kamień): od throw_min do throw_max; throw_max 0 = nie da się rzucić.
 @export var throw_min := 0
 @export var throw_max := 0

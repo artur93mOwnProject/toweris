@@ -6,6 +6,7 @@ extends RefCounted
 
 const IDLE := &"idle"
 const LAND := &"land"
+const STAND_META := &"stand"  ## poza, do której sprite wraca po ruchu walki (stand)
 
 
 ## Puszcza spoczynek od losowego miejsca, żeby kilka slime'ów nie skakało równo.
@@ -25,10 +26,24 @@ static func can_land(frames: SpriteFrames) -> bool:
 static func play_motion(sprite: AnimatedSprite2D, motion: StringName) -> float:
 	if not Motion.exists(sprite.sprite_frames, motion):
 		return 0.0
-	var back := sprite.play.bind(IDLE)
+	var back := _back_to_stand.bind(sprite)
 	if sprite.animation_finished.is_connected(back):
 		sprite.animation_finished.disconnect(back)
 	sprite.play(motion)
 	if not Motion.HELD.has(motion):
 		sprite.animation_finished.connect(back, CONNECT_ONE_SHOT)
 	return Motion.length(sprite.sprite_frames, motion)
+
+
+## Zmienia pozę stania; trwający ruch walki najpierw się kończy.
+static func stand(sprite: AnimatedSprite2D, pose: StringName) -> void:
+	var before: StringName = sprite.get_meta(STAND_META, IDLE)
+	if before == pose:
+		return
+	sprite.set_meta(STAND_META, pose)
+	if sprite.animation == before or not sprite.is_playing():
+		sprite.play(pose)
+
+
+static func _back_to_stand(sprite: AnimatedSprite2D) -> void:
+	sprite.play(sprite.get_meta(STAND_META, IDLE))

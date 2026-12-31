@@ -44,8 +44,8 @@ SKILL_SAPLING,Sapling,Sadzonka
 SKILL_SAPLING_DESC,A sapling fights at your side for three turns.,Sadzonka walczy u twojego boku przez trzy tury.
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
-BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!
-BATTLE_RESIST,%s resists it...,%s jest na to odporny...
+BATTLE_WEAK,%s is weak to it!,%s: słaby punkt!
+BATTLE_RESIST,%s resists it...,%s: odporność na ten cios...
 ELEMENT_FIRE,Fire,Ogień
 ELEMENT_WATER,Water,Woda
 ELEMENT_EARTH,Earth,Ziemia
@@ -349,7 +349,7 @@ MOVE_BEETLE_SLAM,"%s raises its horns!","%s unosi rogi!"
 MOVE_STUMP_ROOTS,"%s digs its roots in!","%s zapuszcza korzenie!"
 MOVE_WOLF_HOWL,"%s draws breath for a howl!","%s nabiera tchu do wycia!"
 MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
-BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
+BATTLE_BREAK,"%s is broken! Strike now!","%s traci równowagę! Teraz bij!"
 BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."
 SKILL_TRAIT_FINISHER,Strong vs broken,Mocne na przełamanego
 HINT_SLIME_LEAP,"Defend to break its leap.","Obroń się, a przełamiesz skok."
@@ -621,7 +621,7 @@ QUEST_MINERS_LAMP,"Toma's lamp by the broken cart","Lampa Tomy przy rozbitym wó
 QUEST_BARD_SONG,"Three witnesses of the boar","Trzech świadków odyńca"
 QUEST_BAKER_ROLLS,"Who takes the rolls?","Kto zabiera bułki?"
 ITEM_TOMA_CHARM,"Toma's Charm","Amulet Tomy"
-ITEM_TOMA_CHARM_DESC,"A drop of amber on a leather cord. For stubborn people.","Kropla bursztynu na rzemieniu. Dla upartych."
+ITEM_TOMA_CHARM_DESC,"A drop of amber on a leather cord. For stubborn people. In your bag: +1 defense, +1 luck.","Kropla bursztynu na rzemieniu. Dla upartych. W plecaku: +1 do obrony, +1 do szczęścia."
 BATTLE_RAGE,"%s flies into a rage!","%s wpada w szał!"
 MILL_STONE,"The stone is still warm. Someone was grinding this morning.","Kamień jest jeszcze ciepły. Ktoś tu rano mełł."
 MILL_WHEEL,"When the wind turns, the whole mill purrs. Like a very big cat.","Gdy wiatr się zmienia, cały młyn mruczy. Jak bardzo duży kot."
@@ -1007,3 +1007,243 @@ SHELF_WEAPONS,"Weapons","Broń"
 SHELF_WEAR,"Clothing","Ubiór"
 SHELF_SUPPLIES,"Supplies","Zapasy"
 TRADE_HINT_TABS,"{accept}: buy   {tabs}: shelf   {cancel}: leave","{accept}: kup   {tabs}: półka   {cancel}: wyjdź"
+DAWN_BED_1,"Candidates sleep above the hall. Twelve beds, and one of them snores.",Kandydaci śpią nad salą. Dwanaście łóżek i jedno z nich chrapie.
+DAWN_BED_2,What if I can't fall asleep?,A jeśli nie zasnę?
+DAWN_BED_3,Then lie still and look asleep. That's my whole method.,To leż spokojnie i udawaj. To cała moja metoda.
+DAWN_BED_4,Someone upstairs hums a camp song. After a while the humming stops.,Ktoś na górze nuci piosenkę z obozu. Po chwili nucenie cichnie.
+DAWN_MORNING_1,The first light touches the leaves over the square.,Pierwsze światło dotyka liści nad placem.
+DAWN_MORNING_2,The pairs meet at the ring. Asebi must be there already!,Pary zbierają się przy ringu. Asebi na pewno już tam jest!
+DAWN_WARDEN_GOAL_1,Stand with your partner.,Stań przy osobie ze swojej pary.
+DAWN_GREETING_1,"Good morning, candidates. Behind me is the oldest root of Hanataka.","Dzień dobry, kandydaci. Za mną jest najstarszy korzeń Hanataki."
+DAWN_GREETING_2,"Go in, find the way through, come out at the Door. You have until the next dawn.","Wejdźcie, znajdźcie drogę i wyjdźcie przy Drzwiach. Macie czas do następnego świtu."
+DAWN_GREETING_3,The labyrinth does not care how strong you are. It only checks if there are two of you.,"Labirynt nie sprawdza, jak jesteście silni. Sprawdza tylko, czy jest was dwoje."
+DAWN_GREETING_4,And... if there's one of us?,A... jeśli jest jedno?
+DAWN_GREETING_5,Then you have failed. Bring each other back.,To nie zdaliście. Przyprowadźcie siebie nawzajem.
+DAWN_PAIR_HIGAN_1,Third door I knock on in two years. Wish me luck!,"Trzecie drzwi, do których pukam przez dwa lata. Trzymajcie kciuki!"
+DAWN_PAIR_HIGAN_2,After you. I insist.,Proszę przodem. Nalegam.
+DAWN_PAIR_GORO_1,"Roots, dark, narrow... It's just like home!","Korzenie, ciemno, ciasno... Zupełnie jak w domu!"
+DAWN_PAIR_GORO_2,Is this the end of the queue?,Czy to koniec kolejki?
+DAWN_PAIR_SUZU_1,"I took buns for both of us. And two more, in case we meet you inside!","Mam bułki dla nas dwojga. I jeszcze dwie, gdybyśmy się spotkali w środku!"
+DAWN_PAIR_SUZU_2,...Stay behind me. One step. Not two.,...Trzymaj się za mną. Jeden krok. Nie dwa.
+DAWN_PAIR_SUZU_3,One step!,Jeden krok!
+DAWN_LAST_1,Everyone's in. That leaves us.,Wszyscy weszli. Zostaliśmy my.
+DAWN_LAST_2,Then let's catch up with them!,To ich dogonimy!
+DAWN_READY_1,Ready when you are. I've already said goodbye to the sky.,Kiedy tylko chcesz. Z niebem już się pożegnałem.
+DAWN_GATE_SHUT_1,The roots hold each other like fingers. They will open when the pairs are ready.,"Korzenie trzymają się jak splecione palce. Otworzą się, gdy pary będą gotowe."
+DAWN_NO_RETURN_1,The next dawn is on the other side.,Następny świt jest po drugiej stronie.
+MAZE_ARRIVAL_1,"The morning stays behind the first bend. It gets dark, and then, slowly, it stops being dark.","Poranek zostaje za pierwszym zakrętem. Robi się ciemno, a potem, powoli, przestaje być ciemno."
+MAZE_ARRIVAL_2,It glows! The whole root glows from inside!,To świeci! Cały korzeń świeci od środka!
+MAZE_ARRIVAL_3,"That's sap. It climbs all night, from here up to the crown.","To sok. Płynie całą noc, stąd aż do korony."
+MAZE_ARRIVAL_4,Listen. No other footsteps. It has split us all up already.,Posłuchaj. Żadnych kroków. Już nas wszystkich rozdzielił.
+MAZE_ARRIVAL_5,Not all of us.,Nie wszystkich.
+MAZE_PAIR_CALL_1,Hello? Is this the end of the... No. Help! Please!,Halo? Czy to koniec... Nie. Pomocy! Proszę!
+MAZE_PAIR_MEET_1,"Don't come close, the root moves when you step on it! It has my leg.","Nie podchodźcie, ten korzeń rusza się pod nogami! Trzyma mnie za nogę."
+MAZE_PAIR_MEET_2,"I've pulled for an hour. It takes three people. There are two of us, and one is under it.","Ciągnę od godziny. Tu trzeba trzech osób. Jest nas dwóch, a jeden leży pod spodem."
+MAZE_PAIR_MEET_3,"If we lift it, everything that sleeps in this root wakes up. And the night isn't getting any longer.","Jeśli go podniesiemy, obudzi się wszystko, co śpi w tym korzeniu. A noc się nie wydłuży."
+MAZE_PAIR_MEET_PICK_1,We're lifting. On three!,Podnosimy. Na trzy!
+MAZE_PAIR_MEET_PICK_2,We'll send help from the other side.,Przyślemy pomoc z drugiej strony.
+MAZE_PAIR_HELP_1,I knew you'd say that. I've already put my sleeves up.,"Wiedziałem, że to powiesz. Już podwinąłem rękawy."
+MAZE_PAIR_HELP_2,One... two...,Raz... dwa...
+MAZE_PAIR_LEAVE_1,That's fair. It's an exam.,Uczciwie. To w końcu egzamin.
+MAZE_PAIR_LEAVE_2,Go on. I'm staying with him.,Idźcie. Ja z nim zostaję.
+MAZE_PAIR_FREE_1,It let go! I can feel my toes! All of them!,Puścił! Czuję palce! Wszystkie!
+MAZE_PAIR_FREE_2,We passed someone from Higan's pair back there. We called. Nobody came.,Mijaliśmy tu kogoś z pary Higana. Wołaliśmy. Nikt nie przyszedł.
+MAZE_PAIR_FREE_3,"He'll have been in a hurry. Here, this is from my father's mine. You need it more.","Pewnie się spieszył. Masz, to z kopalni mojego taty. Tobie się bardziej przyda."
+MAZE_PAIR_AFTER_HELP_1,Give us a minute. I'm teaching my leg to walk again.,Dajcie nam chwilę. Uczę nogę chodzić od nowa.
+MAZE_PAIR_AFTER_LEAVE_1,Don't look like that. Go.,Nie patrz tak. Idź.
+LOST_TORIKA_1,...Suzu.,...Suzu.
+LOST_TORIKA_2,SUZU!,SUZU!
+LOST_TORIKA_3,"Only the root answers, very quietly, with the same name.","Odpowiada tylko korzeń, cichutko, tym samym imieniem."
+LOST_TORIKA_4,Torika! Where is he?,Torika! Gdzie on jest?
+LOST_TORIKA_5,One step behind me. He was talking about buns. Then he wasn't.,Jeden krok za mną. Mówił o bułkach. A potem przestał.
+LOST_TORIKA_6,I turned around. One breath. There was only this.,Odwróciłam się. Jeden oddech. Było tylko to.
+LOST_PETAL_1,"A long red petal, bent like a claw. Next to it a paper bag. The buns are still warm.","Długi czerwony płatek, zagięty jak pazur. Obok papierowa torba. Bułki są jeszcze ciepłe."
+LOST_PETAL_2,The same petal. From the camp.,Ten sam płatek. Z obozu.
+LOST_PETAL_3,...,...
+LOST_PETAL_4,Asebi? Do you know this flower?,Asebi? Znasz ten kwiat?
+LOST_PETAL_5,No. ...No. Let's look for him.,Nie. ...Nie. Poszukajmy go.
+LOST_GOODBYE_1,No. You two go on. I know this kind of silence.,Nie. Wy idźcie dalej. Znam taką ciszę.
+LOST_GOODBYE_2,"But if you come out alone, you fail the exam!","Ale jeśli wyjdziesz sama, nie zdasz egzaminu!"
+LOST_GOODBYE_3,...I said I would bring him back in one piece. I didn't say it to the Guild.,"...Powiedziałam, że wróci cały. Nie Gildii to powiedziałam."
+LOST_GOODBYE_4,"When I find him, ask me why I wear this hood. I'll answer then.","Gdy go znajdę, zapytajcie, czemu noszę kaptur. Wtedy odpowiem."
+LOST_GOODBYE_5,"She picks up the bag of buns, carefully, and walks back into the dark.",Ostrożnie podnosi torbę z bułkami i wraca w ciemność.
+LOST_AFTER_1,Side by side from now on. Not one step behind.,Od teraz ramię w ramię. Ani kroku z tyłu.
+LOST_AFTER_2,Side by side.,Ramię w ramię.
+LOST_SPOT_1,This is where he was. We'll tell everyone at the Door.,Tu był. Powiemy o tym wszystkim przy Drzwiach.
+MAZE_GUARDIAN_1,The whole wall of the chamber takes a breath.,Cała ściana komory bierze oddech.
+MAZE_GUARDIAN_2,"That wall was asleep a moment ago, right?","Ta ściana przed chwilą spała, prawda?"
+MAZE_GUARDIAN_3,It only lets pairs through. So let's show it a pair!,Przepuszcza tylko pary. To pokażmy mu parę!
+NAME_GORO,"Goro","Goro"
+NAME_MOKU,"Moku","Moku"
+NAME_SAYO,"Sayo","Sayo"
+QUEST_DAWN_SLEEP,"Get some sleep: Asebi waits by the Guild door","Idź spać: Asebi czeka przy drzwiach Gildii"
+QUEST_DAWN_GATHER,"Meet the pairs at the ring behind the Guild","Dołącz do par przy ringu za Gildią"
+QUEST_DAWN_ENTER,"Enter the root labyrinth with Asebi","Wejdź z Asebim do labiryntu"
+QUEST_DAWN_MAZE,"Find the way through the labyrinth, together","Znajdźcie razem drogę przez labirynt"
+DAWN_WARDEN_AFTER_1,"Go on. This night has only one way out, and it is up.","Ruszajcie. Ta noc ma tylko jedno wyjście i jest ono na górze."
+MAZE_PAIR_LOST_1,"It pulled back down. Catch your breath, it isn't going anywhere. Neither are we.","Znowu opadł. Złapcie oddech, on nigdzie nie ucieknie. My też nie."
+MAZE_PAIR_ROOT_1,"A root as thick as a barrel, and Goro's boot sticks out from under it.","Korzeń gruby jak beczka, a spod niego wystaje but Gora."
+MAZE_PAIR_READY_1,"Grab the root in the middle. When it lets go, it will be angry.","Złapcie korzeń pośrodku. Gdy puści, będzie zły."
+MAZE_PAIR_GIFT_1,Wait. Amber from my father's mine. He says it brings people home. You need it more than I do.,"Czekaj. Bursztyn z kopalni mojego taty. Mówi, że przyprowadza ludzi do domu. Tobie się bardziej przyda."
+MAZE_PAIR_GIFT_2,Thank you! See you at the Door!,Dziękuję! Do zobaczenia przy Drzwiach!
+NAME_TRAP_ROOT,"Trap Root","Korzeń-wnyk"
+MAP_LABYRINTH_1,"Root Maze","Labirynt w korzeniach"
+MAP_LABYRINTH_2,"Sap Crossings","Rozstaje soku"
+MAP_LABYRINTH_3,"Heart of the Maze","Serce labiryntu"
+MAZE_PLATE_HINT_1,"A springy plate! Step up to it, press {accept} and I'll stand there. Just come back for me, all right?","Sprężysta płyta! Stań przed nią, naciśnij {accept}, a ja na niej postoję. Tylko wróć po mnie, dobra?"
+MAZE_CALL_HINT_1,"Holding it from your side? Then call me! Turn away from things, press {accept} and I'm running.","Trzymasz od swojej strony? To mnie zawołaj! Odwróć się w puste miejsce, naciśnij {accept} i już biegnę."
+MAZE_CREVICE_1,"Too tight for me. Asebi could squeeze through, if he were right here.","Za ciasno dla mnie. Asebi by się przecisnął, gdyby stał tuż obok."
+MAZE_CREVICE_HINT_1,"See that crack? I'm not skinny. I'm streamlined.","Widzisz tę szczelinę? Nie jestem chudy. Jestem opływowy."
+MAZE_POD_1,"Too high to reach. One of Asebi's needles would do it.","Za wysoko. Tu pomogłaby igła Asebiego."
+MAZE_POD_HINT_1,"A sleeping seed. One needle and it drops. But it won't grow in the dark.","Śpiące nasiono. Jedna igła i spada. Tylko że po ciemku nic z niego nie wyrośnie."
+MAZE_POD_HINT_2,"Then I'll bring the light.","No to ja przyniosę światło."
+MAZE_FLOWER_1,"It only opens for fire, and I have no sparks left. I could take one back from another flower.","Otwiera się tylko od ognia, a nie mam już iskier. Mogę zabrać jedną z innego kwiatu."
+MAZE_FLOWER_FLOODED_1,"It's standing in sap. My fire would only hiss.","Stoi w soku. Mój ogień tylko by zasyczał."
+MAZE_ROOTS_1,"Young roots. The golden vein runs from them to a plate.","Młode korzenie. Złota żyłka biegnie od nich do płyty."
+MAZE_SHUT_1,"Shut tight. They won't open from this side.","Zamknięte na głucho. Z tej strony nie puszczą."
+MAZE_ALONE_1,"Not without Asebi. Whoever comes back alone fails.","Bez Asebiego nie idę. Kto wróci bez partnera, odpada."
+MAZE_GUARDED_1,"The roots won't budge. Something is guarding them.","Korzenie ani drgną. Coś ich pilnuje."
+MAZE_BOTH_HINT_1,"Two plates, two of us. The Tree can count!","Dwie płyty i nas dwóch. Drzewo umie liczyć!"
+MAZE_STASH_1,"A potion and a note: ""Whoever is second, good luck."" Thanks, whoever was first.","Mikstura i kartka: ""Kto drugi, temu powodzenia"". Dzięki, kto był pierwszy."
+NAME_ROOT_GUARDIAN,"Old Tangle","Stary Splot"
+NAME_GUARDIAN_ROOTS,"Roots","Korzenie"
+NAME_GLOW_MOTH,"Glow Moth","Ćma Świetlna"
+NAME_ROOTLING,"Rootling","Korzonek"
+GUARD_HAMMER,"%s lifts a fist of roots!","%s unosi pięść z korzeni!"
+GUARD_HAMMER_HINT,"Whoever it aims at should defend. The fist will split and the core will open.","Niech broni się ten, w kogo celuje. Pięść pęknie i odsłoni rdzeń."
+GUARD_GRIP,"%s sends its roots under the floor!","%s wpuszcza korzenie pod podłogę!"
+GUARD_GRIP_HINT,"Defending won't help. When the roots catch one of you, the other must tear them. Fire works at once.","Obrona nic nie da. Gdy korzenie kogoś złapią, drugie z was musi je zerwać. Ogień działa od razu."
+GUARD_FLARE,"%s gathers light in its core!","%s zbiera światło w rdzeniu!"
+GUARD_FLARE_HINT,"It will burn you both! Both of you must hit it now, one is not enough.","Poparzy was oboje! Musicie teraz trafić we dwoje, jeden cios nie wystarczy."
+GUARD_CORE_LIT,"%s wakes up! Its core is blazing.","%s budzi się na dobre! Rdzeń płonie."
+GUARD_SEIZED,"Roots drag %s down!","Korzenie wciągają: %s!"
+GUARD_STRUGGLES,"%s struggles in the roots!","%s szarpie się w korzeniach!"
+GUARD_SQUEEZED,"The roots squeeze %s for %d damage.","Korzenie ściskają: %s traci %d HP."
+GUARD_FREED,"%s is free!","%s już na wolności!"
+GUARD_SAP,"%s digs in and pulls sap for everyone!","%s wkopuje się i ciągnie soki dla wszystkich!"
+GUARD_SAP_HINT,"It holds on too tight for one. Hit it with both of you, or burn it.","Jedna osoba go nie wyrwie. Uderzcie we dwoje albo go podpalcie."
+GUARD_DUST,"%s flies up and shakes its bright wings!","%s wzlatuje i trzepie jasnymi skrzydłami!"
+GUARD_DUST_HINT,"An axe won't bring it down. Throw needles or fire, or defend and cover your eyes.","Siekiera jej nie strąci. Rzuć igłami albo ogniem. Obrona osłoni oczy."
+BATTLE_SAP_SHARED,"%s shares the sap! Wounds close and blows get heavier.","%s dzieli się sokiem! Rany się goją, a ciosy mocnieją."
+BATTLE_BLINDED,"%s can't see a thing!","%s nic nie widzi!"
+BATTLE_BLIND_MISS,"%s swings at a bright spot and misses!","%s celuje w jasną plamę i pudłuje!"
+SKILL_BURNING_THORN,"Burning Thorn","Płonący Cierń"
+SKILL_BURNING_THORN_DESC,"Ignites a Thorn Mark. Counts as a hit from both of you.","Podpala Znak ciernia. Liczy się jak cios was obu."
+SKILL_TRAIT_PARTNER,"%s adds %d SP","%s dokłada %d SP"
+SKILL_NEEDS_PARTNER,"Your partner can't help right now.","Partner nie może teraz pomóc."
+SKILL_NEEDS_PARTNER_SP,"Your partner has too little SP.","Partner ma za mało SP."
+SKILL_NEEDS_MARK,"No enemy carries a Thorn Mark.","Żaden wróg nie ma Znaku ciernia."
+GUARD_LESSON,"You know its tricks a little better now. (+%d EXP)","Znacie już jego sztuczki trochę lepiej. (+%d PD)"
+DUO_FOUND_1,"Your spark landed on my thorn. And it took root.","Twoja iskra spadła na mój cierń. I się przyjęła."
+DUO_FOUND_2,"Took root? Like a cutting?","Przyjęła się? Jak sadzonka?"
+DUO_FOUND_3,"Like trouble. Do it again.","Jak kłopoty. Zrób to jeszcze raz."
+ITEM_KIND_KEEPSAKE,Keepsake,Pamiątka
+DOOR3_ARRIVE_1,That's... a big door.,To są... duże drzwi.
+DOOR3_ARRIVE_2,Dad stood here once. Right here.,Tata kiedyś tu stał. Dokładnie tutaj.
+DOOR3_ARRIVE_3,"Two went in, two came out. Good. It's rarer than you'd think.","Weszło dwóch, wyszło dwóch. Dobrze. To rzadsze, niż się wydaje."
+DOOR3_PAIR_1,It's them! I told you they'd make it!,"To oni! Mówiłem, że wyjdą!"
+DOOR3_PAIR_2,Is this the end of the queue?,Czy to koniec kolejki?
+DOOR3_PAIR_3,Yes. This is the end of the queue.,Tak. To jest koniec kolejki.
+DOOR3_PAIR_4,Oh. I never thought about what comes after.,"O. Nigdy nie myślałem, co jest potem."
+DOOR3_ALONE_1,I thought there would be more of us.,"Myślałam, że będzie nas tu więcej."
+DOOR3_ALONE_2,So did I. I brought more Leaves.,Ja też. Wziąłem więcej Liści.
+DOOR3_SUZU_1,And Suzu? Is he back?,A Suzu? Wrócił już?
+DOOR3_SUZU_2,Not yet. Every lantern we have is down there looking.,"Jeszcze nie. Szukają go wszystkie latarnie, jakie mamy."
+DOOR3_SUZU_3,"Torika came out alone, gave me her number and went straight back in.","Torika wyszła sama, oddała mi numer i od razu zawróciła."
+DOOR3_SUZU_4,It's easy to lose someone in there. Higan was gone for a moment too.,Tam łatwo kogoś zgubić. Higan też mi na chwilę zniknął.
+DOOR3_SUZU_5,I was looking for light.,Szukałem światła.
+DOOR3_SUZU_6,They will keep looking. You finish what you started.,"Będą szukać dalej. A wy skończcie, co zaczęliście."
+DOOR3_RULES_1,Part three. One Leaf for each pair.,Część trzecia. Jeden Liść na parę.
+DOOR3_RULES_2,Decide who deserves it. I only hand it over and write things down.,"Sami ustalcie, komu się należy. Ja tylko podaję i zapisuję."
+DOOR3_RULES_3,One? After a whole night of walking in twos?,Jeden? Po całej nocy chodzenia parami?
+DOOR3_RULES_4,"One. Higan and Sayo, you're first.","Jeden. Higan i Sayo, zapraszam."
+DOOR3_HIGAN_1,"For you, Sayo. Please.","Dla ciebie, Sayo. Proszę."
+DOOR3_HIGAN_2,You didn't even look at it.,Nawet na niego nie spojrzałeś.
+DOOR3_HIGAN_3,Should I have? One of us had to give it away.,A trzeba było? Ktoś z nas musiał go oddać.
+DOOR3_HIGAN_4,...That was quick.,...Szybko poszło.
+DOOR3_HIGAN_5,It seemed the sensible answer.,To była rozsądna odpowiedź.
+DOOR3_GORO_CALL_1,Goro and Moku.,Goro i Moku.
+DOOR3_GORO_1,"Take it, Moku. You found the way out.","Bierz, Moku. To ty trafiłeś do wyjścia."
+DOOR3_GORO_2,I was only looking for the queue. You take it.,Ja tylko szukałem kolejki. Ty bierz.
+DOOR3_GORO_3,"No, you.","Nie, ty."
+DOOR3_GORO_4,Can we cut it in half?,A można go przeciąć na pół?
+DOOR3_GORO_5,No. People have broken axes on it.,Nie. Ludzie łamali na nim siekiery.
+DOOR3_GORO_6,Then he holds the Leaf and I hold him.,"To on trzyma Liść, a ja trzymam jego."
+DOOR3_GORO_7,I'm writing that down.,Zapisuję.
+DOOR3_OFFER_CALL_1,And you two.,I wy dwaj.
+DOOR3_OFFER_1,Take it. There's a place waiting for it on that scarf.,Bierz. Na tym szalu czeka na niego miejsce.
+DOOR3_OFFER_2,And you?,A ty?
+DOOR3_OFFER_3,My clan has enough leaves anyway.,Mój klan i tak ma dość liści.
+DOOR3_OFFER_4,What clan?,Jaki klan?
+DOOR3_OFFER_5,...We have a big garden. Never mind. Take it.,...Mamy duży ogród. Nieważne. Bierz.
+DOOR3_CHOICE_TAKE,I'll take it.,Biorę.
+DOOR3_CHOICE_GIVE,"It's yours, Asebi.","Jest twój, Asebi."
+DOOR3_CHOICE_TOGETHER,We'll hold it together.,Trzymamy go razem.
+DOOR3_TAKE_1,"Good. Finally, someone sensible.",No. Wreszcie ktoś rozsądny.
+DOOR3_TAKE_2,It's lighter than I thought.,"Lżejszy, niż myślałem."
+DOOR3_TAKE_3,Too light for one person. Grab the other end.,Za lekki dla jednego. Łap z drugiej strony.
+DOOR3_TAKE_4,But you just took it.,Przecież dopiero go wziąłeś.
+DOOR3_TAKE_5,"Took it, then gave half back. That goes on your Card.","Wziął, a potem oddał połowę. To trafi na Kartę."
+DOOR3_GIVE_1,Hey. I gave it to you first.,Hej. Ja ci go dałem pierwszy.
+DOOR3_GIVE_2,And I gave it back.,A ja oddałem.
+DOOR3_GIVE_3,We can keep this up until winter.,Możemy tak do zimy.
+DOOR3_GIVE_4,Please don't. There's a draught here.,Proszę nie. Tu wieje.
+DOOR3_TOGETHER_1,We came out of there together.,Wyszliśmy stamtąd razem.
+DOOR3_TOGETHER_2,So we'll walk around holding one leaf?,"I co, będziemy tak chodzić z jednym liściem?"
+DOOR3_TOGETHER_3,If we have to.,"Jak trzeba, to tak."
+DOOR3_TOGETHER_4,That wasn't on my list of answers. Now it is.,Tego nie miałem na liście odpowiedzi. Już mam.
+DOOR3_VERDICT_1,Good. That's everyone.,Dobrze. To już wszyscy.
+DOOR3_VERDICT_2,"Nobody climbs this tree alone. If you fight over one Leaf, you won't pass the first floor.","Na to drzewo nikt nie wchodzi sam. Kto bije się o jeden Liść, nie minie pierwszego piętra."
+DOOR3_VERDICT_3,"A Leaf is for people who can let go of it. So, one for each of you.","Liść jest dla tych, którzy umieją go oddać. Czyli po jednym dla każdego."
+DOOR3_PASSED_1,You had a whole box of them?,Miał pan ich całe pudełko?
+DOOR3_PASSED_2,Of course I did. You passed.,"Oczywiście, że tak. Zdane."
+DOOR3_SCARF_1,You don't have to look for a place for yours.,Ty nie musisz szukać na niego miejsca.
+DOOR3_SCARF_2,It's Dad's scarf. His Leaf used to be here.,To szal taty. Tutaj był jego Liść.
+DOOR3_FITS_1,It fits.,Pasuje.
+DOOR3_FITS_2,It does.,Pasuje.
+DOOR3_CARD_1,And your Card. The empty rings are for floor bosses. Don't get it wet.,I Karta. Puste kółka są na pieczęcie za władców pięter. Proszę jej nie zamoczyć.
+DOOR3_PARTING_1,"The door opens at the next bell. Until then, sleep. That's advice, not a rule.","Drzwi otworzą się przy następnym dzwonie. Do tego czasu spać. To rada, nie przepis."
+DOOR3_PARTING_2,See you on the first floor. Wear good boots.,Do zobaczenia na pierwszym piętrze. Załóżcie dobre buty.
+DOOR3_PARTING_3,"At the top, perhaps.",Może na szczycie.
+DOOR3_PARTING_GORO_1,Whoever gets up there first waits for the rest!,"Kto pierwszy na górze, ten czeka na resztę!"
+DOOR3_PARTING_GORO_2,So there is a queue.,Czyli jednak jest kolejka.
+DOOR3_QUIET_1,Nobody told me it hums.,"Nikt nie mówił, że one mruczą."
+DOOR3_QUIET_2,Dad did. I thought he made it up.,"Tata mówił. Myślałem, że zmyśla."
+DOOR3_TORIKA_1,So you passed. Good.,Czyli zdaliście. Dobrze.
+DOOR3_TORIKA_2,Torika! Did you find him?,Torika! Znalazłaś go?
+DOOR3_TORIKA_3,No. The labyrinth is empty and the Guild wants to make a plan first.,"Nie. Labirynt jest pusty, a Gildia chce najpierw zrobić plan."
+DOOR3_TORIKA_4,I looked away for one breath. I'm not waiting for a plan.,Odwróciłam się na jeden oddech. Nie będę czekać na plan.
+DOOR3_TORIKA_5,We'll go with you.,Idziemy z tobą.
+DOOR3_TORIKA_6,"You have your Leaves. If he's up there, you find him. I'll search down here.","Macie Liście. Jeśli jest na górze, znajdźcie go wy. Ja szukam na dole."
+DOOR3_TORIKA_7,Alone?,Sama?
+DOOR3_TORIKA_8,There were two of us. That's the whole problem.,Było nas dwoje. W tym cały kłopot.
+DOOR3_PETAL_1,Another red one.,Znowu czerwony.
+DOOR3_PETAL_2,Hanataka doesn't have red flowers. Does it?,Hanataka nie ma czerwonych kwiatów. Prawda?
+DOOR3_PETAL_3,"...No. Come on, it's getting cold.","...Nie ma. Chodź, robi się zimno."
+DOOR3_SHUT_1,"The door is warm. Something hums behind it, very quietly.","Drzwi są ciepłe. Coś za nimi mruczy, bardzo cicho."
+DOOR3_AWAKE_1,"The Leaf on your scarf grows warm. The door brightens, but stays shut.","Liść na szalu robi się ciepły. Drzwi jaśnieją, ale się nie otwierają."
+DOOR3_AWAKE_2,At the next bell. Then we climb.,Przy następnym dzwonie. Wtedy idziemy w górę.
+DOOR3_AWAKE_3,The climb begins in the next chapter.,Wspinaczka zacznie się w następnym rozdziale.
+DOOR3_ASEBI_AFTER_1,"Go on, look a bit longer. I won't tell anyone.","No, popatrz jeszcze. Nikomu nie powiem."
+DOOR3_ASEBI_TAKEN_1,"You did take it, you know. I'm telling everyone at the top.",A jednak go wziąłeś. Opowiem to wszystkim na szczycie.
+DOOR3_EXIT_SHUT_1,Not yet. Not without the Leaf.,Jeszcze nie. Nie bez Liścia.
+MAP_TREE_DOOR,The Door of Hanataka,Drzwi Hanataki
+QUEST_DOOR3_LEAF,Decide who gets the Leaf,"Zdecyduj, komu należy się Liść"
+CHAPTER_END_LEAF,End of Chapter One,Koniec rozdziału pierwszego
+CARD_TITLE,Cruxer Card,Karta Cruxera
+CARD_BLOOM,Bloom: %s,Bloom: %s
+CARD_FLOOR,Highest floor: %d,Najwyższe piętro: %d
+CARD_SEALS,Seals of the floor bosses,Pieczęcie za władców pięter
+CARD_REMARK_TAKEN,"Examiner: took the Leaf, then gave half back.","Egzaminator: wziął Liść, potem oddał połowę."
+CARD_REMARK_GIVEN,"Examiner: gave the Leaf away. Twice.","Egzaminator: oddał Liść. Dwa razy."
+CARD_REMARK_TOGETHER,"Examiner: refused to let go. Both of them.","Egzaminator: trzymali razem i nie puścili."
+CARD_BESTIARY,Bestiary,Bestiariusz
+CARD_NO_MONSTERS,Nothing here yet.,Jeszcze pusto.
+CARD_BOSS,boss,boss
+CARD_WEAK,Weak to: %s,Słabości: %s
+CARD_RESISTS,Resists: %s,Odporności: %s
+CARD_HINT_CLOSE,Arrows: bestiary   {accept}: close,Strzałki: bestiariusz   {accept}: zamknij
+HERO_HINT_CARD,{accept}: Cruxer Card   {tabs}: tab   {cancel}: close,{accept}: Karta Cruxera   {tabs}: zakładka   {cancel}: zamknij
+HERO_HINT_CARD_PARTY,Left/Right: hero   {accept}: Cruxer Card   {cancel}: close,Lewo/prawo: postać   {accept}: Karta Cruxera   {cancel}: zamknij
+ITEM_LEAF,Hanataka Leaf,Liść Hanataki
+MAZE_ROOT_CUT_1,The root has been cut clean through. The Guild got here in time.,Korzeń przecięty równo na pół. Gildia zdążyła tu dotrzeć.

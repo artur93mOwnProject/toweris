@@ -7,6 +7,11 @@ extends RefCounted
 var _known := {}  # klucz rodzaju potwora -> Array[Element.Kind] odkrytych żywiołów
 
 
+## Potwór stanął do walki: ma już wpis, choć nic o nim nie wiadomo.
+func see(stats: BattlerStats) -> void:
+	_known.get_or_add(_key(stats), [])
+
+
 func reveal(stats: BattlerStats, element: Element.Kind) -> void:
 	if element == Element.Kind.NONE:
 		return
@@ -19,7 +24,7 @@ func knows(stats: BattlerStats, element: Element.Kind) -> bool:
 	return _known.get(_key(stats), []).has(element)
 
 
-## Rodzaje potworów, o których drużyna coś wie (klucze: ścieżki ich statystyk), do zapisu gry.
+## Rodzaje potworów, które drużyna widziała w walce (klucze: ścieżki ich statystyk), do zapisu gry.
 func monsters() -> Array:
 	return _known.keys()
 

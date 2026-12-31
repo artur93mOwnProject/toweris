@@ -47,7 +47,7 @@ const PEOPLE := [
 	["wakaba_higan", Vector2i(18, 7), [Vector2i.LEFT, Vector2i.DOWN], "queue_moved", "bell_watched"],
 	["wakaba_axeman", Vector2i(14, 13), [Vector2i.UP, Vector2i.LEFT], "queue_moved", "bell_watched"],
 	["wakaba_lutist", Vector2i(5, 11), [Vector2i.RIGHT, Vector2i.UP], "queue_moved", "bell_watched"],
-	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT], "", ""],
+	["wakaba_ring_warden", Vector2i(20, 4), [Vector2i.DOWN, Vector2i.LEFT], "", "exam_dawn"],
 	["wakaba_straw_hat", Vector2i(7, 10), [Vector2i.RIGHT], "", ""],
 	["wakaba_red_hood", Vector2i(17, 11), [Vector2i.LEFT, Vector2i.LEFT, Vector2i.DOWN], "", "ring_open"],
 ]

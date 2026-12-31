@@ -55,6 +55,11 @@ func is_moving() -> bool:
 	return _moving
 
 
+## Czas bieżącego (albo ostatniego) kroku: towarzysz idzie w tym samym tempie.
+func step_length() -> float:
+	return _duration
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and not _moving:
 		get_viewport().set_input_as_handled()

@@ -13,6 +13,12 @@ const CARD_MARGIN := Vector2(8, 6)  ## karty drużyny od prawego dolnego rogu
 const SPEED_POS := Vector2(440, 4)  ## tempo walki: prawy górny róg
 const CARD_GAP := 0.0  ## karty stoją ramka przy ramce, żeby nie wchodziły na walczących
 
+## (skill: Skill) -> SkillCheck.Missing: warunki poza samą postacią, np. wspólnej techniki (DuoStrike).
+var extra_check := Callable():
+	set(value):
+		extra_check = value
+		_menu.extra_check = value
+
 var _tags := {}  # Battler (potwór) -> BattlerTag
 var _cards := {}  # Battler (bohater) -> PartyCard
 var _menu: FlowerMenu
@@ -25,10 +31,7 @@ var _speed: SpeedBadge
 ## Tworzy karty drużyny, znaczniki potworów (na warstwie efektów sceny), kolejkę tur, kwiat i okno komunikatów.
 func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -> void:
 	for enemy in enemies:
-		var tag := BattlerTag.new()
-		stage.fx_root.add_child(tag)
-		tag.setup(enemy, stage.actor(enemy))
-		_tags[enemy] = tag
+		add_tag(enemy, stage)
 	var view := get_viewport().get_visible_rect().size
 	for i in party.size():
 		var card := PartyCard.create(party[i], party.size() > 1)
@@ -48,6 +51,19 @@ func build(party: Array[Battler], enemies: Array[Battler], stage: BattleStage) -
 	_speed = SpeedBadge.new(SpeedRule.Context.BATTLE)
 	_speed.position = SPEED_POS
 	add_child(_speed)
+
+
+## Znacznik nad celem `target`; bez `shows_intent` tylko nazwa i pasek HP przy wyborze celu (korzenie, RootGrip).
+func add_tag(target: Battler, stage: BattleStage, shows_intent := true) -> void:
+	var tag := BattlerTag.new()
+	stage.fx_root.add_child(tag)
+	tag.setup(target, stage.actor(target), shows_intent)
+	_tags[target] = tag
+
+
+func remove_tag(target: Battler) -> void:
+	_tags[target].queue_free()
+	_tags.erase(target)
 
 
 ## Odświeża karty drużyny (`current` wybiera teraz komendę) i znaczniki potworów.
@@ -78,10 +94,11 @@ func choose(member: Battler, inventory: Inventory, can_flee: bool, cursor_on := 
 
 
 ## Cel ciosu spośród stojących `enemies`, wybierany od lewej do prawej na ekranie (w kolumnie z góry); null = gracz wrócił do kwiatu.
-## Przy jednym stojącym potworze nie pyta. `hints`: odkryta słabość albo odporność celu (Battler -> Element.Affinity).
-func pick_target(enemies: Array[Battler], hints := {}) -> Battler:
+## Przy jednym celu nie pyta. `extra`: cele poza potworami, np. korzenie na partnerze. `hints`: odkryta słabość albo odporność celu (Battler -> Element.Affinity).
+func pick_target(enemies: Array[Battler], hints := {}, extra: Array[Battler] = []) -> Battler:
 	var order: Array[Battler] = enemies.duplicate()
 	order.sort_custom(func(a: Battler, b: Battler) -> bool: return _reads_before(_tags[a].actor.feet(), _tags[b].actor.feet()))
+	order.append_array(extra)  # na końcu, żeby kursor nie zaczynał od nich
 	var picker := TargetPicker.new(order)
 	if not picker.needs_choice():
 		return picker.current()

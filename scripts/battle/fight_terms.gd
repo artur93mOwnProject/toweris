@@ -2,20 +2,23 @@ class_name FightTerms
 extends RefCounted
 ## Warunki walki z potworem albo rywalem z mapy (bez sceny, do testów): kto w niej staje, czy wolno uciec i sięgnąć
 ## do plecaka i kiedy jest zaliczona. Zwykła walka; walka na próbę (Monster.spar), której przegrana nic nie kosztuje
-## i która liczy się bez względu na wynik; próba kandydata (Monster.trial): sam na sam, do powtórzenia aż do wygranej.
+## i która liczy się bez względu na wynik; próba kandydata (Monster.trial): sam na sam, do powtórzenia aż do wygranej; walka bez kary (Monster.forgiving): cała
+## drużyna, przegrana nic nie kosztuje, do powtórzenia aż do wygranej.
 
 var spar := false
 var trial := false
+var forgiving := false
 
 
-func _init(is_spar := false, is_trial := false) -> void:
+func _init(is_spar := false, is_trial := false, is_forgiving := false) -> void:
 	spar = is_spar
 	trial = is_trial
+	forgiving = is_forgiving
 
 
 ## Czy przegrana nic nie kosztuje (Spar).
 func is_free() -> bool:
-	return spar or trial
+	return spar or trial or forgiving
 
 
 ## Kto walczy: cała drużyna, a w próbie tylko pierwszy bohater.

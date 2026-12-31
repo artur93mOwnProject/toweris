@@ -1,7 +1,7 @@
 class_name PartyCard
 extends Panel
 ## Karta bohatera w walce (prawy dolny róg): imię, HP i SP liczbami i grubymi paskami, tarcza przy
-## obronie, przy truciźnie jej ikona i liczba tur do końca, znak ostrzegawczy, gdy celuje w nią mocny cios. Postać, która teraz wybiera, ma złote imię.
+## obronie, przy truciźnie jej ikona i liczba tur do końca, znak ostrzegawczy, gdy celuje w nią mocny cios, i ikona korzeni albo pyłu, gdy jest oplątana albo oślepiona. Postać, która teraz wybiera, ma złote imię.
 
 const SIZE := Vector2(156, 50)
 const COMPACT_SIZE := Vector2(168, 29)  ## przy kilku osobach: imię po lewej, paski obok, żeby karty nie zasłaniały walczących
@@ -10,6 +10,8 @@ const LABEL_RISE := 8  ## napis tyle pikseli nad paskiem: środek wielkich liter
 const COLOR_POISON := Color("9b5fc0")  ## pasek HP otrutego
 const DEFEND_ICON := preload("res://assets/ui/flower/icon_shield.png")
 const POISON_ICON := preload("res://assets/ui/intent_spores.png")
+const HELD_ICON := preload("res://assets/ui/intent_roots.png")  ## oplątany korzeniami
+const BLIND_ICON := preload("res://assets/ui/intent_dust.png")
 const THREAT_ICON := preload("res://assets/ui/intent_charge.png")  ## ta sama ikona, co nad szykującym się wrogiem
 
 var threatened := false  ## w tę postać celuje szykowany mocny cios (odśwież przez refresh)
@@ -21,6 +23,7 @@ var _hp: Label
 var _sp: Label
 var _defend: TextureRect
 var _threat: TextureRect
+var _trouble: TextureRect  # korzenie albo oślepienie
 var _poison: TextureRect
 var _poison_turns: Label
 
@@ -53,6 +56,7 @@ func _ready() -> void:
 	var poison_at := Vector2(32, 14) if _compact else Vector2(108, 5)
 	_poison = _icon(POISON_ICON, poison_at)
 	_poison_turns = _label(poison_at + (Vector2(9, -4) if _compact else Vector2(13, -4)))
+	_trouble = _icon(HELD_ICON, Vector2(49, 14) if _compact else Vector2(SIZE.x - 46, 4))
 	refresh(false)
 
 
@@ -71,6 +75,9 @@ func refresh(current: bool) -> void:
 	_threat.visible = threatened
 	_poison_turns.text = poison_text(_battler)
 	_poison.visible = not _poison_turns.text.is_empty()
+	var held := _battler.status.has(StatusSet.Kind.HELD)
+	_trouble.texture = HELD_ICON if held else BLIND_ICON
+	_trouble.visible = _battler.is_alive() and (held or _battler.status.has(StatusSet.Kind.BLINDED))
 	modulate = Color.WHITE if _battler.is_alive() else UiStyle.COLOR_DISABLED
 	queue_redraw()
 

@@ -10,6 +10,7 @@ const MIN_GAP := 3.0  ## kratki między stojącymi osobami
 const ANIMALS: Array[String] = ["Dog", "Cat", "Hen"]
 const NEEDED: Array[String] = ["south", "east", "north", "west"]
 
+const DAWN := "exam_dawn"  ## o świcie pary stoją blisko siebie
 var _arrivals := {}  # ścieżka mapy -> kratki, na których pojawia się bohater
 
 
@@ -62,7 +63,7 @@ func test_kohaku_walkers_are_few() -> void:
 func test_people_stand_apart() -> void:
 	for path in _maps():
 		var map := (load(path) as PackedScene).instantiate()
-		var still := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.stops.size() < 2)
+		var still := map.get_children().filter(func(n: Node) -> bool: return n is Townsperson and n.stops.size() < 2 and n.appears_with != DAWN)
 		for a: Townsperson in still:
 			for b: Townsperson in still:
 				if a.get_index() < b.get_index() and a.appears_with == b.appears_with and not _is_animal(a) and not _is_animal(b):

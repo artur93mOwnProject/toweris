@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattlerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battler_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/south.png" id="2_tex"]
+[ext_resource type="SpriteFrames" path="res://data/sprites/guardian_roots_frames.tres" id="9_frames"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "NAME_GUARDIAN_ROOTS"
+battle_texture = ExtResource("2_tex")
+battle_frames = ExtResource("9_frames")
+max_hp = 18
+weak_to = Array[int]([1])

@@ -29,6 +29,8 @@ static func tint(item: Item) -> Color:
 static func kind_key(item: Item) -> String:
 	if item.is_equippable():
 		return "SLOT_" + Item.Slot.keys()[item.slot]
+	if item.keepsake:
+		return "ITEM_KIND_KEEPSAKE"
 	return "ITEM_KIND_USABLE" if item.is_usable() else "ITEM_KIND_STORY"
 
 

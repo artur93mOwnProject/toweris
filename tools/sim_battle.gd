@@ -12,7 +12,8 @@ extends SceneTree
 ##   4. Starego Odyńca dla graczy, którzy przegapiają część zapowiedzi,
 ##   5. dwie próby kandydatów na poziomach, z którymi gracz kończy demo: uważny gracz, roztargniony i style, które mają przegrać,
 ##   6. bohatera z Asebim: samo bicie i osłabianie wrogów (DuoSim),
-##   7. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
+##   7. labirynt: strażnika i nowe potwory dla drużyny na poziomach 6–8 (TeamSim),
+##   8. sam Cleave i sam Ember Slash (spam); przed królem bohater zna tylko Ember Slash.
 
 const TABLE_PATH := "res://data/encounters/region_1.tres"  ## wczytywana po starcie: sceny potworów używają autoloadu Game
 const SLIME := preload("res://data/battlers/slime.tres")
@@ -55,6 +56,21 @@ const TRIAL_PLAYERS := {  ## kto próbuje: [styl, jaką część zapowiedzi zauw
 }
 const DUO_LEVEL := 6
 const DUO_GROUPS: Array[Array] = [[WOLF, WOLF], [STUMP, WOLF], [BEETLE, BEETLE], [BOAR, BOAR, BOAR], [WOLF, WOLF, BEETLE]]
+const GUARDIAN := preload("res://data/battlers/root_guardian.tres")
+const MOTH := preload("res://data/battlers/glow_moth.tres")
+const ROOTLING := preload("res://data/battlers/rootling.tres")
+const MAZE_LEVELS: Array[int] = [6, 7, 8]
+const MAZE_GROUPS: Array[Array] = [[GUARDIAN], [MOTH], [ROOTLING], [MOTH, ROOTLING], [ROOTLING, STUMP], [MOTH, MOTH], [MOTH, MOTH, ROOTLING]]
+const MAZE_PLAYERS := {  ## kto gra: [styl, jaką część zapowiedzi zauważa, ile ma mikstur, czy zna wspólną technikę]
+	"atak": [TeamSim.Style.MASH, 1.0, 0, false],
+	"umiejętności": [TeamSim.Style.SKILLS, 1.0, 0, false],
+	"tylko obrona": [TeamSim.Style.BRACE, 1.0, 0, false],
+	"zauważa 60%": [TeamSim.Style.SMART, 0.6, 0, false],
+	"zauważa 80%": [TeamSim.Style.SMART, 0.8, 0, false],
+	"80% + 2 mikstury": [TeamSim.Style.SMART, 0.8, 2, false],
+	"uważny": [TeamSim.Style.SMART, 1.0, 0, false],
+	"uważny + technika": [TeamSim.Style.SMART, 1.0, 0, true],
+}
 const SHOP_GEAR: Array[Item] = [preload("res://data/items/wooden_shield.tres"), preload("res://data/items/leather_cap.tres"),
 	preload("res://data/items/leather_jerkin.tres"), preload("res://data/items/leather_boots.tres")]
 const LEVELS := 4
@@ -81,6 +97,7 @@ func _initialize() -> void:
 	_boss()
 	_trials()
 	_duo()
+	_maze()
 	_fire()
 	quit()
 
@@ -230,6 +247,23 @@ func _trials() -> void:
 
 
 ## Bohater z Asebim; próby kandydatów stoją tu za silnego przeciwnika, w grze bohater walczy w nich sam.
+func _maze() -> void:
+	print("\n== Labirynt (wygrane %, stracone HP obu, rundy) ==")
+	for group in MAZE_GROUPS:
+		print(" + ".join(group.map(func(stats: BattlerStats) -> String: return stats.resource_path.get_file().get_basename())))
+		for player: String in MAZE_PLAYERS:
+			var line := "  %-18s" % player
+			for level in MAZE_LEVELS:
+				var sim := TeamSim.new()
+				sim.rng.seed = SEED
+				sim.care = MAZE_PLAYERS[player][1]
+				sim.potions = MAZE_PLAYERS[player][2]
+				sim.knows_duo = MAZE_PLAYERS[player][3]
+				var result := sim.average(group, MAZE_PLAYERS[player][0], level, mini(_fights, 400))
+				line += "  poz. %d: %3.0f%% -%3.0f HP %4.1f r." % [level, result.won * 100.0, result.lost, result.rounds]
+			print(line)
+
+
 func _duo() -> void:
 	print("\nBOHATER I ASEBI, poziom %d (%d walk): %% wygranych / stracone HP / rundy" % [DUO_LEVEL, _fights])
 	print(_row("", ["samo bicie", "znak", "drętwe igły", "znak + igły"]))

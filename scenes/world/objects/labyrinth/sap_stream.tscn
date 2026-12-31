@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/flood_zone.gd" id="1_obj"]
+[ext_resource type="Material" path="res://data/materials/glowing_sap.tres" id="2_sap"]
+
+[node name="SapStream" type="Node2D"]
+script = ExtResource("1_obj")
+look = ExtResource("2_sap")

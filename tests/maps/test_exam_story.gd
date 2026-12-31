@@ -1,5 +1,5 @@
 extends TestCase
-## Cała część 1 egzaminu bez okna: od wejścia do Wakaby do listy par. Bohater idzie zawsze tam, gdzie prowadzi mapa;
+## Egzamin w Wakabie bez okna: od wejścia do miasta, przez listę par i noc, do bramy labiryntu. Bohater idzie zawsze tam, gdzie prowadzi mapa;
 ## na każdym kroku jest dokładnie jeden główny cel i jedna podpowiedź na ekranie, także po przegranej próbie i wczytaniu gry.
 
 const WAKABA := "res://scenes/world/wakaba.tscn"
@@ -59,8 +59,39 @@ func test_whole_day_from_the_gate_to_the_list_of_pairs() -> void:
 				if answers.has(choice.flag):
 					_flags[choice.flag] = true
 			_flags[step[2]] = true
-		assert_eq(_goal_talks().size(), 0, "po planszy nie ma już zadań")
-		assert_eq(_hints().size(), 0)
+		assert_eq(_only_goal(WAKABA, "wakaba_asebi").sets_flag, "exam_dawn", "zostaje pójść spać")
+
+
+func test_dawn_leads_through_the_ring_to_the_labyrinth() -> void:
+	_flags["wakaba_reached"] = true
+	_flags["bell_rang"] = true
+	for step: Array in STEPS:
+		_flags[step[2]] = true
+	var night := _only_goal(WAKABA, "wakaba_asebi")
+	assert_true(night.passes_night and night.rests)
+	_flags["exam_dawn"] = true
+	_only_goal(ARENA, "wakaba_ring_warden")
+	_flags["labyrinth_open"] = true
+	_only_goal(ARENA, "arena_asebi")
+	_flags["labyrinth_entered"] = true
+	assert_eq(_goal_talks().size(), 0, "dalej prowadzi labirynt")
+	assert_eq(_hints(), ["QUEST_DAWN_MAZE"] as Array[String])
+
+
+func test_gate_opens_only_for_the_pairs() -> void:
+	var arena := (load(ARENA) as PackedScene).instantiate()
+	var gate := arena.get_node("ExitLabyrinth") as MapExit
+	assert_eq(gate.open_flag, "labyrinth_open")
+	assert_true(gate.locked_dialogue != null)
+	assert_eq((arena.get_node("LabyrinthRoots") as RootGate).calm_flag, gate.open_flag, "korzenie i przejście otwierają się razem")
+	var scene := arena.get_node("SendOff") as SendOff
+	for pair in scene.pairs:
+		assert_eq(pair.size(), 2)
+		for who in pair:
+			var person := arena.get_node_or_null(who) as Townsperson
+			assert_true(person != null, "%s jest na placu" % who)
+			assert_eq([person.appears_with, person.leaves_with], [scene.needs_flag, scene.done_flag], who)
+	arena.free()
 
 
 func test_friend_remembers_the_answer() -> void:

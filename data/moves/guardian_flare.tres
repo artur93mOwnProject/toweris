@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyMove" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/ui/intent_flare.png" id="2_icon"]
+[ext_resource type="Script" path="res://scripts/battle/skill_look.gd" id="8_look"]
+[ext_resource type="Resource" path="res://data/effects/guardian_flare.tres" id="9_flare"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("8_look")
+effect = ExtResource("9_flare")
+
+[resource]
+script = ExtResource("1_move")
+announce = "GUARD_FLARE"
+hint = "GUARD_FLARE_HINT"
+damage_min = 42
+damage_max = 50
+chance = 0.75
+breaks_on_brace = false
+breaks_on_both = true
+hits_all = true
+icon = ExtResource("2_icon")
+pose = &"flare"
+look = SubResource("look")
