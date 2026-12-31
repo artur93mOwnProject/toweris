@@ -7,6 +7,12 @@
 [ext_resource type="Resource" path="res://data/dialogues/maze_pair_lost.tres" id="t_lost"]
 [ext_resource type="Resource" path="res://data/dialogues/maze_pair_help.tres" id="r0"]
 [ext_resource type="Resource" path="res://data/dialogues/maze_pair_root.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/maze_root_cut.tres" id="r9"]
+
+[sub_resource type="Resource" id="Rule_9"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r9")
+requires_flags = Array[String](["exam_part_2_done"])
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")
@@ -25,4 +31,4 @@ dialogue = ExtResource("r1")
 
 [resource]
 script = ExtResource("1_talk")
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_9"), SubResource("Rule_0"), SubResource("Rule_1")])

@@ -1031,7 +1031,7 @@ DAWN_LAST_2,Then let's catch up with them!,To ich dogonimy!
 DAWN_READY_1,Ready when you are. I've already said goodbye to the sky.,Kiedy tylko chcesz. Z niebem już się pożegnałem.
 DAWN_GATE_SHUT_1,The roots hold each other like fingers. They will open when the pairs are ready.,"Korzenie trzymają się jak splecione palce. Otworzą się, gdy pary będą gotowe."
 DAWN_NO_RETURN_1,The next dawn is on the other side.,Następny świt jest po drugiej stronie.
-MAZE_ARRIVAL_1,"The roots close behind you. It gets dark, and then, slowly, it stops being dark.","Korzenie zamykają się za wami. Robi się ciemno, a potem, powoli, przestaje być ciemno."
+MAZE_ARRIVAL_1,"The morning stays behind the first bend. It gets dark, and then, slowly, it stops being dark.","Poranek zostaje za pierwszym zakrętem. Robi się ciemno, a potem, powoli, przestaje być ciemno."
 MAZE_ARRIVAL_2,It glows! The whole root glows from inside!,To świeci! Cały korzeń świeci od środka!
 MAZE_ARRIVAL_3,"That's sap. It climbs all night, from here up to the crown.","To sok. Płynie całą noc, stąd aż do korony."
 MAZE_ARRIVAL_4,Listen. No other footsteps. It has split us all up already.,Posłuchaj. Żadnych kroków. Już nas wszystkich rozdzielił.
@@ -1246,3 +1246,4 @@ CARD_HINT_CLOSE,Arrows: bestiary   {accept}: close,Strzałki: bestiariusz   {acc
 HERO_HINT_CARD,{accept}: Cruxer Card   {tabs}: tab   {cancel}: close,{accept}: Karta Cruxera   {tabs}: zakładka   {cancel}: zamknij
 HERO_HINT_CARD_PARTY,Left/Right: hero   {accept}: Cruxer Card   {cancel}: close,Lewo/prawo: postać   {accept}: Karta Cruxera   {cancel}: zamknij
 ITEM_LEAF,Hanataka Leaf,Liść Hanataki
+MAZE_ROOT_CUT_1,The root has been cut clean through. The Guild got here in time.,Korzeń przecięty równo na pół. Gildia zdążyła tu dotrzeć.

@@ -18,7 +18,7 @@ const GUILD_MAP := "res://scenes/world/guild.tscn"
 const GUILD_ARRIVAL := Vector2i(17, 3)  ## tuż przed tylnymi drzwiami (build_guild.gd)
 
 const LABYRINTH := "res://scenes/world/labyrinth_1.tscn"
-const LABYRINTH_ARRIVAL := Vector2i(20, 40)  ## przy dolnym wejściu (build_labyrinth_1.gd wypisuje tę kratkę)
+const LABYRINTH_ARRIVAL := Vector2i(17, 56)  ## przy dolnym wejściu (build_labyrinth_1.gd wypisuje tę kratkę)
 const LOCKED_GATE := "res://data/dialogues/dawn_gate_shut.tres"
 
 const TRUNK := [[Vector2(22, -5), Vector2(34, 8)], [Vector2(22, 0), Vector2(7, 6)]]  ## korzeń z bramą schodzi niżej

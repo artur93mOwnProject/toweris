@@ -1,7 +1,7 @@
 extends SceneTree
 ## Buduje labyrinth_2 (scenes/world/labyrinth_2.tscn), główną zagadkę labiryntu. Jedna dźwignia ma dwie nisze i przelewa sok:
 ## albo suchy jest korytarz na wschód, albo ten na północ, więc trzeba pociągnąć ją z obu stron. Na północy jeden stoi
-## na płycie, a drugi idzie po światło dla nasiona. Na południowym wschodzie zostaje pusta wnęka na parę w kłopocie.
+## na płycie, a drugi idzie po światło dla nasiona. Na południowym wschodzie czeka para w kłopocie.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_labyrinth_2.gd [-- --force],
 ## potem tools/art/paint_labyrinth.py, --import i jeszcze raz generator.
@@ -38,14 +38,17 @@ const TUNNELS := [
 ]
 const BRIDGE := Rect2i(59, 18, 3, 2)
 const CAMP := Vector2i(39, 60)
-## Wnęka na parę w kłopocie (sesja prowadząca): pusta, z dala od potworów.
+## Para w kłopocie: Goro leży za korzeniem, Moku stoi obok. Są tu, póki bohater nie dojdzie do drzwi Drzewa.
 const PAIR_PLACE := Rect2i(71, 60, 10, 5)
-## [scena, nazwa, kratka, towarzysze]; prowadzący może podmienić.
+const TRAP := Vector2i(76, 62)
+const PAIR_LEAVES := "exam_part_2_done"
+const PAIR_HEARD := Rect2i(68, 42, 17, 9)  ## stąd słychać wołanie
+## [scena, nazwa, kratka, towarzysze].
 const MONSTERS := [
-	["bat", "BatsHub", Vector2i(53, 41), ["bat"]],
+	["rootling", "RootlingHub", Vector2i(53, 41), ["glow_moth"]],
 	["stump", "StumpStash", Vector2i(16, 58), []],
 	["beetle", "BeetleEast", Vector2i(82, 46), ["bat"]],
-	["wolf", "WolfNorth", Vector2i(83, 13), []],
+	["glow_moth", "MothNorth", Vector2i(83, 13), ["bat"]],
 ]
 
 
@@ -81,6 +84,10 @@ func _initialize() -> void:
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
 	map.add_monsters(MONSTERS)
 	map.keep_open("Wnęka na parę", PAIR_PLACE)
+	map.place("labyrinth/trap_root", "TrapRoot", TRAP)
+	map.add_story_person("maze_goro", TRAP + Vector2i.UP, Vector2i.DOWN, "", PAIR_LEAVES)
+	map.add_story_person("maze_moku", TRAP + Vector2i(-3, -1), Vector2i.RIGHT, "", PAIR_LEAVES)
+	map.add_remark("PairCall", PAIR_HEARD, "maze_pair_call", "", "pair_met")
 	map.add_puzzle_views()
 	print("Przybycie z labyrinth_1: ", arrival, "; z labyrinth_3: ", from_next)
 	map.finish(NAME, arrival)

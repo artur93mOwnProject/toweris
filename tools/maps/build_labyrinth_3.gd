@@ -27,15 +27,26 @@ const TUNNELS := [
 ]
 const BRIDGE := Rect2i(49, 40, 3, 2)
 const CAMP := Vector2i(21, 44)
-## Miejsce na scenkę z Toriką (sesja prowadząca) i arena walki ze strażnikiem.
+## Miejsce scenki z Toriką i arena walki ze strażnikiem.
 const SCENE_PLACE := Rect2i(27, 58, 11, 7)
 const HEART_PLACE := Rect2i(25, 11, 15, 9)
-## Strażnik: scena powstaje w innym zadaniu, więc stoi tu dopiero, gdy istnieje.
 const GUARDIAN := {"scene": "root_guardian", "cell": Vector2i(32, 12)}
+const WAKES_AT := 6  ## z tylu kratek widać, że ściana oddycha
+## Zniknięcie Suzu: Torika szuka, na ziemi leżą płatek i torba z bułkami; potem Torika wraca, skąd przyszła.
+const SEEKER := Vector2i(32, 59)
+const PETAL := Vector2i(34, 60)
+const BUNS := Vector2i(35, 60)
+const LOST := {
+	needs_flag = "labyrinth_entered", done_flag = "suzu_lost", seeker = "MazeTorika", partner = "Partner", bag = "BunBag",
+	bag_stop = Vector2i(33, 60), hero_stop = Vector2i(32, 63), partner_stop = Vector2i(33, 63),
+	way_out = Vector2i(31, 71), out_direction = Vector2i.DOWN,
+	calling = "lost_torika", finding = "lost_petal", goodbye = "lost_goodbye", after = "lost_after",
+}
+const SEARCH: Array[Vector2i] = [Vector2i(30, 60), Vector2i(32, 60)]
 const GUARDIAN_FLAG := "root_guardian_beaten"
-## [scena, nazwa, kratka, towarzysze]; prowadzący może podmienić.
+## [scena, nazwa, kratka, towarzysze].
 const MONSTERS := [
-	["bat", "BatsMiddle", Vector2i(38, 45), ["bat"]],
+	["rootling", "RootlingMiddle", Vector2i(38, 45), ["glow_moth"]],
 ]
 
 
@@ -65,6 +76,12 @@ func _initialize() -> void:
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
 	map.add_monsters(MONSTERS)
 	map.add_guardian(GUARDIAN.scene, GUARDIAN.cell)
+	StoryNodes.add_approach(map.root, GUARDIAN.cell, WAKES_AT, "maze_guardian", "critical", "labyrinth_entered", "guardian_seen")
+	StoryNodes.add_duo_moment(map.root, GUARDIAN_FLAG)
+	map.add_story_person("maze_torika", SEEKER, Vector2i.DOWN, "", LOST.done_flag)
+	map.place("labyrinth/lost_petal", "LostPetal", PETAL)
+	map.place("labyrinth/bun_bag", "BunBag", BUNS)
+	StoryNodes.add_lost_friend(map.root, LOST.merged({search_stops = SEARCH}))
 	map.add_puzzle_views()
 	print("Przybycie z labyrinth_2: ", arrival, "; strażnik: ", GUARDIAN.cell)
 	map.finish(NAME, arrival)

@@ -170,6 +170,16 @@ func keep_open(what: String, area: Rect2i) -> void:
 	print(what, ": kratki ", area.position, " - ", area.end - Vector2i.ONE)
 
 
+## Postać z fabuły (scenes/world/npcs/), która jest na mapie od flagi `appears` do flagi `leaves`.
+func add_story_person(scene: String, c: Vector2i, facing: Vector2i, appears: String, leaves: String) -> void:
+	assert(is_floor(c), "%s w ścianie" % scene)
+	var person := add_object("res://scenes/world/npcs/%s.tscn" % scene, c)
+	person.name = scene.to_pascal_case()
+	person.set("glances", [facing] as Array[Vector2i])
+	person.set("appears_with", appears)
+	person.set("leaves_with", leaves)
+
+
 ## Strażnik mapy (nie chodzi), jeśli jego scena już jest, i znacznik jego miejsca dla scenek.
 func add_guardian(scene: String, c: Vector2i) -> void:
 	var place_mark := Marker2D.new()

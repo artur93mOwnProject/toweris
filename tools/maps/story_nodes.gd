@@ -11,6 +11,7 @@ const RING_ENTRANCE := "res://scripts/world/ring/ring_entrance.gd"
 const PLACE_SWAP := "res://scripts/world/ring/place_swap.gd"
 const LOST_FRIEND := "res://scripts/world/maze/lost_friend.gd"
 const APPROACH := "res://scripts/world/maze/approach_moment.gd"
+const DUO_MOMENT := "res://scripts/world/maze/duo_moment.gd"
 const SEND_OFF := "res://scripts/world/maze/send_off.gd"
 const DAWN := Color(1.0, 0.86, 0.8)  ## światło świtu
 const DIALOGUE := "res://data/dialogues/%s.tres"
@@ -75,6 +76,10 @@ static func add_lost_friend(root: Node2D, values: Dictionary) -> void:
 static func add_approach(root: Node2D, spot: Vector2i, distance: int, dialogue: String, sound: String, needs_flag: String, sets_flag: String) -> void:
 	_add(root, sets_flag.to_pascal_case(), APPROACH,
 			{spot = spot, distance = distance, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag})
+
+
+static func add_duo_moment(root: Node2D, flag: String) -> void:
+	_add(root, "DuoMoment", DUO_MOMENT, {flag = flag})
 
 
 ## Dowolny węzeł ze skryptem `script` i wartościami jego pól.

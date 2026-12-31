@@ -9,7 +9,7 @@ const NAME := "labyrinth_1"
 const SIZE := Vector2i(60, 58)
 const SEED := 71
 const ARENA := "res://scenes/world/arena.tscn"
-const ARENA_ARRIVAL := Vector2i(22, 12)  ## poda sesja prowadząca (brama w korzeniach areny)
+const ARENA_ARRIVAL := Vector2i(22, 8)  ## pod bramą w korzeniach areny (build_arena.gd)
 const NEXT_MAP := "res://scenes/world/labyrinth_2.tscn"
 const NEXT_ARRIVAL := Vector2i(46, 70)  ## wypisuje build_labyrinth_2.gd
 
@@ -28,9 +28,9 @@ const TUNNELS := [
 ]
 const BRIDGE := Rect2i(42, 19, 2, 3)
 const CAMP := Vector2i(10, 47)
-## [scena, nazwa, kratka, towarzysze]; prowadzący może podmienić.
+## [scena, nazwa, kratka, towarzysze].
 const MONSTERS := [
-	["bat", "BatsHall", Vector2i(50, 32), ["bat"]],
+	["glow_moth", "MothHall", Vector2i(50, 32), []],
 	["beetle", "BeetleTop", Vector2i(35, 10), []],
 ]
 
@@ -68,6 +68,7 @@ func _initialize() -> void:
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
 	map.add_monsters(MONSTERS)
 	map.add_puzzle_views()
+	StoryNodes.add_intro(map.root, "maze_arrival", "labyrinth_entered")
 	print("Przybycie z areny: ", arrival, "; z labyrinth_2: ", from_next)
 	map.finish(NAME, arrival)
 	quit()

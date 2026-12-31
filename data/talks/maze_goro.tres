@@ -19,6 +19,7 @@ requires_flags = Array[String](["pair_helped"])
 news = true
 gives_gold = 40
 sets_flag = "pair_gift"
+missing_flags = Array[String](["pair_gift"])
 
 [sub_resource type="Resource" id="Rule_2"]
 script = ExtResource("2_rule")
