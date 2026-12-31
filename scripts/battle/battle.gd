@@ -722,6 +722,9 @@ func _end(result: Result) -> void:
 		await _hud.say(tr(_end_message(result)), END_DELAY)
 	if result == Result.LOST and spar == null:
 		await _hud.say(tr("BATTLE_DEFEAT_PENALTY"), HINT_TIME)
+		var lesson := BossLesson.xp_for(_enemies[0].stats, _party[0].level)
+		if lesson > 0:
+			await _hud.say(tr("GUARD_LESSON") % lesson, HINT_TIME)
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)

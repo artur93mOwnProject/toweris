@@ -153,12 +153,13 @@ func reset() -> void:
 
 
 ## Przegrana walka: wracamy do ostatniego zapisu (ręcznego albo autozapisu), z mniejszym złotem.
-## false = nie ma zapisu i nic się nie stało.
-func return_to_last_save() -> bool:
+## `lesson_xp`: tyle PD drużyna wynosi z przegranej (BossLesson). false = nie ma zapisu i nic się nie stało.
+func return_to_last_save(lesson_xp := 0) -> bool:
 	var data := SaveService.latest()
 	if data == null:
 		return false
 	DefeatPenalty.apply(data.party, data.wallet)
+	BossLesson.teach(data.party, lesson_xp)
 	resume(data)
 	return true
 

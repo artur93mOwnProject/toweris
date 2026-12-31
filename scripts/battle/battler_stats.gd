@@ -40,6 +40,8 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 
 @export_group("Rozwój")
 @export var xp_reward := 0  # potwory: ile PD daje za pokonanie
+@export var lesson_xp := 0  # boss: tyle PD uczy przegrana walka z nim (BossLesson); 0 = nic
+@export var lesson_below := 0  # boss: przegrana uczy tylko bohatera poniżej tego poziomu
 @export var gold_reward := 0  # potwory: ile złota daje za pokonanie
 @export var hp_per_level := 0  # bohaterowie: przyrost max HP na poziom
 @export var attack_per_level := 0  # bohaterowie: przyrost Ataku na poziom

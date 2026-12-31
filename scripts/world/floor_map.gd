@@ -463,8 +463,10 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	if _encounters:
 		_encounters.reset()
 	battle_finished.emit(monsters[0], result)
-	if result == Battle.Result.LOST and not terms.is_free() and not Game.return_to_last_save():
+	var lesson := BossLesson.xp_for(monsters[0].stats, party[0].level)
+	if result == Battle.Result.LOST and not terms.is_free() and not Game.return_to_last_save(lesson):
 		DefeatPenalty.apply(party, Game.wallet)  # bez zapisu: początek mapy
+		BossLesson.teach(party, lesson)
 		_hero.place_at(_hero_start)
 	for dialogue in after_battle:
 		await DialogueService.play(dialogue)

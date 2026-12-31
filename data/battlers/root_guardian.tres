@@ -27,4 +27,6 @@ soft_when_broken = true
 speed = 3
 luck = 0
 xp_reward = 60
+lesson_xp = 25
+lesson_below = 8
 gold_reward = 40
