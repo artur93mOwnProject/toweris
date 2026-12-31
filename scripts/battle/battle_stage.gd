@@ -6,6 +6,7 @@ extends Node
 ## Proste obliczenia ruchu są statyczne (testy w tests/battle/test_battle_stage.gd).
 ## Użycie: place() przy ustawianiu walki, cast() gdy znane są drużyny, potem enter() ... leave().
 
+const MESSAGE_BOTTOM := 54.0  ## dotąd od góry ekranu sięga okienko komunikatu
 const RUN_SPEED := 220.0  ## bieg na arenę i z powrotem (piksele na sekundę)
 const CRAWL_TIME := 1.0
 const GUEST_SPEED := 620.0
@@ -90,7 +91,7 @@ func actor(battler: Battler) -> BattleActor:
 func heads() -> Dictionary:
 	var result := {}
 	for b: Battler in _actors:
-		result[b] = (_actors[b] as BattleActor).head()
+		result[b] = b.stats.turn_icon if b.stats.turn_icon else (_actors[b] as BattleActor).head()
 	return result
 
 
@@ -104,7 +105,7 @@ func enter() -> void:
 	_hide_bystanders()
 	_clear_field()
 	camera.hold()
-	camera.move_to(_arena.center)
+	camera.move_to(_arena.center - Vector2(0, headroom(_tallest(), _arena, view)))
 	var runs: Array[Array] = []  # [BattleActor, punkt]
 	for i in _party.size():
 		runs.append([actor(_party[i]), _arena.hero_spots[i]])
@@ -113,6 +114,26 @@ func enter() -> void:
 	await _run_all(runs)
 	for b: Battler in _actors:
 		face_opponents(b)
+
+
+## O ile wyżej ma patrzeć kamera, żeby głowa potwora wysokiego na `height` pikseli nie chowała się pod komunikatami.
+## Stopy nikogo nie schodzą przy tym na kwiat walki.
+static func headroom(height: float, arena: BattleArena, view: Vector2) -> float:
+	var on_screen := func(spot: Vector2) -> float: return spot.y - arena.center.y + view.y / 2.0
+	var top := INF
+	var lowest := 0.0
+	for spot in arena.monster_spots:
+		top = minf(top, on_screen.call(spot) - height)
+	for spot in arena.monster_spots + arena.hero_spots:
+		lowest = maxf(lowest, on_screen.call(spot))
+	return roundf(clampf(MESSAGE_BOTTOM - top, 0.0, maxf(BattleArena.SCREEN_BOTTOM - lowest, 0.0)))
+
+
+func _tallest() -> float:
+	var height := 0.0
+	for enemy in _enemies:
+		height = maxf(height, actor(enemy).feet().y - actor(enemy).top().y)
+	return height
 
 
 ## Do drużyny dołącza `guest` (postać `node`, jeszcze nie na mapie): wbiega zza niej na swoje miejsce.

@@ -157,3 +157,16 @@ func test_texts_are_translated() -> void:
 	for move: EnemyMove in [HAMMER, GRIP, FLARE]:
 		assert_translated(move.announce)
 		assert_translated(move.hint)
+
+
+## Jest zrośnięty z podłogą: nie dobiega, jego ciosy wyrastają pod celem, a głowa mieści się pod komunikatem.
+func test_guardian_strikes_without_running() -> void:
+	for look: SkillLook in [GUARDIAN.look, HAMMER.look, GRIP.look]:
+		assert_true(look.stays_put() and look.effect != null)
+		assert_false(look.is_ranged(), "to nie pocisk")
+	var arena := BattleArena.layout(Vector2(400, 300), Vector2(464, 300), Rect2(0, 0, 1600, 1200), Vector2(480, 270))
+	var lift := BattleStage.headroom(100.0, arena, Vector2(480, 270))
+	for spot in arena.monster_spots + arena.hero_spots:
+		assert_true(spot.y - arena.center.y + 135 + lift <= BattleArena.SCREEN_BOTTOM)
+	assert_true(lift > 0.0)
+	assert_eq(BattleStage.headroom(30.0, arena, Vector2(480, 270)), 0.0, "zwykły potwór nie rusza kamery")

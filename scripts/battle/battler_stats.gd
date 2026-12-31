@@ -19,6 +19,8 @@ const MENU_ANIMATION := &"idle_south"  ## animacja z menu_frames pokazywana w za
 @export var battle_texture: Texture2D  # bohaterowie patrzą w lewo (west), potwory w prawo/przód
 ## Potwory: klatki animacji (data/sprites/, animacja `idle`); gdy są, walka gra je zamiast battle_texture.
 @export var battle_frames: SpriteFrames
+@export var look: SkillLook  ## potwór: wygląd zwykłego ciosu; null = doskok i cios
+@export var turn_icon: Texture2D  ## miniatura w kolejce tur; null = czubek grafiki (BattleActor.head)
 ## Bohaterowie: klatki postaci w zakładce Ekwipunek (animacja MENU_ANIMATION, przodem do gracza).
 @export var menu_frames: SpriteFrames
 @export var breathing := 0.0  ## o ile potwór rozpłaszcza się przy oddechu (0 = bez oddechu), na mapie i w walce

@@ -273,6 +273,62 @@ grounded = true
 """ % (count, FX_X, FX_Y))
 
 
+# --- Korzenie wybijające spod podłogi: zwykły cios, młot i chwyt strażnika ---
+
+BURST_W, BURST_H, BURST_X, BURST_Y = 72, 64, 36, 56
+
+
+def burst(step: int) -> Image.Image:
+    """Klatka: szpikulce z korzeni wyskakują pod celem, stoją chwilę i cofają się pod ziemię; dookoła lecą grudki."""
+    c = Canvas(BURST_W, BURST_H)
+    part = [0.35, 0.85, 1.0, 1.0, 0.97, 0.8, 0.5, 0.22, 0.0][step]
+    for x, height, bend, r in ((-20, 26, -6, 3.2), (19, 30, 7, 3.4), (-9, 40, -5, 3.8), (10, 44, 4, 4.0), (0, 30, -2, 4.4)):
+        if part > 0:
+            tall = height * part
+            c.tube([(BURST_X + x, BURST_Y, r), (BURST_X + x + bend * 0.2, BURST_Y - tall * 0.5, r * 0.8), (BURST_X + x + bend, BURST_Y - tall, 0.6)],
+                   BARK if x < 10 else OLD, grooves=0, lift=0.5 if x < 0 else 0.0)
+            if part > 0.7:
+                side = 1 if bend > 0 else -1
+                c.tube([(BURST_X + x + bend * 0.3, BURST_Y - tall * 0.5, 1.6), (BURST_X + x + bend * 0.3 + side * 6, BURST_Y - tall * 0.5 - 5, 0.6)],
+                       OLD, grooves=0, lift=0.8)
+    c.mask[BURST_Y + 1:] = False
+    if 0 < step < 8:
+        for x, r in ((-20, 2.6), (-9, 3.4), (0, 3.8), (10, 3.4), (19, 2.6)):
+            c.blob(BURST_X + x, BURST_Y, r + 2, r * min(step, 2) / 2, ["241410", "3a2018", "56331f", "74492a", "946238", "b07c4a"], edge="241410", lift=-0.2)
+    image = c.finish() if c.mask.any() else Image.new("RGBA", (BURST_W, BURST_H))
+    rng, pen = np.random.default_rng(6), ImageDraw.Draw(image)
+    for i in range(18):
+        speed, x0 = rng.uniform(-3.4, 3.4), rng.uniform(-20, 20)
+        rise = rng.uniform(5, 10)
+        x, y = round(BURST_X + x0 + speed * step), round(BURST_Y - rise * step + 1.25 * step ** 2)
+        if y < BURST_Y:
+            side = 1 + i % 3
+            pen.rectangle([x, y, x + side - 1, y + side - 1], fill=rgb(["74492a", "56331f", "b07c4a"][i % 3]) + (255,))
+    return image
+
+
+def root_burst() -> None:
+    frames = [burst(i) for i in range(9)]
+    strip = Image.new("RGBA", (BURST_W * len(frames), BURST_H))
+    for i, frame in enumerate(frames):
+        strip.paste(frame, (i * BURST_W, 0))
+    strip.save("assets/effects/skills/root_burst.png")
+    Path("data/effects/root_burst.tres").write_text("""[gd_resource type="Resource" script_class="BattleClip" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_clip.gd" id="1_clip"]
+[ext_resource type="Texture2D" path="res://assets/effects/skills/root_burst.png" id="front"]
+
+[resource]
+script = ExtResource("1_clip")
+front = ExtResource("front")
+frames = %d
+fps = 15.0
+anchor = Vector2i(%d, %d)
+loops = 1
+grounded = true
+""" % (len(frames), BURST_X, BURST_Y))
+
+
 # --- Bursztynowy rozbłysk strażnika ---
 
 FLARE = 72
@@ -365,6 +421,7 @@ def main() -> None:
         clips["idle"][0].save(folder / "south.png")
         write_sprite_frames(Path(f"data/sprites/{name}_frames.tres"), folder.name, clips, SPEEDS, LOOPS)
     burning_thorn()
+    root_burst()
     guardian_flare()
     icons()
 

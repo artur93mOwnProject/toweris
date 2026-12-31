@@ -427,13 +427,12 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
 	var look := _look_of(attacker, skill, heavy)
-	var ranged := look != null and look.is_ranged()
-	if not ranged:
+	if look == null or not look.stays_put():
 		await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
 	var motion := look.motion if look else Motion.ATTACK
 	Sound.play(BattleSound.of_action(skill))
 	await _stage.swing(attacker, motion)
-	if ranged:
+	if look and look.projectile:
 		await _effects.launch(_stage.actor(attacker), victim, look.projectile)
 	var effect_end: SceneTreeTimer = null
 	if look and look.effect:
@@ -508,7 +507,7 @@ func _look_of(attacker: Battler, skill: Skill, heavy: bool) -> SkillLook:
 	if heavy:
 		return attacker.charge.move.look
 	var weapon := attacker.equipment.weapon
-	return SkillLook.throwing(weapon.projectile) if weapon and weapon.projectile else null
+	return SkillLook.throwing(weapon.projectile) if weapon and weapon.projectile else attacker.stats.look
 
 
 ## Umiejętność bez ciosu (leczenie, wzmocnienie, klątwa, sadzonka): płaci SP, działa, mówi co zrobiła.

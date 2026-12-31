@@ -34,7 +34,7 @@ func decide(battle: Node, menu: Node) -> Dictionary:
 		var plan := _skill(name, target)
 		if plan:
 			return plan
-	if _member.crux and _member.crux.is_full():
+	if _menu.call("_can_crux"):
 		return {keys = ["crux"] as Array[String], target = target, why = "Crux"}
 	return {keys = _right(0), target = target, why = "atak"}
 
