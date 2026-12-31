@@ -477,3 +477,4 @@
 - [?] **Drzwi Hanataki:** jeden Liść na parę. Wziąć, oddać albo przeciąć na pół; każdy wybór ma dalszy ciąg. Potem Karta Cruxera z albumem potworów i koniec rozdziału.
 - [?] **Amulet Tomy** jest pamiątką w plecaku i działa stamtąd.
 - [?] Imiona: Goro (dziecko górnika), Moku (mchowy kaptur), Sayo (szarfa, partnerka albo partner Higana).
+- **Mapa świata malowana od nowa** (projektant: ma wyglądać jak w wersji premium). Kraina 1 bez zmian w przejściach. [?] Stolica za korzeniem, miejsca w dali (latarnia, wrak, szkielet, wieża na lodzie, menhiry), pola i tabliczki z nazwami. [?] Propozycja: odkrywać krainę stolicy po pierwszej wizycie w Wakabie (nie zrobione).
