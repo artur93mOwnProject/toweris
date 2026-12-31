@@ -24,6 +24,12 @@ static func show_change(node: Node2D, footprint: Rect2, opened: bool) -> float:
 	return view._show(node.global_position + middle)
 
 
+## Czy kamera właśnie jest w drodze.
+static func is_looking(tree: SceneTree) -> bool:
+	var view := tree.get_first_node_in_group(GROUP) as FarView
+	return view != null and view._looking
+
+
 func _show(point: Vector2) -> float:
 	var camera := get_viewport().get_camera_2d()
 	if camera == null or _is_seen(point):
@@ -42,6 +48,7 @@ func _travel(camera: Camera2D, point: Vector2) -> void:
 	_looking = true
 	var director := CameraDirector.new(camera)
 	var home := camera.get_screen_center_position()
+	var was_paused := get_tree().paused  # zmiana mogła przyjść ze scenki, która sama trzyma świat
 	get_tree().paused = true
 	director.hold()
 	camera.global_position = home  # przy brzegu mapy środek ekranu to nie bohater
@@ -49,7 +56,7 @@ func _travel(camera: Camera2D, point: Vector2) -> void:
 	await get_tree().create_timer(LOOK_TIME).timeout
 	await director.move_to(home)
 	director.release()
-	get_tree().paused = false
+	get_tree().paused = was_paused
 	_looking = false
 
 

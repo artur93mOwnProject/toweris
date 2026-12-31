@@ -22,6 +22,7 @@ func _ready() -> void:
 	super()
 	for c in covered_cells():
 		_clumps.append(_make_clump(c - cell))
+	set_process(false)
 	_settle.call_deferred()  # latarnie mogą być na mapie dalej niż korzenie
 
 
@@ -54,11 +55,22 @@ func _should_open() -> bool:
 
 func _on_flag_set(flag: String) -> void:
 	super(flag)
-	if _should_open() == _open:
+	_refresh()
+
+
+## Ktoś stał w przejściu, gdy korzenie miały się zamknąć: sprawdzaj, aż zejdzie.
+func _process(_delta: float) -> void:
+	_refresh()
+
+
+func _refresh() -> void:
+	var change := _should_open() != _open
+	set_process(change and _open and _is_someone_inside())  # nikogo nie zakleszczą
+	if not change or is_processing():
 		return
 	_open = not _open
 	Sound.play(&"roots")
-	var wait := FarView.show_change(self, Rect2(footprint), _open and not _is_calm())
+	var wait := FarView.show_change(self, Rect2(footprint), _open and _shows_opening())
 	if _motion:
 		_motion.kill()
 	_motion = create_tween().set_parallel().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -66,15 +78,31 @@ func _on_flag_set(flag: String) -> void:
 		_motion.tween_method(_rise.bind(i), 0.0 if not _open else 1.0, 1.0 if not _open else 0.0, MOVE_TIME).set_delay(wait + i * STAGGER)
 
 
+## Czy kamera ma pokazać otwarcie; otwarte na stałe po zdarzeniu fabularnym nie potrzebuje pokazu.
+func _shows_opening() -> bool:
+	return not _is_calm()
+
+
+func _is_someone_inside() -> bool:
+	for who: Node2D in get_tree().get_nodes_in_group("hero") + get_tree().get_nodes_in_group(Partner.GROUP):
+		if super.blocks(who.get("cell")):
+			return true
+	return false
+
+
 func _make_clump(offset: Vector2i) -> Sprite2D:
 	var clump := Sprite2D.new()
-	clump.texture = CLUMPS[absi(offset.x + offset.y) % CLUMPS.size()]
+	clump.texture = _clump_textures()[absi(offset.x + offset.y) % CLUMPS.size()]
 	clump.centered = false
 	clump.region_enabled = true
 	clump.flip_h = absi(offset.x * 3 + offset.y) % 4 >= 2
 	clump.position = Vector2(offset * Grid.TILE_SIZE)
 	add_child(clump)
 	return clump
+
+
+func _clump_textures() -> Array[Texture2D]:
+	return CLUMPS
 
 
 ## Kępa wystaje z ziemi w części `share` (0–1): widać górne wiersze, a podstawa stoi w miejscu.

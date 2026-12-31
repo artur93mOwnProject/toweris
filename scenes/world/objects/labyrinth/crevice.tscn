@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/crevice.gd" id="1_obj"]
+[ext_resource type="Texture2D" path="res://assets/objects/labyrinth/crevice.png" id="3_tex"]
+[ext_resource type="Resource" path="res://data/talks/maze_crevice.tres" id="2_talk"]
+
+[node name="Crevice" type="Node2D"]
+script = ExtResource("1_obj")
+talk = ExtResource("2_talk")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+centered = false
+offset = Vector2(-11, -24)
