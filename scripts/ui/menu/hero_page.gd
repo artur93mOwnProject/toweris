@@ -2,7 +2,7 @@ class_name HeroPage
 extends MenuPage
 ## Zakładka Bohater: karta postaci z portretem, pełnymi statystykami i założoną bronią (tylko podgląd; zmiana
 ## broni będzie w zakładce Ekwipunek). Strzałki w lewo i w prawo przełączają postać, gdy w drużynie
-## jest więcej niż jedna. Treść wierszy daje HeroSheet, wybór postaci PartyPicker.
+## jest więcej niż jedna. Od licencji Enter otwiera Kartę Cruxera wybranej postaci (CruxerCard). Treść wierszy daje HeroSheet, wybór postaci PartyPicker.
 
 const MARGIN := 12.0
 const TOP := 4.0
@@ -21,8 +21,12 @@ const BAR_SIZE := Vector2(150, 6)
 const COLUMNS := [Rect2(8, 91, 218, 116), Rect2(230, 91, 226, 116)]  ## tło pod statystykami
 const BAR_DROP := 7.0  ## pasek tyle pikseli pod górą wiersza: na wysokości środka liter
 const COMBAT_LINE := 5
+const LICENCE := "licence_earned"
 
 var _picker: PartyPicker
+var _bestiary: Bestiary
+var _has_flag: Callable
+var _card: CruxerCard  ## otwarta Karta; null = zwykły podgląd postaci
 var _portrait: TextureRect
 var _name: Label
 var _level: Label
@@ -34,8 +38,10 @@ var _detail_labels: Array[Label] = []
 var _bars: Array[HeroSheet.Row] = []
 
 
-func _init(party: Array[Battler]) -> void:
+func _init(party: Array[Battler], bestiary: Bestiary, has_flag: Callable) -> void:
 	_picker = PartyPicker.new(party)
+	_bestiary = bestiary
+	_has_flag = has_flag
 
 
 func _ready() -> void:
@@ -44,6 +50,14 @@ func _ready() -> void:
 
 
 func handle(event: InputEvent) -> bool:
+	if _card:
+		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
+			_show_card(false)
+			return true
+		return _card.handle(event)
+	if _has_card() and event.is_action_pressed("ui_accept"):
+		_show_card(true)
+		return true
 	var delta := 0
 	if event.is_action_pressed("move_left") or event.is_action_pressed("ui_left"):
 		delta = -1
@@ -55,11 +69,38 @@ func handle(event: InputEvent) -> bool:
 	return true
 
 
+func is_busy() -> bool:
+	return _card != null
+
+
 func hint() -> String:
-	return ControlNames.fill(tr("HERO_HINT")) if _picker.can_switch() else ControlNames.fill(tr("MENU_HINT"))
+	if _card:
+		return ControlNames.fill(tr("MENU_HINT_BACK"))
+	if _has_card():
+		return ControlNames.fill(tr("HERO_HINT_CARD_PARTY" if _picker.can_switch() else "HERO_HINT_CARD"))
+	return ControlNames.fill(tr("HERO_HINT" if _picker.can_switch() else "MENU_HINT"))
+
+
+func _has_card() -> bool:
+	return _has_flag.call(LICENCE)
+
+
+## Karta zakrywa podgląd postaci; zamknięta wraca do niego.
+func _show_card(on: bool) -> void:
+	for child: CanvasItem in get_children():
+		child.visible = not on
+	if on:
+		_card = CruxerCard.new(_picker.current(), _bestiary, _has_flag)
+		add_child(_card)
+	else:
+		_card.queue_free()
+		_card = null
+	queue_redraw()
 
 
 func _draw() -> void:
+	if _card:
+		return
 	for i in _bars.size():
 		var part := _bars[i].part
 		var fill := UiStyle.hp_bar_color(part) if i == 0 else UiStyle.COLOR_BAR_SP

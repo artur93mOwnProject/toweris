@@ -8,6 +8,6 @@ script = ExtResource("1_item")
 display_name = "ITEM_TOMA_CHARM"
 description = "ITEM_TOMA_CHARM_DESC"
 icon = ExtResource("2_icon")
-slot = 6
+keepsake = true
 luck_bonus = 1
 defense_bonus = 1

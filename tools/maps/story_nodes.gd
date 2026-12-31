@@ -77,6 +77,11 @@ static func add_approach(root: Node2D, spot: Vector2i, distance: int, dialogue: 
 			{spot = spot, distance = distance, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag})
 
 
+## Dowolny węzeł ze skryptem `script` i wartościami jego pól.
+static func add_node(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:
+	_add(root, node_name, script, values)
+
+
 static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:
 	var node := Node.new()
 	node.name = node_name

@@ -147,4 +147,4 @@ func _make_page() -> MenuPage:
 			var system := SystemPage.new(save_game)
 			system.language_changed.connect(_show_page, CONNECT_DEFERRED)
 			return system
-	return HeroPage.new(_party)
+	return HeroPage.new(_party, Game.bestiary, Game.has_flag)

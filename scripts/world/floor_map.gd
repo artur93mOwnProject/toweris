@@ -435,6 +435,7 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	var enemies: Array[Battler] = []
 	for monster in monsters:
 		enemies.append(Battler.new(monster.stats))
+		Game.bestiary.see(monster.stats)
 	var heroes: Array[Hero] = [_hero]
 	battle.stage_on(self, heroes, monsters, _hero.can_enter, terms.allows_fleeing(can_flee))
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
