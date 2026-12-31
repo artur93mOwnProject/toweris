@@ -8,7 +8,7 @@ from scipy import ndimage
 from .canvas import ROCK, TILE, Canvas, rgb
 
 OBJECTS = Path("assets/objects")
-CITY = (105.7, 72.4)  # środek stolicy w kratkach
+CITY = (106.3, 72.6)  # środek stolicy w kratkach
 CITY_RADIUS = (84, 51)  # półosie murów w pikselach
 HOUSE_SCALE = 4.5
 # Domy stolicy: [plik, x, y stopy względem środka w pikselach]
@@ -201,4 +201,4 @@ def mysteries(canvas: Canvas) -> None:
     frozen_tower(canvas, 80.0, 37.0)
     stone_circle(canvas, 40.2, 32.5)
     farm(canvas, 36.0, 53.0)
-    farm(canvas, 116.5, 84.4)
+    farm(canvas, 115.4, 79.6)

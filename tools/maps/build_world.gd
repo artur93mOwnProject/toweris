@@ -87,7 +87,7 @@ const BLOSSOM_ARRIVAL := Vector2i(14, 20)  # południowy brzeg wzgórza (build_b
 const SIGHT_SIGN_LIFT := 40
 const CLEARING := 4  ## wolny pas (wierzchołki) między korzeniem, górami i lasem, żeby się nie zlewały
 ## Kominy na obrazie terenu (piksele mapy): Erabara, Kohaku, stolica w dali.
-const CHIMNEYS := [Vector2(613, 1262), Vector2(682, 1289), Vector2(1425, 1294), Vector2(1513, 1321), Vector2(1713, 1116)]
+const CHIMNEYS := [Vector2(613, 1262), Vector2(682, 1289), Vector2(1425, 1294), Vector2(1513, 1321), Vector2(1723, 1117)]
 const SIGHTS := [
 	["blossom_tree", BLOSSOM_DOOR], ["ruins", RUINS_DOOR],
 	["hills", Vector2i(35, 78)], ["hills", Vector2i(47, 80)], ["hills", Vector2i(51, 72)], ["hills", Vector2i(62, 73)],
