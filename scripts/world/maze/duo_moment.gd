@@ -15,7 +15,10 @@ func _ready() -> void:
 
 
 func _present() -> void:
+	if not Game.has_flag(flag):
+		return  # także po przegranej: mapa zaraz się przeładuje razem z tym węzłem
 	while Game.changing_map or DialogueService.is_playing:
 		await get_tree().process_frame
-	if Game.has_flag(flag):
-		await DuoDiscovery.present(get_parent())
+		if not is_inside_tree():
+			return
+	await DuoDiscovery.present(get_parent())

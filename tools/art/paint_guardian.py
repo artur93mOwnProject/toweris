@@ -175,16 +175,10 @@ def paint(pose: Pose) -> Image.Image:
     for side in (1, -1):
         if is_raised(pose, side):
             arm(c, side, pose)
-    crystals(c, bx - 30, 25 + by)
     mask(c, bx + pose.head[0], 36 + by + pose.head[1], pose)
     cap = c.ys < 29 + by + pose.head[1]
     c.moss(cap & (np.abs(c.xs - bx - pose.head[0]) < 13), 0.75, 8)
     return c.finish()
-
-
-def crystals(c: Canvas, x: float, y: float) -> None:
-    vein = Image.open("assets/objects/hollow/amber_vein.png").convert("RGBA")
-    c.paste(vein.crop((8, 5, 21, 26)), round(x), round(y - 10))
 
 
 def idle(glow: int, eyes: int, opened: float) -> list:

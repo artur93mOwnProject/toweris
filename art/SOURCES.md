@@ -113,7 +113,7 @@
 | `assets/objects/labyrinth/*`, `assets/ui/marker/partner_*`, `assets/world/labyrinth_*` | labirynt: `tools/art/make_labyrinth.py`, `paint_labyrinth.py`, 2026-12-31 | własne |
 | `assets/objects/labyrinth/{trap_root,bun_bag}.png` | `tools/art/make_labyrinth_props.py`, 2026-12-31 | własne |
 | `assets/sprites/asebi/walk/*` | chód z istniejących sprite'ów Asebiego, `tools/art/make_asebi_walk.py`, 2026-12-31; tymczasowe | przeróbka wygenerowanych |
-| `assets/sprites/monster_{root_guardian,glow_moth,rootling,guardian_roots}`, efekty strażnika i Płonącego Ciernia, `assets/ui/intent_*`, `turn_root_guardian.png` | `tools/art/paint_guardian.py`, `paint_labyrinth_beasts.py`, `root_rig.py`, `make_skill_icons.py`, 2026-12-31; kryształ i płomienie wycięte z istniejących grafik | własne i przeróbki |
+| `assets/sprites/monster_{root_guardian,glow_moth,rootling,guardian_roots}`, efekty strażnika i Płonącego Ciernia, `assets/ui/intent_*`, `turn_root_guardian.png` | `tools/art/paint_guardian.py`, `paint_labyrinth_beasts.py`, `root_rig.py`, `make_skill_icons.py`, 2026-12-31; płomienie wycięte z istniejących grafik | własne i przeróbki |
 | `art/pixellab/world/places/arena_gate.png` | brama w korzeniu z `camp_gate.png`, `tools/art/make_camp.py`, 2026-12-31 | przeróbka wygenerowanej |
 | `assets/world/tree_door_*`, `assets/objects/tree_door/*` | Drzwi Hanataki, malowane kodem: `tools/art/paint_tree_door.py`, 2026-12-31 | własne |
 | `assets/world/painting.png`, `world_mini.png`, `world_clouds*.png`, `spring_fall.png` | mapa świata: `tools/art/paint_world.py` i `tools/art/worldpaint/` z części PixelLab już w projekcie, 2026-12-31; bez nowych generacji | własne i przeróbki |
