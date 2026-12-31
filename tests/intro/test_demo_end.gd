@@ -26,14 +26,17 @@ func test_guard_opens_the_road_after_the_boar() -> void:
 	assert_eq(_guard_rule().sets_flag, "")
 
 
-func test_save_stays_on_the_map() -> void:
+func test_road_leads_to_the_capital() -> void:
 	var map := (load(CAMP) as PackedScene).instantiate()
 	var road := map.get_node("ExitCapital") as MapExit
-	assert_true(road.is_ending)
-	var obstacles := map.get_node("Obstacles") as TileMapLayer
-	assert_eq(obstacles.get_cell_source_id(road.spawn_cell), -1, "bohater wraca na wolną kratkę")
-	assert_false(Grid.covers(Grid.to_cell(road.position), road.area, road.spawn_cell), "poza przejściem")
+	assert_false(road.is_ending, "demo nie kończy się już na drodze")
+	assert_eq(road.target_map, "res://scenes/world/wakaba.tscn")
+	var arrival := road.spawn_cell
+	var city := (load(road.target_map) as PackedScene).instantiate()
 	map.free()
+	var hero := city.get_node("Hero") as Node2D
+	assert_eq(arrival, Grid.to_cell(hero.position), "bohater wchodzi tam, gdzie zaczyna się mapa")
+	city.free()
 
 
 func test_credits_roll_ends_after_all_text_leaves() -> void:
@@ -71,21 +74,6 @@ func test_ending_has_texts_and_required_credits() -> void:
 	assert_true("Daniel Linssen" in lines, "licencja czcionki wymaga podania autora")
 	assert_true(ResourceLoader.exists(ending.title_scene))
 	ending.free()
-
-
-func test_capital_shows_the_changed_higan() -> void:
-	var ending := (load(ENDING) as PackedScene).instantiate() as DemoEndScreen
-	assert_true(ending.capital != null and ending.capital.can_instantiate(), "scenka w stolicy")
-	ending.free()
-	var changed: Texture2D = null
-	for dialogue: Dialogue in [CapitalScene.ARRIVAL, CapitalScene.MEETING, CapitalScene.VEIN, CapitalScene.FAREWELL]:
-		for line in dialogue.lines:
-			assert_translated(line.text, "scenka")
-			if line.speaker == "NAME_HIGAN":
-				changed = line.portrait
-	assert_true(changed != null, "Higan ma w stolicy nową twarz")
-	var book: PortraitBook = load("res://data/portraits.tres")
-	assert_true(book.portraits["NAME_HIGAN"] != changed, "w Kohaku wygląda jeszcze po staremu")
 
 
 func _guard_rule() -> TalkRule:

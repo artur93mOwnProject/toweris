@@ -39,12 +39,11 @@ func test_doors_work_both_ways() -> void:
 		assert_true(_touches(back, there.spawn_cell), "wejście staje przy tych samych drzwiach: %s" % [pair])
 
 
-func test_demo_still_ends_in_the_camp() -> void:
+func test_one_way_road_from_the_camp() -> void:
 	var road := _exit(WAKABA, CAMP)
 	assert_true(road.is_locked() and road.locked_dialogue != null, "droga do obozu zamknięta kwestią bohatera")
-	for child: Node in _maps[CAMP].get_children():
-		if child is MapExit:
-			assert_false(child.target_map == WAKABA, "z obozu nadal idzie się do zakończenia dema")
+	var from_camp := _exit(CAMP, WAKABA)
+	assert_true(from_camp != null and not from_camp.is_ending, "z obozu idzie się do stolicy")
 
 
 func test_everything_can_be_reached_and_talked_to() -> void:

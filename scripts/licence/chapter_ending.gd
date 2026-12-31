@@ -1,9 +1,10 @@
 class_name ChapterEnding
 extends StagedScene
 ## Cichy koniec rozdziału po rozdaniu Kart: bohater i Asebi zostają sami przed drzwiami, przechodzi Torika, która sama
-## rusza szukać Suzu, a na próg spada czerwony płatek. Potem plansza końca rozdziału i zapis gry.
+## rusza szukać Suzu, a na próg spada czerwony płatek. Potem plansza końca rozdziału, zapis gry i zakończenie dema.
 
 const DONE := "chapter_1_done"
+const DEMO_END := "res://scenes/intro/demo_end.tscn"
 const TITLE := "CHAPTER_END_LEAF"
 const SAY := "res://data/dialogues/door3_%s.tres"
 const TORIKA := preload("res://scenes/world/npcs/wakaba_torika.tscn")
@@ -28,7 +29,8 @@ const PETAL_SWINGS := 2.5
 ## `camera` trzyma już poprzednia scenka, więc obraz nie skacze.
 func begin(camera: CameraDirector) -> void:
 	await perform(_play.bind(camera))
-	SaveService.autosave(get_parent().scene_file_path, hero().cell, Vector2i.UP)
+	SaveService.autosave(get_parent().scene_file_path, hero().cell, Vector2i.UP)  # „Kontynuuj” wraca przed drzwi
+	Game.play_scene(DEMO_END)
 
 
 func _play(camera: CameraDirector) -> void:
