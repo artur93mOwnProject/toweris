@@ -54,7 +54,7 @@ func _initialize() -> void:
 
 	map.add_river("SeedRiver", Vector2i(43, 19), Vector2i(43, 21), BRIDGE, "maze1_seed")
 	var bank: Array[Vector2i] = [Vector2i(41, 22), Vector2i(42, 22), Vector2i(43, 22), Vector2i(44, 22)]
-	map.add_seed("SeedPod", Vector2i(43, 22), bank, Vector2i.UP, _middle(BRIDGE), "maze1_seed")
+	map.add_seed("SeedPod", Vector2i(43, 22), bank, Vector2i.UP, LabyrinthLevel.middle_of(BRIDGE), "maze1_seed")
 	map.add_flower("LightFlower", Vector2i(37, 26), "maze1_flower")
 
 	map.add_shut_roots("RootsShortcut", Vector2i(31, 48), Vector2i.DOWN, "maze1_shortcut")
@@ -71,7 +71,3 @@ func _initialize() -> void:
 	print("Przybycie z areny: ", arrival, "; z labyrinth_2: ", from_next)
 	map.finish(NAME, arrival)
 	quit()
-
-
-static func _middle(area: Rect2i) -> Vector2:
-	return (Vector2(area.position) + Vector2(area.size) / 2.0) * Grid.TILE_SIZE

@@ -31,8 +31,8 @@ SAPLIGHT = np.array([88, 66, 18])
 ## Prześwity, którymi wpada blask nocy: środek i promień w kratkach.
 LIGHTS = {
     "labyrinth_1": [(17, 48, 7), (43, 31, 8), (43, 10, 8)],
-    "labyrinth_2": [(46, 60, 7), (46, 43, 9), (76, 62, 8), (46, 15, 8)],
-    "labyrinth_3": [(32, 61, 10), (32, 40, 9), (32, 16, 12)],
+    "labyrinth_2": [(46, 60, 7), (46, 43, 9), (76, 62, 8), (46, 16, 8), (77, 14, 7), (63, 28, 5)],
+    "labyrinth_3": [(32, 61, 10), (32, 41, 9), (32, 15, 12)],
 }
 
 
@@ -92,7 +92,7 @@ class LabyrinthPainter(CavePainter):
             if size > 0.93 and inside[y, x] > 8:
                 self.image[y, x] = rgb(STARS)[2]
                 for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-                    self.image[y + dy, x + dx] = rgb(STARS)[0]
+                    self.image[min(y + dy, self.shape[0] - 1), min(x + dx, self.shape[1] - 1)] = rgb(STARS)[0]
 
     def wall(self, floor: np.ndarray) -> np.ndarray:
         face = super().wall(floor)

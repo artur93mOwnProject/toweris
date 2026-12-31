@@ -12,6 +12,7 @@ const VEIN := "res://scripts/puzzles/sap_vein.gd"
 const REMARK := "res://scripts/world/partner/spot_remark.gd"
 const DIALOGUE := "res://data/dialogues/%s.tres"
 const GROWTH := {"labyrinth/sprout_1": 0.02, "labyrinth/sprout_2": 0.025, "labyrinth/sprout_3": 0.02, "labyrinth/moon_flower": 0.02, "hollow/glow_shroom": 0.012}
+const SEED_DROP := 2  ## tyle rzędów pod północną ścianą stoi węzeł nasiona w korytarzu biegnącym w bok
 const EXIT_VALUES: Array[String] = ["area", "target_map", "spawn_cell", "spawn_facing", "open_flag", "locked_dialogue"]
 
 
@@ -73,11 +74,28 @@ func add_river(node_name: String, from: Vector2i, to: Vector2i, bridge: Rect2i, 
 ## Korzeń z nasionem nad strumieniem; celuje się z kratek `aim_from`, patrząc w kierunku `look`.
 func add_seed(node_name: String, c: Vector2i, aim_from: Array[Vector2i], look: Vector2i, falls_to: Vector2, seed_flag: String) -> void:
 	var reach: Array[Vector2i] = []
+	assert(not aim_from.is_empty(), "%s: nie ma skąd celować" % node_name)
 	for spot in aim_from:
 		assert(is_floor(spot), "%s: nie ma skąd celować" % node_name)
 		reach.append(spot + look - c)
 	var pod := place(MAZE + "seed_pod", node_name, c, {"seed_flag": seed_flag, "reach_cells": reach})
 	pod.set("landing", falls_to - pod.position)
+
+
+## Nasiono nad strumieniem w poprzek korytarza biegnącego w bok: korzeń wisi pod północną ścianą.
+func add_side_seed(node_name: String, bridge: Rect2i, look: Vector2i, seed_flag: String) -> void:
+	var bank_x := bridge.position.x - 1 if look == Vector2i.RIGHT else bridge.end.x
+	var bank: Array[Vector2i] = []
+	for y in range(bridge.position.y - 1, bridge.end.y + 1):
+		if is_floor(Vector2i(bank_x, y)):
+			bank.append(Vector2i(bank_x, y))
+	var middle := bridge.position + bridge.size / 2
+	add_seed(node_name, Vector2i(middle.x, top_floor(middle).y + SEED_DROP), bank, look, middle_of(bridge), seed_flag)
+
+
+## Środek prostokąta kratek w pikselach.
+static func middle_of(area: Rect2i) -> Vector2:
+	return (Vector2(area.position) + Vector2(area.size) / 2.0) * Grid.TILE_SIZE
 
 
 func add_flower(node_name: String, c: Vector2i, flag: String) -> void:
@@ -150,6 +168,19 @@ func keep_open(what: String, area: Rect2i) -> void:
 			assert(is_floor(Vector2i(x, y)) and not _blocked.has(Vector2i(x, y)), "%s: zajęta kratka %s" % [what, Vector2i(x, y)])
 	reserve(area)
 	print(what, ": kratki ", area.position, " - ", area.end - Vector2i.ONE)
+
+
+## Strażnik mapy (nie chodzi), jeśli jego scena już jest, i znacznik jego miejsca dla scenek.
+func add_guardian(scene: String, c: Vector2i) -> void:
+	var place_mark := Marker2D.new()
+	place_mark.name = "GuardianPlace"
+	place_mark.position = Grid.to_position(c)
+	root.add_child(place_mark)
+	place_mark.owner = root
+	if not ResourceLoader.exists(MONSTER % scene):
+		print("Strażnika jeszcze nie ma: ", MONSTER % scene)
+		return
+	add_monster(MONSTER % scene, "Guardian", c).set("wander", false)
 
 
 func finish(map_name: String, start: Vector2i) -> void:

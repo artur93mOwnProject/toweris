@@ -1,8 +1,8 @@
 extends TestCase
 ## Zagadki labiryntu na prawdziwych mapach: da się je przejść we dwóch, nie da się samemu i nigdy nie można utknąć.
 
-const FORWARD := {"labyrinth_1": "ExitOn"}
-const LEAST_MOVES := {"labyrinth_1": 7, "labyrinth_2": 14, "labyrinth_3": 8}
+const FORWARD := {"labyrinth_1": "ExitOn", "labyrinth_2": "ExitOn", "labyrinth_3": "ExitDoor"}
+const LEAST_MOVES := {"labyrinth_1": 7, "labyrinth_2": 14, "labyrinth_3": 7}
 const OUT_OF_REACH: Array[String] = ["CreviceLever", "CreviceWestLever", "CreviceEastLever"]  ## w niszach, tylko dla Asebiego
 
 static var _puzzles := {}  # przeszukanie map trwa, więc raz na wszystkie testy

@@ -1,7 +1,7 @@
 extends TestCase
 ## Malowane skały i korzenie: każda mapa z górami ma obraz terenu tuż nad kafelkami, wielkości mapy.
 
-const MAPS: Array[String] = ["village", "pond", "rocks", "ruins", "blossom", "home", "forest_1", "kohaku", "hollow", "hollow_2", "hollow_3", "passage", "camp", "wakaba", "arena"]
+const MAPS: Array[String] = ["village", "pond", "rocks", "ruins", "blossom", "home", "forest_1", "kohaku", "hollow", "hollow_2", "hollow_3", "passage", "camp", "wakaba", "arena", "labyrinth_1", "labyrinth_2", "labyrinth_3"]
 const HANGINGS := [11, 12]  ## pnącza i wodospad (HillMapBuilder.VINE_SOURCE, FALL_SOURCE)
 
 
