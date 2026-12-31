@@ -621,7 +621,7 @@ QUEST_MINERS_LAMP,"Toma's lamp by the broken cart","Lampa Tomy przy rozbitym wó
 QUEST_BARD_SONG,"Three witnesses of the boar","Trzech świadków odyńca"
 QUEST_BAKER_ROLLS,"Who takes the rolls?","Kto zabiera bułki?"
 ITEM_TOMA_CHARM,"Toma's Charm","Amulet Tomy"
-ITEM_TOMA_CHARM_DESC,"A drop of amber on a leather cord. For stubborn people.","Kropla bursztynu na rzemieniu. Dla upartych."
+ITEM_TOMA_CHARM_DESC,"A drop of amber on a leather cord. For stubborn people. In your bag: +1 defense, +1 luck.","Kropla bursztynu na rzemieniu. Dla upartych. W plecaku: +1 do obrony, +1 do szczęścia."
 BATTLE_RAGE,"%s flies into a rage!","%s wpada w szał!"
 MILL_STONE,"The stone is still warm. Someone was grinding this morning.","Kamień jest jeszcze ciepły. Ktoś tu rano mełł."
 MILL_WHEEL,"When the wind turns, the whole mill purrs. Like a very big cat.","Gdy wiatr się zmienia, cały młyn mruczy. Jak bardzo duży kot."
@@ -1007,3 +1007,7 @@ SHELF_WEAPONS,"Weapons","Broń"
 SHELF_WEAR,"Clothing","Ubiór"
 SHELF_SUPPLIES,"Supplies","Zapasy"
 TRADE_HINT_TABS,"{accept}: buy   {tabs}: shelf   {cancel}: leave","{accept}: kup   {tabs}: półka   {cancel}: wyjdź"
+NAME_GORO,Goro,Goro
+NAME_MOKU,Moku,Moku
+NAME_SAYO,Sayo,Sayo
+ITEM_KIND_KEEPSAKE,Keepsake,Pamiątka

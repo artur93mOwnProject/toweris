@@ -42,6 +42,7 @@ var _fade: ColorRect
 
 
 func _ready() -> void:
+	inventory.changed.connect(_share_keepsakes)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var layer := CanvasLayer.new()
 	layer.layer = 100
@@ -70,6 +71,12 @@ func set_flag(flag: String) -> void:
 ## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster).
 func gather_party() -> void:
 	PartyRoster.gather(party, COMPANIONS, has_flag)
+	_share_keepsakes()
+
+
+## Premie pamiątek z plecaka (Keepsakes).
+func _share_keepsakes() -> void:
+	Keepsakes.hand_out(party, inventory)
 
 
 ## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.
@@ -179,6 +186,8 @@ func _take_state(data: SaveData) -> void:
 	bestiary = data.bestiary
 	flags = data.flags
 	world_visits = data.world_visits
+	inventory.changed.connect(_share_keepsakes)
+	_share_keepsakes()
 
 
 func _travel(scene_path: String, spawn: Vector2i, facing: Vector2i, walk: Array[Vector2i], lift: Array[int],

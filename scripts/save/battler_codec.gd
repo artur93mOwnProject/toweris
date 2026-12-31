@@ -31,8 +31,9 @@ static func encode(hero: Battler) -> Dictionary:
 	}
 
 
-## Bohater z zapisu; null, gdy dane są uszkodzone. Nieznane umiejętności i rzeczy są pomijane.
-static func decode(source: Variant) -> Battler:
+## Bohater z zapisu; null, gdy dane są uszkodzone. Nieznane umiejętności i rzeczy są pomijane, a rzeczy, których już się
+## nie zakłada (Amulet Tomy był kiedyś przypinką), trafiają do plecaka `bag`.
+static func decode(source: Variant, bag := Inventory.new()) -> Battler:
 	var fields := SaveFields.new(source)
 	var stats := SaveAssets.battler(fields.text("stats"))
 	if stats == null:
@@ -47,7 +48,7 @@ static func decode(source: Variant) -> Battler:
 			return null
 	hero.learn_innate()  # zapis sprzed ich dodania
 	for id in fields.texts("worn"):
-		_wear(hero, SaveAssets.item(id))
+		_wear(hero, SaveAssets.item(id), bag)
 	hero.hp = fields.whole("hp", 0, hero.max_hp())
 	hero.sp = fields.whole("sp", 0, hero.max_sp())
 	return null if fields.failed else hero
@@ -74,8 +75,11 @@ static func _add_skill(hero: Battler, fields: SaveFields) -> bool:
 	return true
 
 
-static func _wear(hero: Battler, item: Item) -> void:
+static func _wear(hero: Battler, item: Item, bag: Inventory) -> void:
 	if item == null:
+		return
+	if not item.is_equippable():
+		bag.add(item)
 		return
 	var hands := Inventory.new()  # equip() bierze rzecz z plecaka
 	hands.add(item)
