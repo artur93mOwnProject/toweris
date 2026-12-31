@@ -273,7 +273,7 @@ func _summon(member: Battler) -> Fighter:
 	var node: Fighter = member.stats.fighter.instantiate()
 	node.process_mode = Node.PROCESS_MODE_ALWAYS  # mapa stoi w pauzie
 	_world.add_child(node, true)
-	node.global_position = _heroes[0].global_position
+	node.global_position = Partner.battle_spot(get_tree(), _heroes[0].global_position)
 	_companions.append(member)
 	return node
 

@@ -1,0 +1,71 @@
+extends SceneTree
+## Buduje labyrinth_3 (scenes/world/labyrinth_3.tscn), ostatnią mapę labiryntu: sala na scenkę zaraz za wejściem, krótka
+## zagadka ze wszystkiego naraz i komora strażnika. Za nią wyjście do drzwi Drzewa.
+##
+## Uruchomienie: godot --headless --path . --script res://tools/maps/build_labyrinth_3.gd [-- --force],
+## potem tools/art/paint_labyrinth.py, --import i jeszcze raz generator.
+
+const NAME := "labyrinth_3"
+const SIZE := Vector2i(72, 74)
+const SEED := 73
+const PREVIOUS := "res://scenes/world/labyrinth_2.tscn"
+const PREVIOUS_ARRIVAL := Vector2i(46, 1)  ## wypisuje build_labyrinth_2.gd
+const NEXT_MAP := "res://scenes/world/tree_door.tscn"
+const NEXT_ARRIVAL := Vector2i(16, 24)
+
+const HALL := Vector2i(32, 62)
+const MIDDLE := Vector2i(32, 41)
+const NICHE := Vector2i(19, 28)
+const ISLAND := Vector2i(60, 41)
+const HEART := Vector2i(32, 15)
+const ROOMS := [
+	[Vector2(HALL), Vector2(14, 8)], [Vector2(MIDDLE), Vector2(16, 8.5)], [Vector2(NICHE), Vector2(4.5, 2.6)],
+	[Vector2(ISLAND), Vector2(8, 6.5)], [Vector2(HEART), Vector2(15, 8.5)],
+]
+const TUNNELS := [
+	[HALL, Vector2i(32, 77)], [HALL, MIDDLE], [MIDDLE, ISLAND], [MIDDLE, HEART], [HEART, Vector2i(32, -4)],
+]
+const BRIDGE := Rect2i(49, 40, 3, 2)
+const CAMP := Vector2i(21, 44)
+## Miejsce na scenkę z Toriką (sesja prowadząca) i arena walki ze strażnikiem.
+const SCENE_PLACE := Rect2i(27, 58, 11, 7)
+const HEART_PLACE := Rect2i(25, 11, 15, 9)
+## Strażnik: scena powstaje w innym zadaniu, więc stoi tu dopiero, gdy istnieje.
+const GUARDIAN := {"scene": "root_guardian", "cell": Vector2i(32, 12)}
+const GUARDIAN_FLAG := "root_guardian_beaten"
+## [scena, nazwa, kratka, towarzysze]; prowadzący może podmienić.
+const MONSTERS := [
+	["bat", "BatsMiddle", Vector2i(38, 45), ["bat"]],
+]
+
+
+func _initialize() -> void:
+	if FileAccess.file_exists("res://scenes/world/%s.tscn" % NAME) and not "--force" in OS.get_cmdline_user_args():
+		push_error("Mapa %s już istnieje. Użyj -- --force, żeby ją nadpisać." % NAME)
+		quit(1)
+		return
+	var map := LabyrinthLevel.new("Labyrinth3", SIZE, SEED, ROOMS, TUNNELS)
+	var arrival := map.add_way_back("ExitBack", PREVIOUS, PREVIOUS_ARRIVAL, false)
+	map.add_way_on("ExitDoor", Vector2i.UP, NEXT_MAP, NEXT_ARRIVAL, GUARDIAN_FLAG)
+	map.keep_open("Miejsce na scenkę", SCENE_PLACE)
+	map.keep_open("Komora strażnika", HEART_PLACE)
+
+	map.add_crevice("Crevice", Vector2i(19, 40), Vector2i(20, 28), "maze3_spring")
+	map.add_sap_pool("SapPool", Rect2i(41, 36, 4, 3), "maze3_spring")
+	map.add_flower("LightFlower", Vector2i(43, 37), "maze3_flower")
+	map.add_river("SeedRiver", Vector2i(49, 41), Vector2i(51, 41), BRIDGE, "maze3_seed")
+	map.add_side_seed("SeedPod", BRIDGE, Vector2i.RIGHT, "maze3_seed")
+
+	map.add_plate_gate("RootsHeart", Vector2i(32, 30), Vector2i.RIGHT, "maze3_heart", "maze3_heart_open")
+	map.add_plate("PlateWest", Vector2i(27, 38), "maze3_heart", "maze3_wait_west", Vector2i(31, 30))
+	map.add_plate("PlateEast", Vector2i(61, 41), "maze3_heart", "maze3_wait_east", Vector2i(33, 30))
+	map.add_shut_roots("RootsDoor", Vector2i(32, 4), Vector2i.RIGHT, GUARDIAN_FLAG)
+
+	map.add_remark("BothHint", Rect2i(29, 32, 7, 4), "maze_both_hint", "", "maze3_heart_open")
+	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
+	map.add_monsters(MONSTERS)
+	map.add_guardian(GUARDIAN.scene, GUARDIAN.cell)
+	map.add_puzzle_views()
+	print("Przybycie z labyrinth_2: ", arrival, "; strażnik: ", GUARDIAN.cell)
+	map.finish(NAME, arrival)
+	quit()
