@@ -460,4 +460,9 @@
 - **Próba dzwonu jest widowiskiem, nie dialogiem** (projektant): kandydaci podchodzą, uderzają i odchodzą, licznik pokazuje punkty, ktoś zdaje, a ktoś odpada. Dzwon bez liścia.
   - [?] Próg to 100 punktów. Kandydat z toporem 64 i lutnista 97 odpadają; młot 142, Suzu 101, Torika 188, Higan równo 100, Asebi 999. Bohater ma 0, a gdy dzwon odzywa się za jego plecami, licznik szaleje i staje na 110: zaliczone (110: projektant).
   - Przytrzymany Enter przyspiesza scenę.
-- **Z kandydatem z młotem walczy się tylko na arenie** (projektant): po próbie dzwonu wychodzi z sali tylnymi drzwiami i czeka na ringu.
+- **Z kandydatem z młotem walczy się tylko na arenie** (projektant): po próbie dzwonu staje na środku ringu.
+- **Na ring wychodzą wszyscy razem** (projektant): kto zdał, czeka w sali, aż uderzy bohater. Potem kandydaci ustawiają się w rzędzie, drzwi się otwierają i rząd wychodzi na plac. W sali nikt z nich nie zostaje.
+  - **Higan nie czeka** (projektant): jest pewny siebie i nie interesuje się innymi, więc po swoim uderzeniu od razu wychodzi sam.
+  - [?] Kto odpadł, wychodzi na miasto od razu. W sali zostają urzędnik, strażniczka i ciekawski w słomkowym kapeluszu, który nie zdaje.
+  - [?] Drzwi na plac są zamknięte do końca próby. Czerwony kaptur też uderza w dzwon (121 punktów).
+  - [?] Przerwa z bułkami jest przy ringu, nie w sali. Po niej młot schodzi, a czerwony kaptur wchodzi na ring na oczach gracza.

@@ -12,3 +12,4 @@ enum Leaves { STAYS, TO_ARENA, HOME }  ## wraca na swoje miejsce, wychodzi na pl
 @export var before: Dialogue  ## zanim ruszy do dzwonu
 @export var after: Dialogue  ## gdy licznik się zatrzyma
 @export var leaves := Leaves.STAYS
+@export var leaves_at_once := false  ## odchodzi, nie czekając na komentarz `after`

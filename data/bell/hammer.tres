@@ -10,4 +10,3 @@ name_key = "NAME_CANDIDATE_HAMMER"
 score = 142
 sound = "bell_low"
 after = ExtResource("after")
-leaves = 1

@@ -1,8 +1,8 @@
 class_name BellTrial
-extends Node
+extends StagedScene
 ## Próba dzwonu w Gildii: po fladze `watch_flag` kandydaci po kolei podchodzą, uderzają i odchodzą (BellTurn), licznik
-## pokazuje punkty, a kto nie dobije do progu, wychodzi na miasto. Po `strike_flag` uderza bohater: dzwon milczy.
-## Gdy odezwie się za jego plecami (WalkAwayMoment), licznik szaleje i staje na `hero_score`. Świat stoi, dopóki trwa scena; Enter ją przyspiesza.
+## pokazuje punkty. Kto nie dobije do progu, wychodzi na miasto, reszta czeka w sali na wspólne wyjście (LineUp). Po `strike_flag` uderza bohater: dzwon milczy.
+## Gdy odezwie się za jego plecami (WalkAwayMoment), licznik szaleje i staje na `hero_score`.
 
 const WINDUP := 0.3
 const HOLD := 0.9  ## tyle widać wynik
@@ -10,8 +10,6 @@ const LUNGE := 5.0  ## piksele wypadu przy uderzeniu
 const LUNGE_TIME := 0.09
 const SHAKE_FROM := 3  ## od tej siły drży ekran
 const SHAKE_STEP := 0.05
-const STEP_TIME := 0.2
-const FAST := 3.0
 
 @export var turns: Array[BellTurn] = []
 @export var bell_name := "HanatakaBell"
@@ -30,26 +28,22 @@ var _walking := 0
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	super()
 	add_child(_board)
-	set_process(false)
 	Game.flag_set.connect(_on_flag_set)
 	_listen_to_the_answer.call_deferred()
 
 
-func _process(_delta: float) -> void:
-	var pace := FAST if Input.is_action_pressed("ui_accept") else 1.0
+func _process(delta: float) -> void:
+	super(delta)
 	_board.speed = pace
-	for person: Townsperson in get_tree().get_nodes_in_group("townspeople"):
-		if person.staged:
-			person.step_time = STEP_TIME / pace
 
 
 func _on_flag_set(flag: String) -> void:
 	if flag == watch_flag:
-		_perform(_candidates)
+		perform(_ring_during.bind(_candidates))
 	elif flag == strike_flag:
-		_perform(_hero_strikes)
+		perform(_ring_during.bind(_hero_strikes))
 
 
 func _listen_to_the_answer() -> void:
@@ -57,21 +51,11 @@ func _listen_to_the_answer() -> void:
 		moment.started.connect(_on_answer.bind(moment.lead_time))
 
 
-## Zatrzymuje świat na czas sceny; cele i znaczniki znikają, żeby nie zdradzały, co dalej.
-func _perform(scene: Callable) -> void:
-	get_tree().paused = true
-	await get_tree().process_frame
-	while DialogueService.is_playing:
-		await get_tree().process_frame
-	_show_hints(false)
+func _ring_during(scene: Callable) -> void:
 	_bell.process_mode = Node.PROCESS_MODE_ALWAYS
-	set_process(true)
 	await scene.call()
-	set_process(false)
 	_board.hide()
 	_bell.process_mode = Node.PROCESS_MODE_INHERIT
-	_show_hints(true)
-	get_tree().paused = false
 
 
 func _candidates() -> void:
@@ -92,14 +76,17 @@ func _take_turn(person: Townsperson, turn: BellTurn) -> void:
 	_board.announce(tr(turn.name_key))
 	await person.go_to(strike_cell)
 	person.face(Vector2i.UP)
-	await _wait(WINDUP)
+	await wait(WINDUP)
 	await _lunge(person, person.facing)
 	await _sound_the_bell(turn.score, turn.sound)
-	await _wait(HOLD)
+	await wait(HOLD)
+	if turn.leaves_at_once:
+		_send_off(person, turn, home, look)
 	if turn.after:
 		_board.hide()
 		await DialogueService.play(turn.after)
-	_send_off(person, turn, home, look)
+	if not turn.leaves_at_once:
+		_send_off(person, turn, home, look)
 
 
 ## Odchodzi, gdy następna osoba już rusza.
@@ -107,12 +94,14 @@ func _send_off(person: Townsperson, turn: BellTurn, home: Vector2i, look: Vector
 	_walking += 1
 	match turn.leaves:
 		BellTurn.Leaves.STAYS:
-			await person.go_to(home)
-			person.face(look)
-			person.set_staged(false)
+			await send(person, home, look)
 		BellTurn.Leaves.TO_ARENA:
 			await person.go_to(arena_door)
+			var door := Door.at(get_tree(), arena_door + Vector2i.UP)
+			Sound.play(&"door")
+			door.set_open(true)
 			await person.leave(Vector2i.UP)
+			door.set_open(false)
 		BellTurn.Leaves.HOME:
 			await person.go_to(front_door)
 			await person.leave(Vector2i.DOWN)
@@ -120,13 +109,13 @@ func _send_off(person: Townsperson, turn: BellTurn, home: Vector2i, look: Vector
 
 
 func _hero_strikes() -> void:
-	var hero := get_tree().get_first_node_in_group("hero") as Hero
+	var striker := hero()
 	_board.announce(Game.party[0].display_name())
-	await _wait(WINDUP)
-	hero.play_motion(Motion.ATTACK)
-	await _lunge(hero, hero.facing)  # może stać z każdej strony dzwonu
+	await wait(WINDUP)
+	striker.play_motion(Motion.ATTACK)
+	await _lunge(striker, striker.facing)  # może stać z każdej strony dzwonu
 	await _sound_the_bell(0, "bell_silent")
-	await _wait(HOLD)
+	await wait(HOLD)
 	_board.hide()
 	await DialogueService.play(silent_dialogue)
 
@@ -157,17 +146,3 @@ func _on_answer(lead_time: float) -> void:
 	await get_tree().create_timer(lead_time).timeout
 	_board.hide()
 	_bell.process_mode = Node.PROCESS_MODE_INHERIT
-
-
-func _wait(seconds: float) -> void:
-	var left := seconds
-	while left > 0.0:
-		await get_tree().process_frame
-		left -= get_process_delta_time() * _board.speed
-
-
-func _show_hints(on: bool) -> void:
-	get_tree().call_group("quest_markers", "set_modulate", Color.WHITE if on else Color.TRANSPARENT)
-	var hud := get_parent().get_node_or_null("QuestHud") as CanvasLayer
-	if hud:
-		hud.visible = on

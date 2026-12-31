@@ -51,12 +51,20 @@ const CROWD := [
 	["wakaba_fan_maid", Vector2i(4, 16), [Vector2i.RIGHT], []],  # przy ławkach po bokach
 	["wakaba_fan_grandpa", Vector2i(5, 21), [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.UP], []],
 	["wakaba_fan_aunt", Vector2i(40, 16), [Vector2i.LEFT], []],
-	# Fabuła egzaminu: rywale na środku ringu i Asebi przy linie.
-	["wakaba_hammer", OPPONENT, [Vector2i.DOWN], [], "bell_watched", "candidate_hammer_beaten"],
-	["arena_red_hood", OPPONENT, [Vector2i.DOWN], [], "ring_break", ""],
-	["arena_asebi", Vector2i(26, 20), [Vector2i.UP, Vector2i.LEFT], [], "ring_open", "candidate_archer_beaten"],
+	# Fabuła egzaminu: kto zdał, czeka przy ringu do wieczora; po przerwie pokonany schodzi, a wchodzi czerwony kaptur (MOVES).
+	["wakaba_hammer", OPPONENT, [Vector2i.DOWN], [], "ring_open", "candidate_archer_beaten"],
+	["arena_red_hood", Vector2i(17, 20), [Vector2i.DOWN, Vector2i.UP], [], "ring_open", ""],
+	["arena_asebi", Vector2i(27, 20), [Vector2i.UP, Vector2i.LEFT], [], "ring_open", "candidate_archer_beaten"],
+	["wakaba_nervous", Vector2i(30, 20), [Vector2i.UP, Vector2i.LEFT], [], "ring_open", "candidate_archer_beaten"],
+	["wakaba_torika", Vector2i(14, 20), [Vector2i.UP, Vector2i.RIGHT], [], "ring_open", "candidate_archer_beaten"],
+	["wakaba_higan", Vector2i(36, 12), [Vector2i.RIGHT, Vector2i.DOWN], [], "bell_watched", "candidate_archer_beaten"],  # sam, z boku
 	["wakaba_fan_tiny", Vector2i(39, 21), [Vector2i.LEFT, Vector2i.UP], []],
 ]
+const MOVES := {"WakabaHammer": Vector2i(6, 19), "ArenaRedHood": OPPONENT}  ## nowe miejsca od MOVES_WITH
+const MOVES_WITH := "ring_break"
+const LINE: Array[String] = ["WakabaHammer", "ArenaRedHood", "WakabaTorika", "WakabaNervous", "ArenaAsebi"]  ## jak w build_guild.gd
+const LINE_FRONT := Vector2i(22, 20)
+const HERO_STOP := Vector2i(22, 21)
 const WOODS := [
 	[Vector2(1, 9), Vector2(3, 4)], [Vector2(43, 9), Vector2(3, 4)], [Vector2(0, 17), Vector2(2, 6)], [Vector2(44, 17), Vector2(2, 6)],
 	[Vector2(3, 29), Vector2(6, 3)], [Vector2(40, 29), Vector2(6, 3)], [Vector2(13, 32), Vector2(5, 1.6)], [Vector2(31, 32), Vector2(5, 1.6)],
@@ -96,6 +104,8 @@ func _initialize() -> void:
 	map.report_leaks(start, [south] as Array[Rect2i])
 	print("Przybycie z Gildii: ", start, "; miejsce przeciwnika: ", OPPONENT)
 	map.add_ambience(true)
+	StoryNodes.add_ring_entrance(map.root, "ring_open", "ring_entered", LINE, LINE_FRONT, HERO_STOP, "ring_entrance")
+	StoryNodes.add_place_swap(map.root, MOVES_WITH)
 	StoryNodes.add_evening(map.root, "candidate_archer_beaten")
 	map.add_hero(start)
 	map.save(SCENE_PATH)
@@ -113,7 +123,11 @@ func _add_stands(map: HillMapBuilder) -> void:
 		map.add_person([person[0], [person[1]], person[2], person[4] if person.size() > 4 else "", person[5] if person.size() > 5 else ""])
 		var reach: Array[Vector2i] = []
 		reach.assign(person[3])
-		map.root.get_child(-1).set("reach_cells", reach)
+		var node := map.root.get_child(-1)
+		node.set("reach_cells", reach)
+		if MOVES.has(String(node.name)):
+			node.set("moves_with", MOVES_WITH)
+			node.set("moves_to", MOVES[String(node.name)])
 
 
 ## Obiekt, którego drzewa posadzone później nie zasłonią.

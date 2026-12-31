@@ -6,6 +6,9 @@ extends RefCounted
 const INTRO := "res://scripts/world/scene_intro.gd"
 const EVENING := "res://scripts/world/evening_light.gd"
 const WALK_AWAY := "res://scripts/world/walk_away_moment.gd"
+const LINE_UP := "res://scripts/world/ring/line_up.gd"
+const RING_ENTRANCE := "res://scripts/world/ring/ring_entrance.gd"
+const PLACE_SWAP := "res://scripts/world/ring/place_swap.gd"
 const DIALOGUE := "res://data/dialogues/%s.tres"
 
 
@@ -20,6 +23,21 @@ static func add_evening(root: Node2D, from_flag: String) -> void:
 static func add_walk_away(root: Node2D, spot: Vector2i, dialogue: String, sound: String, needs_flag: String, sets_flag: String, lead_time := 0.0) -> void:
 	_add(root, sets_flag.to_pascal_case(), WALK_AWAY,
 			{spot = spot, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag, lead_time = lead_time})
+
+
+## Wspólne wyjście w rzędzie (LineUp) i wejście w tym samym rzędzie na następną mapę (RingEntrance).
+static func add_line_up(root: Node2D, flag: String, line: Array[String], front: Vector2i, exit_name: String, call: String, go: String) -> void:
+	_add(root, "LineUp", LINE_UP, {flag = flag, line = line, front = front, exit_name = exit_name,
+			call_dialogue = load(DIALOGUE % call), go_dialogue = load(DIALOGUE % go)})
+
+
+static func add_ring_entrance(root: Node2D, needs_flag: String, done_flag: String, line: Array[String], front: Vector2i, hero_stop: Vector2i, dialogue: String) -> void:
+	_add(root, "RingEntrance", RING_ENTRANCE, {needs_flag = needs_flag, done_flag = done_flag, line = line, front = front,
+			hero_stop = hero_stop, dialogue = load(DIALOGUE % dialogue)})
+
+
+static func add_place_swap(root: Node2D, flag: String) -> void:
+	_add(root, "PlaceSwap", PLACE_SWAP, {flag = flag})
 
 
 static func _add(root: Node2D, node_name: String, script: String, values: Dictionary) -> void:

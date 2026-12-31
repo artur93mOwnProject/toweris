@@ -41,19 +41,19 @@ func test_the_bell_lets_the_hero_pass() -> void:
 	guild.free()
 
 
-func test_who_fails_goes_home_and_the_hammer_goes_to_the_ring() -> void:
+func test_who_fails_goes_home_higan_goes_ahead_and_the_rest_waits() -> void:
 	var guild := GUILD.instantiate()
 	var trial := guild.get_node("BellTrial") as BellTrial
+	var line: Array[String] = (guild.get_node("LineUp") as LineUp).line
 	var failed := 0
 	for turn in trial.turns:
-		assert_true(guild.get_node_or_null(turn.person) is Townsperson, "%s jest w sali" % turn.person)
+		var person := guild.get_node_or_null(turn.person) as Townsperson
+		assert_true(person != null, "%s jest w sali" % turn.person)
 		assert_eq(turn.leaves == BellTurn.Leaves.HOME, not BellScore.passed(turn.score), turn.person)
+		assert_eq(turn.leaves == BellTurn.Leaves.TO_ARENA, turn.person == "WakabaHigan", turn.person)
+		assert_eq(line.has(turn.person), turn.leaves == BellTurn.Leaves.STAYS, "%s w rzędzie" % turn.person)
+		assert_eq(person.leaves_with, "ring_open" if line.has(turn.person) else "bell_watched", turn.person)
 		failed += int(not BellScore.passed(turn.score))
-		if turn.person == "WakabaHammer":
-			assert_eq(turn.leaves, BellTurn.Leaves.TO_ARENA)
-		var stays_after := FlagGate.new((guild.get_node(turn.person) as Townsperson).appears_with, (guild.get_node(turn.person) as Townsperson).leaves_with)
-		var watched := func(flag: String) -> bool: return flag in ["queue_moved", "bell_watched"]
-		assert_eq(stays_after.is_open(watched), turn.leaves == BellTurn.Leaves.STAYS, "%s po powrocie do sali" % turn.person)
 	assert_true(failed > 0 and failed < trial.turns.size(), "ktoś zdaje, ktoś odpada")
 	guild.free()
 

@@ -10,3 +10,5 @@ name_key = "NAME_HIGAN"
 score = 100
 sound = "bell_cut"
 after = ExtResource("after")
+leaves = 1
+leaves_at_once = true

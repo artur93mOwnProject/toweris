@@ -155,7 +155,7 @@ King Slime atakuje z zaskoczenia, gdy bohater z drewnem chce wyjść z lasu (pro
   1. **Stolica:** pomiar siły i walki między kandydatami dobranymi według siły; odpada połowa chętnych.
   2. i 3. W innych lokacjach, między innymi łączenie się w grupy.
 - Na egzaminie poznajemy najważniejsze postacie gry: przyjaciela, głównego wroga i innych.
-- [?] **Dzień pierwszej części w Wakabie:** Asebi drwi z szala, Suzu trzęsie się w kolejce, zapisy u urzędnika, siedmioro kandydatów uderza
+- [?] **Dzień pierwszej części w Wakabie:** Asebi drwi z szala, Suzu trzęsie się w kolejce, zapisy u urzędnika, ośmioro kandydatów uderza
   w dzwon (od 100 punktów się zdaje, dwoje odpada), dzwon milczy pod bohaterem i odzywa się dopiero, gdy ten odchodzi. Potem ring: brat brodatego z młotem, przerwa z Asebim, pojedynek z łucznikiem w czerwonym
   kapturze. Wieczorem lista par na placu, pod liśćmi tych, którzy przeszli przed nami.
 - **Droga z wioski do stolicy:** dość długa, żeby bohater zdobył trochę doświadczenia, ale nie za długa.

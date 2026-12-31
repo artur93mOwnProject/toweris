@@ -33,7 +33,8 @@ func test_doors_work_both_ways() -> void:
 		var there := _exit(pair[0], pair[1])
 		var back := _exit(pair[1], pair[0])
 		assert_true(there != null and back != null, "%s w obie strony" % [pair])
-		assert_false(there.is_locked() or back.is_locked(), "otwarte od początku")
+		assert_eq(there.is_locked(), pair[1] == ARENA, "na plac dopiero po próbie dzwonu")
+		assert_false(back.is_locked(), "powrót otwarty")
 		assert_true(_touches(there, back.spawn_cell), "powrót staje przy tych samych drzwiach: %s" % [pair])
 		assert_true(_touches(back, there.spawn_cell), "wejście staje przy tych samych drzwiach: %s" % [pair])
 

@@ -17,6 +17,8 @@ const AFTER_TALK := 1.2
 @export_group("Fabuła")
 @export var appears_with := ""  ## jest na mapie dopiero od tej flagi (sprawdzane przy wejściu na mapę)
 @export var leaves_with := ""  ## od tej flagi już go nie ma
+@export var moves_with := ""  ## od tej flagi stoi na `moves_to` (przejście na oczach gracza: PlaceSwap)
+@export var moves_to := Vector2i.ZERO
 
 var facing := Vector2i.DOWN
 var staged := false  ## prowadzi go scenka (set_staged), nie własny rytm dnia
@@ -39,6 +41,8 @@ func _ready() -> void:
 		_remove()
 		return
 	add_to_group("townspeople")
+	if not moves_with.is_empty() and Game.has_flag(moves_with):
+		place_at(moves_to)
 	_plan = StrollPlan.new(stops)
 	_walk = WalkCycle.new(frames.get_frame_count(Hero.WALK + "south"))
 	_pause = randf_range(0.0, stay_max)  # nie wszyscy ruszają naraz
@@ -49,6 +53,11 @@ func face(direction: Vector2i) -> void:
 	facing = direction
 	if not _moving:
 		_sprite.texture = frames.get_frame_texture(Hero.IDLE + Hero.DIRECTION_NAMES[facing], 0)
+
+
+func place_at(c: Vector2i) -> void:
+	cell = c
+	position = Grid.to_position(c)
 
 
 func attend(from: Vector2i) -> void:
@@ -85,10 +94,11 @@ func set_staged(on: bool) -> void:
 
 
 ## Idzie najkrótszą drogą na kratkę `target`, omijając ludzi; gdy się nie da, przechodzi obok nich.
-func go_to(target: Vector2i) -> void:
+## `in_line`: idzie w rzędzie, więc nie omija tych, którzy właśnie idą przed nim (staged).
+func go_to(target: Vector2i, in_line := false) -> void:
 	if _walls.is_empty():
 		_walls = walls(get_tree().get_nodes_in_group("blockers"))
-	var path := StrollPlan.find_path(cell, target, func(c: Vector2i) -> bool: return _can_walk(c) and (c == target or _is_free(c)))
+	var path := StrollPlan.find_path(cell, target, func(c: Vector2i) -> bool: return _can_walk(c) and (c == target or _is_free(c, in_line)))
 	if path.is_empty():
 		path = StrollPlan.find_path(cell, target, _can_walk)
 	for next in path:
@@ -122,11 +132,11 @@ func _can_walk(c: Vector2i) -> bool:
 	return not _walls.has(c) and _ground.get_cell_source_id(c) != -1 and _obstacles.get_cell_source_id(c) == -1
 
 
-func _is_free(c: Vector2i) -> bool:
+func _is_free(c: Vector2i, in_line := false) -> bool:
 	var hero := get_tree().get_first_node_in_group("hero") as Hero
 	if hero and hero.cell == c:
 		return false
-	return not get_tree().get_nodes_in_group("townspeople").any(func(t: Townsperson) -> bool: return t.cell == c)
+	return not get_tree().get_nodes_in_group("townspeople").any(func(t: Townsperson) -> bool: return t.cell == c and not (in_line and t.staged))
 
 
 func _step(direction: Vector2i) -> void:

@@ -344,10 +344,7 @@ func _close_door_behind(door: Door) -> void:
 
 
 func _door_at(cell: Vector2i) -> Door:
-	for door: Door in get_tree().get_nodes_in_group("doors"):
-		if door.cell() == cell:
-			return door
-	return null
+	return Door.at(get_tree(), cell)
 
 
 func _exit_at(cell: Vector2i) -> MapExit:

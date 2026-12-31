@@ -109,3 +109,4 @@
 | `assets/ui/skills/*` | ikony umiejętności: `tools/art/make_skill_icons.py`, 2026-12-31 | własne |
 | `assets/ui/system/*`, `assets/items/{potion,throwing_stone,firewood,needles}.png` | ikony ustawień i brakujących przedmiotów: `tools/art/make_menu_icons.py`, 2026-12-31 | własne |
 | `assets/objects/wakaba/{bell_frame,bell_sway}.png` | dzwon Gildii i jego kołysanie: `tools/art/make_wakaba.py` (`bell`), 2026-12-31 | własne |
+| `assets/objects/wakaba/arena_door*.png` | tylne drzwi Gildii, zamknięte (z PixelLab, parter domu) i otwarte (domalowane): `tools/art/make_guild_room.py`, 2026-12-31 | wygenerowane |

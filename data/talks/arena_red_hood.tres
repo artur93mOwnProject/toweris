@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/monsters/candidate_archer.tscn" id="r2"]
 [ext_resource type="Resource" path="res://data/dialogues/red_after.tres" id="r3"]
 [ext_resource type="Resource" path="res://data/dialogues/red_lost.tres" id="r4"]
-[ext_resource type="Resource" path="res://data/dialogues/wakaba_red_hood.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/red_wait.tres" id="r5"]
 
 [sub_resource type="Resource" id="Rule_0"]
 script = ExtResource("2_rule")

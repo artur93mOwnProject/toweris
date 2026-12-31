@@ -10,7 +10,7 @@ const MAPS: Array[String] = [WAKABA, GUILD, ARENA]
 const STEPS := [
 	[WAKABA, "wakaba_asebi", "asebi_met"], [WAKABA, "wakaba_nervous", "suzu_calmed"], [WAKABA, "wakaba_asebi", "queue_moved"],
 	[GUILD, "wakaba_clerk", "exam_signed"], [GUILD, "guild_asebi", "bell_watched"], [GUILD, "guild_bell", "bell_struck"],
-	[GUILD, "wakaba_clerk", "ring_open"], [ARENA, "wakaba_hammer", "candidate_hammer_beaten"], [GUILD, "guild_asebi", "ring_break"],
+	[GUILD, "wakaba_clerk", "ring_open"], [ARENA, "wakaba_hammer", "candidate_hammer_beaten"], [ARENA, "arena_asebi", "ring_break"],
 	[ARENA, "arena_red_hood", "candidate_archer_beaten"], [WAKABA, "wakaba_asebi", "leaves_seen"], [WAKABA, "wakaba_notice", "asebi_joined"],
 ]
 const ANSWERS := [["scarf_truth", "suzu_calm_breath"], ["scarf_tease", "suzu_calm_shake"], ["scarf_silent", "suzu_calm_shake"]]

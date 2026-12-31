@@ -46,7 +46,32 @@ def arched_door():
     return door
 
 
+def back_door():
+    """Drzwi na plac jako osobna grafika: zamknięte (te z tła) i otwarte, ze światłem z placu i skrzydłem przy lewej futrynie."""
+    closed = arched_door()
+    opened = closed.copy()
+    pixels = opened.load()
+    middle, radius, spring, bottom = 16.5, 12, 18, 35
+    for y in range(bottom + 1):
+        for x in range(opened.width):
+            dx = x - middle
+            if abs(dx) > radius - 0.5 or y < spring and dx * dx + (y - spring) ** 2 > (radius - 0.5) ** 2:
+                continue
+            leaf = x - (middle - radius)
+            if leaf < 5:
+                pixels[x, y] = [(58, 32, 20), (96, 58, 32), (122, 76, 42), (96, 58, 32), (44, 24, 18)][int(leaf)] + (255,)
+            elif y > bottom - 5:
+                pixels[x, y] = ((214, 178, 116) if (x + y) % 5 else (188, 148, 92)) + (255,)  # ścieżka
+            elif y > bottom - 11 + (x // 2) % 2:
+                pixels[x, y] = ((122, 190, 78) if (x * 3 + y) % 7 else (90, 160, 64)) + (255,)  # trawa
+            else:
+                pixels[x, y] = ((255, 244, 200) if y > spring - 4 or (x + y) % 2 else (255, 250, 226)) + (255,)
+    for name, image in (("arena_door", closed), ("arena_door_open", opened)):
+        image.save(f"assets/objects/wakaba/{name}.png")
+
+
 def main():
+    back_door()
     picture = widen(rooms._decode(rooms._layers("shop")["lit"]).convert("RGBA"))
     picture.alpha_composite(arched_door(), DOOR_AT)
     circle = cut_wood(*BELL_FLOOR_SIZE, side=0, seed=9, ring_gap=8.0)
