@@ -44,8 +44,8 @@ SKILL_SAPLING,Sapling,Sadzonka
 SKILL_SAPLING_DESC,A sapling fights at your side for three turns.,Sadzonka walczy u twojego boku przez trzy tury.
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
-BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!
-BATTLE_RESIST,%s resists it...,%s jest na to odporny...
+BATTLE_WEAK,%s is weak to it!,%s: słaby punkt!
+BATTLE_RESIST,%s resists it...,%s: odporność na ten cios...
 ELEMENT_FIRE,Fire,Ogień
 ELEMENT_WATER,Water,Woda
 ELEMENT_EARTH,Earth,Ziemia
@@ -349,7 +349,7 @@ MOVE_BEETLE_SLAM,"%s raises its horns!","%s unosi rogi!"
 MOVE_STUMP_ROOTS,"%s digs its roots in!","%s zapuszcza korzenie!"
 MOVE_WOLF_HOWL,"%s draws breath for a howl!","%s nabiera tchu do wycia!"
 MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
-BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
+BATTLE_BREAK,"%s is broken! Strike now!","%s traci równowagę! Teraz bij!"
 BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."
 SKILL_TRAIT_FINISHER,Strong vs broken,Mocne na przełamanego
 HINT_SLIME_LEAP,"Defend to break its leap.","Obroń się, a przełamiesz skok."

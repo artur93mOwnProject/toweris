@@ -29,6 +29,7 @@ const TIP_BESIDE_BAR := 32  ## obok paska dymek stoi przy tułowiu, żeby nie za
 const GUARD_STEP := 16  ## dymek pancerza tyle pikseli za dymkiem zamiaru
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
+const NAMES_FROM := 78.0  ## z nazwą nie wyżej na ekranie: nad nią mieszczą się jeszcze strzałka i komunikat
 const FLASH_TIME := 1.0  ## tyle sekund widać pasek HP po trafieniu
 const HINT_SIZE := Vector2(9, 5)  ## trójkąt słabości/odporności za nazwą
 const HINT_GAP := 3  ## odstęp trójkąta od końca nazwy
@@ -117,8 +118,15 @@ static func intent_offset(beside_bar: bool) -> Vector2:
 	return Vector2(BAR_WIDTH / 2.0 + INTENT_GAP, TIP_BESIDE_BAR) if beside_bar else Vector2(0, TIP_ABOVE_HEAD)
 
 
+## O ile niżej postawić znacznik z nazwą, żeby u wysokiego potwora nie chował się pod komunikatem u góry ekranu.
+static func name_drop(screen_y: float) -> float:
+	return maxf(NAMES_FROM - screen_y, 0.0)
+
+
 func _process(delta: float) -> void:
 	position = (actor.top() - Vector2(0, BAR_RISE)).round()
+	if _details:
+		position.y += name_drop(get_global_transform_with_canvas().origin.y)
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
 	_intent.position = intent_offset(_details or _flash_left > 0.0)
 	_guard.position = _intent.position + Vector2(GUARD_STEP, 0)

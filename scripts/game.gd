@@ -161,6 +161,8 @@ func return_to_last_save(lesson_xp := 0) -> bool:
 	DefeatPenalty.apply(data.party, data.wallet)
 	BossLesson.teach(data.party, lesson_xp)
 	resume(data)
+	if lesson_xp > 0:
+		SaveService.autosave(data.map, data.cell, data.facing)  # nauczka zostaje też po kolejnej przegranej
 	return true
 
 

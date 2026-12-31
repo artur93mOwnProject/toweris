@@ -9,7 +9,7 @@
 script = ExtResource("1_monster")
 stats = ExtResource("3_stats")
 wander = false
-footprint = Vector2i(5, 1)
+footprint = Vector2i(7, 1)
 defeat_flag = "root_guardian_beaten"
 
 [node name="Shadow" type="Node2D" parent="."]

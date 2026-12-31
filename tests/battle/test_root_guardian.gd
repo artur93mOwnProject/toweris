@@ -172,4 +172,6 @@ func test_guardian_strikes_without_running() -> void:
 	for spot in arena.monster_spots + arena.hero_spots:
 		assert_true(spot.y - arena.center.y + 135 + lift <= BattleArena.SCREEN_BOTTOM)
 	assert_true(lift > 0.0)
+	assert_eq(BattlerTag.name_drop(40.0), BattlerTag.NAMES_FROM - 40.0, "nazwa pod komunikatem")
+	assert_eq(BattlerTag.name_drop(120.0), 0.0)
 	assert_eq(BattleStage.headroom(30.0, arena, Vector2(480, 270)), 0.0, "zwykły potwór nie rusza kamery")
