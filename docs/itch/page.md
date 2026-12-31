@@ -10,14 +10,16 @@ Tekst po angielsku jest gotowy do wklejenia. Zrzuty (1920×1080) i okładka (630
 
 ## Description
 
-Mom needs firewood. By the end of the day you'll be under the roots of the Great Tree, talking to a boar in pain.
+Mom needs firewood. A few days later you're standing at the Door of the Great Tree, holding a single Leaf, and there are two of you.
 
-Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo is a complete first chapter.
+Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo is the whole first chapter: from the village to the Cruxer licence.
 
 - **Read your enemies.** They show what they are about to do. Defend, break their guard or strike first.
 - **You are not the only one climbing.** Someone may step into your fight. Ask yourself why.
 - **Use your fire outside battle.** Light old lamps, move living roots, drain flooded galleries and bend light with mirrors.
 - **Decide how it ends.** People in Kohaku remember what you did, and what you told them.
+- **Take the Cruxer exam.** Ring the Guild bell, duel other candidates, then walk into a labyrinth that only lets pairs through.
+- **Two heroes, one fight.** Cover each other, cut each other free, and strike together.
 - **Side quests without fetch lists.** Relight a lamp for someone who can't go back. Help a bard choose the truth. Find out who pays for stolen rolls with pebbles.
 
 ### Controls
