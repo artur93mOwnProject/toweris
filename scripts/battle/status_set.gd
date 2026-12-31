@@ -14,6 +14,8 @@ enum Kind {
 	POISONED,  ## traci HP na końcu swojej tury (zarodniki grzybka)
 	FLAME_SHIELD,  ## parzy każdego, kto go uderzy (Flame Shield)
 	BURNING,  ## traci HP od ognia na końcu swojej tury, także pod pancerzem (Smoulder)
+	HELD,  ## oplątany korzeniami strażnika: traci tury, aż ktoś je zerwie (RootGrip)
+	BLINDED,  ## często pudłuje (pył ćmy); wartość = szansa pudła
 }
 
 var _turns := {}  ## Kind -> ile tur zostało

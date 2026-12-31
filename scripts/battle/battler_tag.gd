@@ -29,6 +29,7 @@ const TIP_BESIDE_BAR := 32  ## obok paska dymek stoi przy tułowiu, żeby nie za
 const GUARD_STEP := 16  ## dymek pancerza tyle pikseli za dymkiem zamiaru
 const ARROW_TIP := -18  ## czubek strzałki celu tyle pikseli nad paskiem (nad nazwą, z miejscem na kołysanie)
 const ARROW_SIZE := Vector2(7, 4)
+const NAMES_FROM := 66.0  ## z nazwą nie wyżej na ekranie: nad nią jest komunikat
 const FLASH_TIME := 1.0  ## tyle sekund widać pasek HP po trafieniu
 const HINT_SIZE := Vector2(9, 5)  ## trójkąt słabości/odporności za nazwą
 const HINT_GAP := 3  ## odstęp trójkąta od końca nazwy
@@ -37,7 +38,12 @@ const HINT_COLORS := {
 	Element.Affinity.RESIST: Color("9aa0b5"),
 }
 
+const MARK_ICON := preload("res://assets/ui/intent_thorn.png")  ## Znak ciernia: potrzebny do wspólnej techniki
+const MARK_OFFSET := Vector2(-20, -9)  ## lewy górny róg względem czubka dymka zamiaru
+
 var actor: BattleActor
+var _shows_intent := true
+var _mark: Sprite2D
 var _battler: Battler
 var _name: Label
 var _intent: IconBubble
@@ -49,7 +55,8 @@ var _flash_left := 0.0
 var _hint := Element.Affinity.NORMAL
 
 
-func setup(battler: Battler, map_actor: BattleActor) -> void:
+func setup(battler: Battler, map_actor: BattleActor, shows_intent := true) -> void:
+	_shows_intent = shows_intent
 	_battler = battler
 	actor = map_actor
 	_name = UiStyle.make_label(battler.display_name(), UiStyle.COLOR_TEXT)
@@ -61,6 +68,10 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 	_intent = _bubble()
 	_guard = _bubble()
 	_guard.show_icon(IconBubble.Frame.GUARD, GUARD_ICON)
+	_mark = Sprite2D.new()
+	_mark.texture = MARK_ICON
+	_mark.centered = false
+	add_child(_mark)
 	_guard_turns = UiStyle.make_label("", UiStyle.COLOR_TEXT)
 	UiStyle.add_outline(_guard_turns)
 	add_child(_guard_turns)
@@ -69,6 +80,8 @@ func setup(battler: Battler, map_actor: BattleActor) -> void:
 
 func refresh() -> void:
 	visible = _battler.is_alive()
+	_intent.visible = _shows_intent
+	_mark.visible = _battler.status.has(StatusSet.Kind.MARKED)
 	var intent := EnemyIntent.kind(_battler)
 	var own_icon := _battler.charge.move.icon if intent == EnemyIntent.Kind.CHARGE else null
 	_intent.show_icon(INTENT_FRAMES[intent], own_icon if own_icon else INTENT_ICONS[intent])
@@ -105,11 +118,19 @@ static func intent_offset(beside_bar: bool) -> Vector2:
 	return Vector2(BAR_WIDTH / 2.0 + INTENT_GAP, TIP_BESIDE_BAR) if beside_bar else Vector2(0, TIP_ABOVE_HEAD)
 
 
+## O ile niżej postawić znacznik z nazwą, żeby u wysokiego potwora nie chował się pod komunikatem u góry ekranu.
+static func name_drop(screen_y: float) -> float:
+	return maxf(NAMES_FROM - screen_y, 0.0)
+
+
 func _process(delta: float) -> void:
 	position = (actor.top() - Vector2(0, BAR_RISE)).round()
+	if _details:
+		position.y += name_drop(get_global_transform_with_canvas().origin.y)
 	_name.position = Vector2(-_name.size.x / 2.0, BAR_RISE - NAME_RISE)
 	_intent.position = intent_offset(_details or _flash_left > 0.0)
 	_guard.position = _intent.position + Vector2(GUARD_STEP, 0)
+	_mark.position = _intent.position + MARK_OFFSET
 	_guard_turns.position = _guard.position + Vector2(9, -18)
 	if _flash_left > 0.0:
 		_flash_left -= delta

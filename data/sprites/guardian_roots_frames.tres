@@ -1,0 +1,60 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/idle/0.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/idle/1.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/idle/2.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/idle/3.png" id="idle3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/hurt/0.png" id="hurt0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/hurt/1.png" id="hurt1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/hurt/2.png" id="hurt2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/defeat/0.png" id="defeat0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/defeat/1.png" id="defeat1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_guardian_roots/defeat/2.png" id="defeat2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hurt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt2")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("defeat0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat2")
+}],
+"loop": false,
+"name": &"defeat",
+"speed": 9.0
+}]

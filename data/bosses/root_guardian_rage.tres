@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BossRage" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/boss_rage.gd" id="1_rage"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_move.gd" id="2_script"]
+[ext_resource type="Resource" path="res://data/moves/guardian_hammer.tres" id="3_hammer"]
+[ext_resource type="Resource" path="res://data/moves/guardian_grip.tres" id="4_grip"]
+[ext_resource type="Resource" path="res://data/moves/guardian_flare.tres" id="5_flare"]
+
+[resource]
+script = ExtResource("1_rage")
+announce = "GUARD_CORE_LIT"
+gets_up_fast = false
+moves = Array[ExtResource("2_script")]([ExtResource("5_flare"), ExtResource("4_grip"), ExtResource("3_hammer")])

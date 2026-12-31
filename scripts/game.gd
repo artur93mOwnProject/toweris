@@ -69,9 +69,10 @@ func set_flag(flag: String) -> void:
 	flag_set.emit(flag)
 
 
-## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster).
+## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster), a ich wspólna technika przychodzi z własną flagą.
 func gather_party() -> void:
 	PartyRoster.gather(party, COMPANIONS, has_flag)
+	DuoStrike.teach(party, has_flag)
 
 
 ## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.
@@ -154,13 +155,16 @@ func reset() -> void:
 
 
 ## Przegrana walka: wracamy do ostatniego zapisu (ręcznego albo autozapisu), z mniejszym złotem.
-## false = nie ma zapisu i nic się nie stało.
-func return_to_last_save() -> bool:
+## `lesson_xp`: tyle PD drużyna wynosi z przegranej (BossLesson). false = nie ma zapisu i nic się nie stało.
+func return_to_last_save(lesson_xp := 0) -> bool:
 	var data := SaveService.latest()
 	if data == null:
 		return false
 	DefeatPenalty.apply(data.party, data.wallet)
+	BossLesson.teach(data.party, lesson_xp)
 	resume(data)
+	if lesson_xp > 0:
+		SaveService.autosave(data.map, data.cell, data.facing)  # nauczka zostaje też po kolejnej przegranej
 	return true
 
 

@@ -211,7 +211,7 @@ static func _braces_for_want_of_better(hero: Battler, target: Battler, skill: Sk
 	if not target.is_charging() or hero.crux.is_full():
 		return false
 	var move := target.charge.move
-	if move.is_answered_by_brace() or move.pierces_brace or move.rally > 0.0 or move.breaks_on_damage <= 0.0:
+	if move.is_answered_by_brace() or move.pierces_brace or move.is_support() or move.breaks_on_damage <= 0.0:
 		return false
 	var damage := _sure_damage(hero, target, skill)
 	return damage < move.breaks_on_damage * target.max_hp() and damage < target.hp
@@ -241,7 +241,7 @@ func _enemy_turn(enemy: Battler, hero: Battler, party: Array[Battler], pack: Arr
 			BattleRules.strike(enemy, hero, null, rng)
 		Charge.Action.CHARGE when _rage and _rage.gores_while_charging():
 			BattleRules.strike(enemy, hero, null, rng)
-		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
+		Charge.Action.RELEASE when enemy.charge.move.is_support():
 			BattleRules.rally(enemy, pack)
 		Charge.Action.RELEASE:
 			if BattleRules.heavy_strike(enemy, hero, rng).broke_stance:

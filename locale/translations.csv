@@ -44,8 +44,8 @@ SKILL_SAPLING,Sapling,Sadzonka
 SKILL_SAPLING_DESC,A sapling fights at your side for three turns.,Sadzonka walczy u twojego boku przez trzy tury.
 SKILL_CLEAVE,Cleave,Potężne cięcie
 BATTLE_GUARD_BLOCK,The blow bounces off the armour!,Cios odbija się od pancerza!
-BATTLE_WEAK,%s is weak to it!,%s jest na to słaby!
-BATTLE_RESIST,%s resists it...,%s jest na to odporny...
+BATTLE_WEAK,%s is weak to it!,%s: słaby punkt!
+BATTLE_RESIST,%s resists it...,%s: odporność na ten cios...
 ELEMENT_FIRE,Fire,Ogień
 ELEMENT_WATER,Water,Woda
 ELEMENT_EARTH,Earth,Ziemia
@@ -349,7 +349,7 @@ MOVE_BEETLE_SLAM,"%s raises its horns!","%s unosi rogi!"
 MOVE_STUMP_ROOTS,"%s digs its roots in!","%s zapuszcza korzenie!"
 MOVE_WOLF_HOWL,"%s draws breath for a howl!","%s nabiera tchu do wycia!"
 MOVE_KING_CRUSH,"%s rises high to crush you!","%s wznosi się, żeby cię zmiażdżyć!"
-BATTLE_BREAK,"%s is broken! Strike now!","%s przełamany! Teraz bij!"
+BATTLE_BREAK,"%s is broken! Strike now!","%s traci równowagę! Teraz bij!"
 BATTLE_RECOVERS,"%s is still reeling.","%s wciąż się chwieje."
 SKILL_TRAIT_FINISHER,Strong vs broken,Mocne na przełamanego
 HINT_SLIME_LEAP,"Defend to break its leap.","Obroń się, a przełamiesz skok."
@@ -1105,3 +1105,35 @@ MAZE_ALONE_1,"Not without Asebi. Whoever comes back alone fails.","Bez Asebiego 
 MAZE_GUARDED_1,"The roots won't budge. Something is guarding them.","Korzenie ani drgną. Coś ich pilnuje."
 MAZE_BOTH_HINT_1,"Two plates, two of us. The Tree can count!","Dwie płyty i nas dwóch. Drzewo umie liczyć!"
 MAZE_STASH_1,"A potion and a note: ""Whoever is second, good luck."" Thanks, whoever was first.","Mikstura i kartka: ""Kto drugi, temu powodzenia"". Dzięki, kto był pierwszy."
+NAME_ROOT_GUARDIAN,"Old Tangle","Stary Splot"
+NAME_GUARDIAN_ROOTS,"Roots","Korzenie"
+NAME_GLOW_MOTH,"Glow Moth","Ćma Świetlna"
+NAME_ROOTLING,"Rootling","Korzonek"
+GUARD_HAMMER,"%s lifts a fist of roots!","%s unosi pięść z korzeni!"
+GUARD_HAMMER_HINT,"Whoever it aims at should defend. The fist will split and the core will open.","Niech broni się ten, w kogo celuje. Pięść pęknie i odsłoni rdzeń."
+GUARD_GRIP,"%s sends its roots under the floor!","%s wpuszcza korzenie pod podłogę!"
+GUARD_GRIP_HINT,"Defending won't help. When the roots catch one of you, the other must tear them. Fire works at once.","Obrona nic nie da. Gdy korzenie kogoś złapią, drugie z was musi je zerwać. Ogień działa od razu."
+GUARD_FLARE,"%s gathers light in its core!","%s zbiera światło w rdzeniu!"
+GUARD_FLARE_HINT,"It will burn you both! Both of you must hit it now, one is not enough.","Poparzy was oboje! Musicie teraz trafić we dwoje, jeden cios nie wystarczy."
+GUARD_CORE_LIT,"%s wakes up! Its core is blazing.","%s budzi się na dobre! Rdzeń płonie."
+GUARD_SEIZED,"Roots drag %s down!","Korzenie wciągają: %s!"
+GUARD_STRUGGLES,"%s struggles in the roots!","%s szarpie się w korzeniach!"
+GUARD_SQUEEZED,"The roots squeeze %s for %d damage.","Korzenie ściskają: %s traci %d HP."
+GUARD_FREED,"%s is free!","%s już na wolności!"
+GUARD_SAP,"%s digs in and pulls sap for everyone!","%s wkopuje się i ciągnie soki dla wszystkich!"
+GUARD_SAP_HINT,"It holds on too tight for one. Hit it with both of you, or burn it.","Jedna osoba go nie wyrwie. Uderzcie we dwoje albo go podpalcie."
+GUARD_DUST,"%s flies up and shakes its bright wings!","%s wzlatuje i trzepie jasnymi skrzydłami!"
+GUARD_DUST_HINT,"An axe won't bring it down. Throw needles or fire, or defend and cover your eyes.","Siekiera jej nie strąci. Rzuć igłami albo ogniem. Obrona osłoni oczy."
+BATTLE_SAP_SHARED,"%s shares the sap! Wounds close and blows get heavier.","%s dzieli się sokiem! Rany się goją, a ciosy mocnieją."
+BATTLE_BLINDED,"%s can't see a thing!","%s nic nie widzi!"
+BATTLE_BLIND_MISS,"%s swings at a bright spot and misses!","%s celuje w jasną plamę i pudłuje!"
+SKILL_BURNING_THORN,"Burning Thorn","Płonący Cierń"
+SKILL_BURNING_THORN_DESC,"Ignites a Thorn Mark. Counts as a hit from both of you.","Podpala Znak ciernia. Liczy się jak cios was obu."
+SKILL_TRAIT_PARTNER,"%s adds %d SP","%s dokłada %d SP"
+SKILL_NEEDS_PARTNER,"Your partner can't help right now.","Partner nie może teraz pomóc."
+SKILL_NEEDS_PARTNER_SP,"Your partner has too little SP.","Partner ma za mało SP."
+SKILL_NEEDS_MARK,"No enemy carries a Thorn Mark.","Żaden wróg nie ma Znaku ciernia."
+GUARD_LESSON,"You know its tricks a little better now. (+%d EXP)","Znacie już jego sztuczki trochę lepiej. (+%d PD)"
+DUO_FOUND_1,"Your spark landed on my thorn. And it took root.","Twoja iskra spadła na mój cierń. I się przyjęła."
+DUO_FOUND_2,"Took root? Like a cutting?","Przyjęła się? Jak sadzonka?"
+DUO_FOUND_3,"Like trouble. Do it again.","Jak kłopoty. Zrób to jeszcze raz."
