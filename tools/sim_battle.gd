@@ -60,7 +60,7 @@ const GUARDIAN := preload("res://data/battlers/root_guardian.tres")
 const MOTH := preload("res://data/battlers/glow_moth.tres")
 const ROOTLING := preload("res://data/battlers/rootling.tres")
 const MAZE_LEVELS: Array[int] = [6, 7, 8]
-const MAZE_GROUPS: Array[Array] = [[GUARDIAN], [MOTH], [ROOTLING], [MOTH, ROOTLING], [ROOTLING, STUMP], [MOTH, MOTH], [MOTH, MOTH, ROOTLING]]
+const MAZE_GROUPS: Array[Array] = [[GUARDIAN], [MOTH], [ROOTLING], [MOTH, ROOTLING], [ROOTLING, STUMP], [MOTH, MOTH], [MOTH, MOTH, ROOTLING], [MOTH, BAT]]
 const MAZE_PLAYERS := {  ## kto gra: [styl, jaką część zapowiedzi zauważa, ile ma mikstur, czy zna wspólną technikę]
 	"atak": [TeamSim.Style.MASH, 1.0, 0, false],
 	"umiejętności": [TeamSim.Style.SKILLS, 1.0, 0, false],
