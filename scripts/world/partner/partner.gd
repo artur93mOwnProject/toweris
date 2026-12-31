@@ -9,6 +9,7 @@ extends Townsperson
 const GROUP := "partners"
 const HURRY := 0.8  ## tyle razy krótszy krok, gdy został z tyłu
 const RETRY := 0.3  ## co tyle sekund sprawdza, czy droga się otworzyła
+const DEAF_AFTER_BATTLE := 600  ## tyle ms po walce Enter jeszcze nie woła (kończył walkę)
 const BUBBLE_TIME := 1.1
 const HEAD := Vector2(0, -36)  ## czubek ogonka dymka nad stopami
 const BATTLE_NEAR := 48.0  ## z tak bliska (piksele) wbiega do walki ze swojego miejsca
@@ -21,6 +22,7 @@ var rules := PartnerRules.new()
 var _hero: Hero
 var _hero_seen := Vector2i.ZERO  # ostatnio widziana kratka bohatera
 var _wait_left := 0.0
+var _deaf_until := 0
 var _usual_step := 0.0
 var _paths: PartnerGround
 
@@ -37,7 +39,7 @@ func _ready() -> void:
 	var map := get_parent() as FloorMap
 	if map:
 		map.battle_started.connect(func(_monster: Monster) -> void: hide())
-		map.battle_finished.connect(func(_monster: Monster, _result: Battle.Result) -> void: show())
+		map.battle_finished.connect(func(_monster: Monster, _result: Battle.Result) -> void: _return_from_battle())
 	set_process(false)
 	if not get_parent().is_node_ready():
 		await get_parent().ready  # bohater staje na swojej kratce dopiero w _ready mapy
@@ -189,9 +191,14 @@ func _watch_hero() -> void:
 	_remember_post()
 
 
+func _return_from_battle() -> void:
+	show()
+	_deaf_until = Time.get_ticks_msec() + DEAF_AFTER_BATTLE
+
+
 ## Klawisz akcji w puste miejsce to zawołanie.
 func _on_hero_interacted(target: Vector2i) -> void:
-	if rules.order == PartnerRules.Order.FOLLOW or staged or DialogueService.is_playing or Game.changing_map:
+	if rules.order == PartnerRules.Order.FOLLOW or staged or Time.get_ticks_msec() < _deaf_until or DialogueService.is_playing or Game.changing_map:
 		return
 	for thing: Interactable in get_tree().get_nodes_in_group("interactables"):
 		if thing.addressed_at(target):
