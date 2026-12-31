@@ -43,6 +43,7 @@ func pull_through(crack: Vector2i, landing: Vector2i, lever: SwitchObject) -> vo
 	await get_tree().process_frame
 	while FarView.is_looking(get_tree()):
 		await get_tree().process_frame
+	get_tree().paused = true  # przejazd kamery puszcza świat, a scenka jeszcze trwa
 	await wait(PULL_TIME)
 	await _partner.go_to(landing)
 	await _squeeze(Vector2i.ZERO, 0.0)

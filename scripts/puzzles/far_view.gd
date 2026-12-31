@@ -48,7 +48,6 @@ func _travel(camera: Camera2D, point: Vector2) -> void:
 	_looking = true
 	var director := CameraDirector.new(camera)
 	var home := camera.get_screen_center_position()
-	var was_paused := get_tree().paused  # zmiana mogła przyjść ze scenki, która sama trzyma świat
 	get_tree().paused = true
 	director.hold()
 	camera.global_position = home  # przy brzegu mapy środek ekranu to nie bohater
@@ -56,7 +55,7 @@ func _travel(camera: Camera2D, point: Vector2) -> void:
 	await get_tree().create_timer(LOOK_TIME).timeout
 	await director.move_to(home)
 	director.release()
-	get_tree().paused = was_paused
+	get_tree().paused = false
 	_looking = false
 
 
