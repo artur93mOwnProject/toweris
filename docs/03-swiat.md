@@ -243,6 +243,9 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   3. Noc przy ognisku. Rano brodaty kandydat nie żyje, a jego piwonii nie ma (projektant). Nikt niczego nie słyszał.
      Zrobił to Higan, ale nikt w grze o tym nie wie.
   4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana.
+- [?] **Trakt do Wakaby** (projektant zlecił, 2027-01-01; szczegóły AI), między obozem a stolicą: herbaciarnia ze wspomnieniem o ojcu
+  (dwie czarki, wypita jedna, towarzysz w kapturze), dawny kandydat, który stracił kwiat w nagłej ciemności w południe, ogłoszenie
+  Gildii, schowek latarnika za zagadką ze światłem i spotkanie z odmienionym Higanem przed miastem. Los ojca i towarzysz zostają tajemnicą.
 - **Słoneczne ruiny** (projektant wybrał, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata przed Kohaku: soczewka łapie
   słońce, a cztery bursztynowe lustra otwierają jedną z dwóch wnęk (mikstura albo 60 złota i rzeźba). Rzeźba pokazuje kogoś
   z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już dawno przed Higanem kradł bloomy (projektant zatwierdził). Kto ją widział, poznaje potem czerwony płatek.
