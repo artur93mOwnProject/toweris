@@ -1291,3 +1291,18 @@ MAZE_SEED_SAP_2,"There's a crack in the wall, far to the west. Take me there. I 
 MAZE_SEED_DRAINED_1,"The sap's gone! Now that flower can be lit.","Sok zszedł! Teraz da się zapalić ten kwiat."
 PROMPT_STAY,"{accept}: Stay here, Asebi","{accept}: Stań tu, Asebi"
 PROMPT_CALL,"{accept}: Call Asebi","{accept}: Zawołaj Asebiego"
+NOON_DARK_1,...Who put out the sun?,...Kto zgasił słońce?
+NOON_DARK_2,Dad's scarf. It's warm.,Szal taty. Jest ciepły.
+NOON_LIGHT_1,"Did you see that?! It was night for one whole breath!",Widziałeś?! Na cały oddech zrobiła się noc!
+NOON_LIGHT_2,...Come home before dark. The real one.,...Wróć przed zmrokiem. Tym prawdziwym.
+HIGAN_CELLAR_1,Shh. It only takes what you were not using.,"Ciii. To zabiera tylko to, z czego i tak nie korzystałeś."
+HIGAN_CELLAR_2,...Let him go. Take mine.,...Puść go. Weź mój.
+HIGAN_CELLAR_3,I will. Both of them.,Wezmę. Oba.
+HIGAN_CELLAR_4,"And the boy with the scarf... not yet. Let it ripen.",A ten z szalem... jeszcze nie. Niech dojrzeje.
+DEMO_FEEDBACK,"Did you like the climb?
+Leave a comment on itch.io.
+It decides what comes next.","Podobała Ci się wspinaczka?
+Zostaw komentarz na itch.io.
+Od tego zależy, co będzie dalej."
+DEMO_FEEDBACK_CONTINUE,{accept}: continue,{accept}: dalej
+DEMO_FEEDBACK_OPEN,{accept}: open the page    {cancel}: continue,{accept}: otwórz stronę    {cancel}: dalej

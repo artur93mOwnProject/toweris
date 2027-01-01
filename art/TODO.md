@@ -196,3 +196,4 @@ Po uwagach z 2027-01-01 (narysowane kodem, do poprawienia przy okazji) [?]:
 - dłuższy most na mapie świata (`assets/objects/world/bridge.png`, sklejony z mostu z wioski),
 - brama po drugiej stronie korzenia na mapie świata (sam łuk z `root_gate.png`, `_arch_only` w `places.py`),
 - herbaciarka (`assets/sprites/npc_road_tea_woman/`, przemalowana babcia) i człowiek bez kwiatu (`candidates/grey_shirt_*`, przemalowany brodacz).
+- Komora Higana (koniec dema): tymczasowo obraz labiryntu 3, stojące sprite'y Suzu i Toriki, pnącza z prostokątów, lilia z czterech płatków. Do zrobienia: własny kadr (PixelLab albo Gemini).

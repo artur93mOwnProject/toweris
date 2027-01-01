@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/world/flag_visibility.gd" id="5_flag_visibility"]
 [ext_resource type="Script" path="res://scripts/world/drop_shadow.gd" id="6_shadow"]
 
+[ext_resource type="Script" path="res://scripts/world/dark_noon.gd" id="7_noon"]
+
 [node name="ChoppingLog" type="Node2D"]
 script = ExtResource("1_interactable")
 talk = ExtResource("2_talk")
@@ -30,3 +32,6 @@ offset = Vector2(-22, -27)
 script = ExtResource("5_flag_visibility")
 flag = "axe_taken"
 visible_when_set = true
+
+[node name="DarkNoon" type="Node" parent="."]
+script = ExtResource("7_noon")

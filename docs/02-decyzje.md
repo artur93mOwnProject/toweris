@@ -505,3 +505,10 @@ Propozycje AI: [?] latarnie w kolejności na trakcie zamiast luster; [?] herbaci
 - Przy płytach korzeniowych napis nad bohaterem mówi, co zrobi klawisz akcji („stań tu” / „zawołaj Asebiego”) [?].
 - Gdy nasiono leży w soku, a most nie rośnie (brak światła), Asebi mówi, co zrobić; w labiryncie 3 osobno o zalanym kwiecie i szczelinie, a żyłka soku łączy szczelinę z sadzawką [?].
 - Most w bok leży na całej szerokości korytarza, żeby nie wchodził na ścianę.
+
+### Haczyki dema (projektant zlecił 2027-01-01, szczegóły AI)
+- [?] **Noc w południe:** po wyjęciu siekiery słońce gaśnie na jeden oddech, światło zostaje tylko wokół bohatera (pierwszy ślad Zaćmienia).
+- [?] **Komora Higana** przed „Koniec dema”: Suzu i Torika (jako dwie ofiary) oplątani pnączami, ich światło spływa do czerwonej lilii. Widzi to tylko gracz.
+- Po „Koniec dema” prośba o komentarz na itch.io; adres strony wpisuje się w `demo_end.tscn` (`feedback_url`).
+- Ekranu podsumowania po demie nie robimy (to RPG, nie roguelike).
+- Zwiastun i GIF-y: tak.

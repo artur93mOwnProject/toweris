@@ -16,6 +16,7 @@ Zakres: od nowej gry do licencji Cruxera, potem „Koniec dema” i napisy. [?]
 5. [ ] Sprawdzić na prawdziwym padzie.
 6. [ ] Zdecydować o numerze wersji (teraz 1.0) i czy wydać jako „Demo”.
 7. [ ] Przejrzeć `docs/itch/page.md`, zrzuty i okładkę; opublikować.
+   - Po założeniu strony wpisać jej adres w `scenes/intro/demo_end.tscn` (`feedback_url`) i zbudować paczki jeszcze raz.
 8. [ ] Scalić `exam` z `main`.
 
 ## Znane braki, nie blokują
