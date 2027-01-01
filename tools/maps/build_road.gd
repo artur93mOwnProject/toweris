@@ -45,9 +45,9 @@ const CITY_SPOT := Vector2i(56, 15)  ## tu widać już dachy stolicy
 const SIGN_EAST := Vector2i(54, 12)
 ## Kandydaci w drodze do stolicy: [scena, przystanki, spojrzenia].
 const WALKERS := [
-	["road_walker_a", [Vector2i(50, 15), Vector2i(53, 15)], []],
-	["road_walker_b", [Vector2i(52, 13)], [Vector2i.RIGHT, Vector2i.DOWN]],
-	["road_walker_c", [Vector2i(57, 16), Vector2i(55, 16)], []],
+	["road_walker_a", [Vector2i(52, 15)], [Vector2i.RIGHT]],
+	["road_walker_b", [Vector2i(49, 13)], [Vector2i.RIGHT, Vector2i.DOWN]],
+	["road_walker_c", [Vector2i(57, 16)], [Vector2i.RIGHT, Vector2i.LEFT]],
 ]
 ## Herbaciarnia: chata, przed nią staruszka i ławka.
 const TEA_OBJECTS := [
