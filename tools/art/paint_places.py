@@ -26,7 +26,7 @@ ROCK = ["2b2622", "4a4139", "6b5f53", "8d8072", "ada08f", "cfc5b4"]  # szarobrą
 PATCHES = {
     "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6])},
     "camp": {"gate": ([72, 36, 160, 152], [0, 0, 0, 0])},  # wycięta brama z Kohaku (make_camp.py): kształt z przezroczystości
-    "village": {}, "pond": {}, "rocks": {}, "ruins": {}, "blossom": {}, "home": {}, "forest_1": {}, "wakaba": {},
+    "village": {}, "road": {}, "pond": {}, "rocks": {}, "ruins": {}, "blossom": {}, "home": {}, "forest_1": {}, "wakaba": {},
     "arena": {"gate": ([280, 0, 160, 140], [0, 0, 0, 0])},  # ta sama brama co w obozie
 }
 

@@ -140,4 +140,4 @@ func _exit_from(map: String, target: String) -> MapInfo.Exit:
 
 
 func _road() -> MapInfo.Exit:
-	return _exit_from(CAMP, "res://scenes/world/wakaba.tscn")
+	return _exit_from(CAMP, "res://scenes/world/road.tscn")

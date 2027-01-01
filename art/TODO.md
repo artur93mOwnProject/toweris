@@ -177,3 +177,15 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Chód Asebiego | 4 klatki z kodu | animacja PixelLab |
 | Schowek w labiryncie | skrzynka z bursztynem | własna grafika |
 | Strażnik, ćma, korzonek | malowane kodem | potwory PixelLab |
+
+## 13. Trakt do Wakaby (tymczasowe z istniejących grafik, do wygenerowania w poniedziałek 2027-01-04) [?]
+| Co | Teraz | Do zrobienia |
+|---|---|---|
+| Herbaciarnia | chata kryta strzechą z Erabary, beczki i latarnia | własny domek z daszkiem, czajnikiem i czarkami |
+| Herbaciarka | postać i portret babci z Erabary | własna postać i portret |
+| Dawny kandydat | fioletowa koszula bez chodu (jak brodaty kandydat z obozu) | własna postać i portret kogoś starszego, bez kwiatu |
+| Ławka herbaciarni, tablica Gildii | ławka i tablica z Erabary | ławka z czarkami, tablica z godłem Gildii |
+| Słupek latarnika i drogowskaz | ten sam drogowskaz | kamienny słupek z wyrytą rymowanką |
+| Skrzynka latarnika | skrzynia z ruin | żelazna skrzynka z latarenką |
+| Kandydaci w drodze | mieszkańcy stolicy z Wakaby | 2–3 własne postacie z tobołkami |
+| Skały przy trakcie | malowane kodem (`paint_places.py road`) | — (chyba że projektant chce inaczej) |

@@ -138,8 +138,8 @@ spawn_facing = Vector2i(0, -1)
 [node name="ExitCapital" type="Node2D" parent="." unique_id=1471283744]
 position = Vector2(632, 232)
 script = ExtResource("20_qpwyn")
-target_map = "res://scenes/world/wakaba.tscn"
-spawn_cell = Vector2i(1, 25)
+target_map = "res://scenes/world/road.tscn"
+spawn_cell = Vector2i(1, 18)
 spawn_facing = Vector2i(1, 0)
 area = Rect2i(0, 0, 1, 4)
 locked_dialogue = ExtResource("21_yw2qv")

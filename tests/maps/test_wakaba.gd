@@ -42,8 +42,10 @@ func test_doors_work_both_ways() -> void:
 func test_one_way_road_from_the_camp() -> void:
 	var road := _exit(WAKABA, CAMP)
 	assert_true(road.is_locked() and road.locked_dialogue != null, "droga do obozu zamknięta kwestią bohatera")
-	var from_camp := _exit(CAMP, WAKABA)
-	assert_true(from_camp != null and not from_camp.is_ending, "z obozu idzie się do stolicy")
+	var packed := (load("res://scenes/world/road.tscn") as PackedScene).instantiate()
+	var last := packed.get_node("ExitCapital") as MapExit
+	assert_true(last.target_map == WAKABA and not last.is_ending, "z traktu idzie się do stolicy")
+	packed.free()
 
 
 func test_everything_can_be_reached_and_talked_to() -> void:

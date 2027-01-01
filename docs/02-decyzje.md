@@ -480,3 +480,13 @@
 - **Mapa świata malowana od nowa** (projektant: ma wyglądać jak w wersji premium). Kraina 1 bez zmian w przejściach. [?] Stolica za korzeniem, miejsca w dali (latarnia, wrak, szkielet, wieża na lodzie, menhiry), pola i tabliczki z nazwami. [?] Propozycja: odkrywać krainę stolicy po pierwszej wizycie w Wakabie (nie zrobione).
 - **Strażnik labiryntu zostaje wymagający** także dla kogoś, kto omija zwykłe walki (projektant, 2027-01-01). Nie dodajemy walk wymuszonych.
 - [?] **Demo to cały rozdział pierwszy:** droga na wschód z obozu prowadzi do Wakaby (w jedną stronę), a „Koniec dema” i napisy są po Kartach Cruxera. Scenka z Higanem w stolicy nie jest już pokazywana.
+
+## 2027-01-01 (gałąź `exam-road`: trakt między obozem a Wakabą)
+Projektant: w przejściu po Kohaku, przed Wakabą, czegoś brakuje; dodać aktywności, fabułę i informacje, wszystko grywalne. Szczegóły to propozycje AI:
+- [?] **Trakt do Wakaby:** nowa mapa między obozem a stolicą (z obozem w obie strony, do Wakaby w jedną), trzy walki z boku drogi, wszystkie do ominięcia.
+- [?] **Spotkanie z Higanem** jest na trakcie, nie w samej stolicy: dogania bohatera, mija go bez słowa i odchodzi (kwestie `CAPITAL_*`). Dzięki temu „Wtedy nie powiedziałeś mi ani słowa” na egzaminie ma do czego się odnosić.
+- [?] **Herbaciarnia:** sklepik (mikstura 10, kamień 3) i darmowa ławka do odpoczynku. Herbaciarka pamięta mężczyznę z Liściem i w tym samym szalu: zamówił dwie czarki, wypił jedną, szedł z kimś w kapturze. Drugą czarkę „wypije się w drodze powrotnej”. Czarka do dziś czeka.
+- [?] **Dawny kandydat:** w południe zrobiło się ciemno, a gdy się ocknął, jego kwiatu nie było. Nie widział nikogo. Radzi chodzić parami.
+- [?] **Ogłoszenie Gildii:** podróżować w towarzystwie, nie spać przy drodze, utratę kwiatu zgłaszać w siedzibie.
+- [?] **Schowek latarnika** (nieobowiązkowy): latarnia i trzy bursztynowe lustra, wskazówka na słupku; nagroda 30 zł i skórzana czapka, a herbaciarka potem o tym mówi.
+- [?] **Do dogadania:** kim był towarzysz ojca; czy kwiat dawnego kandydata i czarka wracają w dalszych rozdziałach.
