@@ -1,14 +1,30 @@
-# Strona na itch.io (szkic do przejrzenia, [?])
+# itch.io page
 
-Tekst po angielsku jest gotowy do wklejenia. Zrzuty (1920×1080) i okładka (630×500) leżą obok.
+Screenshots (1920×1080), the cover (630×500) and the GIF are in this folder.
 
-**Title:** Toweris (Demo)
-**Short description:** A bright turn-based RPG about a boy with a small flame and the Great Tree everyone wants to climb.
-**Classification:** Game, Downloadable · **Status:** In development · **Genre:** Role Playing
-**Tags:** pixel-art, turn-based, jrpg, 2d, fantasy, puzzle, singleplayer, story-rich, godot, controller
-**Languages:** English, Polish · **Inputs:** Keyboard, Gamepad
+## Fields
 
-## Description
+| Field | Value |
+|---|---|
+| Title | Toweris (Demo) |
+| Project URL | toweris |
+| Short description | A bright turn-based RPG about a boy with a small flame and the Great Tree everyone wants to climb. |
+| Classification | Games |
+| Kind of project | Downloadable |
+| Release status | In development |
+| Pricing | No payments |
+| Genre | Role Playing |
+| Tags | pixel-art, turn-based, jrpg, 2d, fantasy, puzzle, singleplayer, story-rich, godot, controller |
+| Languages | English, Polish |
+| Inputs | Keyboard, Gamepad |
+| AI generated content | Yes: graphics, sound, text, code |
+| Community | Comments |
+| Visibility | Draft |
+
+Cover image: `cover.png`.
+Screenshots, in this order: `2_town`, `3_battle`, `8_labyrinth`, `9_guardian`, `7_capital`, `noc_w_poludnie.gif`.
+
+## Description (paste from here to the end)
 
 Mom needs firewood. A few days later you're standing at the Door of the Great Tree, holding a single Leaf, and there are two of you.
 
@@ -21,6 +37,8 @@ Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo
 - **Take the Cruxer exam.** Ring the Guild bell, duel other candidates, then walk into a labyrinth that only lets pairs through.
 - **Two heroes, one fight.** Cover each other, cut each other free, and strike together.
 - **Side quests without fetch lists.** Relight a lamp for someone who can't go back. Help a bard choose the truth. Find out who pays for stolen rolls with pebbles.
+
+This is an early demo from a small studio. Tell us in the comments what you liked and where you got stuck: it decides what comes next.
 
 ### Controls
 
@@ -40,9 +58,3 @@ Toweris is a turn-based RPG in the spirit of the classic 16-bit games. This demo
 ### Credits
 
 A game by Sunbloom Games. Made with Godot Engine. Font: m6x11plus by Daniel Linssen. Some tiles: Ninja Adventure Asset Pack by Pixel-boy and AAA (CC0). Much of the pixel art was generated with PixelLab, and AI tools helped with the code, text and audio.
-
-## Do zaznaczenia przy publikacji
-
-- itch.io pyta o treści tworzone przez AI: zaznacz **Yes** (grafika, dźwięk, tekst, kod).
-- Autor: **Sunbloom Games** (nazwa konta albo strony twórcy na itch.io).
-- Pliki po `sh tools/export_demo.sh`: `build/toweris-demo-1.0-{windows,macos,linux}.zip`.
