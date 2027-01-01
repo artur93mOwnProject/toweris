@@ -1251,3 +1251,30 @@ MAP_ROAD,"Wakaba Road","Trakt do Wakaby"
 ROAD_SIGN_EAST_1,East: Wakaba. Candidates register at the square.,Na wschód: Wakaba. Kandydaci zapisują się na placu.
 ROAD_CITY_1,Those roofs... That's Wakaba. The capital.,Te dachy... To Wakaba. Stolica.
 ROAD_CITY_2,"The exam is there. Once I go in, there's no turning back.","Tam jest egzamin. Jak wejdę, nie ma już odwrotu."
+ROAD_TEA_STORY_1,"Sit, sit. The kettle never cools for those who walk to Wakaba.","Siadaj, siadaj. Dla idących do Wakaby czajnik nigdy nie stygnie."
+ROAD_TEA_STORY_2,...That scarf. Wait. I have seen that red before.,...Ten szal. Czekaj. Już widziałam taką czerwień.
+ROAD_TEA_STORY_3,Where?,Gdzie?
+ROAD_TEA_STORY_4,"On that very bench, years ago. A man with a Leaf pinned on it. He ordered two cups and drank one.","Na tej ławce, lata temu. Mężczyzna z przypiętym Liściem. Zamówił dwie czarki, a wypił jedną."
+ROAD_TEA_STORY_5,He had company. The other one never sat down and never lowered the hood.,Nie szedł sam. Ten drugi ani razu nie usiadł i nie zdjął kaptura.
+ROAD_TEA_STORY_6,What happened to him?,Co się z nim stało?
+ROAD_TEA_STORY_7,"That I don't know. He paid for both, said the second cup would be drunk on the way back, and they walked on.","Tego nie wiem. Zapłacił za obie, powiedział, że drugą wypije się w drodze powrotnej, i poszli dalej."
+ROAD_TEA_STORY_8,I still keep that cup. Nobody has asked for it.,Tę czarkę trzymam do dziś. Nikt o nią nie pytał.
+ROAD_TEA_STORY_9,...Keep it a little longer.,...Niech ją pani jeszcze potrzyma.
+ROAD_TEA_HELLO_1,"The tea is hot, the bench is free, and I sell what travellers forget to pack.","Herbata gorąca, ławka wolna, a sprzedaję to, o czym podróżni zapominają."
+ROAD_TEA_LAMP_1,I saw a light going up the rocks. Nobody has sent it there since the lamplighter stopped walking.,"Widziałam światło idące po skałach. Nikt go tam nie posłał, odkąd latarnik przestał tędy chodzić."
+ROAD_TEA_LAMP_2,He left something behind for whoever could.,"Zostawił coś dla tego, kto potrafi."
+ROAD_TEA_LAMP_3,He said the road should be lit by someone who reads before touching things. He would have liked you.,"Mówił, że drogę powinien oświetlać ktoś, kto najpierw czyta, a potem rusza. Polubiłby cię."
+ROAD_BENCH_1,The tea is warm and the bench is dry. I'll sit down for a while.,"Herbata ciepła, ławka sucha. Posiedzę chwilę."
+ROAD_BLOOMLESS_1,"Going to the exam? I went once. Twice, if you count turning back.","Na egzamin? Ja raz szedłem. Dwa razy, jeśli liczyć powrót."
+ROAD_BLOOMLESS_2,"It was noon, about here. Then it went dark, as if somebody had put a lid over the sun.","Było południe, mniej więcej tutaj. I zrobiło się ciemno, jakby ktoś nakrył słońce wiekiem."
+ROAD_BLOOMLESS_3,"When I came to, the road was bright again. My bloom was gone.","Jak się ocknąłem, droga znów była jasna. Mojego kwiatu nie było."
+ROAD_BLOOMLESS_4,Gone? Did you see who did it?,"Nie było? Widziałeś, kto to zrobił?"
+ROAD_BLOOMLESS_5,I saw nothing at all. That is what I can't forgive that day.,Nic a nic nie widziałem. Tego właśnie nie mogę temu dniu wybaczyć.
+ROAD_BLOOMLESS_6,Now I sit here and tell people to walk in pairs. Most of them laugh.,"Teraz siedzę tu i mówię ludziom, żeby chodzili parami. Większość się śmieje."
+ROAD_BLOOMLESS_7,I'm not laughing.,Ja się nie śmieję.
+ROAD_BLOOMLESS_AGAIN_1,"Walk with someone. And if you have nobody, walk fast.","Idź z kimś. A jak nie masz z kim, idź szybko."
+ROAD_NOTICE_1,GUILD NOTICE. Candidates are asked to travel in company and not to sleep by the road.,OGŁOSZENIE GILDII. Kandydaci proszeni są o podróż w towarzystwie i o niesypianie przy drodze.
+ROAD_NOTICE_2,Anyone who has lost a bloom on the way should report it at the Guild hall.,"Kto stracił w drodze kwiat, niech zgłosi to w siedzibie Gildii."
+ROAD_NOTICE_3,So it has happened often enough to print a notice.,"Czyli zdarzało się to na tyle często, że drukują ogłoszenia."
+NAME_TEA_WOMAN,"Tea Woman","Herbaciarka"
+NAME_BLOOMLESS,"Former Candidate","Dawny kandydat"

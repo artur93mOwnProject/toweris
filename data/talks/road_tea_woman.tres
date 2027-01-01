@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/traders/road_tea_shop.tres" id="shop"]
+[ext_resource type="Resource" path="res://data/dialogues/road_tea_story.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/road_tea_lamp.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/dialogues/road_tea_hello.tres" id="r2"]
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r0")
+missing_flags = Array[String](["road_tea_told"])
+sets_flag = "road_tea_told"
+news = true
+trader = ExtResource("shop")
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["road_stash_taken"])
+missing_flags = Array[String](["road_lamp_told"])
+sets_flag = "road_lamp_told"
+news = true
+trader = ExtResource("shop")
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r2")
+trader = ExtResource("shop")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2")])

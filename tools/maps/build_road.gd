@@ -34,7 +34,7 @@ const NICHE := 50  ## kolumna wnęki
 const GATE_ROW := 8
 ## Wolna wnęka z dojściem i kratki, którymi biegnie promień.
 const CLEAR: Array[Rect2i] = [
-	Rect2i(NICHE - 1, 4, 3, 7), Rect2i(NICHE - 2, 4, 5, 2), Rect2i(42, 11, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
+	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(NICHE - 2, 4, 5, 2), Rect2i(42, 11, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
 ]
 const HIGAN := "res://scenes/world/npcs/road_higan.tscn"
 const MEETING_COLUMN := 47  ## tu dogania bohatera Higan
@@ -48,6 +48,15 @@ const WALKERS := [
 	["road_walker_a", [Vector2i(50, 15), Vector2i(53, 15)], []],
 	["road_walker_b", [Vector2i(52, 13)], [Vector2i.RIGHT, Vector2i.DOWN]],
 	["road_walker_c", [Vector2i(57, 16), Vector2i(55, 16)], []],
+]
+## Herbaciarnia: chata, przed nią staruszka i ławka.
+const TEA_OBJECTS := [
+	["village/house_thatched", Vector2i(21, 9)], ["village/barrels", Vector2i(16, 11)], ["village/lantern_right", Vector2i(19, 11)],
+	["road_bench", Vector2i(27, 11)], ["road_notice", Vector2i(9, 15)],
+]
+const PEOPLE := [
+	["road_tea_woman", [Vector2i(24, 11)], [Vector2i.DOWN, Vector2i.DOWN, Vector2i.LEFT]],
+	["road_bloomless", [Vector2i(35, 14)], [Vector2i.DOWN, Vector2i.LEFT]],
 ]
 const SHRUB_CHANCE := 0.04
 const DECORATION_CHANCE := 0.09
@@ -72,8 +81,10 @@ func _initialize() -> void:
 	map.paint_ground()
 	var west := map.edge_area(Vector2i.LEFT)
 	var east := map.edge_area(Vector2i.RIGHT)
+	for entry: Array in TEA_OBJECTS:
+		map.add_object(OBJ + (entry[0] as String) + ".tscn", entry[1])
 	map.add_object(OBJ + "road_sign_east.tscn", SIGN_EAST)
-	for walker: Array in WALKERS:
+	for walker: Array in PEOPLE + WALKERS:
 		map.add_person([walker[0], walker[1], walker[2], "", ""])
 	map.fill_woods(map.blobs(WOODS, noise))
 	map.seal_border(1)

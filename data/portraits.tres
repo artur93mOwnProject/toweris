@@ -37,6 +37,8 @@
 script = ExtResource("1_book")
 portraits = Dictionary[String, Texture2D]({
 "NAME_ASEBI": ExtResource("p_asebi"),
+"NAME_TEA_WOMAN": ExtResource("p_grandmother"),
+"NAME_BLOOMLESS": ExtResource("p_violet_shirt"),
 "NAME_SUZU": ExtResource("p_suzu"),
 "NAME_CANDIDATE_HAMMER": ExtResource("p_hammer"),
 "NAME_CANDIDATE_RED_HOOD": ExtResource("p_red_hood"),

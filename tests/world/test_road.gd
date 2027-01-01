@@ -3,6 +3,8 @@ extends TestCase
 
 const ROAD := "res://scenes/world/road.tscn"
 const CAMP := "res://scenes/world/camp.tscn"
+const TEA: Talk = preload("res://data/talks/road_tea_woman.tres")
+const BENCH: Talk = preload("res://data/talks/road_bench.tres")
 
 var _flags := {}
 
@@ -49,6 +51,34 @@ func test_goal_points_east_not_back_to_camp() -> void:
 	map.free()
 	var from_camp := GoalFinder.find(CAMP, MapAtlas.info, TalkContext.new(_has))
 	assert_eq(from_camp.size(), 1, "w obozie cel zostaje przy drogowskazie")
+
+
+func test_tea_woman_remembers_the_scarf_first() -> void:
+	var story := _pick(TEA)
+	assert_eq(story.sets_flag, "road_tea_told")
+	assert_true(story.trader != null, "po opowieści można kupować")
+	_flags["road_tea_told"] = true
+	assert_eq(_pick(TEA).sets_flag, "", "potem zwykła herbata")
+	_flags["road_stash_taken"] = true
+	assert_eq(_pick(TEA).sets_flag, "road_lamp_told", "echo schowka latarnika")
+	assert_true(_pick(BENCH).rests)
+	for rule: TalkRule in TEA.rules + BENCH.rules:
+		for line in rule.dialogue.lines:
+			assert_translated(line.text, "herbaciarnia")
+
+
+func test_people_and_things_can_be_reached() -> void:
+	var map := (load(ROAD) as PackedScene).instantiate()
+	var collision := MapCollision.new(map)
+	var reach := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
+	for node_name: String in ["RoadTeaWoman", "RoadBench", "RoadBloomless", "RoadNotice", "RoadSignEast"]:
+		var cell := Grid.to_cell((map.get_node(node_name) as Node2D).position)
+		assert_true(reach.has(cell + Vector2i.DOWN), node_name)
+	map.free()
+
+
+func _pick(talk: Talk) -> TalkRule:
+	return talk.pick(TalkContext.new(_has))
 
 
 func _has(flag: String) -> bool:
