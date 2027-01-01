@@ -3,6 +3,8 @@ extends TestCase
 
 const PASSAGE := "res://scenes/world/passage.tscn"
 const CAMP := "res://scenes/world/camp.tscn"
+const ROAD := "res://scenes/world/road.tscn"
+const WAKABA := "res://scenes/world/wakaba.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const ENDING := "res://scenes/intro/demo_end.tscn"
 const GUARD: Talk = preload("res://data/talks/guard.tres")
@@ -27,16 +29,29 @@ func test_guard_opens_the_road_after_the_boar() -> void:
 
 
 func test_road_leads_to_the_capital() -> void:
-	var map := (load(CAMP) as PackedScene).instantiate()
-	var road := map.get_node("ExitCapital") as MapExit
-	assert_false(road.is_ending, "demo nie kończy się już na drodze")
-	assert_eq(road.target_map, "res://scenes/world/wakaba.tscn")
-	var arrival := road.spawn_cell
-	var city := (load(road.target_map) as PackedScene).instantiate()
-	map.free()
+	_assert_leads(CAMP, "ExitCapital", ROAD)
+	_assert_leads(ROAD, "ExitCamp", CAMP)
+	var map := (load(ROAD) as PackedScene).instantiate()
+	var last := map.get_node("ExitCapital") as MapExit
+	assert_false(last.is_ending, "demo nie kończy się już na drodze")
+	assert_eq(last.target_map, WAKABA)
+	var city := (load(WAKABA) as PackedScene).instantiate()
 	var hero := city.get_node("Hero") as Node2D
-	assert_eq(arrival, Grid.to_cell(hero.position), "bohater wchodzi tam, gdzie zaczyna się mapa")
+	assert_eq(last.spawn_cell, Grid.to_cell(hero.position), "bohater wchodzi tam, gdzie zaczyna się mapa")
+	map.free()
 	city.free()
+
+
+## Przejście `exit_name` z mapy `from` prowadzi na `to` i stawia bohatera na kratce, po której da się chodzić.
+func _assert_leads(from: String, exit_name: String, to: String) -> void:
+	var map := (load(from) as PackedScene).instantiate()
+	var exit := map.get_node(exit_name) as MapExit
+	assert_eq(exit.target_map, to, exit_name)
+	var target := (load(to) as PackedScene).instantiate()
+	var collision := MapCollision.new(target)
+	assert_true(collision.is_walkable(exit.spawn_cell), "przybycie z " + exit_name)
+	map.free()
+	target.free()
 
 
 func test_credits_roll_ends_after_all_text_leaves() -> void:

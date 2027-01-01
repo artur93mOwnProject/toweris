@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje obóz kandydatów (scenes/world/camp.tscn) po drugiej stronie korzenia, na drodze z Kohaku do stolicy: z bramy
-## w korzeniu wychodzi się na polanę z ogniskiem i namiotami, a droga wiedzie dalej na wschód (na razie koniec dema).
+## w korzeniu wychodzi się na polanę z ogniskiem i namiotami, a droga wiedzie dalej na wschód (traktem do Wakaby).
 ## Pierwszego dnia jest wieczór (EveningLight); po nocy przy ognisku postacie stoją gdzie indziej, a brodatego kandydata już nie ma.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_camp.gd [-- --force], potem
@@ -15,8 +15,8 @@ const OBJ := "res://scenes/world/objects/"
 const GLOW := OBJ + "hollow/lantern_glow.tscn"
 const PASSAGE := "res://scenes/world/passage.tscn"
 const PASSAGE_ARRIVAL := Vector2i(27, 22)  ## przy prawym wylocie tunelu (build_passage.gd wypisuje tę kratkę)
-const WAKABA := "res://scenes/world/wakaba.tscn"
-const WAKABA_ARRIVAL := Vector2i(1, 25)  ## przy zachodnim brzegu stolicy (build_wakaba.gd wypisuje tę kratkę)
+const ROAD := "res://scenes/world/road.tscn"
+const ROAD_ARRIVAL := Vector2i(1, 18)  ## przy zachodnim brzegu traktu do Wakaby (build_road.gd wypisuje tę kratkę)
 const LOCKED_ROAD := "res://data/dialogues/locked_camp_road.tres"
 const ROAD_FLAG := "red_petal_seen"
 const EVENING_SCRIPT := "res://scripts/world/evening_light.gd"
@@ -85,7 +85,7 @@ func _initialize() -> void:
 	var east := map.edge_area(Vector2i.RIGHT)
 	var back := MapBuilder.arrival_cell(east, Vector2i.RIGHT)
 	map.add_exit("ExitPassage", Rect2i(gate, Vector2i.ONE), PASSAGE, PASSAGE_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitCapital", east, WAKABA, WAKABA_ARRIVAL, Vector2i.RIGHT, LOCKED_ROAD, ROAD_FLAG)
+	map.add_exit("ExitCapital", east, ROAD, ROAD_ARRIVAL, Vector2i.RIGHT, LOCKED_ROAD, ROAD_FLAG)
 	map.plant_south_edge()
 	map.fill_thicket(map.blobs(WOODS, noise))
 	map.seal_border(1)

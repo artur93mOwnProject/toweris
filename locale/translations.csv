@@ -1247,3 +1247,4 @@ HERO_HINT_CARD,{accept}: Cruxer Card   {tabs}: tab   {cancel}: close,{accept}: K
 HERO_HINT_CARD_PARTY,Left/Right: hero   {accept}: Cruxer Card   {cancel}: close,Lewo/prawo: postać   {accept}: Karta Cruxera   {cancel}: zamknij
 ITEM_LEAF,Hanataka Leaf,Liść Hanataki
 MAZE_ROOT_CUT_1,The root has been cut clean through. The Guild got here in time.,Korzeń przecięty równo na pół. Gildia zdążyła tu dotrzeć.
+MAP_ROAD,"Wakaba Road","Trakt do Wakaby"
