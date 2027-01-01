@@ -479,3 +479,4 @@
 - [?] Imiona: Goro (dziecko górnika), Moku (mchowy kaptur), Sayo (szarfa, partnerka albo partner Higana).
 - **Mapa świata malowana od nowa** (projektant: ma wyglądać jak w wersji premium). Kraina 1 bez zmian w przejściach. [?] Stolica za korzeniem, miejsca w dali (latarnia, wrak, szkielet, wieża na lodzie, menhiry), pola i tabliczki z nazwami. [?] Propozycja: odkrywać krainę stolicy po pierwszej wizycie w Wakabie (nie zrobione).
 - **Strażnik labiryntu zostaje wymagający** także dla kogoś, kto omija zwykłe walki (projektant, 2027-01-01). Nie dodajemy walk wymuszonych.
+- [?] **Demo to cały rozdział pierwszy:** droga na wschód z obozu prowadzi do Wakaby (w jedną stronę), a „Koniec dema” i napisy są po Kartach Cruxera. Scenka z Higanem w stolicy nie jest już pokazywana.
