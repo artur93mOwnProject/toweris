@@ -222,7 +222,7 @@ func _dev_start(start: DevStart) -> void:
 	start.apply_story(set_flag, inventory)
 	wallet.add(start.gold)
 	await _travel(start.map, start.spawn, start.facing, [], [], false)
-	start.apply_party(party, inventory)
+	start.apply_party(party, inventory, DevStart.level_from_args(OS.get_cmdline_user_args()))
 	map_entered.emit(start.map, start.spawn, start.facing)
 	var map := get_tree().current_scene as FloorMap
 	if map and not start.monsters.is_empty():

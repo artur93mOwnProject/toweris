@@ -34,8 +34,10 @@ const NICHE := 50  ## kolumna wnęki
 const GATE_ROW := 8
 ## Wolna wnęka z dojściem i kratki, którymi biegnie promień.
 const CLEAR: Array[Rect2i] = [
-	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(42, 12, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
+	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(5, 14, 3, 3), Rect2i(28, 12, 3, 3), Rect2i(46, 11, 3, 3), Rect2i(35, 21, 7, 3),
 ]
+const TEA_DOOR := Vector2i(21, 9)
+const TEA_DOOR_NOTE := "res://data/dialogues/tea_house_closed.tres"
 const HIGAN := "res://scenes/world/npcs/road_higan.tscn"
 const MEETING_COLUMN := 53  ## tu dogania bohatera Higan; dalej na wschód niż schowek i potwory
 const HIGAN_ENTRY := Vector2i(45, 16)
@@ -58,12 +60,11 @@ const PEOPLE := [
 	["road_tea_woman", [Vector2i(24, 11)], [Vector2i.DOWN, Vector2i.DOWN, Vector2i.LEFT]],
 	["road_bloomless", [Vector2i(35, 14)], [Vector2i.DOWN, Vector2i.LEFT]],
 ]
-## Schowek latarnika: latarnia sygnałowa i trzy bursztynowe lustra prowadzą światło do korzeni przy wnęce.
-const LAMP := Vector2i(38, 22)
+## Schowek latarnika: cztery latarnie przy drodze zapalane w kolejności z rymowanki na słupku [?].
+## Latarnie stoją w tej kolejności: przy obozie, na skraju lasu, przy herbaciarni, pod skałami.
 const STONE := Vector2i(36, 22)  ## słupek z rymowanką latarnika
-const MIRRORS := [  # [nazwa, kratka, czy na początku stoi jak „/”]
-	["MirrorGrass", Vector2i(44, 22), false], ["MirrorRoad", Vector2i(44, 13), true], ["MirrorRocks", Vector2i(NICHE, 13), false],
-]
+const LAMP_POSTS: Array[Vector2i] = [Vector2i(6, 15), Vector2i(40, 22), Vector2i(29, 13), Vector2i(47, 12)]
+const LAMP_PREFIX := "road_post"
 const MONSTERS_DIR := "res://scenes/monsters/"
 const WANDER := 2  ## małe, żeby nie wchodziły na drogę: każdą walkę da się ominąć
 ## [scena, nazwa, kratka, towarzysze].
@@ -108,6 +109,7 @@ func _initialize() -> void:
 	map.plant_shelves(0.2)
 	map.scatter_shrubs(SHRUB_CHANCE)
 	map.scatter_decorations(DECORATION_CHANCE)
+	map.add_exit("TeaDoor", Rect2i(TEA_DOOR, Vector2i.ONE), "", Vector2i.ZERO, Vector2i.UP, TEA_DOOR_NOTE)
 	map.add_exit("ExitCamp", west, CAMP, CAMP_ARRIVAL, Vector2i.LEFT)
 	map.add_exit("ExitCapital", east, WAKABA, WAKABA_ARRIVAL, Vector2i.RIGHT)
 	var start := MapBuilder.arrival_cell(west, Vector2i.LEFT)
@@ -140,16 +142,13 @@ func _add_monsters(map: HillMapBuilder) -> void:
 
 func _add_puzzle(map: HillMapBuilder) -> void:
 	map.add_object(OBJ + "road_stone.tscn", STONE)
-	_place(map, "hollow/ember_lamp", "RoadLamp", LAMP, {"lit_flag": "road_lamp", "beam": Vector2i.RIGHT})
-	for mirror: Array in MIRRORS:
-		_place(map, "hollow/amber_mirror", mirror[0], mirror[1],
-				{"flag": "road_" + (mirror[0] as String).to_snake_case(), "starts_slash": mirror[2]})
+	for step in LAMP_POSTS.size():
+		_place(map, "road_lamp_post", "RoadPost%d" % step, LAMP_POSTS[step],
+				{"prefix": LAMP_PREFIX, "step": step, "count": LAMP_POSTS.size()})
 	_place(map, "hollow/root_gate", "RoadRoots", Vector2i(NICHE - 2, GATE_ROW),
-			{"footprint": Rect2i(0, 0, 5, 1), "calm_flag": "road_stash_taken"})
+			{"footprint": Rect2i(0, 0, 5, 1), "calm_flag": LAMP_PREFIX + "_solved", "shows_calm": true})
 	_place(map, "ruins/ruins_chest", "RoadChest", Vector2i(NICHE, 4), {"talk": load("res://data/talks/road_chest.tres")})
 	map.reserve(Rect2i(NICHE - 1, 4, 3, 7))
-	map.reserve(Rect2i(LAMP.x, LAMP.y, MIRRORS[0][1].x - LAMP.x, 1))
-	map.reserve(Rect2i(MIRRORS[1][1].x, MIRRORS[1][1].y, NICHE - MIRRORS[1][1].x, 1))
 
 
 func _place(map: HillMapBuilder, scene: String, node_name: String, c: Vector2i, values: Dictionary) -> void:

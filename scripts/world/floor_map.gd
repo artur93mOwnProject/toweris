@@ -183,7 +183,7 @@ func _on_target_highlighted() -> void:
 
 func _on_hero_interacted(cell: Vector2i) -> void:
 	var target := _interactable_at(cell)
-	if target == null or DialogueService.is_playing or Game.changing_map:
+	if target == null or not target.accepts(_hero.facing) or DialogueService.is_playing or Game.changing_map:
 		return
 	var guard := target.active_guard()
 	if guard:

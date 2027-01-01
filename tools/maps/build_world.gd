@@ -18,7 +18,7 @@ const VILLAGE_ARRIVAL := Vector2i(37, 1)  # północny brzeg wioski (build_villa
 const LOCKED_ROAD := "res://data/dialogues/locked_road.tres"
 const KOHAKU_MAP := "res://scenes/world/kohaku.tscn"
 const KOHAKU_ARRIVAL := Vector2i(27, 36)  # południowy brzeg miasteczka (build_kohaku.gd wypisuje tę kratkę)
-const BRIDGE_SCENE := "res://scenes/world/objects/village/bridge.tscn"
+const BRIDGE_SCENE := "res://scenes/world/objects/world/bridge.tscn"  ## dłuższy niż w wiosce: sięga lewego brzegu
 
 const HANATAKA := Vector2i(80, 60)
 const VILLAGE_DOOR := Vector2i(40, 82)

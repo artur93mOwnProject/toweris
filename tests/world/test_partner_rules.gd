@@ -96,3 +96,19 @@ func test_catches_up_after_a_scene_but_not_across_the_map() -> void:
 	assert_eq(_rules.cell, Vector2i(3, 0))
 	_gate_open = false
 	assert_false(_rules.catch_up(Vector2i(8, 0), _can_walk), "nie ma drogi: ma stanąć przy bohaterze od razu")
+
+
+func test_hint_before_a_plate_sends_and_then_calls_back() -> void:
+	var plates := [Vector2i(3, 0), Vector2i(3, 4)]
+	assert_eq(_rules.hint(Vector2i(2, 0), Vector2i(3, 0), plates), PartnerRules.Hint.STAY)
+	_rules.send_to(Vector2i(3, 0), _can_walk)
+	assert_eq(_rules.hint(Vector2i(2, 0), Vector2i(3, 0), plates), PartnerRules.Hint.CALL)
+
+
+func test_hint_on_a_plate_only_while_the_partner_waits_elsewhere() -> void:
+	var plates := [Vector2i(3, 0), Vector2i(3, 4)]
+	var own := Vector2i(3, 4)
+	assert_eq(_rules.hint(own, Vector2i(3, 3), plates), PartnerRules.Hint.NONE, "idzie za bohaterem")
+	_rules.send_to(Vector2i(3, 0), _can_walk)
+	assert_eq(_rules.hint(own, Vector2i(3, 3), plates), PartnerRules.Hint.CALL)
+	assert_eq(_rules.hint(Vector2i(2, 2), Vector2i(2, 1), plates), PartnerRules.Hint.NONE, "poza płytami bez napisu")

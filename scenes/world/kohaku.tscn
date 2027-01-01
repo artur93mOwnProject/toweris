@@ -200,6 +200,7 @@ looks = Array[Vector2i]([Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, -1), Vecto
 [node name="Swordsman" parent="." unique_id=1582312258 instance=ExtResource("37_gk0hd")]
 position = Vector2(728, 344)
 looks = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 1), Vector2i(-1, 0)])
+leaves_with = "camp_reached"
 
 [node name="Hooded" parent="." unique_id=38148377 instance=ExtResource("38_cxd5g")]
 position = Vector2(808, 424)

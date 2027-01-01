@@ -189,3 +189,10 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Skrzynka latarnika | skrzynia z ruin | żelazna skrzynka z latarenką |
 | Kandydaci w drodze | mieszkańcy stolicy z Wakaby | 2–3 własne postacie z tobołkami |
 | Skały przy trakcie | malowane kodem (`paint_places.py road`) | — (chyba że projektant chce inaczej) |
+
+Po uwagach z 2027-01-01 (narysowane kodem, do poprawienia przy okazji) [?]:
+- otwarta skrzynia (`assets/objects/hollow/journal_chest_open.png`),
+- ikona skórzanej czapki (`assets/items/leather_cap.png`),
+- dłuższy most na mapie świata (`assets/objects/world/bridge.png`, sklejony z mostu z wioski),
+- brama po drugiej stronie korzenia na mapie świata (sam łuk z `root_gate.png`, `_arch_only` w `places.py`),
+- herbaciarka (`assets/sprites/npc_road_tea_woman/`, przemalowana babcia) i człowiek bez kwiatu (`candidates/grey_shirt_*`, przemalowany brodacz).

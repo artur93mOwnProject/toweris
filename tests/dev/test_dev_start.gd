@@ -66,3 +66,13 @@ func _start() -> DevStart:
 	start.equip = [AXE] as Array[Item]
 	start.xp = 10
 	return start
+
+
+func test_level_argument_raises_party_level() -> void:
+	var args := PackedStringArray(["--maze1", "--level=20"])
+	assert_eq(DevStart.level_from_args(args), 20)
+	assert_eq(DevStart.level_from_args(PackedStringArray(["--maze1"])), 0)
+	var hero := Battler.new(HERO_STATS)
+	_start().apply_party([hero] as Array[Battler], Inventory.new(), 20)
+	assert_eq(hero.level, 20)
+	assert_eq(hero.hp, hero.max_hp())

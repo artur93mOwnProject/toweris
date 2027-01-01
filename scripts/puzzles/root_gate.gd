@@ -12,6 +12,7 @@ const STAGGER := 0.06  ## opóźnienie kolejnej kępy
 
 ## Po tej fladze korzenie odpuszczają na stałe (np. pokonany Stary Odyniec); pusta = nigdy.
 @export var calm_flag := ""
+@export var shows_calm := false  ## kamera pokazuje otwarcie także po `calm_flag` (zagadka daleko od korzeni)
 
 var _open := false
 var _clumps: Array[Sprite2D] = []
@@ -80,7 +81,7 @@ func _refresh() -> void:
 
 ## Czy kamera ma pokazać otwarcie; otwarte na stałe po zdarzeniu fabularnym nie potrzebuje pokazu.
 func _shows_opening() -> bool:
-	return not _is_calm()
+	return shows_calm or not _is_calm()
 
 
 func _is_someone_inside() -> bool:

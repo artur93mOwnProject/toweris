@@ -65,6 +65,7 @@ func _initialize() -> void:
 	map.add_remark("CallHint", Rect2i(20, 34, 1, 1), "maze_call_hint", "maze1_wait_south")
 	map.add_remark("CreviceHint", Rect2i(9, 25, 8, 8), "maze_crevice_hint", "", "maze1_spring")
 	map.add_remark("PodHint", Rect2i(39, 22, 9, 3), "maze_pod_hint", "", "maze1_seed")
+	map.add_remark("SeedDark", Rect2i(40, 21, 7, 4), "maze_seed_dark_1", "maze1_seed", "maze1_flower")
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
 	map.add_monsters(MONSTERS)
 	map.add_puzzle_views()

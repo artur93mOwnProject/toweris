@@ -145,6 +145,9 @@ func _step(direction: Vector2i) -> void:
 	cell += direction  # zajmuje kratkę od razu, żeby nikt inny na nią nie wszedł
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "position", Grid.to_position(cell), step_time)
+	var shift := Doorway.shift_on_map(get_tree(), cell, direction.x == 0)
+	for part: Node2D in [_sprite, get_node("Shadow") as Node2D]:
+		tween.tween_property(part, "position:x", float(shift), step_time)
 	tween.tween_method(func(progress: float) -> void:
 		_sprite.texture = frames.get_frame_texture(Hero.WALK + Hero.DIRECTION_NAMES[facing], _walk.frame_at(progress)), 0.0, 1.0, step_time)
 	await tween.finished

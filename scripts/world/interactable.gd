@@ -10,6 +10,8 @@ extends MapObject
 ## Dodatkowe kratki (względem postaci), z których też da się z nią rozmawiać, choć ich nie zajmuje:
 ## np. sklepikarz za ladą, do którego bohater mówi nad blatem.
 @export var reach_cells: Array[Vector2i] = []
+## Tylko od przodu (np. dzwon): bohater musi stać pod obiektem i patrzeć w górę.
+@export var front_only := false
 ## Flaga ustawiana, gdy rozmowa „kończy” obiekt (np. kloc porąbany); obiekt wtedy znika z mapy,
 ## także przy ponownym wejściu na mapę. Pusta = obiekt zostaje na zawsze.
 @export var done_flag := ""
@@ -36,6 +38,11 @@ func _ready() -> void:
 ## Czy bohater patrzący na kratkę `c` zwraca się do tej postaci (jej kratki albo kratki zasięgu, np. lada).
 func addressed_at(c: Vector2i) -> bool:
 	return blocks(c) or reach_cells.has(c - cell)
+
+
+## Czy z tej strony można się zwrócić do obiektu; `facing` = kierunek patrzenia bohatera.
+func accepts(facing: Vector2i) -> bool:
+	return not front_only or facing == Vector2i.UP
 
 
 ## Strażnik, jeśli jeszcze pilnuje obiektu; inaczej null.

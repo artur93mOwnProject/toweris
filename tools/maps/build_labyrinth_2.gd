@@ -36,7 +36,7 @@ const TUNNELS := [
 	[ALCOVE, Vector2i(76, 28)], [Vector2i(76, 18), Vector2i(46, 18)], [WAY_ON, Vector2i(46, -4)],
 	[WAY_ON, HUB], [EAST, NOOK],
 ]
-const BRIDGE := Rect2i(59, 18, 3, 2)
+const BRIDGE := Rect2i(59, 17, 3, 3)  ## cała szerokość korytarza, więc most leży na jego środku
 const CAMP := Vector2i(39, 60)
 ## Para w kłopocie: Goro leży za korzeniem, Moku stoi obok. Są tu, póki bohater nie dojdzie do drzwi Drzewa.
 const PAIR_PLACE := Rect2i(71, 60, 10, 5)
@@ -75,6 +75,7 @@ func _initialize() -> void:
 	map.add_flower("LightFlower", Vector2i(62, 26), "maze2_flower")
 	map.add_river("SeedRiver", Vector2i(59, 18), Vector2i(61, 18), BRIDGE, "maze2_seed")
 	map.add_side_seed("SeedPod", BRIDGE, Vector2i.LEFT, "maze2_seed")
+	map.add_remark("SeedDark", Rect2i(62, 16, 5, 5), "maze_seed_dark_2", "maze2_seed", "maze2_flower")
 
 	map.add_shut_roots("RootsShortcut", Vector2i(46, 28), Vector2i.RIGHT, "maze2_shortcut")
 	map.place("labyrinth/root_lever", "ShortcutLever", Vector2i(43, 19), {"flag": "maze2_shortcut"})

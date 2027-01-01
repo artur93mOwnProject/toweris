@@ -16,6 +16,7 @@ region = Rect2(192, 0, 96, 96)
 script = ExtResource("1_obj")
 footprint = Rect2i(-2, 0, 6, 1)
 talk = ExtResource("3_talk")
+front_only = true
 
 [node name="Shadow" type="Node2D" parent="."]
 position = Vector2(8, 6)

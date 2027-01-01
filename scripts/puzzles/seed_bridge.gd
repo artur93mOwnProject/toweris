@@ -97,7 +97,7 @@ func _unroll(share: float) -> void:
 
 
 func _goes_sideways() -> bool:
-	return bridge.size.x > bridge.size.y
+	return bridge.size.x >= bridge.size.y  # kwadrat 3×3 to most w bok przez cały korytarz
 
 
 func _add_sprite(layer: Node2D, texture: Texture2D, middle: Vector2) -> Sprite2D:

@@ -114,10 +114,19 @@ def _wall(canvas: Canvas, ring: np.ndarray, half: np.ndarray, cx: int, cy: int) 
         canvas.stamp(gate, cx, cy + CITY_RADIUS[1] + 3)
 
 
+def _arch_only(gate: np.ndarray) -> np.ndarray:
+    """Brama bez pnia dookoła: łuk z futryną i kępki u progu, resztę ściany daje sam korzeń."""
+    y, x = np.mgrid[0:gate.shape[0], 0:gate.shape[1]]
+    arch = (np.hypot((x - 23.5) / 14.5, (y - 25) / 16) < 1) | ((np.abs(x - 23.5) < 14.5) & (y >= 25))
+    part = gate.copy()
+    part[~(arch | (y >= 39))] = 0
+    return part
+
+
 def camp(canvas: Canvas) -> None:
     """Obóz kandydatów po drugiej stronie korzenia i brama, którą się tu wychodzi."""
     gate = np.array(Image.open(OBJECTS / "world/root_gate.png").convert("RGBA")).astype(int)
-    _put(canvas, gate, 107.0 * TILE, 87.2 * TILE)
+    _put(canvas, _arch_only(gate), 105.3 * TILE, 87.2 * TILE, 1)  # sam otwór, w ścianie korzenia
     for name, x, foot in (("tent_blue", 111.2, 85.6), ("tent_sand", 114.0, 86.6), ("tent_blue", 113.4, 89.4)):
         _put(canvas, shrink(OBJECTS / f"camp/{name}.png", 3.6), x * TILE, foot * TILE)
     fire = drawn(["..y..", ".yo..", ".oyo.", "ooyro", "bbbbb"], {"y": "ffe27a", "o": "f59a3a", "r": "d8402f", "b": "5a3a28"})

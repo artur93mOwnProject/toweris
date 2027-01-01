@@ -5,6 +5,7 @@ extends RefCounted
 ## `can_walk`: (kratka) -> bool, jak zawsze przy szukaniu drogi; zapora trzymana tylko przez niego liczy się jako zamknięta.
 
 enum Order { FOLLOW, STAY }
+enum Hint { NONE, STAY, CALL }  ## co teraz zrobi klawisz akcji przy płytach
 
 const FAR := 10  ## dalej (kroki) towarzysz nie biegnie, tylko staje od razu przy bohaterze
 const NEAR := 3  ## tak blisko (kratki) towarzysz jest „razem z bohaterem”, choć jeszcze dobiega
@@ -56,6 +57,16 @@ func recall(hero_cell: Vector2i, can_walk: Callable) -> bool:
 	order = Order.FOLLOW
 	_trail = path
 	return true
+
+
+## Podpowiedź przy płytach: przed płytą klawisz akcji wysyła na nią towarzysza albo go stamtąd woła,
+## a stojąc na płycie, w pustą stronę, woła go z jego posterunku. `plates`: kratki płyt.
+func hint(hero_cell: Vector2i, ahead: Vector2i, plates: Array) -> Hint:
+	if plates.has(ahead):
+		return Hint.CALL if order == Order.STAY and post == ahead else Hint.STAY
+	if plates.has(hero_cell) and order == Order.STAY and post != hero_cell:
+		return Hint.CALL
+	return Hint.NONE
 
 
 ## Bohater znalazł się dalej niż o krok (scenka): towarzysz dochodzi, jeśli to blisko.

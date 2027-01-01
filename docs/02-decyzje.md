@@ -488,5 +488,20 @@ Projektant: w przejściu po Kohaku, przed Wakabą, czegoś brakuje; dodać aktyw
 - [?] **Herbaciarnia:** sklepik (mikstura 10, kamień 3) i darmowa ławka do odpoczynku. Herbaciarka pamięta mężczyznę z Liściem i w tym samym szalu: zamówił dwie czarki, wypił jedną, szedł z kimś w kapturze. Drugą czarkę „wypije się w drodze powrotnej”. Czarka do dziś czeka.
 - [?] **Dawny kandydat:** w południe zrobiło się ciemno, a gdy się ocknął, jego kwiatu nie było. Nie widział nikogo. Radzi chodzić parami.
 - [?] **Ogłoszenie Gildii:** podróżować w towarzystwie, nie spać przy drodze, utratę kwiatu zgłaszać w siedzibie.
-- [?] **Schowek latarnika** (nieobowiązkowy): latarnia i trzy bursztynowe lustra, wskazówka na słupku; nagroda 30 zł i skórzana czapka, a herbaciarka potem o tym mówi.
+- [?] **Schowek latarnika** (nieobowiązkowy): cztery latarnie przy drodze zapalane w kolejności z rymowanki na słupku (zła gasi wszystkie); nagroda 30 zł i skórzana czapka, a herbaciarka potem o tym mówi.
 - [?] **Do dogadania:** kim był towarzysz ojca; czy kwiat dawnego kandydata i czarka wracają w dalszych rozdziałach.
+
+## 2027-01-01 (uwagi projektanta po przejściu traktu)
+Zasady od projektanta:
+- **Postać jest w jednym miejscu.** Kto spotkał bohatera dalej w grze, nie stoi już we wcześniejszym miejscu (Higan znika z Kohaku od obozu).
+- **Wejścia i wyjścia na środku:** nikt nie przechodzi połową ciała przez futrynę.
+- **Budynek z drzwiami** ma wnętrze albo napis, że jest zamknięty.
+- **Skrzynia po zabraniu** stoi otwarta.
+- **Tej samej zagadki nie powtarzamy** (lustra zostają w słonecznych ruinach i w sercu korzenia w sztolni, której uczą).
+- **Dzwon tylko od przodu.**
+Propozycje AI: [?] latarnie w kolejności na trakcie zamiast luster; [?] herbaciarnia zamknięta kartką (herbatę podają na dworze).
+
+### Labirynt: czytelność zagadek (uwagi projektanta po przejściu)
+- Przy płytach korzeniowych napis nad bohaterem mówi, co zrobi klawisz akcji („stań tu” / „zawołaj Asebiego”) [?].
+- Gdy nasiono leży w soku, a most nie rośnie (brak światła), Asebi mówi, co zrobić; w labiryncie 3 osobno o zalanym kwiecie i szczelinie, a żyłka soku łączy szczelinę z sadzawką [?].
+- Most w bok leży na całej szerokości korytarza, żeby nie wchodził na ścianę.

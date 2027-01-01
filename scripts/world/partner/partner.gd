@@ -51,6 +51,7 @@ func _ready() -> void:
 	_hero.interacted.connect(_on_hero_interacted)
 	_take_place(saved)
 	set_process(true)
+	get_parent().add_child(PlateHint.new(self, _hero), true)
 
 
 ## Towarzysz na mapie `map`; null, gdy go tam nie ma.

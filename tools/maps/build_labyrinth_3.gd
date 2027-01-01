@@ -25,7 +25,7 @@ const ROOMS := [
 const TUNNELS := [
 	[HALL, Vector2i(32, 77)], [HALL, MIDDLE], [MIDDLE, ISLAND], [MIDDLE, HEART], [HEART, Vector2i(32, -4)],
 ]
-const BRIDGE := Rect2i(49, 40, 3, 2)
+const BRIDGE := Rect2i(49, 40, 3, 3)  ## cała szerokość korytarza, więc most leży na jego środku
 const CAMP := Vector2i(21, 44)
 ## Miejsce scenki z Toriką i arena walki ze strażnikiem.
 const SCENE_PLACE := Rect2i(27, 58, 11, 7)
@@ -61,7 +61,8 @@ func _initialize() -> void:
 	map.keep_open("Miejsce na scenkę", SCENE_PLACE)
 	map.keep_open("Komora strażnika", HEART_PLACE)
 
-	map.add_crevice("Crevice", Vector2i(19, 40), Vector2i(20, 28), "maze3_spring")
+	var crack := map.add_crevice("Crevice", Vector2i(19, 40), Vector2i(20, 28), "maze3_spring")
+	map.add_vein("CreviceVein", crack, Vector2i(40, 37), {"lit_flag": "maze3_spring"})
 	map.add_sap_pool("SapPool", Rect2i(41, 36, 4, 3), "maze3_spring")
 	map.add_flower("LightFlower", Vector2i(43, 37), "maze3_flower")
 	map.add_river("SeedRiver", Vector2i(49, 41), Vector2i(51, 41), BRIDGE, "maze3_seed")
@@ -72,6 +73,8 @@ func _initialize() -> void:
 	map.add_plate("PlateEast", Vector2i(61, 41), "maze3_heart", "maze3_wait_east", Vector2i(33, 30))
 	map.add_shut_roots("RootsDoor", Vector2i(32, 4), Vector2i.RIGHT, GUARDIAN_FLAG)
 
+	map.add_remark("SeedSap", Rect2i(40, 39, 9, 4), "maze_seed_sap", "maze3_seed", "maze3_spring")
+	map.add_remark("SeedDrained", Rect2i(38, 35, 11, 8), "maze_seed_drained", "maze3_spring", "maze3_flower")
 	map.add_remark("BothHint", Rect2i(29, 32, 7, 4), "maze_both_hint", "", "maze3_heart_open")
 	map.add_checked(CaveLevel.OBJ + "hollow/rest_camp.tscn", CAMP)
 	map.add_monsters(MONSTERS)

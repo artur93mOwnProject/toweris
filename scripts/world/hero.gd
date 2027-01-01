@@ -91,6 +91,9 @@ func _process(_delta: float) -> void:
 func place_at(c: Vector2i, lift := 0) -> void:
 	cell = c
 	position = Grid.to_position(c) + Vector2.UP * lift
+	var shift := Doorway.shift_on_map(get_tree(), c) if is_inside_tree() else 0
+	_sprite.position.x = shift
+	_shadow.position.x = shift
 
 
 ## Zapomina wciśnięte kierunki: bohater nie idzie dalej sam (po walce, dialogu, przejściu).
@@ -216,6 +219,9 @@ func _move_tween(lift := 0) -> Tween:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "position", Grid.to_position(cell) + Vector2.UP * lift, _duration)
 	tween.tween_method(_show_walk_frame, 0.0, 1.0, _duration)
+	var shift := Doorway.shift_on_map(get_tree(), cell, facing.x == 0)
+	for part: Node2D in [_sprite, _shadow]:
+		tween.tween_property(part, "position:x", float(shift), _duration)
 	return tween
 
 

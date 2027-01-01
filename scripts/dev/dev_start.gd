@@ -7,6 +7,7 @@ extends Resource
 
 const DIR := "res://data/dev_starts/"
 const ARG_PREFIX := "--"
+const LEVEL_ARG := "--level="  ## `-- --maze1 --level=20`: poziom drużyny do szybkiego sprawdzania
 
 @export_file("*.tscn") var map := ""
 @export var spawn := Vector2i.ZERO  ## kratka bohatera na mapie
@@ -29,6 +30,14 @@ static func from_args(args: PackedStringArray) -> DevStart:
 	return null
 
 
+## Poziom drużyny z argumentu `--level=N`; 0 = bez zmiany (poziom wynika z PD startu).
+static func level_from_args(args: PackedStringArray) -> int:
+	for arg in args:
+		if arg.begins_with(LEVEL_ARG):
+			return maxi(arg.trim_prefix(LEVEL_ARG).to_int(), 0)
+	return 0
+
+
 ## Ścieżki zasobów, o które mogą prosić argumenty (bez sprawdzania, czy istnieją).
 static func paths_for(args: PackedStringArray) -> Array[String]:
 	var result: Array[String] = []
@@ -49,14 +58,15 @@ func apply_story(set_flag: Callable, inventory: Inventory) -> void:
 
 
 ## Drużyna po wejściu na mapę (tworzy ją mapa): PD dla wszystkich, broń z plecaka i umiejętności dla bohatera.
-func apply_party(party: Array[Battler], inventory: Inventory) -> void:
+func apply_party(party: Array[Battler], inventory: Inventory, level := 0) -> void:
 	if party.is_empty():
 		return
 	var hero := party[0]
 	for item in equip:
 		hero.equipment.equip(item, inventory)
-	if xp > 0:
-		for member in party:
-			member.gain_xp(xp)
+	for member in party:
+		var wanted := maxi(xp, Battler.xp_for_level(level) - member.xp if level > 0 else 0)
+		if wanted > 0:
+			member.gain_xp(wanted)
 	for skill in skills:
 		hero.learn(skill)

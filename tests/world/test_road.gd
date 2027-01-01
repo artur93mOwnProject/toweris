@@ -77,16 +77,22 @@ func test_people_and_things_can_be_reached() -> void:
 	map.free()
 
 
-func test_lamplighter_stash_needs_the_mirrors() -> void:
-	var puzzle := CavePuzzle.new(ROAD)
-	var chest: Vector2i = puzzle.things["RoadChest"]
-	assert_true(puzzle.off_floor.is_empty(), "w ścianie: %s" % [puzzle.off_floor])
-	assert_eq(puzzle.gates.size(), 1)
-	var graph := puzzle.explore()
-	assert_true(puzzle.reaches(graph.keys(), chest), "da się otworzyć")
-	assert_true(puzzle.moves_to(chest) >= 3, "latarnia i co najmniej dwa lustra")
-	assert_true(puzzle.dead_ends(graph).is_empty(), "nie można utknąć")
-	assert_true(puzzle.reaches([puzzle.state_at(puzzle.start, 0)], puzzle.things["ExitCapital"]), "schowek niczego nie blokuje")
+func test_lamplighter_stash_opens_with_four_lamps_in_order() -> void:
+	var map := (load(ROAD) as PackedScene).instantiate()
+	var roots := map.get_node("RoadRoots") as RootGate
+	var collision := MapCollision.new(map)
+	for step in 4:
+		var post := map.get_node("RoadPost%d" % step) as OrderLamp
+		assert_eq(post.step, step)
+		assert_eq(post.count, 4)
+		assert_eq(roots.calm_flag, LampOrder.new(post.prefix, post.count).solved_flag(), "komplet otwiera schowek")
+		var cell := Grid.to_cell(post.position)
+		var open := MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable)
+		assert_true(MapReach.DIRECTIONS.any(func(d: Vector2i) -> bool: return open.has(cell + d)), "dojście do latarni %d" % step)
+	var chest := Grid.to_cell((map.get_node("RoadChest") as Node2D).position)
+	assert_false(MapReach.reachable(collision.hero_cell, collision.bounds, collision.is_walkable).has(chest + Vector2i.DOWN),
+			"schowek zamknięty korzeniami")
+	map.free()
 
 
 func test_every_fight_is_optional_and_off_the_road() -> void:
