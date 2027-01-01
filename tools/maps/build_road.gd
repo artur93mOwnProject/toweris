@@ -68,9 +68,9 @@ const MONSTERS_DIR := "res://scenes/monsters/"
 const WANDER := 2  ## małe, żeby nie wchodziły na drogę: każdą walkę da się ominąć
 ## [scena, nazwa, kratka, towarzysze].
 const MONSTERS := [
-	["boar", "RoadBoar", Vector2i(12, 21), []],
-	["mushroom", "RoadMushroom", Vector2i(28, 22), ["slime"]],
-	["wolf", "RoadWolf", Vector2i(51, 22), []],
+	["boar", "RoadBoar", Vector2i(12, 19), []],
+	["mushroom", "RoadMushroom", Vector2i(28, 21), ["slime"]],
+	["wolf", "RoadWolf", Vector2i(51, 21), []],
 ]
 const SHRUB_CHANCE := 0.04
 const DECORATION_CHANCE := 0.09
