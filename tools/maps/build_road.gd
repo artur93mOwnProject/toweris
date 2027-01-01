@@ -23,7 +23,7 @@ const TEA_PLAZA := Vector2i(23, 12)
 const TEA_PLAZA_RADIUS := Vector2i(5, 3)
 ## Skały na północy; ta na wschodzie ma wnękę ze schowkiem latarnika.
 const HILLS := [
-	[[Vector2(8, 0), Vector2(11, 6)], [Vector2(22, -2), Vector2(9, 6)], [Vector2(35, 0), Vector2(8, 7)], [Vector2(50, 1), Vector2(11, 8)]],
+	[[Vector2(8, 0), Vector2(11, 6)], [Vector2(22, -2), Vector2(9, 6)], [Vector2(35, 0), Vector2(8, 7)], [Vector2(50, 1), Vector2(12, 11)]],
 	[[Vector2(5, -1), Vector2(5, 4)], [Vector2(57, -1), Vector2(6, 5)]],
 ]
 const WOODS := [
@@ -34,7 +34,7 @@ const NICHE := 50  ## kolumna wnęki
 const GATE_ROW := 8
 ## Wolna wnęka z dojściem i kratki, którymi biegnie promień.
 const CLEAR: Array[Rect2i] = [
-	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(NICHE - 2, 4, 5, 2), Rect2i(42, 11, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
+	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(42, 12, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
 ]
 const HIGAN := "res://scenes/world/npcs/road_higan.tscn"
 const MEETING_COLUMN := 47  ## tu dogania bohatera Higan
@@ -57,6 +57,12 @@ const TEA_OBJECTS := [
 const PEOPLE := [
 	["road_tea_woman", [Vector2i(24, 11)], [Vector2i.DOWN, Vector2i.DOWN, Vector2i.LEFT]],
 	["road_bloomless", [Vector2i(35, 14)], [Vector2i.DOWN, Vector2i.LEFT]],
+]
+## Schowek latarnika: latarnia sygnałowa i trzy bursztynowe lustra prowadzą światło do korzeni przy wnęce.
+const LAMP := Vector2i(38, 22)
+const STONE := Vector2i(36, 22)  ## słupek z rymowanką latarnika
+const MIRRORS := [  # [nazwa, kratka, czy na początku stoi jak „/”]
+	["MirrorGrass", Vector2i(44, 22), false], ["MirrorRoad", Vector2i(44, 13), true], ["MirrorRocks", Vector2i(NICHE, 13), false],
 ]
 const SHRUB_CHANCE := 0.04
 const DECORATION_CHANCE := 0.09
@@ -86,6 +92,7 @@ func _initialize() -> void:
 	map.add_object(OBJ + "road_sign_east.tscn", SIGN_EAST)
 	for walker: Array in PEOPLE + WALKERS:
 		map.add_person([walker[0], walker[1], walker[2], "", ""])
+	_add_puzzle(map)
 	map.fill_woods(map.blobs(WOODS, noise))
 	map.seal_border(1)
 	map.hang_vines(0.2)
@@ -98,6 +105,7 @@ func _initialize() -> void:
 	var start := MapBuilder.arrival_cell(west, Vector2i.LEFT)
 	map.report_leaks(start, [west, east] as Array[Rect2i])
 	print("Przybycie z obozu: ", start, " (", west, "), z Wakaby (test): ", MapBuilder.arrival_cell(east, Vector2i.RIGHT), " (", east, ")")
+	map.add_puzzle_views(false)
 	map.add_ambience(true)
 	StoryNodes.add_road_meeting(map.root, {spot = Vector2i(MEETING_COLUMN, 0), sets_flag = MET_FLAG, walker = load(HIGAN),
 			entry = HIGAN_ENTRY, way_out = HIGAN_WAY_OUT, dialogue = "capital_arrival", meeting = "capital_meeting",
@@ -106,3 +114,24 @@ func _initialize() -> void:
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()
+
+
+func _add_puzzle(map: HillMapBuilder) -> void:
+	map.add_object(OBJ + "road_stone.tscn", STONE)
+	_place(map, "hollow/ember_lamp", "RoadLamp", LAMP, {"lit_flag": "road_lamp", "beam": Vector2i.RIGHT})
+	for mirror: Array in MIRRORS:
+		_place(map, "hollow/amber_mirror", mirror[0], mirror[1],
+				{"flag": "road_" + (mirror[0] as String).to_snake_case(), "starts_slash": mirror[2]})
+	_place(map, "hollow/root_gate", "RoadRoots", Vector2i(NICHE - 2, GATE_ROW),
+			{"footprint": Rect2i(0, 0, 5, 1), "calm_flag": "road_stash_taken"})
+	_place(map, "ruins/ruins_chest", "RoadChest", Vector2i(NICHE, 4), {"talk": load("res://data/talks/road_chest.tres")})
+	map.reserve(Rect2i(NICHE - 1, 4, 3, 7))
+	map.reserve(Rect2i(LAMP.x, LAMP.y, MIRRORS[0][1].x - LAMP.x, 1))
+	map.reserve(Rect2i(MIRRORS[1][1].x, MIRRORS[1][1].y, NICHE - MIRRORS[1][1].x, 1))
+
+
+func _place(map: HillMapBuilder, scene: String, node_name: String, c: Vector2i, values: Dictionary) -> void:
+	var node := map.add_object(OBJ + scene + ".tscn", c)
+	node.name = node_name
+	for key: String in values:
+		node.set(key, values[key])

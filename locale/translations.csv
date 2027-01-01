@@ -1278,3 +1278,8 @@ ROAD_NOTICE_2,Anyone who has lost a bloom on the way should report it at the Gui
 ROAD_NOTICE_3,So it has happened often enough to print a notice.,"Czyli zdarzało się to na tyle często, że drukują ogłoszenia."
 NAME_TEA_WOMAN,"Tea Woman","Herbaciarka"
 NAME_BLOOMLESS,"Former Candidate","Dawny kandydat"
+ROAD_STONE_1,"Scratched into the post: East along the grass, north at the amber. East once more, and north to my door.","Wyryte na słupku: Na wschód przez trawę, przy bursztynie na północ. Jeszcze raz na wschód i na północ, do moich drzwi."
+ROAD_STONE_2,"A lamp, three amber mirrors and roots over a hole in the rocks. I can guess whose door.","Latarnia, trzy bursztynowe lustra i korzenie na dziurze w skale. Zgaduję, czyje to drzwi."
+ROAD_CHEST_1,A lamplighter's chest! A few coins and a cap that still fits.,"Skrzynka latarnika! Trochę monet i czapka, która dalej pasuje."
+ROAD_CHEST_2,"There's a slip inside: ""For whoever read the post first.""","W środku karteczka: ""Dla tego, kto najpierw przeczytał słupek""."
+ROAD_CHEST_EMPTY_1,The chest is empty. I'll leave the lamp for the next one.,Skrzynka jest pusta. Latarnię zostawiam następnym.

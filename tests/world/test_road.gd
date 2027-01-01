@@ -77,6 +77,18 @@ func test_people_and_things_can_be_reached() -> void:
 	map.free()
 
 
+func test_lamplighter_stash_needs_the_mirrors() -> void:
+	var puzzle := CavePuzzle.new(ROAD)
+	var chest: Vector2i = puzzle.things["RoadChest"]
+	assert_true(puzzle.off_floor.is_empty(), "w ścianie: %s" % [puzzle.off_floor])
+	assert_eq(puzzle.gates.size(), 1)
+	var graph := puzzle.explore()
+	assert_true(puzzle.reaches(graph.keys(), chest), "da się otworzyć")
+	assert_true(puzzle.moves_to(chest) >= 3, "latarnia i co najmniej dwa lustra")
+	assert_true(puzzle.dead_ends(graph).is_empty(), "nie można utknąć")
+	assert_true(puzzle.reaches([puzzle.state_at(puzzle.start, 0)], puzzle.things["ExitCapital"]), "schowek niczego nie blokuje")
+
+
 func _pick(talk: Talk) -> TalkRule:
 	return talk.pick(TalkContext.new(_has))
 
