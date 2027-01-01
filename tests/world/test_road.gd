@@ -89,6 +89,35 @@ func test_lamplighter_stash_needs_the_mirrors() -> void:
 	assert_true(puzzle.reaches([puzzle.state_at(puzzle.start, 0)], puzzle.things["ExitCapital"]), "schowek niczego nie blokuje")
 
 
+func test_every_fight_is_optional_and_off_the_road() -> void:
+	var map := (load(ROAD) as PackedScene).instantiate()
+	var near := {}  # kratki, na które potwory mogą wejść albo tuż przy nich
+	var xp := 0
+	var monsters := 0
+	for node in map.get_children():
+		if not node is Monster:
+			continue
+		monsters += 1
+		assert_false(node.defeat_flag.is_empty(), "%s wraca po walce" % node.name)
+		var home := Grid.to_cell(node.position)
+		var reach: int = node.wander_radius + 1
+		for y in range(-reach, reach + 1):
+			for x in range(-reach, reach + 1):
+				near[home + Vector2i(x, y)] = true
+		xp += node.stats.xp_reward
+		for companion: PackedScene in node.companions:
+			var other := companion.instantiate() as Monster
+			xp += other.stats.xp_reward
+			other.free()
+	assert_eq(monsters, 3)
+	assert_true(xp < 30, "nie zmienia balansu Wakaby: %d PD" % xp)
+	var collision := MapCollision.new(map)
+	var safe := func(c: Vector2i) -> bool: return collision.is_walkable(c) and not near.has(c)
+	var lane := MapReach.reachable(collision.hero_cell, collision.bounds, safe)
+	assert_true(lane.has(Grid.to_cell((map.get_node("ExitCapital") as Node2D).position)), "do Wakaby bez walki")
+	map.free()
+
+
 func _pick(talk: Talk) -> TalkRule:
 	return talk.pick(TalkContext.new(_has))
 

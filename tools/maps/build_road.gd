@@ -64,6 +64,14 @@ const STONE := Vector2i(36, 22)  ## słupek z rymowanką latarnika
 const MIRRORS := [  # [nazwa, kratka, czy na początku stoi jak „/”]
 	["MirrorGrass", Vector2i(44, 22), false], ["MirrorRoad", Vector2i(44, 13), true], ["MirrorRocks", Vector2i(NICHE, 13), false],
 ]
+const MONSTERS_DIR := "res://scenes/monsters/"
+const WANDER := 2  ## małe, żeby nie wchodziły na drogę: każdą walkę da się ominąć
+## [scena, nazwa, kratka, towarzysze].
+const MONSTERS := [
+	["boar", "RoadBoar", Vector2i(12, 23), []],
+	["mushroom", "RoadMushroom", Vector2i(28, 22), ["slime"]],
+	["wolf", "RoadWolf", Vector2i(51, 22), []],
+]
 const SHRUB_CHANCE := 0.04
 const DECORATION_CHANCE := 0.09
 
@@ -105,6 +113,7 @@ func _initialize() -> void:
 	var start := MapBuilder.arrival_cell(west, Vector2i.LEFT)
 	map.report_leaks(start, [west, east] as Array[Rect2i])
 	print("Przybycie z obozu: ", start, " (", west, "), z Wakaby (test): ", MapBuilder.arrival_cell(east, Vector2i.RIGHT), " (", east, ")")
+	_add_monsters(map)
 	map.add_puzzle_views(false)
 	map.add_ambience(true)
 	StoryNodes.add_road_meeting(map.root, {spot = Vector2i(MEETING_COLUMN, 0), sets_flag = MET_FLAG, walker = load(HIGAN),
@@ -114,6 +123,18 @@ func _initialize() -> void:
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()
+
+
+## Potwory z boku drogi; każdy znika po pierwszej wygranej.
+func _add_monsters(map: HillMapBuilder) -> void:
+	for entry: Array in MONSTERS:
+		var monster := map.add_monster(MONSTERS_DIR + (entry[0] as String) + ".tscn", entry[1], entry[2])
+		monster.set("wander_radius", WANDER)
+		monster.set("defeat_flag", (entry[1] as String).to_snake_case() + "_defeated")
+		var companions: Array[PackedScene] = []
+		for companion: String in entry[3]:
+			companions.append(load(MONSTERS_DIR + companion + ".tscn"))
+		monster.set("companions", companions)
 
 
 func _add_puzzle(map: HillMapBuilder) -> void:
