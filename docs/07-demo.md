@@ -3,8 +3,8 @@
 Zakres: od nowej gry do licencji Cruxera, potem „Koniec dema” i napisy. [?]
 
 ## Zrobione
-- [x] Cała fabuła od intra do końca rozdziału, połączona (droga z obozu prowadzi do Wakaby).
-- [x] Testy, przejścia w grze po kawałkach, zapis i „Kontynuuj”, przegrane walki.
+- [x] Cała fabuła od intra do końca rozdziału, z traktem między obozem a Wakabą [?]. Automat przeszedł od „Nowa gra” do napisów, a po dodaniu traktu od obozu do końca.
+- [x] Testy 925/925, zapis i „Kontynuuj”, przegrane walki, oba warianty pary w labiryncie i trzy wybory przy Liściu.
 - [x] Paczki Windows, macOS i Linux (`sh tools/export_demo.sh`, katalog `build/`); wersja na Maca startuje.
 - [x] Szkic strony i zrzuty w `docs/itch/`.
 
@@ -24,3 +24,11 @@ Zakres: od nowej gry do licencji Cruxera, potem „Koniec dema” i napisy. [?]
 - Grafiki tymczasowe: `art/TODO.md`.
 - [x] Stara scenka w stolicy usunięta: jej kwestie `CAPITAL_*` grają teraz na trakcie do Wakaby (`scripts/world/road_meeting.gd`).
 - Czas przejścia całego dema nie był mierzony.
+
+## Balans do Twojej oceny (nic nie zmienione)
+- Kandydat z młotem: automat na 5. poziomie przegrał 5 razy i wygrał dopiero na 7 (częściowo dlatego, że źle reaguje na zapowiedziany cios).
+- Trzy nietoperze w drugiej sztolni potrafią zabić bohatera 4. poziomu; po przegranej wraca do autozapisu i traci część zagadki.
+- Trakt daje najwyżej 29 PD, więc do Wakaby nadal wchodzi się na 5. poziomie.
+
+## Poniedziałek: grafiki (PixelLab)
+`art/TODO.md`, w tym punkt 13 (trakt).
