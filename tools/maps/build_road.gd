@@ -36,6 +36,19 @@ const GATE_ROW := 8
 const CLEAR: Array[Rect2i] = [
 	Rect2i(NICHE - 1, 4, 3, 7), Rect2i(NICHE - 2, 4, 5, 2), Rect2i(42, 11, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
 ]
+const HIGAN := "res://scenes/world/npcs/road_higan.tscn"
+const MEETING_COLUMN := 47  ## tu dogania bohatera Higan
+const HIGAN_ENTRY := Vector2i(39, 16)
+const HIGAN_WAY_OUT := Vector2i(58, 15)
+const MET_FLAG := "higan_met_road"
+const CITY_SPOT := Vector2i(56, 15)  ## tu widać już dachy stolicy
+const SIGN_EAST := Vector2i(54, 12)
+## Kandydaci w drodze do stolicy: [scena, przystanki, spojrzenia].
+const WALKERS := [
+	["road_walker_a", [Vector2i(50, 15), Vector2i(53, 15)], []],
+	["road_walker_b", [Vector2i(52, 13)], [Vector2i.RIGHT, Vector2i.DOWN]],
+	["road_walker_c", [Vector2i(57, 16), Vector2i(55, 16)], []],
+]
 const SHRUB_CHANCE := 0.04
 const DECORATION_CHANCE := 0.09
 
@@ -59,6 +72,9 @@ func _initialize() -> void:
 	map.paint_ground()
 	var west := map.edge_area(Vector2i.LEFT)
 	var east := map.edge_area(Vector2i.RIGHT)
+	map.add_object(OBJ + "road_sign_east.tscn", SIGN_EAST)
+	for walker: Array in WALKERS:
+		map.add_person([walker[0], walker[1], walker[2], "", ""])
 	map.fill_woods(map.blobs(WOODS, noise))
 	map.seal_border(1)
 	map.hang_vines(0.2)
@@ -72,6 +88,10 @@ func _initialize() -> void:
 	map.report_leaks(start, [west, east] as Array[Rect2i])
 	print("Przybycie z obozu: ", start, " (", west, "), z Wakaby (test): ", MapBuilder.arrival_cell(east, Vector2i.RIGHT), " (", east, ")")
 	map.add_ambience(true)
+	StoryNodes.add_road_meeting(map.root, {spot = Vector2i(MEETING_COLUMN, 0), sets_flag = MET_FLAG, walker = load(HIGAN),
+			entry = HIGAN_ENTRY, way_out = HIGAN_WAY_OUT, dialogue = "capital_arrival", meeting = "capital_meeting",
+			vein = "capital_vein", farewell = "capital_farewell"})
+	StoryNodes.add_approach(map.root, CITY_SPOT, 2, "road_city", "", MET_FLAG, "road_city_seen")
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()

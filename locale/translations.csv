@@ -1248,3 +1248,6 @@ HERO_HINT_CARD_PARTY,Left/Right: hero   {accept}: Cruxer Card   {cancel}: close,
 ITEM_LEAF,Hanataka Leaf,Liść Hanataki
 MAZE_ROOT_CUT_1,The root has been cut clean through. The Guild got here in time.,Korzeń przecięty równo na pół. Gildia zdążyła tu dotrzeć.
 MAP_ROAD,"Wakaba Road","Trakt do Wakaby"
+ROAD_SIGN_EAST_1,East: Wakaba. Candidates register at the square.,Na wschód: Wakaba. Kandydaci zapisują się na placu.
+ROAD_CITY_1,Those roofs... That's Wakaba. The capital.,Te dachy... To Wakaba. Stolica.
+ROAD_CITY_2,"The exam is there. Once I go in, there's no turning back.","Tam jest egzamin. Jak wejdę, nie ma już odwrotu."

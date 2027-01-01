@@ -11,6 +11,7 @@ const RING_ENTRANCE := "res://scripts/world/ring/ring_entrance.gd"
 const PLACE_SWAP := "res://scripts/world/ring/place_swap.gd"
 const LOST_FRIEND := "res://scripts/world/maze/lost_friend.gd"
 const APPROACH := "res://scripts/world/maze/approach_moment.gd"
+const ROAD_MEETING := "res://scripts/world/road_meeting.gd"
 const DUO_MOMENT := "res://scripts/world/maze/duo_moment.gd"
 const SEND_OFF := "res://scripts/world/maze/send_off.gd"
 const DAWN := Color(1.0, 0.86, 0.8)  ## światło świtu
@@ -32,6 +33,14 @@ static func add_dawn(root: Node2D, from_flag: String, until_flag: String) -> voi
 static func add_walk_away(root: Node2D, spot: Vector2i, dialogue: String, sound: String, needs_flag: String, sets_flag: String, lead_time := 0.0) -> void:
 	_add(root, sets_flag.to_pascal_case(), WALK_AWAY,
 			{spot = spot, dialogue = load(DIALOGUE % dialogue), sound = sound, needs_flag = needs_flag, sets_flag = sets_flag, lead_time = lead_time})
+
+
+## Spotkanie na trakcie (RoadMeeting). `values`: pola węzła, w których dialogi są podane nazwą pliku.
+static func add_road_meeting(root: Node2D, values: Dictionary) -> void:
+	var ready := values.duplicate()
+	for key: String in ["dialogue", "meeting", "vein", "farewell"]:
+		ready[key] = load(DIALOGUE % values[key])
+	_add(root, "RoadMeeting", ROAD_MEETING, ready)
 
 
 ## Wspólne wyjście w rzędzie (LineUp) i wejście w tym samym rzędzie na następną mapę (RingEntrance).

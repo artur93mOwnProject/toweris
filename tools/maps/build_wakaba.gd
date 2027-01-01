@@ -4,7 +4,7 @@ extends SceneTree
 ## Pomysł miejsca: „młode liście”. Z masztu na placu rozchodzą się girlandy, jeden liść za każdego, kto zdał egzamin.
 ## Drzwi ma tylko budynek, do którego da się wejść; domy bez wnętrz stoją tyłem (make_wakaba.py).
 ## Wyjścia: drzwi Gildii = sala (build_guild.gd), zachód = droga do obozu (zamknięta: obóz nadal kończy demo).
-## Scenka stolicy z końca dema (build_capital.gd) to osobna scena; stąd tylko bruk i kandydaci.
+## Bruk i kandydaci pochodzą z tools/art/make_capital.py.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_wakaba.gd [-- --force], potem
 ## python3 tools/art/paint_places.py wakaba, --import i jeszcze raz generator (PlacePainting).

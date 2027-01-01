@@ -22,5 +22,5 @@ Zakres: od nowej gry do licencji Cruxera, potem „Koniec dema” i napisy. [?]
 - Stolicy prawie nie widać z pierwszej krainy na mapie świata; na pustkowiu ostre zielone łaty.
 - Zadania poboczne są tylko w Kohaku; w Wakabie ich nie ma.
 - Grafiki tymczasowe: `art/TODO.md`.
-- Nieużywana scenka w stolicy (`scenes/intro/capital.tscn`, `scripts/intro/capital_scene.gd`, klucze `CAPITAL_*`): usunąć albo wykorzystać.
+- [x] Stara scenka w stolicy usunięta: jej kwestie `CAPITAL_*` grają teraz na trakcie do Wakaby (`scripts/world/road_meeting.gd`).
 - Czas przejścia całego dema nie był mierzony.
