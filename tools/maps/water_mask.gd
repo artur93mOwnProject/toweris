@@ -35,24 +35,26 @@ static func is_water(color: Color) -> bool:
 	return color.b > 0.6 and color.b > color.r + 0.15 and color.b > color.g + 0.01
 
 
-## `water` = 1 bajt na piksel (rzędami), 1 = woda.
-static func bake(water: PackedByteArray, size_px: Vector2i) -> Image:
-	var shore := _shore_distance(water, size_px)
+## `water` = 1 bajt na piksel (rzędami), 1 = woda. Mniejsza `scale` sięga dalej od brzegu (1 = 255 px, otwarte morze);
+## materiał musi mieć wtedy `mask_range` = 255 / scale.
+static func bake(water: PackedByteArray, size_px: Vector2i, scale := SCALE) -> Image:
+	var most := 255 / scale
+	var shore := _shore_distance(water, size_px, most)
 	var image := Image.create_empty(size_px.x, size_px.y, false, Image.FORMAT_RGB8)
 	for x in size_px.x:
-		var above := MAX_DISTANCE
+		var above := most
 		for y in size_px.y:
 			var i := y * size_px.x + x
-			above = mini(above + 1, MAX_DISTANCE) if water[i] else 0
+			above = mini(above + 1, most) if water[i] else 0
 			if water[i]:
-				image.set_pixel(x, y, Color8(255, mini(shore[i] / STRAIGHT, MAX_DISTANCE) * SCALE, above * SCALE))
+				image.set_pixel(x, y, Color8(255, mini(shore[i] / STRAIGHT, most) * scale, above * scale))
 	return image
 
 
 ## Odległość każdego piksela od lądu w dwóch przejściach (z góry i z dołu), w jednostkach STRAIGHT.
-static func _shore_distance(water: PackedByteArray, size_px: Vector2i) -> PackedInt32Array:
+static func _shore_distance(water: PackedByteArray, size_px: Vector2i, most: int) -> PackedInt32Array:
 	var w := size_px.x
-	var far := (MAX_DISTANCE + 1) * STRAIGHT
+	var far := (most + 1) * STRAIGHT
 	var d := PackedInt32Array()
 	d.resize(water.size())
 	for i in water.size():

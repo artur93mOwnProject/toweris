@@ -20,8 +20,28 @@ func title() -> String:
 	return tr(skill.display_name)
 
 
+func icon() -> Texture2D:
+	return skill.icon
+
+
+func tint() -> Color:
+	return Petal.COLORS[skill.petal]
+
+
+func subtitle() -> String:
+	return "%s, %s" % [tr(Petal.NAMES[skill.petal]), tr("SKILL_COST") % skill.sp_cost]
+
+
+func teaches() -> Skill:
+	return skill
+
+
 func info() -> String:
-	return "%s\n%s" % [tr(skill.description), tr("SKILL_COST") % skill.sp_cost]
+	var lines := PackedStringArray()
+	for line in [SkillInfo.damage_text(_student, skill), SkillInfo.traits_text(skill), tr(skill.description)]:
+		if line != "":
+			lines.append(line)
+	return "\n".join(lines)
 
 
 func done_text() -> String:

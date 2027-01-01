@@ -14,6 +14,8 @@ enum Kind {
 	POISONED,  ## traci HP na końcu swojej tury (zarodniki grzybka)
 	FLAME_SHIELD,  ## parzy każdego, kto go uderzy (Flame Shield)
 	BURNING,  ## traci HP od ognia na końcu swojej tury, także pod pancerzem (Smoulder)
+	HELD,  ## oplątany korzeniami strażnika: traci tury, aż ktoś je zerwie (RootGrip)
+	BLINDED,  ## często pudłuje (pył ćmy); wartość = szansa pudła
 }
 
 var _turns := {}  ## Kind -> ile tur zostało
@@ -76,6 +78,6 @@ func dealt_multiplier() -> float:
 	return (1.0 + value(Kind.POWER_UP)) * (1.0 - value(Kind.WEAKENED))
 
 
-## Mnożnik obrażeń, które właściciel dostaje.
-func taken_multiplier() -> float:
-	return (1.0 + value(Kind.MARKED)) * (1.0 - value(Kind.PROTECTED))
+## Mnożnik obrażeń, które właściciel dostaje; `pierced` = cios przebija postawę obronną.
+func taken_multiplier(pierced := false) -> float:
+	return (1.0 + value(Kind.MARKED)) * (1.0 - (0.0 if pierced else value(Kind.PROTECTED)))

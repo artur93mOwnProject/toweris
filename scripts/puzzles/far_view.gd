@@ -24,6 +24,12 @@ static func show_change(node: Node2D, footprint: Rect2, opened: bool) -> float:
 	return view._show(node.global_position + middle)
 
 
+## Czy kamera właśnie jest w drodze.
+static func is_looking(tree: SceneTree) -> bool:
+	var view := tree.get_first_node_in_group(GROUP) as FarView
+	return view != null and view._looking
+
+
 func _show(point: Vector2) -> float:
 	var camera := get_viewport().get_camera_2d()
 	if camera == null or _is_seen(point):

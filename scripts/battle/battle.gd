@@ -27,6 +27,7 @@ const END_DELAY := 1.0
 const MESSAGE_TIME := 1.2
 const WARNING_TIME := 1.8  ## zapowiedź mocnego ciosu wisi dłużej, żeby zdążyć przeczytać
 const HINT_TIME := 3.0  ## podpowiedź, jak na niego odpowiedzieć, jest najdłuższa
+const DUO_SHAKE := 4
 const STATUS_TEXT := {  ## komunikat po nałożeniu efektu
 	StatusSet.Kind.POWER_UP: "BATTLE_POWER_UP",
 	StatusSet.Kind.WEAKENED: "BATTLE_WEAKENED",
@@ -62,6 +63,7 @@ var _stage: BattleStage  # postacie, arena, tło i kamera na mapie
 var _effects: BattleEffects
 var _rage: RageRule  # druga część walki, tylko z bossem, który ma BattlerStats.rage
 var _guests: Array[Battler] = []  # kto dołączył w trakcie (BattleGuest); nie należy do drużyny
+var _grip: RootGrip  # korzenie strażnika trzymające bohatera, null = nikogo
 var _intro_hint: Dialogue
 var _victory_hint: Dialogue
 var _rng := RandomNumberGenerator.new()
@@ -74,7 +76,7 @@ func _ready() -> void:
 
 
 ## Gdzie toczy się walka: `world` to korzeń mapy, `heroes` i `monsters` to postacie na mapie
-## (kolejno jak w drużynie i wśród wrogów); `can_stand`: (cell: Vector2i) -> bool, gdzie wolno stanąć;
+## (kolejno jak w drużynie i wśród wrogów; brakujących bohaterów scena stawia sama, BattlerStats.fighter); `can_stand`: (cell: Vector2i) -> bool, gdzie wolno stanąć;
 ## `can_flee` = false przy zasadzce i bossie.
 func stage_on(world: Node2D, heroes: Array[Hero], monsters: Array[Monster], can_stand: Callable, can_flee := true) -> void:
 	_can_flee = can_flee
@@ -125,7 +127,9 @@ func _run() -> void:
 			if not battler.is_alive():
 				continue  # padł wcześniej w tej rundzie
 			_show_turn(battler)
-			if battler.status.has(StatusSet.Kind.SNARED):
+			if _grip and _grip.held == battler:
+				await _struggle()
+			elif battler.status.has(StatusSet.Kind.SNARED):
 				await _hud.say(tr("BATTLE_SNARE_HELD") % battler.display_name(), MESSAGE_TIME)
 			elif _enemies.has(battler):
 				await _enemy_turn(battler)
@@ -135,6 +139,8 @@ func _run() -> void:
 				await _end(Result.FLED)
 				return
 			await _end_turn(battler)
+			if _grip and _grip.is_over(_party):
+				await _loosen_roots()
 			var outcome := BattleRules.outcome(_party, _enemies)
 			if outcome != BattleRules.Outcome.ONGOING:
 				await _end(Result.WON if outcome == BattleRules.Outcome.WON else Result.LOST)
@@ -154,6 +160,7 @@ func _side() -> Array[Battler]:
 ## Boss wpada w szał, a czasem ktoś wtedy przychodzi z pomocą: wbiega, od razu uderza i dopiero potem mówi.
 func _enrage() -> void:
 	var boss := _enemies[0]
+	_stage.raging = true
 	_refresh()
 	Sound.play(&"warning")
 	_effects.shake(RAGE_SHAKE)
@@ -177,6 +184,8 @@ func _guest_turn(guest: Battler) -> void:
 
 ## Tura potwora: zwykły atak, zapowiedź mocnego ciosu, sam mocny cios albo stracona tura po przełamaniu.
 func _enemy_turn(enemy: Battler) -> void:
+	if enemy.charge:
+		enemy.charge.closed = TeamRules.closed_moves(enemy, _party)
 	var action := enemy.charge.next(_rng) if enemy.charge else Charge.Action.ATTACK
 	_refresh()
 	match action:
@@ -185,20 +194,92 @@ func _enemy_turn(enemy: Battler) -> void:
 				await _attack(enemy, BattleRules.enemy_target(_party, _rng), null, false)
 				if not enemy.is_charging() or BattleRules.outcome(_party, _enemies) != BattleRules.Outcome.ONGOING:
 					return
+			var move := enemy.charge.move
+			if move.aims_at_one():
+				BattleRules.aim(enemy, _party, _rng)
+				_refresh()
 			Sound.play(&"warning")
-			await _hud.say(tr(enemy.charge.move.announce) % enemy.display_name(), WARNING_TIME)
+			await _hud.say(tr(move.announce) % enemy.display_name(), WARNING_TIME)
+			if BattleRules.threatened(_party, _enemies).has(enemy.charge.target):
+				await _hud.say(tr("BATTLE_AIMS_AT") % [enemy.display_name(), enemy.charge.target.display_name()], WARNING_TIME)
 			if not _explained.has(enemy.charge.move):
 				_explained.append(enemy.charge.move)
 				await _hud.say(tr(enemy.charge.move.hint), HINT_TIME)
 		Charge.Action.SKIP:
 			await _hud.say(tr("BATTLE_RECOVERS") % enemy.display_name(), MESSAGE_TIME)
-		Charge.Action.RELEASE when enemy.charge.move.rally > 0.0:
-			BattleRules.rally(enemy, _enemies)
-			Sound.play(&"warning")
-			_refresh()
-			await _hud.say(tr("BATTLE_RALLY") % enemy.display_name(), HINT_TIME)
+		Charge.Action.RELEASE when enemy.charge.move.is_support():
+			await _rally(enemy)
+		Charge.Action.RELEASE when enemy.charge.move.hits_all:
+			await _blast(enemy)
+		Charge.Action.RELEASE:
+			var target := BattleRules.heavy_target(enemy, _party, _rng)
+			await _attack(enemy, target, null, true)
+			if enemy.charge.move.grip and RootGrip.can_seize(_party, target):
+				await _seize(target, enemy.charge.move)
 		_:
-			await _attack(enemy, BattleRules.enemy_target(_party, _rng), null, action == Charge.Action.RELEASE)
+			await _attack(enemy, BattleRules.enemy_target(_party, _rng))
+
+
+## Wsparcie stada (wycie wilka, soki korzonka): kto odzyskał HP, nad tym widać liczbę.
+func _rally(caller: Battler) -> void:
+	var healed := BattleRules.rally(caller, _enemies)
+	Sound.play(&"heal" if caller.charge.move.rally_heal > 0.0 else &"warning")
+	_refresh()
+	for member: Battler in healed:
+		if healed[member] > 0:
+			_effects.number(_stage.actor(member), healed[member], BattleEffects.COLOR_HEAL)
+	await _hud.say(tr(caller.charge.move.rally_text) % caller.display_name(), HINT_TIME)
+
+
+## Cios we wszystkich stojących bohaterów naraz (EnemyMove.hits_all): bez doskoku, wybuch na każdym.
+func _blast(enemy: Battler) -> void:
+	_hud.say(tr("BATTLE_ATTACKS") % enemy.display_name())
+	Sound.play(&"cast")
+	await _stage.swing(enemy, Motion.CAST)
+	var look := enemy.charge.move.look
+	for target in BattleRules.standing(_party):
+		var toward := (_stage.actor(target).feet() - _stage.actor(enemy).feet()).normalized()
+		if look and look.effect:
+			_effects.play_clip(_stage.actor(target), look.effect, toward)
+		await _strike(target, BattleRules.heavy_strike(enemy, target, _rng), true, toward, &"spark")
+	_hud.hide_message()
+
+
+## Korzenie chwytają bohatera (RootGrip): od teraz są osobnym celem dla jego partnera.
+func _seize(target: Battler, move: EnemyMove) -> void:
+	_grip = RootGrip.new(target, move)
+	_stage.relax(target)
+	_stage.bind_with(_grip.roots, target)
+	_hud.add_tag(_grip.roots, _stage, false)
+	Sound.play(&"roots")
+	_refresh()
+	await _hud.say(tr("GUARD_SEIZED") % target.display_name(), WARNING_TIME)
+
+
+## Tura oplątanego: szarpie się i nadrywa korzenie.
+func _struggle() -> void:
+	_grip.held.defending = false
+	var torn := _grip.struggle(_rng)
+	Sound.play(&"roots")
+	_stage.flinch(_grip.held)
+	_effects.number(_stage.actor(_grip.roots), torn, BattleEffects.COLOR_BLOCKED)
+	_hud.flash_hp(_grip.roots)
+	await _hud.say(tr("GUARD_STRUGGLES") % _grip.held.display_name(), MESSAGE_TIME)
+
+
+## Korzenie puszczają: zerwane, zmęczone albo nie ma już komu pomóc.
+func _loosen_roots(quietly := false) -> void:
+	var grip := _grip
+	_grip = null
+	var node_left := grip.roots.is_alive()
+	grip.let_go()
+	if node_left and not quietly:
+		await _knock_out(grip.roots)
+	_hud.remove_tag(grip.roots)
+	_stage.unbind(grip.roots)
+	_refresh()
+	if not quietly and grip.held.is_alive():
+		await _hud.say(tr("GUARD_FREED") % grip.held.display_name(), MESSAGE_TIME)
 
 
 ## Tura bohatera: wybór w kwiecie (przy ciosie także celu) i jego wykonanie; zwraca, czy drużyna uciekła.
@@ -226,7 +307,7 @@ func _hero_turn(member: Battler) -> bool:
 				if not item.is_throwable():
 					await _use_item(member, item)
 					return false
-				var target := await _hud.pick_target(_enemies)
+				var target := await _hud.pick_target(_enemies, {}, _loose_ends(null))
 				if target == null:
 					cursor_on = choice[0]
 					continue
@@ -236,11 +317,13 @@ func _hero_turn(member: Battler) -> bool:
 				if skill and not skill.is_attack() and skill.target != Skill.Target.ENEMY:
 					await _use(member, skill, SkillAction.allies_of(member, skill, _party))
 					return false
-				var target := await _hud.pick_target(_enemies, _hints(choice[1]))
+				var target := await _hud.pick_target(DuoStrike.targets(skill, _enemies), _hints(skill), _loose_ends(skill))
 				if target == null:
 					cursor_on = choice[0]
 					continue
-				if skill and not skill.is_attack():
+				if skill and skill.partner:
+					await _strike_together(member, target, skill)
+				elif skill and not skill.is_attack():
 					await _use(member, skill, [target] as Array[Battler])
 				else:
 					await _attack(member, target, skill)
@@ -249,6 +332,46 @@ func _hero_turn(member: Battler) -> bool:
 					_refresh()
 		return false
 	return false
+
+
+## Cele poza potworami: korzenie trzymające partnera, w które wolno bić każdym zwykłym ciosem.
+func _loose_ends(skill: Skill) -> Array[Battler]:
+	var result: Array[Battler] = []
+	if _grip and (skill == null or skill.is_attack() and skill.partner == null):
+		result.append(_grip.roots)
+	return result
+
+
+## Wspólna technika (DuoStrike): zbliżenie na obu, igły i ogień lecą razem, a znak na celu wybucha.
+func _strike_together(member: Battler, target: Battler, skill: Skill) -> void:
+	var partner := DuoStrike.partner_of(skill, _party)
+	var victim := _stage.actor(target)
+	member.spend_sp(skill)
+	Sound.play(&"power_up")
+	await DuoCutIn.present(self, member, partner, tr(skill.display_name))
+	var needles := partner.equipment.weapon.projectile if partner.equipment.weapon else null
+	_stage.swing(partner, Motion.ATTACK)
+	await _stage.swing(member, skill.look.motion)
+	Sound.play(BattleSound.of_action(skill))
+	if needles:
+		_effects.launch(_stage.actor(partner), victim, needles)
+	await _effects.launch(_stage.actor(member), victim, skill.look.projectile)
+	var toward := (victim.feet() - _stage.actor(member).feet()).normalized()
+	_effects.play_clip(victim, skill.look.effect, toward)
+	var effect_end := get_tree().create_timer(skill.look.effect.length())
+	var hit := DuoStrike.strike(member, target, skill, _party, _rng)
+	_refresh()
+	if hit.blocked:
+		await _blocked(member, target, toward)
+	else:
+		bestiary.reveal(target.stats, hit.element)
+		_effects.shake(DUO_SHAKE)
+		await _strike(target, hit, true, toward, &"")
+		if hit.interrupted:
+			await _hud.say(tr("BATTLE_BREAK") % target.display_name(), MESSAGE_TIME)
+	if effect_end.time_left > 0.0:
+		await effect_end.timeout
+	_hud.hide_message()
 
 
 ## Gracz wybiera działanie dla `member` w kwiecie (wybór startuje na komendzie `cursor_on`); zwraca
@@ -303,14 +426,13 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		_hud.say(tr("BATTLE_USES_SKILL") % [attacker.display_name(), tr(skill.display_name)])
 	else:
 		_hud.say(tr("BATTLE_ATTACKS") % attacker.display_name())
-	var look: SkillLook = skill.look if skill else null
-	var ranged := look != null and look.is_ranged()
-	if not ranged:
+	var look := _look_of(attacker, skill, heavy)
+	if look == null or not look.stays_put():
 		await _stage.run_to(attacker, victim.feet() - toward * dash_gap(toward, maxi(_stage.actor(attacker).width_cells(), victim.width_cells())), DASH_SPEED)
 	var motion := look.motion if look else Motion.ATTACK
 	Sound.play(BattleSound.of_action(skill))
 	await _stage.swing(attacker, motion)
-	if ranged:
+	if look and look.projectile:
 		await _effects.launch(_stage.actor(attacker), victim, look.projectile)
 	var effect_end: SceneTreeTimer = null
 	if look and look.effect:
@@ -330,6 +452,8 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 			await _blocked(attacker, target, toward)
 		elif hit.dodged:
 			await _dodged(target)
+		elif hit.missed:
+			await _missed(attacker, target)
 		else:
 			landed = true
 			await _strike(target, hit, skill != null or heavy, toward, _hit_kind(attacker, look))
@@ -344,6 +468,12 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 				_refresh()
 				_effects.number(_stage.actor(attacker), hit.drained, BattleEffects.COLOR_HEAL)
 				await _hud.say(tr("BATTLE_DRAINS") % [attacker.display_name(), hit.drained], MESSAGE_TIME)
+			if hit.status_landed and target.is_alive():
+				_refresh()
+				await _hud.say(tr(STATUS_TEXT[skill.status]) % target.display_name(), MESSAGE_TIME)
+			if hit.blinded:
+				_refresh()
+				await _hud.say(tr("BATTLE_BLINDED") % target.display_name(), MESSAGE_TIME)
 			if hit.snared:
 				await _hud.say(tr("BATTLE_ROOTED") % target.display_name(), MESSAGE_TIME)
 			if hit.interrupted:
@@ -370,6 +500,16 @@ func _attack(attacker: Battler, target: Battler, skill: Skill = null, heavy := f
 		await _attack(target, attacker)
 
 
+## Jak wygląda cios: umiejętność i mocny cios potwora mają swój wygląd, broń do rzucania sam pocisk; null = doskok i cios.
+func _look_of(attacker: Battler, skill: Skill, heavy: bool) -> SkillLook:
+	if skill:
+		return skill.look
+	if heavy:
+		return attacker.charge.move.look
+	var weapon := attacker.equipment.weapon
+	return SkillLook.throwing(weapon.projectile) if weapon and weapon.projectile else attacker.stats.look
+
+
 ## Umiejętność bez ciosu (leczenie, wzmocnienie, klątwa, sadzonka): płaci SP, działa, mówi co zrobiła.
 func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	user.spend_sp(skill)
@@ -377,12 +517,15 @@ func _use(user: Battler, skill: Skill, targets: Array[Battler]) -> void:
 	Sound.play(BattleSound.of_action(skill))
 	await _show_skill(user, skill, targets)
 	var was_charging := targets[0].is_charging()
+	var wasted := SkillAction.is_wasted(skill, targets[0])
 	var healed := SkillAction.apply(user, skill, targets)
 	_refresh()
 	await get_tree().create_timer(MESSAGE_TIME).timeout
 	if skill.heal_ratio > 0.0:
 		_effects.number(_stage.actor(targets[0]), healed, BattleEffects.COLOR_HEAL)
 		await _hud.say(tr("BATTLE_HEALS") % [targets[0].display_name(), healed], MESSAGE_TIME)
+	elif wasted:
+		await _hud.say(tr("BATTLE_SNARE_WASTED") % targets[0].display_name(), MESSAGE_TIME)
 	elif was_charging and targets[0].is_broken():
 		await _hud.say(tr("BATTLE_BREAK") % targets[0].display_name(), MESSAGE_TIME)
 		await _learn_from_guard(user, targets[0], targets[0].stats.guard_break_dialogue)
@@ -452,6 +595,15 @@ func _end_turn(battler: Battler) -> void:
 		await _hud.say(tr("BATTLE_BURN_HURTS") % battler.display_name(), MESSAGE_TIME)
 		if not battler.is_alive():
 			await _knock_out(battler)
+	if _grip and _grip.held == battler and battler.is_alive():
+		var squeezed := _grip.squeeze()
+		if squeezed > 0:
+			Sound.play(&"hit")
+			_effects.number(_stage.actor(battler), squeezed, BattleEffects.COLOR_BLOCKED)
+			_refresh()
+			await _hud.say(tr("GUARD_SQUEEZED") % [battler.display_name(), squeezed], MESSAGE_TIME)
+			if not battler.is_alive():
+				await _knock_out(battler)
 	if battler.is_alive() and battler.status.acts(StatusSet.Kind.SAPLING):
 		var foes := BattleRules.standing(_enemies)
 		if not foes.is_empty():
@@ -522,6 +674,13 @@ func _dodged(target: Battler) -> void:
 	await _hud.say(tr("BATTLE_DODGE") % target.display_name(), MESSAGE_TIME)
 
 
+## Oślepiony nie trafił: 0 obrażeń i napis.
+func _missed(attacker: Battler, target: Battler) -> void:
+	Sound.play(&"dodge")
+	_effects.number(_stage.actor(target), 0, BattleEffects.COLOR_BLOCKED)
+	await _hud.say(tr("BATTLE_BLIND_MISS") % attacker.display_name(), MESSAGE_TIME)
+
+
 ## Cios odbił się od pancerza (0 obrażeń); może to być lekcja nowego ciosu.
 func _blocked(attacker: Battler, target: Battler, toward: Vector2) -> void:
 	Sound.play(&"block")
@@ -537,8 +696,7 @@ func _learn_from_guard(hero: Battler, enemy: Battler, dialogue: Dialogue) -> voi
 	if lesson:
 		await DialogueService.play(dialogue)
 		hero.learn(lesson)
-		Sound.play(&"quest")
-		await _hud.say(tr("BATTLE_LEARNED") % [hero.display_name(), tr(lesson.display_name)], MESSAGE_TIME)
+		await SkillReveal.present(self, lesson)
 
 
 ## Początek rundy: rozbite pancerze, którym minął czas, odrastają.
@@ -552,6 +710,8 @@ func _regrow_guards() -> void:
 
 func _end(result: Result) -> void:
 	_over = true
+	if _grip:
+		await _loosen_roots(true)
 	if result != Result.FLED:
 		Sound.play(&"victory" if result == Result.WON else &"defeat")
 	_hud.hide_order()
@@ -561,11 +721,16 @@ func _end(result: Result) -> void:
 		await _hud.say(tr(_end_message(result)), END_DELAY)
 	if result == Result.LOST and spar == null:
 		await _hud.say(tr("BATTLE_DEFEAT_PENALTY"), HINT_TIME)
+		var lesson := BossLesson.xp_for(_enemies[0].stats, _party[0].level)
+		if lesson > 0:
+			await _hud.say(tr("GUARD_LESSON") % lesson, HINT_TIME)
 	if result == Result.WON:
 		await _give_rewards()
 		await DialogueService.play(_victory_hint)
 		if not _guests.is_empty():
 			await DialogueService.play(_rage.rage.guest.farewell)
+	if result != Result.LOST:
+		BattleRules.raise_fallen(_party)
 	if spar:
 		spar.settle(_party)  # przed zejściem z areny: bohater wstaje i wraca na swoje miejsce
 	BattleRules.restore_sp(_party)  # po nagrodach, żeby awans nie miał czego nadpisywać
@@ -615,8 +780,8 @@ func _knock_out(battler: Battler) -> void:
 	_refresh()
 	await _stage.fall(battler)
 	if not _party.has(battler):
-		if battler.stats.rage and battler.stats.rage.stays_down:
-			return
+		if spar or (battler.stats.rage and battler.stats.rage.stays_down):
+			return  # pokonany leży, nie znika
 		await _effects.dissolve(_stage.actor(battler))  # potwór znika piksel po pikselu
 		return
 	var tween := create_tween()
@@ -640,11 +805,13 @@ func _build() -> void:
 		_rage = RageRule.new(_enemies[0])
 		_stage.guest_slots = 1 if _rage.rage.guest else 0
 	_hud.skill_hovered.connect(func(skill: Skill) -> void: _hud.show_hints(_hints(skill) if skill else {}))
+	_hud.extra_check = func(skill: Skill) -> SkillCheck.Missing: return DuoStrike.missing(skill, _party, _enemies)
 	_refresh()
 
 
 ## Odświeża karty i znaczniki (po zmianie HP, SP, obrony) i wygląd pancerzy na polu walki.
 func _refresh() -> void:
+	_hud.mark_threatened(BattleRules.threatened(_party, _enemies))
 	_hud.refresh()
 	_stage.show_guards()
 

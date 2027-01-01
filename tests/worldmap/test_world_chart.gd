@@ -19,26 +19,25 @@ func test_root_separates_regions() -> void:
 	assert_true(chart.is_discovered(Vector2i(38, 19)))
 
 
-func test_clouds_cover_only_unknown_regions() -> void:
+func test_mask_opens_only_known_regions() -> void:
 	var chart := _chart()
 	chart.discover(Vector2i(2, 10))
-	var cover := chart.cloud_cover(LANDMARK)
-	assert_eq(cover.get_pixel(5, 5).a, 0.0, "odkryte")
-	assert_eq(cover.get_pixel(ROOT_COLUMN, 5).a, 0.0, "widać brzeg krainy")
-	assert_eq(cover.get_pixel(35, 5).a, 1.0, "nieodkryte")
+	var open := chart.reveal_mask(LANDMARK)
+	assert_eq(open.get_pixel(5, 5).r, 1.0, "odkryte")
+	assert_eq(open.get_pixel(ROOT_COLUMN, 5).r, 1.0, "widać brzeg krainy")
+	assert_eq(open.get_pixel(35, 5).r, 0.0, "nieodkryte")
 
 
 func test_landmark_is_always_visible() -> void:
-	assert_eq(_chart().cloud_cover(Vector2i(35, 13)).get_pixel(35, 5).a, 0.0)
+	assert_eq(_chart().reveal_mask(Vector2i(35, 13)).get_pixel(35, 5).r, 1.0)
 
 
-func test_mini_image_shows_root_and_clouds() -> void:
-	var chart := _chart()
-	chart.discover(Vector2i(2, 10))
-	var mini := chart.mini_image(chart.cloud_cover(LANDMARK))
-	assert_eq(mini.get_size(), SIZE / WorldChart.MINI_STEP)
-	assert_eq(mini.get_pixelv(WorldChart.mini_point(Vector2i(ROOT_COLUMN, 4))), WorldChart.COLORS[T.ROOT])
-	assert_eq(mini.get_pixel(1, 1), WorldChart.COLORS[T.GRASS])
+func test_mini_picture_matches_the_grid() -> void:
+	var map := (load(WORLD) as PackedScene).instantiate()
+	var cells := (map.get_node("Ground") as TileMapLayer).get_used_rect().size
+	assert_eq(Vector2i(WorldHud.PICTURE.get_size()), WorldChart.mini_point(cells))
+	assert_eq(WorldClouds.MINI_BANK.get_size(), WorldHud.PICTURE.get_size())
+	map.free()
 
 
 func test_terrain_numbers_match_the_tileset() -> void:

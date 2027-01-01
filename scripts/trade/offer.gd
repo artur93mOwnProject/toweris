@@ -4,6 +4,9 @@ extends RefCounted
 ## najpierw sprawdzamy wszystkie powody odmowy, dopiero potem pobieramy złoto i wydajemy towar.
 ## Rodzaje: ItemOffer (przedmiot), LessonOffer (umiejętność), RespecOffer (cofnięcie punktów).
 
+## Zakładka w oknie sklepu (Shelves); ALL = oferta bez własnej półki (nauka, nocleg).
+enum Shelf { ALL, WEAPONS, WEAR, SUPPLIES }
+
 const NO_GOLD := "TRADE_NO_GOLD"
 
 var price := 0
@@ -45,6 +48,24 @@ func info() -> String:
 
 
 func icon() -> Texture2D:
+	return null
+
+
+func shelf() -> Shelf:
+	return Shelf.ALL
+
+
+## Kolor wstążki na karcie i drobny napis pod nazwą.
+func tint() -> Color:
+	return UiStyle.COLOR_BORDER
+
+
+func subtitle() -> String:
+	return tr("TRADE_PRICE") % price
+
+
+## Umiejętność, którą ten zakup daje: okno pokaże wtedy scenę nauki (SkillReveal). null = zwykły zakup.
+func teaches() -> Skill:
 	return null
 
 

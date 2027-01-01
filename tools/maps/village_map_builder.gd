@@ -51,7 +51,7 @@ func add_living_water(mask_path: String, skip := {}, fall_px := Vector2.INF) -> 
 
 
 ## Żywa woda z gotowej maski (WaterMask.bake).
-func place_living_water(mask: Image, mask_path: String, fall_px := Vector2.INF) -> void:
+func place_living_water(mask: Image, mask_path: String, fall_px := Vector2.INF, material_path := LIVING_WATER_MATERIAL) -> void:
 	var texture := ImageTexture.create_from_image(mask)
 	var err := ResourceSaver.save(texture, mask_path, ResourceSaver.FLAG_COMPRESS)
 	assert(err == OK, "Nie zapisano maski wody")
@@ -61,7 +61,7 @@ func place_living_water(mask: Image, mask_path: String, fall_px := Vector2.INF) 
 	water.set_script(load(LIVING_WATER_SCRIPT))
 	water.texture = texture
 	water.centered = false
-	water.material = load(LIVING_WATER_MATERIAL)
+	water.material = load(material_path)
 	if fall_px != Vector2.INF:
 		water.set("fall_px", fall_px)
 	root.add_child(water)

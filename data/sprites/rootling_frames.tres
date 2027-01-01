@@ -1,0 +1,164 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/0.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/1.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/2.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/3.png" id="idle3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/4.png" id="idle4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/idle/5.png" id="idle5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/dig/0.png" id="dig0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/dig/1.png" id="dig1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/dig/2.png" id="dig2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/dig/3.png" id="dig3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/broken/0.png" id="broken0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/broken/1.png" id="broken1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/0.png" id="attack0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/1.png" id="attack1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/2.png" id="attack2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/3.png" id="attack3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/4.png" id="attack4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/attack/5.png" id="attack5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/cast/0.png" id="cast0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/cast/1.png" id="cast1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/cast/2.png" id="cast2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/cast/3.png" id="cast3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/hurt/0.png" id="hurt0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/hurt/1.png" id="hurt1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/hurt/2.png" id="hurt2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/hurt/3.png" id="hurt3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/defeat/0.png" id="defeat0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/defeat/1.png" id="defeat1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/defeat/2.png" id="defeat2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/defeat/3.png" id="defeat3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monster_rootling/defeat/4.png" id="defeat4"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("dig0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dig1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dig2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dig3")
+}],
+"loop": true,
+"name": &"dig",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("broken0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("broken1")
+}],
+"loop": true,
+"name": &"broken",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("attack0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("attack5")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("cast0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("cast1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("cast2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("cast3")
+}],
+"loop": false,
+"name": &"cast",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hurt0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt3")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("defeat0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat4")
+}],
+"loop": false,
+"name": &"defeat",
+"speed": 9.0
+}]

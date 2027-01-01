@@ -28,10 +28,21 @@
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_violet_shirt.png" id="p_violet_shirt"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_blue_hood.png" id="p_blue_hood"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_red_miner.png" id="p_red_miner"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/asebi.png" id="p_asebi"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/suzu.png" id="p_suzu"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/candidate_green_shirt.png" id="p_hammer"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/wakaba/red_hood.png" id="p_red_hood"]
 
 [resource]
 script = ExtResource("1_book")
 portraits = Dictionary[String, Texture2D]({
+"NAME_ASEBI": ExtResource("p_asebi"),
+"NAME_TEA_WOMAN": ExtResource("p_grandmother"),
+"NAME_BLOOMLESS": ExtResource("p_violet_shirt"),
+"NAME_SUZU": ExtResource("p_suzu"),
+"NAME_CANDIDATE_HAMMER": ExtResource("p_hammer"),
+"NAME_CANDIDATE_RED_HOOD": ExtResource("p_red_hood"),
+"NAME_TORIKA": ExtResource("p_hooded"),
 "NAME_HERO": ExtResource("p_hero"),
 "NAME_HERO/joy": ExtResource("p_hero_joy"),
 "NAME_HERO/surprise": ExtResource("p_hero_surprise"),

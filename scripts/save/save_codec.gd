@@ -41,7 +41,7 @@ static func decode(source: Dictionary) -> SaveData:
 	data.cell = fields.cell("cell")
 	data.facing = fields.cell("facing")
 	for entry: Variant in fields.list("party"):
-		var hero := BattlerCodec.decode(entry)
+		var hero := BattlerCodec.decode(entry, data.inventory)
 		if hero == null:
 			return null
 		data.party.append(hero)
@@ -82,6 +82,8 @@ static func _decode_bestiary(source: Dictionary, bestiary: Bestiary) -> bool:
 	for id: Variant in source:
 		var elements := fields.texts(str(id))
 		var stats := SaveAssets.battler(str(id))
+		if stats:
+			bestiary.see(stats)
 		for element in elements:
 			if stats and Element.Kind.has(element):
 				bestiary.reveal(stats, Element.Kind[element])

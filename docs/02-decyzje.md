@@ -441,3 +441,52 @@
 - **Przyjaciel z egzaminu to chłopak**, więc drużynę zaczyna dwóch chłopaków (projektant). Nazywa się **Asebi**; szczegóły w `06-plan-poziom-1.md`.
 - **Agenci w osobnych sesjach mogą commitować na własnych gałęziach** (projektant). `main` i push nadal należą tylko do projektanta.
 - **Plan od stolicy do końca pierwszego poziomu zatwierdzony w całości** (propozycja AI, zatwierdzona): stolica Wakaba, trzy części egzaminu, „Las w pniu”, boss Kabuto, pierwsza strona dziennika, przeskok czasu po pierwszym poziomie, amulet Tomy zwalnia miejsce Przypinki. Zamyka to otwarte pytania o te sprawy.
+
+## 2026-12-31 (gałąź `exam`: egzamin, część 1, walka i menu)
+- **Wygląd Wakaby** (projektant, 2026-12-30): nad ulicami girlandy z liści tych, którzy wyruszyli na szczyt, plac egzaminu w kręgu korzeni, dzwon na plastrze pnia w Gildii.
+- **Wszystko nad głowami postaci jest w ramkach, każdy znak ma swój symbol** (projektant): w walce spokojny zamiar, groźny cios, przełamanie i osłona, na mapie cel główny, poboczny, oddanie zadania, walka, odpoczynek i nowina.
+- **Na ciosy wrogów odpowiada się różnie, nie tylko Obroną** (projektant). Nietoperz i chrząszcz: Obrona już nie wystarcza, zamach przerywa mocny cios. [?] Liczby: nietoperz 18–20, chrząszcz 21–23 obrażeń.
+- **Menu, umiejętności i kupowanie mają wyglądać jak w dużej produkcji** (projektant), a całe menu trzyma się stylu ekranu umiejętności (projektant). Każda umiejętność i każdy przedmiot ma ikonę na kolorowym kafelku, każda rzecz ma kartę ze wstążką w swoim kolorze, a nowa umiejętność swoją scenę.
+- **Sklep ma zakładki** (projektant). [?] Szczegóły: Wszystko, Broń, Ubiór, Zapasy; pokazują się tylko, gdy towary są co najmniej dwóch rodzajów.
+- [?] **Fabuła części 1:** kandydat z młotem to brat brodatego zamordowanego w obozie; nerwowy chłopak nazywa się Suzu; pary dobiera się po głosie dzwonu (najgłębszy z najcieńszym: Torika i Suzu, najgłośniejszy z milczącym: Asebi i bohater); Torika mówi o Suzu „wróci w jednym kawałku”, a wieczorem stoi przy nim Higan.
+- [?] **Przegrana próba uczy:** poniżej 7. poziomu daje 25 PD, żeby nikt nie utknął w Wakabie. Próbę można powtarzać od razu.
+- [?] Bohater mówi w Gildii o morderstwie w obozie i o czerwonym płatku.
+- **Mapy do kupienia** (pomysł projektanta): bardzo drogie mapy odkrywają ukryte miejsca, jaskinie i znajdźki, żeby zdobywane złoto dużo znaczyło.
+  - [?] Mapa nie pokazuje kropki, tylko rysunek miejsca albo zagadkę; gracz sam musi je rozpoznać.
+  - [?] W ukrytym miejscu zawsze jest coś, czego nie da się kupić: umiejętność, przypinka, ślad ojca albo wymagający boss. Nigdy samo złoto.
+  - [?] Mapy nie są potrzebne do głównej fabuły.
+  - [?] Pierwszą mapę sprzedaje uczony z Erabary, nie kartograf w Wakabie: ze stolicy nie ma powrotu na mapę świata. Prowadzi do źródła; cena 120 zł. Opis: `03-swiat.md`, „Pierwsza mapa skarbu”.
+  - [?] Zarobki w demie (z danych, 2026-12-31): zadania ok. 120 zł, dwaj bossowie 50, ruiny 60, zwykłe walki ok. 40, razem ok. 270. Wszystkie lekcje u nauczycieli kosztują 125.
+- **Próba dzwonu jest widowiskiem, nie dialogiem** (projektant): kandydaci podchodzą, uderzają i odchodzą, licznik pokazuje punkty, ktoś zdaje, a ktoś odpada. Dzwon bez liścia.
+  - [?] Próg to 100 punktów. Kandydat z toporem 64 i lutnista 97 odpadają; młot 142, Suzu 101, Torika 188, Higan równo 100, Asebi 999. Bohater ma 0, a gdy dzwon odzywa się za jego plecami, licznik szaleje i staje na 110: zaliczone (110: projektant).
+  - Przytrzymany Enter przyspiesza scenę.
+- **Z kandydatem z młotem walczy się tylko na arenie** (projektant): po próbie dzwonu staje na środku ringu.
+- **Na ring wychodzą wszyscy razem** (projektant): kto zdał, czeka w sali, aż uderzy bohater. Potem kandydaci ustawiają się w rzędzie, drzwi się otwierają i rząd wychodzi na plac. W sali nikt z nich nie zostaje.
+  - **Higan nie czeka** (projektant): jest pewny siebie i nie interesuje się innymi, więc po swoim uderzeniu od razu wychodzi sam.
+  - [?] Kto odpadł, wychodzi na miasto od razu. W sali zostają urzędnik, strażniczka i ciekawski w słomkowym kapeluszu, który nie zdaje.
+  - [?] Drzwi na plac są zamknięte do końca próby. Czerwony kaptur też uderza w dzwon (121 punktów).
+  - [?] Przerwa z bułkami jest przy ringu, nie w sali. Po niej młot schodzi, a czerwony kaptur wchodzi na ring na oczach gracza.
+
+## 2027-01-01 (gałąź `exam`: egzamin do końca)
+- **Egzamin ma być ukończony w całości, a mapa świata wyglądać jak w wersji premium** (projektant, 2026-12-31). To zdejmuje wstrzymanie części 2.
+- [?] **Noc i świt:** po liście par śpi się nad salą Gildii, o świcie pary zbierają się na ringu i wchodzą do bramy w korzeniu po kolei.
+- [?] **Labirynt:** trzy mapy, których samemu przejść się nie da. Asebi idzie za bohaterem; Enter przy płycie wysyła go na nią albo woła z powrotem. Wyjście w tył jest zawsze otwarte.
+- [?] **Para w kłopocie:** Goro przygnieciony korzeniem, Moku przy nim. Pomoc to walka z korzeniem we dwóch (przegrana nic nie kosztuje), potem 40 zł. Po odmowie można jeszcze wrócić.
+- [?] **Zniknięcie Suzu:** Torika wraca go szukać i przez to nie zdaje; zostają płatek i bułki. Asebi kłamie, że nie zna kwiatu.
+- [?] **Strażnik „Stary Splot"** (345 HP) wymaga trzech różnych odpowiedzi. Po nim wspólna technika „Płonący Cierń". Nowe potwory: Ćma Świetlna i Korzonek. Przegrana ze strażnikiem daje +25 PD.
+- [?] **Drzwi Hanataki:** jeden Liść na parę. Wziąć, oddać albo przeciąć na pół; każdy wybór ma dalszy ciąg. Potem Karta Cruxera z albumem potworów i koniec rozdziału.
+- [?] **Amulet Tomy** jest pamiątką w plecaku i działa stamtąd.
+- [?] Imiona: Goro (dziecko górnika), Moku (mchowy kaptur), Sayo (szarfa, partnerka albo partner Higana).
+- **Mapa świata malowana od nowa** (projektant: ma wyglądać jak w wersji premium). Kraina 1 bez zmian w przejściach. [?] Stolica za korzeniem, miejsca w dali (latarnia, wrak, szkielet, wieża na lodzie, menhiry), pola i tabliczki z nazwami. [?] Propozycja: odkrywać krainę stolicy po pierwszej wizycie w Wakabie (nie zrobione).
+- **Strażnik labiryntu zostaje wymagający** także dla kogoś, kto omija zwykłe walki (projektant, 2027-01-01). Nie dodajemy walk wymuszonych.
+- [?] **Demo to cały rozdział pierwszy:** droga na wschód z obozu prowadzi do Wakaby (w jedną stronę), a „Koniec dema” i napisy są po Kartach Cruxera. Scenka z Higanem w stolicy nie jest już pokazywana.
+
+## 2027-01-01 (gałąź `exam-road`: trakt między obozem a Wakabą)
+Projektant: w przejściu po Kohaku, przed Wakabą, czegoś brakuje; dodać aktywności, fabułę i informacje, wszystko grywalne. Szczegóły to propozycje AI:
+- [?] **Trakt do Wakaby:** nowa mapa między obozem a stolicą (z obozem w obie strony, do Wakaby w jedną), trzy walki z boku drogi, wszystkie do ominięcia.
+- [?] **Spotkanie z Higanem** jest na trakcie, nie w samej stolicy: dogania bohatera, mija go bez słowa i odchodzi (kwestie `CAPITAL_*`). Dzięki temu „Wtedy nie powiedziałeś mi ani słowa” na egzaminie ma do czego się odnosić.
+- [?] **Herbaciarnia:** sklepik (mikstura 10, kamień 3) i darmowa ławka do odpoczynku. Herbaciarka pamięta mężczyznę z Liściem i w tym samym szalu: zamówił dwie czarki, wypił jedną, szedł z kimś w kapturze. Drugą czarkę „wypije się w drodze powrotnej”. Czarka do dziś czeka.
+- [?] **Dawny kandydat:** w południe zrobiło się ciemno, a gdy się ocknął, jego kwiatu nie było. Nie widział nikogo. Radzi chodzić parami.
+- [?] **Ogłoszenie Gildii:** podróżować w towarzystwie, nie spać przy drodze, utratę kwiatu zgłaszać w siedzibie.
+- [?] **Schowek latarnika** (nieobowiązkowy): latarnia i trzy bursztynowe lustra, wskazówka na słupku; nagroda 30 zł i skórzana czapka, a herbaciarka potem o tym mówi.
+- [?] **Do dogadania:** kim był towarzysz ojca; czy kwiat dawnego kandydata i czarka wracają w dalszych rozdziałach.

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue.gd" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/hooded.png" id="p0"]
+
+[sub_resource type="Resource" id="Line_0"]
+script = ExtResource("2_line")
+text = "BELL_ANSWERS_1"
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+text = "BELL_ANSWERS_2"
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+text = "BELL_ANSWERS_3"
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("2_line")
+speaker = "NAME_HERO"
+text = "BELL_ANSWERS_4"
+mood = "surprise"
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+speaker = "NAME_ASEBI"
+text = "BELL_ANSWERS_5"
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("2_line")
+speaker = "NAME_TORIKA"
+text = "BELL_ANSWERS_6"
+portrait = ExtResource("p0")
+
+[resource]
+script = ExtResource("1_dialogue")
+lines = Array[ExtResource("2_line")]([SubResource("Line_0"), SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5")])

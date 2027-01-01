@@ -44,6 +44,7 @@ requires_flags = Array[String](["prologue_done", "blossom_mark_seen"])
 missing_flags = Array[String](["blossom_told_mom"])
 dialogue = ExtResource("10_blossom")
 sets_flag = "blossom_told_mom"
+news = true
 
 [sub_resource type="Resource" id="Rule_sent"]
 script = ExtResource("2_rule")

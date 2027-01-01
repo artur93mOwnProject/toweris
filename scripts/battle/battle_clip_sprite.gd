@@ -14,6 +14,7 @@ func _init(clip: BattleClip, strip: Texture2D, mirrored := false) -> void:
 	texture = strip
 	hframes = clip.frames
 	centered = false
+	modulate = clip.tint
 	flip_h = mirrored
 	var width := strip.get_width() / clip.frames
 	offset = -Vector2(width - 1 - clip.anchor.x if mirrored else clip.anchor.x, clip.anchor.y)

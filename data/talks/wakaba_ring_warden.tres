@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/wakaba_ring_warden.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/dawn_warden_goal.tres" id="d_dawn_warden_goal"]
+[ext_resource type="Resource" path="res://data/dialogues/dawn_warden_after.tres" id="d_dawn_warden_after"]
+
+[sub_resource type="Resource" id="Rule_dawn_warden_goal"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("d_dawn_warden_goal")
+requires_flags = Array[String](["exam_dawn"])
+missing_flags = Array[String](["labyrinth_open"])
+marker = 1
+step = true
+
+[sub_resource type="Resource" id="Rule_dawn_warden_after"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("d_dawn_warden_after")
+requires_flags = Array[String](["labyrinth_open"])
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r0")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_dawn_warden_goal"), SubResource("Rule_dawn_warden_after"), SubResource("Rule_0")])

@@ -14,7 +14,7 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from paint_world import GRASS_TILE, MOSS, ROOT, TILE, Painter, noise, pick, rgb, rng
+from terrain_painter import GRASS_TILE, MOSS, ROOT, TILE, Painter, noise, pick, rgb, rng
 
 DIR = Path("art/pixellab/world/places")
 OUTPUT = Path("assets/world")
@@ -26,12 +26,13 @@ ROCK = ["2b2622", "4a4139", "6b5f53", "8d8072", "ada08f", "cfc5b4"]  # szarobrą
 PATCHES = {
     "kohaku": {"gate": ([56, 100, 160, 152], [5.6, 7.6, 5.8, 6.6])},
     "camp": {"gate": ([72, 36, 160, 152], [0, 0, 0, 0])},  # wycięta brama z Kohaku (make_camp.py): kształt z przezroczystości
-    "village": {}, "pond": {}, "rocks": {}, "ruins": {}, "blossom": {}, "home": {}, "forest_1": {},
+    "village": {}, "road": {}, "pond": {}, "rocks": {}, "ruins": {}, "blossom": {}, "home": {}, "forest_1": {}, "wakaba": {},
+    "arena": {"gate": ([280, 0, 160, 140], [0, 0, 0, 0])},  # ta sama brama co w obozie
 }
 
 
 # Pasek trawy między wmalowaną ścieżką a drogą: [x, y, szerokość, wysokość], zasypany ziemią z rzędów poniżej.
-TRODDEN = {"kohaku": (126, 222, 34, 14)}
+TRODDEN = {"kohaku": (126, 222, 34, 14), "arena": (344, 113, 34, 10)}
 
 
 class RootPainter(Painter):

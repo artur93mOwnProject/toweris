@@ -42,6 +42,8 @@ extends SceneTree
 ##                                       przy kilku potworach kolejny Enter potwierdza cel (pierwszy od lewej)
 ##   duel                                jak fight, ale czyta zamiary (Obrona, gdy ktoś szykuje cios do przełamania)
 ##                                       i używa pełnego paska Crux; wypisuje HP przy każdym wyborze
+##   team                                walka we dwóch rozsądnie (tools/team_player.gd): Obrona, zrywanie korzeni, przerywanie
+##                                       ciosów we dwóch i z daleka, umiejętności i wspólna technika; wypisuje każdy ruch
 ##   intents                             pokaż w trwającej walce ikony zamiarów: wszyscy szykują cios, ostatni przełamany, bohater otruty
 ##   limit:180                           podnieś bezpiecznik testu do tylu sekund (długa walka z bossem)
 ##   flee                                w trwającej walce trzymaj Q+E (ucieczka), aż walka się skończy (ucieczka
@@ -290,6 +292,8 @@ func _run(scene: Node, out_dir: String, commands: PackedStringArray) -> void:
 				presses += 1
 				await _frames(10)
 			print("FIGHT koniec po %d naciśnięciach Enter" % presses)
+		elif verb == "team":
+			await _play_team(root)
 		elif verb == "flee":
 			if not _scene.get("in_battle"):
 				printerr("FAIL: flee bez trwającej walki")
@@ -485,6 +489,32 @@ func _battle_node(root: Node) -> Node:
 
 func _crux_ready(root: Node) -> bool:
 	return _choosing_command(root) and _battle_node(root).get("_party")[0].crux.is_full()
+
+
+## Walka we dwóch aż do końca: w kwiecie wybiera TEAM_PLAYER, w wyborze celu przesuwa kursor na wskazany cel.
+func _play_team(root: Node) -> void:
+	var player: RefCounted = load("res://tools/team_player.gd").new()
+	var target: Battler = null
+	while _scene.get("in_battle"):
+		if _choosing_command(root):
+			var menu: Node = root.find_children("*", "", true, false).filter(_is_flower)[0]
+			var plan: Dictionary = player.decide(_battle_node(root), menu)
+			_log_duel(root)
+			print("    -> ", menu.get("_member").display_name(), ": ", plan.why)
+			target = plan.target
+			for key: String in plan.keys:
+				await _tap(key, 4)
+		elif _visible_text(root, TranslationServer.translate("BATTLE_PICK_TARGET")):
+			var picker: TargetPicker = _battle_node(root).get("_hud").get("_target_select").get("_picker")
+			for i in 8:
+				if target == null or picker.current() == target:
+					break
+				await _tap("move_right", 4)
+			await _tap("ui_accept", 4)
+		elif _waits_for_enter(root):
+			await _tap("ui_accept")
+		await _frames(10)
+	print("TEAM koniec walki")
 
 
 func _log_duel(root: Node) -> void:

@@ -14,4 +14,7 @@ var poisoned := false  ## cios zostawił truciznę
 var interrupted := false  ## cios bohatera przerwał szykowanie i przełamał potwora
 var drained := 0  ## tyle HP odzyskał atakujący (wysysanie)
 var scorched := 0  ## tyle HP stracił atakujący od tarczy z ognia
+var status_landed := false  ## umiejętność nałożyła też swój efekt (Skill.status)
+var blinded := false  ## cios oślepił cel
+var missed := false  ## atakujący nic nie widział i spudłował: 0 obrażeń
 var snared := false  ## trafiony straci turę w korzeniach

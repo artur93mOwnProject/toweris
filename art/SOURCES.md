@@ -96,7 +96,25 @@
 | `assets/sprites/npc_boy/*`, `assets/ui/portraits/boy.png` | chłopiec z Kohaku (PixelLab, id wyżej) przerobiony skryptem `tools/art/make_ginger_boy.py`, 2026-12-27: kaszkiet, rude włosy, bez szala; oryginały: `art/pixellab/kohaku/boy_original/`; tymczasowe | wygenerowane |
 | `assets/objects/camp/*` | namioty i czerwony płatek narysowane skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | własne |
 | `assets/world/camp_terrain.png` | korzeń przy obozie: `tools/art/paint_places.py`, brama wycięta z `kohaku_gate.png` (PixelLab) przez `make_camp.py` | własne + wygenerowane |
+| `assets/world/road_terrain.png` | skały przy trakcie do Wakaby malowane kodem: `tools/art/paint_places.py` | własne |
 | `assets/ui/portraits/candidate_*.png` | portrety mieszkańców (PixelLab) przebarwione skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/world/ruins_terrain.png` | skały ruin: `tools/art/paint_places.py ruins`, 2026-12-27; reszta ruin to grafiki już użyte w grze (słupy, głazy, lustra, soczewka, skrzynia) | własne |
 | `assets/objects/blossom/*` | różowe drzewo: `assets/objects/village/swing_oak.png` (PixelLab) bez huśtawki, przebarwione, ze znakami na pniu; płatki narysowane; skrypt `tools/art/make_blossom.py`, 2026-12-27 | wygenerowane + własne |
+| `assets/objects/wakaba/*` | budynek Gildii z karczmy z Kohaku, domy z Erabary i Kohaku (PixelLab) z innymi kolorami dachów; w domach bez wnętrz drzwi zamienione na ścianę i okno; dzwon, sztandar, maszt z girlandami i ring ze ściętego korzenia (`tools/art/tree_rings.py`) narysowane; skrypt `tools/art/make_wakaba.py`, 2026-12-30; tymczasowe | wygenerowane + własne |
+| `assets/sprites/wakaba/*`, `assets/ui/portraits/wakaba/*` | mieszkańcy (PixelLab) przebarwieni skryptem `tools/art/make_wakaba.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/rooms/guild/*` | sala złożona z pokoi sklepu, domu i pokoju bohatera (PixelLab) skryptem `tools/art/make_guild_room.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/world/{wakaba,arena}_terrain.png` | pień Hanataki: `tools/art/paint_places.py`, 2026-12-30 | własne |
 | `assets/world/blossom_terrain.png` | skały wzgórza: `tools/art/paint_places.py blossom`, 2026-12-27 | własne |
+| `assets/sprites/asebi/*`, `assets/sprites/higan_2/{east,north,west}.png`, `assets/ui/portraits/{asebi,suzu,candidate_green_shirt}.png` | postacie i portrety z PixelLab przebarwione skryptem `tools/art/make_exam_people.py`, 2026-12-30; tymczasowe | wygenerowane |
+| `assets/ui/bubble/*`, `assets/ui/marker/*` | ramki i znaki nad głowami: `tools/art/make_bubbles.py`, 2026-12-30 | własne |
+| `assets/ui/skills/*` | ikony umiejętności: `tools/art/make_skill_icons.py`, 2026-12-31 | własne |
+| `assets/ui/system/*`, `assets/items/{potion,throwing_stone,firewood,needles}.png` | ikony ustawień i brakujących przedmiotów: `tools/art/make_menu_icons.py`, 2026-12-31 | własne |
+| `assets/objects/wakaba/{bell_frame,bell_sway}.png` | dzwon Gildii i jego kołysanie: `tools/art/make_wakaba.py` (`bell`), 2026-12-31 | własne |
+| `assets/objects/wakaba/arena_door*.png` | tylne drzwi Gildii, zamknięte (z PixelLab, parter domu) i otwarte (domalowane): `tools/art/make_guild_room.py`, 2026-12-31 | wygenerowane |
+| `assets/objects/labyrinth/*`, `assets/ui/marker/partner_*`, `assets/world/labyrinth_*` | labirynt: `tools/art/make_labyrinth.py`, `paint_labyrinth.py`, 2026-12-31 | własne |
+| `assets/objects/labyrinth/{trap_root,bun_bag}.png` | `tools/art/make_labyrinth_props.py`, 2026-12-31 | własne |
+| `assets/sprites/asebi/walk/*` | chód z istniejących sprite'ów Asebiego, `tools/art/make_asebi_walk.py`, 2026-12-31; tymczasowe | przeróbka wygenerowanych |
+| `assets/sprites/monster_{root_guardian,glow_moth,rootling,guardian_roots}`, efekty strażnika i Płonącego Ciernia, `assets/ui/intent_*`, `turn_root_guardian.png` | `tools/art/paint_guardian.py`, `paint_labyrinth_beasts.py`, `root_rig.py`, `make_skill_icons.py`, 2026-12-31; płomienie wycięte z istniejących grafik | własne i przeróbki |
+| `art/pixellab/world/places/arena_gate.png` | brama w korzeniu z `camp_gate.png`, `tools/art/make_camp.py`, 2026-12-31 | przeróbka wygenerowanej |
+| `assets/world/tree_door_*`, `assets/objects/tree_door/*` | Drzwi Hanataki, malowane kodem: `tools/art/paint_tree_door.py`, 2026-12-31 | własne |
+| `assets/world/painting.png`, `world_mini.png`, `world_clouds*.png`, `spring_fall.png` | mapa świata: `tools/art/paint_world.py` i `tools/art/worldpaint/` z części PixelLab już w projekcie, 2026-12-31; bez nowych generacji | własne i przeróbki |

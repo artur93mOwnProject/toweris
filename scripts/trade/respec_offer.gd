@@ -3,6 +3,7 @@ extends Offer
 ## Cofnięcie punktów rozwoju: wszystkie rangi wracają na 0, punkty do wydania od nowa.
 
 const NOTHING := "TEACH_NOTHING"
+const ICON := preload("res://assets/ui/skills/reset_points.png")
 
 var _student: Battler
 
@@ -14,6 +15,10 @@ func _init(cost: int, student: Battler) -> void:
 
 func title() -> String:
 	return tr("TEACH_RESET")
+
+
+func icon() -> Texture2D:
+	return ICON
 
 
 func info() -> String:

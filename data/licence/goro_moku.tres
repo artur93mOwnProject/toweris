@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LeafTurn" format=3]
+
+[ext_resource type="Script" path="res://scripts/licence/leaf_turn.gd" id="1_turn"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_goro.tres" id="2_talk"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_goro_call.tres" id="3_call"]
+[ext_resource type="Resource" path="res://data/dialogues/door3_parting_goro.tres" id="4_parting"]
+
+[resource]
+script = ExtResource("1_turn")
+people = Array[String](["WakabaMinersChild", "WakabaMossHood"])
+call = ExtResource("3_call")
+parting = ExtResource("4_parting")
+talk = ExtResource("2_talk")
+passes = Array[int]([0, 1, 0, 1])

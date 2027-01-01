@@ -6,8 +6,9 @@ extends RefCounted
 
 const LAYOUT := "res://art/pixellab/world/paint/layout.json"
 const PAINTING := "res://assets/world/painting.png"
-const BARE := 0.7  ## taka część trawy na kratce góry = kratka wolna
+const CELLS := "res://art/pixellab/world/paint/cells.json"  ## malarz: które kratki otworzyć, a które zająć
 const WATER_PICTURE := "res://art/pixellab/world/paint/water.png"
+const WATER_MATERIAL := "res://data/materials/world_sea.tres"  ## jak living_water, ale z szelfem i głębią otwartego morza
 const WATER_MASK := "res://data/water/world.res"
 
 
@@ -26,29 +27,24 @@ static func dress(map: WorldMapBuilder, roots: Array, road: Array) -> void:
 	map.root.move_child(painting, map.obstacles.get_index() + 1)
 	painting.owner = map.root
 	map.obstacles.self_modulate.a = 0.0
-	_open_bare_grass(map)
+	_follow_picture(map)
 
 
-## Kratki gór, na których malarz zostawił samą łąkę, przestają blokować: co wygląda na trawę, jest trawą.
-static func _open_bare_grass(map: WorldMapBuilder) -> void:
-	var picture := Image.load_from_file(ProjectSettings.globalize_path(PAINTING))
-	for cell: Vector2i in map.obstacles.get_used_cells():
-		if map.obstacles.get_cell_source_id(cell) != WorldChart.Terrain.CLIFF:
-			continue
-		var grass := 0
-		for y in Grid.TILE_SIZE:
-			for x in Grid.TILE_SIZE:
-				var color := picture.get_pixelv(cell * Grid.TILE_SIZE + Vector2i(x, y))
-				grass += int(color.g > color.r + 0.06 and color.g > color.b + 0.15)
-		if grass > Grid.TILE_SIZE * Grid.TILE_SIZE * BARE:
-			map.open_cell(cell)
+## Obraz mówi prawdę o przejściach: kratki gór, na których malarz zostawił samą ziemię, przestają blokować,
+## a kratki zajęte przez rysunek (góry, mesy, stolica w dalszych krainach) blokują.
+static func _follow_picture(map: WorldMapBuilder) -> void:
+	var cells: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CELLS))
+	for cell: Array in cells["open"]:
+		map.open_cell(Vector2i(cell[0], cell[1]))
+	for cell: Array in cells["block"]:
+		map.block_cell(Vector2i(cell[0], cell[1]), WorldChart.Terrain.CLIFF)
 
 
 ## Żywa woda z maski malarza (nie z kafelków), bo oczko pod źródłem jest tylko na obrazie.
 static func _add_water(map: WorldMapBuilder) -> void:
 	var picture := Image.load_from_file(ProjectSettings.globalize_path(WATER_PICTURE))
 	picture.convert(Image.FORMAT_L8)
-	map.place_living_water(WaterMask.bake(picture.get_data(), picture.get_size()), WATER_MASK)
+	map.place_living_water(WaterMask.bake(picture.get_data(), picture.get_size(), 1), WATER_MASK, Vector2.INF, WATER_MATERIAL)
 
 
 static func _save_layout(map: WorldMapBuilder, roots: Array, road: Array) -> void:

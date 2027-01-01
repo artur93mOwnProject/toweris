@@ -1,0 +1,255 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world/floor_map.gd" id="1_ya7m3"]
+[ext_resource type="TileSet" path="res://scenes/world/guild_tileset.tres" id="2_jvmxq"]
+[ext_resource type="Script" path="res://scripts/world/map_object.gd" id="3_o6beb"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/counter.png" id="4_0b6jd"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="5_vqmsg"]
+[ext_resource type="Resource" path="res://data/talks/guild_shelf.tres" id="6_35rst"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/bookshelf_left.png" id="7_w1i7o"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/bookshelf_right.png" id="8_tjuhl"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/plant_left.png" id="9_sav4v"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/plant_right.png" id="10_ogn4h"]
+[ext_resource type="Resource" path="res://data/talks/guild_table.tres" id="11_rd1ro"]
+[ext_resource type="Texture2D" path="res://assets/rooms/guild/pieces/round_table.png" id="12_th8e5"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/wakaba/hanataka_bell.tscn" id="13_asaiv"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/wakaba/guild_banner.tscn" id="14_vqwkh"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_clerk.tscn" id="15_vsqvi"]
+[ext_resource type="Texture2D" path="res://assets/objects/wakaba/arena_door.png" id="16_5s825"]
+[ext_resource type="Script" path="res://scripts/world/door.gd" id="17_uxyai"]
+[ext_resource type="Texture2D" path="res://assets/objects/wakaba/arena_door_open.png" id="18_ya3va"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/guild_asebi.tscn" id="19_38g7r"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_nervous.tscn" id="20_7l84i"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_hammer.tscn" id="21_apqu6"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_torika.tscn" id="22_dp4sc"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_higan.tscn" id="23_y341d"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_axeman.tscn" id="24_htgvm"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_lutist.tscn" id="25_2vm5v"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_ring_warden.tscn" id="26_6itbq"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_straw_hat.tscn" id="27_podw0"]
+[ext_resource type="PackedScene" path="res://scenes/world/npcs/wakaba_red_hood.tscn" id="28_upuia"]
+[ext_resource type="Script" path="res://scripts/world/walk_away_moment.gd" id="29_jk0wu"]
+[ext_resource type="Resource" path="res://data/dialogues/bell_answers.tres" id="30_gjk7a"]
+[ext_resource type="Script" path="res://scripts/world/bell/bell_trial.gd" id="31_3dhdr"]
+[ext_resource type="Script" path="res://scripts/world/bell/bell_turn.gd" id="32_emidw"]
+[ext_resource type="Resource" path="res://data/bell/axeman.tres" id="33_rn44o"]
+[ext_resource type="Resource" path="res://data/bell/hammer.tres" id="34_51yb7"]
+[ext_resource type="Resource" path="res://data/bell/lutist.tres" id="35_lym0k"]
+[ext_resource type="Resource" path="res://data/bell/suzu.tres" id="36_arbur"]
+[ext_resource type="Resource" path="res://data/bell/red_hood.tres" id="37_af316"]
+[ext_resource type="Resource" path="res://data/bell/torika.tres" id="38_j7qua"]
+[ext_resource type="Resource" path="res://data/bell/higan.tres" id="39_fojph"]
+[ext_resource type="Resource" path="res://data/bell/asebi.tres" id="40_72kn7"]
+[ext_resource type="Resource" path="res://data/dialogues/bell_silence.tres" id="41_tu54t"]
+[ext_resource type="Script" path="res://scripts/world/ring/line_up.gd" id="42_erjn6"]
+[ext_resource type="Resource" path="res://data/dialogues/line_up.tres" id="43_svsxh"]
+[ext_resource type="Resource" path="res://data/dialogues/door_open.tres" id="44_yy0eb"]
+[ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="45_sdf5q"]
+[ext_resource type="Resource" path="res://data/dialogues/arena_closed.tres" id="46_1goiw"]
+[ext_resource type="PackedScene" path="res://scenes/hero/hero.tscn" id="47_heytd"]
+
+[node name="Guild" type="Node2D" unique_id=881838076]
+y_sort_enabled = true
+script = ExtResource("1_ya7m3")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=981946434]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAQAAAAAAAQAAAAAAARAAAAAAARAAAAAAASAAAAAAASAAAAAAATAAAAAAATAAAAAAAUAAAAAAAUAAAAAAAVAAAAAAAVAAAAAAAWAAAAAAAWAAAAAAAXAAAAAAAXAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAACAAEAAAADAAEAAAADAAEAAAAEAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAAHAAEAAAAIAAEAAAAIAAEAAAAJAAEAAAAJAAEAAAAKAAEAAAAKAAEAAAALAAEAAAALAAEAAAAMAAEAAAAMAAEAAAANAAEAAAANAAEAAAAOAAEAAAAOAAEAAAAPAAEAAAAPAAEAAAAQAAEAAAAQAAEAAAARAAEAAAARAAEAAAASAAEAAAASAAEAAAATAAEAAAATAAEAAAAUAAEAAAAUAAEAAAAVAAEAAAAVAAEAAAAWAAEAAAAWAAEAAAAXAAEAAAAXAAEAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAACAAIAAAADAAIAAAADAAIAAAAEAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAHAAIAAAAIAAIAAAAIAAIAAAAJAAIAAAAJAAIAAAAKAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAANAAIAAAANAAIAAAAOAAIAAAAOAAIAAAAPAAIAAAAPAAIAAAAQAAIAAAAQAAIAAAARAAIAAAARAAIAAAASAAIAAAASAAIAAAATAAIAAAATAAIAAAAUAAIAAAAUAAIAAAAVAAIAAAAVAAIAAAAWAAIAAAAWAAIAAAAXAAIAAAAXAAIAAAAAAAMAAAAAAAMAAAABAAMAAAABAAMAAAACAAMAAAACAAMAAAADAAMAAAADAAMAAAAEAAMAAAAEAAMAAAAFAAMAAAAFAAMAAAAGAAMAAAAGAAMAAAAHAAMAAAAHAAMAAAAIAAMAAAAIAAMAAAAJAAMAAAAJAAMAAAAKAAMAAAAKAAMAAAALAAMAAAALAAMAAAAMAAMAAAAMAAMAAAANAAMAAAANAAMAAAAOAAMAAAAOAAMAAAAPAAMAAAAPAAMAAAAQAAMAAAAQAAMAAAARAAMAAAARAAMAAAASAAMAAAASAAMAAAATAAMAAAATAAMAAAAUAAMAAAAUAAMAAAAVAAMAAAAVAAMAAAAWAAMAAAAWAAMAAAAXAAMAAAAXAAMAAAAAAAQAAAAAAAQAAAABAAQAAAABAAQAAAACAAQAAAACAAQAAAADAAQAAAADAAQAAAAEAAQAAAAEAAQAAAAFAAQAAAAFAAQAAAAGAAQAAAAGAAQAAAAHAAQAAAAHAAQAAAAIAAQAAAAIAAQAAAAJAAQAAAAJAAQAAAAKAAQAAAAKAAQAAAALAAQAAAALAAQAAAAMAAQAAAAMAAQAAAANAAQAAAANAAQAAAAOAAQAAAAOAAQAAAAPAAQAAAAPAAQAAAAQAAQAAAAQAAQAAAARAAQAAAARAAQAAAASAAQAAAASAAQAAAATAAQAAAATAAQAAAAUAAQAAAAUAAQAAAAVAAQAAAAVAAQAAAAWAAQAAAAWAAQAAAAXAAQAAAAXAAQAAAAAAAUAAAAAAAUAAAABAAUAAAABAAUAAAACAAUAAAACAAUAAAADAAUAAAADAAUAAAAEAAUAAAAEAAUAAAAFAAUAAAAFAAUAAAAGAAUAAAAGAAUAAAAHAAUAAAAHAAUAAAAIAAUAAAAIAAUAAAAJAAUAAAAJAAUAAAAKAAUAAAAKAAUAAAALAAUAAAALAAUAAAAMAAUAAAAMAAUAAAANAAUAAAANAAUAAAAOAAUAAAAOAAUAAAAPAAUAAAAPAAUAAAAQAAUAAAAQAAUAAAARAAUAAAARAAUAAAASAAUAAAASAAUAAAATAAUAAAATAAUAAAAUAAUAAAAUAAUAAAAVAAUAAAAVAAUAAAAWAAUAAAAWAAUAAAAXAAUAAAAXAAUAAAAAAAYAAAAAAAYAAAABAAYAAAABAAYAAAACAAYAAAACAAYAAAADAAYAAAADAAYAAAAEAAYAAAAEAAYAAAAFAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAHAAYAAAAIAAYAAAAIAAYAAAAJAAYAAAAJAAYAAAAKAAYAAAAKAAYAAAALAAYAAAALAAYAAAAMAAYAAAAMAAYAAAANAAYAAAANAAYAAAAOAAYAAAAOAAYAAAAPAAYAAAAPAAYAAAAQAAYAAAAQAAYAAAARAAYAAAARAAYAAAASAAYAAAASAAYAAAATAAYAAAATAAYAAAAUAAYAAAAUAAYAAAAVAAYAAAAVAAYAAAAWAAYAAAAWAAYAAAAXAAYAAAAXAAYAAAAAAAcAAAAAAAcAAAABAAcAAAABAAcAAAACAAcAAAACAAcAAAADAAcAAAADAAcAAAAEAAcAAAAEAAcAAAAFAAcAAAAFAAcAAAAGAAcAAAAGAAcAAAAHAAcAAAAHAAcAAAAIAAcAAAAIAAcAAAAJAAcAAAAJAAcAAAAKAAcAAAAKAAcAAAALAAcAAAALAAcAAAAMAAcAAAAMAAcAAAANAAcAAAANAAcAAAAOAAcAAAAOAAcAAAAPAAcAAAAPAAcAAAAQAAcAAAAQAAcAAAARAAcAAAARAAcAAAASAAcAAAASAAcAAAATAAcAAAATAAcAAAAUAAcAAAAUAAcAAAAVAAcAAAAVAAcAAAAWAAcAAAAWAAcAAAAXAAcAAAAXAAcAAAAAAAgAAAAAAAgAAAABAAgAAAABAAgAAAACAAgAAAACAAgAAAADAAgAAAADAAgAAAAEAAgAAAAEAAgAAAAFAAgAAAAFAAgAAAAGAAgAAAAGAAgAAAAHAAgAAAAHAAgAAAAIAAgAAAAIAAgAAAAJAAgAAAAJAAgAAAAKAAgAAAAKAAgAAAALAAgAAAALAAgAAAAMAAgAAAAMAAgAAAANAAgAAAANAAgAAAAOAAgAAAAOAAgAAAAPAAgAAAAPAAgAAAAQAAgAAAAQAAgAAAARAAgAAAARAAgAAAASAAgAAAASAAgAAAATAAgAAAATAAgAAAAUAAgAAAAUAAgAAAAVAAgAAAAVAAgAAAAWAAgAAAAWAAgAAAAXAAgAAAAXAAgAAAAAAAkAAAAAAAkAAAABAAkAAAABAAkAAAACAAkAAAACAAkAAAADAAkAAAADAAkAAAAEAAkAAAAEAAkAAAAFAAkAAAAFAAkAAAAGAAkAAAAGAAkAAAAHAAkAAAAHAAkAAAAIAAkAAAAIAAkAAAAJAAkAAAAJAAkAAAAKAAkAAAAKAAkAAAALAAkAAAALAAkAAAAMAAkAAAAMAAkAAAANAAkAAAANAAkAAAAOAAkAAAAOAAkAAAAPAAkAAAAPAAkAAAAQAAkAAAAQAAkAAAARAAkAAAARAAkAAAASAAkAAAASAAkAAAATAAkAAAATAAkAAAAUAAkAAAAUAAkAAAAVAAkAAAAVAAkAAAAWAAkAAAAWAAkAAAAXAAkAAAAXAAkAAAAAAAoAAAAAAAoAAAABAAoAAAABAAoAAAACAAoAAAACAAoAAAADAAoAAAADAAoAAAAEAAoAAAAEAAoAAAAFAAoAAAAFAAoAAAAGAAoAAAAGAAoAAAAHAAoAAAAHAAoAAAAIAAoAAAAIAAoAAAAJAAoAAAAJAAoAAAAKAAoAAAAKAAoAAAALAAoAAAALAAoAAAAMAAoAAAAMAAoAAAANAAoAAAANAAoAAAAOAAoAAAAOAAoAAAAPAAoAAAAPAAoAAAAQAAoAAAAQAAoAAAARAAoAAAARAAoAAAASAAoAAAASAAoAAAATAAoAAAATAAoAAAAUAAoAAAAUAAoAAAAVAAoAAAAVAAoAAAAWAAoAAAAWAAoAAAAXAAoAAAAXAAoAAAAAAAsAAAAAAAsAAAABAAsAAAABAAsAAAACAAsAAAACAAsAAAADAAsAAAADAAsAAAAEAAsAAAAEAAsAAAAFAAsAAAAFAAsAAAAGAAsAAAAGAAsAAAAHAAsAAAAHAAsAAAAIAAsAAAAIAAsAAAAJAAsAAAAJAAsAAAAKAAsAAAAKAAsAAAALAAsAAAALAAsAAAAMAAsAAAAMAAsAAAANAAsAAAANAAsAAAAOAAsAAAAOAAsAAAAPAAsAAAAPAAsAAAAQAAsAAAAQAAsAAAARAAsAAAARAAsAAAASAAsAAAASAAsAAAATAAsAAAATAAsAAAAUAAsAAAAUAAsAAAAVAAsAAAAVAAsAAAAWAAsAAAAWAAsAAAAXAAsAAAAXAAsAAAAAAAwAAAAAAAwAAAABAAwAAAABAAwAAAACAAwAAAACAAwAAAADAAwAAAADAAwAAAAEAAwAAAAEAAwAAAAFAAwAAAAFAAwAAAAGAAwAAAAGAAwAAAAHAAwAAAAHAAwAAAAIAAwAAAAIAAwAAAAJAAwAAAAJAAwAAAAKAAwAAAAKAAwAAAALAAwAAAALAAwAAAAMAAwAAAAMAAwAAAANAAwAAAANAAwAAAAOAAwAAAAOAAwAAAAPAAwAAAAPAAwAAAAQAAwAAAAQAAwAAAARAAwAAAARAAwAAAASAAwAAAASAAwAAAATAAwAAAATAAwAAAAUAAwAAAAUAAwAAAAVAAwAAAAVAAwAAAAWAAwAAAAWAAwAAAAXAAwAAAAXAAwAAAAAAA0AAAAAAA0AAAABAA0AAAABAA0AAAACAA0AAAACAA0AAAADAA0AAAADAA0AAAAEAA0AAAAEAA0AAAAFAA0AAAAFAA0AAAAGAA0AAAAGAA0AAAAHAA0AAAAHAA0AAAAIAA0AAAAIAA0AAAAJAA0AAAAJAA0AAAAKAA0AAAAKAA0AAAALAA0AAAALAA0AAAAMAA0AAAAMAA0AAAANAA0AAAANAA0AAAAOAA0AAAAOAA0AAAAPAA0AAAAPAA0AAAAQAA0AAAAQAA0AAAARAA0AAAARAA0AAAASAA0AAAASAA0AAAATAA0AAAATAA0AAAAUAA0AAAAUAA0AAAAVAA0AAAAVAA0AAAAWAA0AAAAWAA0AAAAXAA0AAAAXAA0AAAAAAA4AAAAAAA4AAAABAA4AAAABAA4AAAACAA4AAAACAA4AAAADAA4AAAADAA4AAAAEAA4AAAAEAA4AAAAFAA4AAAAFAA4AAAAGAA4AAAAGAA4AAAAHAA4AAAAHAA4AAAAIAA4AAAAIAA4AAAAJAA4AAAAJAA4AAAAKAA4AAAAKAA4AAAALAA4AAAALAA4AAAAMAA4AAAAMAA4AAAANAA4AAAANAA4AAAAOAA4AAAAOAA4AAAAPAA4AAAAPAA4AAAAQAA4AAAAQAA4AAAARAA4AAAARAA4AAAASAA4AAAASAA4AAAATAA4AAAATAA4AAAAUAA4AAAAUAA4AAAAVAA4AAAAVAA4AAAAWAA4AAAAWAA4AAAAXAA4AAAAXAA4AAAAAAA8AAAAAAA8AAAABAA8AAAABAA8AAAACAA8AAAACAA8AAAADAA8AAAADAA8AAAAEAA8AAAAEAA8AAAAFAA8AAAAFAA8AAAAGAA8AAAAGAA8AAAAHAA8AAAAHAA8AAAAIAA8AAAAIAA8AAAAJAA8AAAAJAA8AAAAKAA8AAAAKAA8AAAALAA8AAAALAA8AAAAMAA8AAAAMAA8AAAANAA8AAAANAA8AAAAOAA8AAAAOAA8AAAAPAA8AAAAPAA8AAAAQAA8AAAAQAA8AAAARAA8AAAARAA8AAAASAA8AAAASAA8AAAATAA8AAAATAA8AAAAUAA8AAAAUAA8AAAAVAA8AAAAVAA8AAAAWAA8AAAAWAA8AAAAXAA8AAAAXAA8AAAA=")
+tile_set = ExtResource("2_jvmxq")
+
+[node name="Decor" type="TileMapLayer" parent="." unique_id=503222600]
+tile_set = ExtResource("2_jvmxq")
+
+[node name="Obstacles" type="TileMapLayer" parent="." unique_id=487631128]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAADAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAJAAAAAAAKAAAAAAAKAAAAAAALAAAAAAALAAAAAAAMAAAAAAAMAAAAAAANAAAAAAANAAAAAAAOAAAAAAAOAAAAAAAPAAAAAAAPAAAAAAAQAAAAAAAQAAAAAAARAAAAAAARAAAAAAASAAAAAAASAAAAAAATAAAAAAATAAAAAAAUAAAAAAAUAAAAAAAVAAAAAAAVAAAAAAAWAAAAAAAWAAAAAAAXAAAAAAAXAAAAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAACAAEAAAADAAEAAAADAAEAAAAEAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAAHAAEAAAAIAAEAAAAIAAEAAAAJAAEAAAAJAAEAAAAKAAEAAAAKAAEAAAALAAEAAAALAAEAAAAMAAEAAAAMAAEAAAANAAEAAAANAAEAAAAOAAEAAAAOAAEAAAAPAAEAAAAPAAEAAAAQAAEAAAAQAAEAAAARAAEAAAARAAEAAAASAAEAAAASAAEAAAATAAEAAAATAAEAAAAUAAEAAAAUAAEAAAAVAAEAAAAVAAEAAAAWAAEAAAAWAAEAAAAXAAEAAAAXAAEAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAACAAIAAAADAAIAAAADAAIAAAAEAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAHAAIAAAAIAAIAAAAIAAIAAAAJAAIAAAAJAAIAAAAKAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAANAAIAAAANAAIAAAAOAAIAAAAOAAIAAAAPAAIAAAAPAAIAAAAQAAIAAAAQAAIAAAATAAIAAAATAAIAAAAUAAIAAAAUAAIAAAAVAAIAAAAVAAIAAAAWAAIAAAAWAAIAAAAXAAIAAAAXAAIAAAAAAAMAAAAAAAMAAAAXAAMAAAAXAAMAAAAAAAQAAAAAAAQAAAAXAAQAAAAXAAQAAAAAAAUAAAAAAAUAAAAXAAUAAAAXAAUAAAAAAAYAAAAAAAYAAAAXAAYAAAAXAAYAAAAAAAcAAAAAAAcAAAAXAAcAAAAXAAcAAAAAAAgAAAAAAAgAAAAXAAgAAAAXAAgAAAAAAAkAAAAAAAkAAAAXAAkAAAAXAAkAAAAAAAoAAAAAAAoAAAAXAAoAAAAXAAoAAAAAAAsAAAAAAAsAAAAXAAsAAAAXAAsAAAAAAAwAAAAAAAwAAAAXAAwAAAAXAAwAAAAAAA0AAAAAAA0AAAAXAA0AAAAXAA0AAAAAAA4AAAAAAA4AAAAXAA4AAAAXAA4AAAAAAA8AAAAAAA8AAAABAA8AAAABAA8AAAACAA8AAAACAA8AAAADAA8AAAADAA8AAAAEAA8AAAAEAA8AAAAFAA8AAAAFAA8AAAAGAA8AAAAGAA8AAAAHAA8AAAAHAA8AAAAIAA8AAAAIAA8AAAAJAA8AAAAJAA8AAAAKAA8AAAAKAA8AAAANAA8AAAANAA8AAAAOAA8AAAAOAA8AAAAPAA8AAAAPAA8AAAAQAA8AAAAQAA8AAAARAA8AAAARAA8AAAASAA8AAAASAA8AAAATAA8AAAATAA8AAAAUAA8AAAAUAA8AAAAVAA8AAAAVAA8AAAAWAA8AAAAWAA8AAAAXAA8AAAAXAA8AAAA=")
+tile_set = ExtResource("2_jvmxq")
+
+[node name="Counter" type="Node2D" parent="." unique_id=406184408]
+position = Vector2(56, 104)
+script = ExtResource("3_o6beb")
+footprint = Rect2i(0, -1, 5, 2)
+
+[node name="Sprite" type="Sprite2D" parent="Counter" unique_id=570580749]
+texture = ExtResource("4_0b6jd")
+centered = false
+offset = Vector2(-9, -24)
+
+[node name="BookshelfLeft" type="Node2D" parent="." unique_id=240232077]
+position = Vector2(24, 72)
+script = ExtResource("5_vqmsg")
+talk = ExtResource("6_35rst")
+footprint = Rect2i(0, -1, 2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="BookshelfLeft" unique_id=607493550]
+texture = ExtResource("7_w1i7o")
+centered = false
+offset = Vector2(-6, -36)
+
+[node name="BookshelfRight" type="Node2D" parent="." unique_id=575898091]
+position = Vector2(56, 72)
+script = ExtResource("5_vqmsg")
+talk = ExtResource("6_35rst")
+footprint = Rect2i(0, -1, 2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="BookshelfRight" unique_id=1531807265]
+texture = ExtResource("8_tjuhl")
+centered = false
+offset = Vector2(-6, -36)
+
+[node name="PlantLeft" type="Node2D" parent="." unique_id=144382726]
+position = Vector2(24, 232)
+script = ExtResource("3_o6beb")
+footprint = Rect2i(0, -2, 2, 3)
+
+[node name="Sprite" type="Sprite2D" parent="PlantLeft" unique_id=1056668278]
+texture = ExtResource("9_sav4v")
+centered = false
+offset = Vector2(-6, -48)
+
+[node name="PlantRight" type="Node2D" parent="." unique_id=1256708036]
+position = Vector2(344, 232)
+script = ExtResource("3_o6beb")
+footprint = Rect2i(0, -2, 2, 3)
+
+[node name="Sprite" type="Sprite2D" parent="PlantRight" unique_id=640262881]
+texture = ExtResource("10_ogn4h")
+centered = false
+offset = Vector2(-12, -48)
+
+[node name="RoundTable" type="Node2D" parent="." unique_id=403873807]
+position = Vector2(328, 152)
+script = ExtResource("5_vqmsg")
+talk = ExtResource("11_rd1ro")
+footprint = Rect2i(0, -1, 3, 2)
+
+[node name="Sprite" type="Sprite2D" parent="RoundTable" unique_id=935577981]
+texture = ExtResource("12_th8e5")
+centered = false
+offset = Vector2(-2, -30)
+
+[node name="HanatakaBell" parent="." unique_id=748540246 instance=ExtResource("13_asaiv")]
+position = Vector2(184, 168)
+
+[node name="GuildBanner" parent="." unique_id=512053023 instance=ExtResource("14_vqwkh")]
+position = Vector2(152, 56)
+
+[node name="GuildBanner2" parent="." unique_id=2012438489 instance=ExtResource("14_vqwkh")]
+position = Vector2(232, 56)
+
+[node name="WakabaClerk" parent="." unique_id=1779207630 instance=ExtResource("15_vsqvi")]
+position = Vector2(88, 72)
+
+[node name="ArenaDoor" type="Sprite2D" parent="." unique_id=1306331653]
+position = Vector2(280, 40)
+texture = ExtResource("16_5s825")
+centered = false
+offset = Vector2(-9, -28)
+script = ExtResource("17_uxyai")
+open_texture = ExtResource("18_ya3va")
+width = 2
+
+[node name="GuildAsebi" parent="." unique_id=1989226058 instance=ExtResource("19_38g7r")]
+position = Vector2(248, 136)
+looks = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 1)])
+appears_with = "queue_moved"
+leaves_with = "ring_open"
+
+[node name="WakabaNervous" parent="." unique_id=1799407182 instance=ExtResource("20_7l84i")]
+position = Vector2(136, 200)
+looks = Array[Vector2i]([Vector2i(1, 0), Vector2i(0, -1)])
+appears_with = "queue_moved"
+leaves_with = "ring_open"
+
+[node name="WakabaHammer" parent="." unique_id=650762118 instance=ExtResource("21_apqu6")]
+position = Vector2(280, 216)
+looks = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, -1)])
+appears_with = "queue_moved"
+leaves_with = "ring_open"
+
+[node name="WakabaTorika" parent="." unique_id=2105863676 instance=ExtResource("22_dp4sc")]
+position = Vector2(248, 88)
+looks = Array[Vector2i]([Vector2i(0, 1), Vector2i(-1, 0)])
+appears_with = "queue_moved"
+leaves_with = "ring_open"
+
+[node name="WakabaHigan" parent="." unique_id=2085627482 instance=ExtResource("23_y341d")]
+position = Vector2(296, 120)
+looks = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 1)])
+appears_with = "queue_moved"
+leaves_with = "bell_watched"
+
+[node name="WakabaAxeman" parent="." unique_id=1049209068 instance=ExtResource("24_htgvm")]
+position = Vector2(232, 216)
+looks = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0)])
+appears_with = "queue_moved"
+leaves_with = "bell_watched"
+
+[node name="WakabaLutist" parent="." unique_id=1960780406 instance=ExtResource("25_2vm5v")]
+position = Vector2(88, 184)
+looks = Array[Vector2i]([Vector2i(1, 0), Vector2i(0, -1)])
+appears_with = "queue_moved"
+leaves_with = "bell_watched"
+
+[node name="WakabaRingWarden" parent="." unique_id=920194112 instance=ExtResource("26_6itbq")]
+position = Vector2(328, 72)
+looks = Array[Vector2i]([Vector2i(0, 1), Vector2i(-1, 0)])
+leaves_with = "exam_dawn"
+
+[node name="WakabaStrawHat" parent="." unique_id=1248048799 instance=ExtResource("27_podw0")]
+position = Vector2(120, 168)
+looks = Array[Vector2i]([Vector2i(1, 0)])
+
+[node name="WakabaRedHood" parent="." unique_id=1360552300 instance=ExtResource("28_upuia")]
+position = Vector2(280, 184)
+looks = Array[Vector2i]([Vector2i(-1, 0), Vector2i(-1, 0), Vector2i(0, 1)])
+leaves_with = "ring_open"
+
+[node name="BellRang" type="Node" parent="." unique_id=617817523]
+script = ExtResource("29_jk0wu")
+spot = Vector2i(11, 10)
+needs_flag = "bell_struck"
+sets_flag = "bell_rang"
+sound = "bell_answer"
+lead_time = 2.8
+dialogue = ExtResource("30_gjk7a")
+
+[node name="BellTrial" type="Node" parent="." unique_id=881723482]
+script = ExtResource("31_3dhdr")
+turns = Array[ExtResource("32_emidw")]([ExtResource("33_rn44o"), ExtResource("34_51yb7"), ExtResource("35_lym0k"), ExtResource("36_arbur"), ExtResource("37_af316"), ExtResource("38_j7qua"), ExtResource("39_fojph"), ExtResource("40_72kn7")])
+strike_cell = Vector2i(11, 11)
+watch_flag = "bell_watched"
+strike_flag = "bell_struck"
+silent_dialogue = ExtResource("41_tu54t")
+hero_score = 110
+arena_door = Vector2i(17, 3)
+front_door = Vector2i(11, 14)
+
+[node name="LineUp" type="Node" parent="." unique_id=329045149]
+script = ExtResource("42_erjn6")
+flag = "ring_open"
+line = Array[String](["WakabaHammer", "WakabaRedHood", "WakabaTorika", "WakabaNervous", "GuildAsebi"])
+front = Vector2i(17, 4)
+exit_name = "ExitArena"
+call_dialogue = ExtResource("43_svsxh")
+go_dialogue = ExtResource("44_yy0eb")
+
+[node name="ExitWakaba" type="Node2D" parent="." unique_id=270085563]
+position = Vector2(184, 248)
+script = ExtResource("45_sdf5q")
+target_map = "res://scenes/world/wakaba.tscn"
+spawn_cell = Vector2i(34, 18)
+area = Rect2i(0, 0, 2, 1)
+
+[node name="ExitArena" type="Node2D" parent="." unique_id=395982373]
+position = Vector2(280, 40)
+script = ExtResource("45_sdf5q")
+target_map = "res://scenes/world/arena.tscn"
+spawn_cell = Vector2i(22, 30)
+spawn_facing = Vector2i(0, -1)
+area = Rect2i(0, 0, 2, 1)
+locked_dialogue = ExtResource("46_1goiw")
+open_flag = "ring_open"
+
+[node name="Hero" parent="." unique_id=1596224996 node_paths=PackedStringArray("ground", "obstacles") instance=ExtResource("47_heytd")]
+position = Vector2(184, 232)
+ground = NodePath("../Ground")
+obstacles = NodePath("../Obstacles")

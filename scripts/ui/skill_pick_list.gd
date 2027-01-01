@@ -10,14 +10,15 @@ const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const PADDING := Vector2(8, 6)
 const INFO_GAP := 6.0  ## odstęp opisu od listy
 const LIST_TOP := 16.0  ## pod tytułem
-const CURSOR := "> "
-const NO_CURSOR := "  "
+const ICON_SPACE := 20.0  ## miejsce na ikonę przed nazwą
 
 var _user: Battler
 var _choices: Array[Skill] = []  # null na początku = „zostaw puste”
 var _cursor := MenuCursor.new()
 var _scroll := ListScroll.new(ROWS)
 var _title: Label
+var _highlight: Panel
+var _icons: Array[TextureRect] = []
 var _rows: Array[Label] = []
 var _tags: Array[Label] = []
 var _info: ScrollText
@@ -32,9 +33,16 @@ func _init(rect: Rect2) -> void:
 	_title = UiStyle.make_label("", UiStyle.COLOR_INK_HIGHLIGHT)
 	_title.position = PADDING
 	add_child(_title)
+	_highlight = UiStyle.make_row_highlight(size.x - 8.0)
+	_highlight.position.x = 4.0
+	add_child(_highlight)
 	for i in ROWS:
 		var top := PADDING + Vector2(0, LIST_TOP + i * LINE_HEIGHT)
-		_rows.append(_label(top, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK))
+		var icon := TextureRect.new()
+		icon.position = top + Vector2(0, 1)
+		add_child(icon)
+		_icons.append(icon)
+		_rows.append(_label(top + Vector2(ICON_SPACE, 0), HORIZONTAL_ALIGNMENT_LEFT, UiStyle.COLOR_INK))
 		_tags.append(_label(top, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.COLOR_INK_DISABLED))
 	_info = ScrollText.new(_info_rect(ROWS), UiStyle.COLOR_INK_NARRATION)
 	add_child(_info)
@@ -73,12 +81,16 @@ func _refresh() -> void:
 		var index := _scroll.top + i
 		var shown := index < _choices.size()
 		_rows[i].visible = shown
+		_icons[i].visible = shown
 		_tags[i].visible = shown
 		if not shown:
 			continue
 		var skill := _choices[index]
 		var active := index == _cursor.index
-		_rows[i].text = (CURSOR if active else NO_CURSOR) + (tr(skill.display_name) if skill else tr("TREE_PICK_EMPTY"))
+		if active:
+			_highlight.position.y = _rows[i].position.y
+		_icons[i].texture = skill.icon if skill else null
+		_rows[i].text = tr(skill.display_name) if skill else tr("TREE_PICK_EMPTY")
 		UiStyle.paint_choice(_rows[i], active)
 		_tags[i].text = tr("TREE_PICK_PLACED") if skill and _user.skills.is_prepared(skill) else ""
 	_info.place(_info_rect(_scroll.shown(_choices.size())))

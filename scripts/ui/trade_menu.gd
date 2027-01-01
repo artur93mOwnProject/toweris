@@ -1,45 +1,46 @@
 class_name TradeMenu
 extends CanvasLayer
-## Okno sklepu i nauczyciela na mapie: tytuł i złoto, lista pozycji z cenami, opis wskazanej i komunikat
-## (kupione albo czemu nie). Strzałki wybierają, Enter kupuje, Esc zamyka. Tylko wyświetlanie;
-## zasady kupna są w Offer. Świat zatrzymuje ten, kto okno otwiera.
+## Okno sklepu i nauczyciela na mapie: tytuł i sakiewka, lista pozycji z ikonami i cenami, obok duża karta wskazanej
+## (DetailCard), a pod listą komunikat (kupione albo czemu nie). Nowa umiejętność ma własną scenę (SkillReveal).
+## Sklep z różnymi towarami ma zakładki półek jak główne menu (Shelves; Q i E).
+## Strzałki wybierają, Enter kupuje, Esc zamyka. Tylko wyświetlanie; zasady kupna są w Offer. Świat zatrzymuje ten, kto okno otwiera.
 
 signal closed
 
 const LAYER := 50
-const PANEL := Rect2(90, 24, 300, 222)
+const PANEL := Rect2(24, 24, 432, 222)
+const TABS_ROOM := 18.0  ## tyle niżej zaczyna się treść, gdy u góry wiszą zakładki półek
 const PADDING := Vector2(12, 8)
 const LINE_HEIGHT := UiStyle.LINE_HEIGHT
-const LIST_TOP := 32.0
-const MAX_ROWS := 4
-const INFO_TOP := LIST_TOP + MAX_ROWS * LINE_HEIGHT + 8.0
-const INFO_LINES := 3
-const MESSAGE_Y := INFO_TOP + INFO_LINES * LINE_HEIGHT + 2.0
-const HINT_Y := MESSAGE_Y + LINE_HEIGHT + 2.0
-const ICON_BOX := Vector2(14, 14)
-const TEXT_X := 18.0
+const LIST := Rect2(10, 34, 228, 140)
+const MAX_ROWS := 6
+const CARD := Rect2(246, 34, 176, 140)
+const MESSAGE_Y := 178.0  ## pod listą i kartą, na całą szerokość
+const HINT_Y := 198.0
+const GOLD_FLASH := 0.35  ## sakiewka mignie po zakupie (sekundy)
 const DIM := Color(UiStyle.COLOR_OUTLINE, 0.4)
 
-var _offers: Array[Offer] = []
+var _all: Array[Offer] = []
+var _offers: Array[Offer] = []  # z otwartej półki
+var _tabs: Array[Offer.Shelf] = []  # puste = jedna lista
+var _tab := 0
+var _bar: MenuTabBar
 var _wallet: Wallet
 var _cursor := MenuCursor.new()
-var _scroll := ListScroll.new(MAX_ROWS)
 
-var _icons: Array[TextureRect] = []
-var _rows: Array[Label] = []
-var _tags: Array[Label] = []
+var _list: IconList
 var _gold: Label
-var _info: ScrollText
+var _card: DetailCard
 var _message: Label
-var _arrow_up: Polygon2D
-var _arrow_down: Polygon2D
 
 
 ## Pokazuje okno z pozycjami `offers` sprzedawcy `trader`; `closed` po zamknięciu.
 func open(trader: Trader, offers: Array[Offer], wallet: Wallet) -> void:
 	layer = LAYER
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_all = offers
 	_offers = offers
+	_tabs = Shelves.tabs(offers)
 	_wallet = wallet
 	_cursor.count = offers.size()
 	_build(trader)
@@ -54,6 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_message.text = ""
 		_refresh()
 		get_viewport().set_input_as_handled()
+	elif not _tabs.is_empty() and (event.is_action_pressed("tab_prev") or event.is_action_pressed("tab_next")):
+		_switch(1 if event.is_action_pressed("tab_next") else -1)
+		Sound.menu(event)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_buy()
@@ -64,6 +69,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_free()
 
 
+## Sąsiednia półka; kursor wraca na górę listy.
+func _switch(step: int) -> void:
+	_tab = posmod(_tab + step, _tabs.size())
+	_offers = Shelves.on(_all, _tabs[_tab])
+	_cursor.count = _offers.size()
+	_cursor.index = 0
+	_message.text = ""
+	_bar.show_current(_tab)
+	_refresh()
+
+
 func _buy() -> void:
 	if _offers.is_empty():
 		return
@@ -71,33 +87,31 @@ func _buy() -> void:
 	var refusal := offer.refusal(_wallet)
 	var bought := offer.buy(_wallet)
 	Sound.play(offer.sound() if bought else &"cancel")
+	if bought:
+		_celebrate(offer)
 	_message.text = offer.done_text() if bought else tr(refusal)
 	_message.add_theme_color_override("font_color", UiStyle.COLOR_INK_BETTER if bought else UiStyle.COLOR_INK_WORSE)
 	_refresh()
 
 
+## Udany zakup: płatki nad kartą i mignięcie sakiewki, a przy nauce pełna scena nowej umiejętności.
+func _celebrate(offer: Offer) -> void:
+	create_tween().tween_property(_gold, "modulate", Color.WHITE, GOLD_FLASH).from(Color(2.2, 1.7, 0.6))
+	if offer.teaches():
+		SkillReveal.present(self, offer.teaches())
+	else:
+		add_child(PetalBurst.new(_card.icon_center(), offer.tint().lightened(0.3)))
+
+
 func _refresh() -> void:
-	_scroll.follow(_cursor.index, _offers.size())
 	_gold.text = tr("BAG_GOLD") % _wallet.gold
-	for i in MAX_ROWS:
-		var shown := i < _scroll.shown(_offers.size())
-		_icons[i].visible = shown
-		_rows[i].visible = shown
-		_tags[i].visible = shown
-		if not shown:
-			continue
-		var index := _scroll.top + i
-		var offer := _offers[index]
-		var active := index == _cursor.index
-		var usable := offer.refusal(_wallet).is_empty()
-		_icons[i].texture = offer.icon()
-		_rows[i].text = offer.title()
-		UiStyle.paint_choice(_rows[i], active, usable or active)
-		_tags[i].text = offer.tag()
-		UiStyle.paint_choice(_tags[i], false, usable)
-	_info.text = _offers[_cursor.index].info() if not _offers.is_empty() else ""
-	_arrow_up.visible = _scroll.more_above()
-	_arrow_down.visible = _scroll.more_below(_offers.size())
+	var entries: Array[IconList.Entry] = []
+	for offer in _offers:
+		entries.append(IconList.Entry.new(offer.icon(), offer.title(), offer.tag(), offer.refusal(_wallet).is_empty()))
+	_list.show_entries(entries, _cursor.index)
+	if not _offers.is_empty():
+		var chosen := _offers[_cursor.index]
+		_card.show_entry(chosen.icon(), chosen.title(), chosen.subtitle(), chosen.tint(), chosen.info())
 
 
 func _build(trader: Trader) -> void:
@@ -105,39 +119,37 @@ func _build(trader: Trader) -> void:
 	dim.color = DIM
 	dim.size = get_viewport().get_visible_rect().size
 	add_child(dim)
-	var window := UiStyle.make_panel(PANEL, true)
-	add_child(window)
+	var frame := UiStyle.make_panel(PANEL if _tabs.is_empty() else PANEL.grow_individual(0, TABS_ROOM / 2.0, 0, TABS_ROOM / 2.0), true)
+	add_child(frame)
+	var window := Control.new()  # treść; pod wstążkami, jeśli są
+	window.position.y = 0.0 if _tabs.is_empty() else TABS_ROOM
+	frame.add_child(window)
+	if not _tabs.is_empty():
+		_add_tabs(frame)
 	var width := PANEL.size.x - PADDING.x * 2
 	_label(window, tr(trader.title), PADDING.y, width, UiStyle.COLOR_INK_HIGHLIGHT)
 	_gold = _label(window, "", PADDING.y, width, UiStyle.COLOR_INK)
 	_gold.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
-	var list := Control.new()
-	list.position = Vector2(0, LIST_TOP)
-	list.size = Vector2(PANEL.size.x, MAX_ROWS * LINE_HEIGHT)
-	window.add_child(list)
-	for i in MAX_ROWS:
-		var icon := TextureRect.new()
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		icon.position = Vector2(PADDING.x, i * LINE_HEIGHT)
-		icon.size = ICON_BOX
-		list.add_child(icon)
-		_icons.append(icon)
-		var row := _label(list, "", i * LINE_HEIGHT, width - TEXT_X, UiStyle.COLOR_INK)
-		row.position.x += TEXT_X
-		_rows.append(row)
-		var tag := _label(list, "", i * LINE_HEIGHT, width, UiStyle.COLOR_INK)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		_tags.append(tag)
-	_arrow_up = UiStyle.make_scroll_arrow(list, true)
-	_arrow_down = UiStyle.make_scroll_arrow(list, false)
-
-	_info = ScrollText.new(Rect2(PADDING.x, INFO_TOP, width, INFO_LINES * LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
-	window.add_child(_info)
+	window.add_child(StripedPanel.new(LIST, MAX_ROWS, IconList.ROW_HEIGHT))
+	_list = IconList.new(LIST.position + Vector2.ONE, LIST.size.x - 2.0, MAX_ROWS)
+	window.add_child(_list)
+	_card = DetailCard.new(CARD)
+	window.add_child(_card)
 	_message = _label(window, "", MESSAGE_Y, width, UiStyle.COLOR_INK)
-	var hint := _label(window, ControlNames.fill(tr("TRADE_HINT")), HINT_Y, width, UiStyle.COLOR_INK_DISABLED)
+	var hint := _label(window, ControlNames.fill(tr("TRADE_HINT" if _tabs.is_empty() else "TRADE_HINT_TABS")), HINT_Y, width, UiStyle.COLOR_INK_NARRATION)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
+func _add_tabs(frame: Control) -> void:
+	var titles: Array[String] = []
+	var colors: Array[Color] = []
+	for shelf in _tabs:
+		titles.append(Shelves.TITLES[shelf])
+		colors.append(Shelves.COLORS[shelf])
+	_bar = MenuTabBar.new(PANEL.size.x, titles, colors)
+	frame.add_child(_bar)
+	_bar.show_current(_tab)
 
 
 func _label(parent: Control, text: String, y: float, width: float, color: Color) -> Label:

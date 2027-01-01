@@ -12,13 +12,28 @@ static func apply(user: Battler, skill: Skill, targets: Array[Battler]) -> int:
 	for target in targets:
 		if skill.heal_ratio > 0.0:
 			healed += target.heal(ceili(target.max_hp() * skill.heal_ratio * strength))
-		if skill.has_status and skill.status == StatusSet.Kind.SNARED and target.is_charging():
-			target.break_stance(user)  # sidła zrywają szykowany cios i przełamują
-		elif skill.has_status and skill.status == StatusSet.Kind.BURNING:
-			target.status.add(skill.status, skill.status_turns, FireRules.damage(user, target, skill.status_value * strength))
-		elif skill.has_status:
-			target.status.add(skill.status, skill.status_turns, skill.status_value * strength, target == user)
+		inflict(user, skill, target)
 	return healed
+
+
+## Czy sidła na nic się nie zdadzą, bo szykowanego ciosu nie da się nimi zatrzymać (EnemyMove.ignores_snare).
+static func is_wasted(skill: Skill, target: Battler) -> bool:
+	return skill.has_status and skill.status == StatusSet.Kind.SNARED and target.is_charging() and target.charge.move.ignores_snare
+
+
+## Nakłada na `target` efekt umiejętności (Skill.status), jeśli jakiś ma; używają go też ciosy z efektem (BattleRules.strike).
+static func inflict(user: Battler, skill: Skill, target: Battler) -> void:
+	if not skill.has_status:
+		return
+	var strength := user.skills.rank_multiplier(skill)
+	if is_wasted(skill, target):
+		return
+	if skill.status == StatusSet.Kind.SNARED and target.is_charging():
+		target.break_stance(user)  # sidła zrywają szykowany cios i przełamują
+	elif skill.status == StatusSet.Kind.BURNING:
+		target.status.add(skill.status, skill.status_turns, FireRules.damage(user, target, skill.status_value * strength))
+	else:
+		target.status.add(skill.status, skill.status_turns, skill.status_value * strength, target == user)
 
 
 ## Kogo obejmuje umiejętność bez wyboru celu: siebie, drużynę albo najbardziej rannego z drużyny.

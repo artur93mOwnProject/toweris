@@ -9,11 +9,22 @@ const FADE_TIME := 0.35
 const NO_SPAWN := Vector2i(-1, -1)
 ## Zadania zbierania w grze (licznik na ekranie, zakończenie po zebraniu).
 const QUESTS: Array[CollectQuest] = [preload("res://data/quests/firewood.tres"), preload("res://data/quests/amber.tres")]
+## Towarzysze, którzy mogą dołączyć na stałe (po ustawieniu swojej flagi).
+const COMPANIONS: Array[Companion] = [preload("res://data/companions/asebi.tres")]
 const HUNTS: Array[HuntQuest] = [preload("res://data/quests/wash_up.tres"), preload("res://data/quests/breakfast.tres"),
 	preload("res://data/quests/ask_shopkeeper.tres"), preload("res://data/quests/parcel.tres"),
 	preload("res://data/quests/old_boar.tres"), preload("res://data/quests/capital_road.tres"),
 	preload("res://data/quests/camp_duel.tres"), preload("res://data/quests/camp_rest.tres"),
 	preload("res://data/quests/camp_morning.tres"),
+	preload("res://data/quests/exam_queue.tres"), preload("res://data/quests/exam_suzu.tres"),
+	preload("res://data/quests/exam_wait.tres"), preload("res://data/quests/exam_sign.tres"),
+	preload("res://data/quests/exam_watch.tres"), preload("res://data/quests/exam_bell.tres"),
+	preload("res://data/quests/exam_counter.tres"), preload("res://data/quests/exam_hammer.tres"),
+	preload("res://data/quests/exam_break.tres"), preload("res://data/quests/exam_archer.tres"),
+	preload("res://data/quests/exam_leaves.tres"), preload("res://data/quests/exam_pairs.tres"),
+	preload("res://data/quests/exam_sleep.tres"), preload("res://data/quests/exam_gather.tres"),
+	preload("res://data/quests/exam_enter.tres"), preload("res://data/quests/exam_maze.tres"),
+	preload("res://data/quests/exam_leaf.tres"),
 	preload("res://data/quests/miners_lamp.tres"), preload("res://data/quests/bard_song.tres"), preload("res://data/quests/baker_rolls.tres")]
 
 var party: Array[Battler] = []
@@ -34,6 +45,7 @@ var _fade: ColorRect
 
 
 func _ready() -> void:
+	inventory.changed.connect(_share_keepsakes)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var layer := CanvasLayer.new()
 	layer.layer = 100
@@ -55,7 +67,20 @@ func has_flag(flag: String) -> bool:
 
 func set_flag(flag: String) -> void:
 	flags[flag] = true
+	gather_party()
 	flag_set.emit(flag)
+
+
+## Do drużyny dołączają towarzysze, których flaga jest już ustawiona (PartyRoster), a ich wspólna technika przychodzi z własną flagą.
+func gather_party() -> void:
+	PartyRoster.gather(party, COMPANIONS, has_flag)
+	DuoStrike.teach(party, has_flag)
+	_share_keepsakes()
+
+
+## Premie pamiątek z plecaka (Keepsakes).
+func _share_keepsakes() -> void:
+	Keepsakes.hand_out(party, inventory)
 
 
 ## Cofa flagę rzeczy, które można przełączać (np. zapalona latarnia); słuchacze odświeżają się tak samo.
@@ -138,13 +163,16 @@ func reset() -> void:
 
 
 ## Przegrana walka: wracamy do ostatniego zapisu (ręcznego albo autozapisu), z mniejszym złotem.
-## false = nie ma zapisu i nic się nie stało.
-func return_to_last_save() -> bool:
+## `lesson_xp`: tyle PD drużyna wynosi z przegranej (BossLesson). false = nie ma zapisu i nic się nie stało.
+func return_to_last_save(lesson_xp := 0) -> bool:
 	var data := SaveService.latest()
 	if data == null:
 		return false
 	DefeatPenalty.apply(data.party, data.wallet)
+	BossLesson.teach(data.party, lesson_xp)
 	resume(data)
+	if lesson_xp > 0:
+		SaveService.autosave(data.map, data.cell, data.facing)  # nauczka zostaje też po kolejnej przegranej
 	return true
 
 
@@ -165,6 +193,8 @@ func _take_state(data: SaveData) -> void:
 	bestiary = data.bestiary
 	flags = data.flags
 	world_visits = data.world_visits
+	inventory.changed.connect(_share_keepsakes)
+	_share_keepsakes()
 
 
 func _travel(scene_path: String, spawn: Vector2i, facing: Vector2i, walk: Array[Vector2i], lift: Array[int],

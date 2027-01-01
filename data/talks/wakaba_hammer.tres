@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="Talk" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/talk.gd" id="1_talk"]
+[ext_resource type="Script" path="res://scripts/world/talk_rule.gd" id="2_rule"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_road.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_bye.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/items/potion.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_beaten.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_challenge.tres" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/candidate_hammer.tscn" id="r5"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_after.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_lost.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/dialogues/hammer_hall.tres" id="r8"]
+
+[ext_resource type="Resource" path="res://data/dialogues/hammer_wait.tres" id="r9"]
+
+[sub_resource type="Resource" id="Rule_0"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r0")
+requires_flags = Array[String](["hammer_goodbye"])
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r1")
+requires_flags = Array[String](["candidate_archer_beaten"])
+missing_flags = Array[String](["hammer_goodbye"])
+sets_flag = "hammer_goodbye"
+news = true
+gives_item = ExtResource("r2")
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r3")
+requires_flags = Array[String](["candidate_hammer_beaten"])
+
+[sub_resource type="Resource" id="Rule_3"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r4")
+requires_flags = Array[String](["ring_open"])
+marker = 1
+duel = ExtResource("r5")
+after_duel = ExtResource("r6")
+duel_lost = ExtResource("r7")
+
+[sub_resource type="Resource" id="Rule_5"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r9")
+requires_flags = Array[String](["bell_watched"])
+
+[sub_resource type="Resource" id="Rule_4"]
+script = ExtResource("2_rule")
+dialogue = ExtResource("r8")
+
+[resource]
+script = ExtResource("1_talk")
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_0"), SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_5"), SubResource("Rule_4")])

@@ -6,7 +6,9 @@ extends Resource
 ## Miejsce na ciele; NONE = nie da się założyć (np. mikstura). Nowe miejsca tylko na końcu,
 ## bo pliki .tres zapisują numer (siekiera ma slot = 1).
 enum Slot { NONE, WEAPON, SHIELD, HELMET, ARMOR, BOOTS, BADGE }  ## BADGE = przypinka na szalu (Liść Hanataki, ...)
-enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sieczna (siekiera, miecz)
+## Rodzaj broni (umiejętności, BattlerStats.weapon_kinds); BLADE = sieczna (siekiera, miecz), NEEDLES = igły do rzucania.
+## Nowe rodzaje tylko na końcu.
+enum WeaponKind { NONE, BLADE, NEEDLES }
 
 @export var display_name := ""  ## klucz tłumaczenia, np. ITEM_AXE
 @export var description := ""  ## klucz tłumaczenia opisu
@@ -24,7 +26,10 @@ enum WeaponKind { NONE, BLADE }  ## rodzaj broni dla umiejętności; BLADE = sie
 @export var speed_bonus := 0
 @export var luck_bonus := 0
 @export var weapon_kind := WeaponKind.NONE
+@export var projectile: BattleClip  ## broń do rzucania: zwykły atak leci do celu bez doskoku; null = cios z bliska
 @export var heal_amount := 0  ## tyle HP przywraca użycie (w walce); 0 = nie leczy
+## Pamiątka: nie zajmuje miejsca na ciele, a jej premie działają, dopóki leży w plecaku (Keepsakes).
+@export var keepsake := false
 ## Obrażenia rzuconego przedmiotu (kamień): od throw_min do throw_max; throw_max 0 = nie da się rzucić.
 @export var throw_min := 0
 @export var throw_max := 0

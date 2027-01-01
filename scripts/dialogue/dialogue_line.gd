@@ -6,6 +6,7 @@ extends Resource
 @export var speaker := ""  ## klucz imienia mówcy, np. NAME_HERO; pusty = narrator
 @export_multiline var text := ""  ## klucz treści kwestii
 @export_enum("calm", "joy", "surprise", "resolve") var mood := "calm"  ## mina mówcy (PortraitBook)
+@export var sound := ""  ## efekt dźwiękowy na początku kwestii (assets/audio/effects/), np. uderzenie w dzwon
 @export var portrait: Texture2D  ## portret mówcy 64×64 w oknie dialogu; pusty = bez portretu
 
 

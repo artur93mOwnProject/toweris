@@ -92,14 +92,15 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 
 - [ ] Walka: ciekawsze umiejętności i wyzwanie (projektant, 2026-12-23)
 
-## Demo (od intro do Starego Odyńca)
+## Demo (od intro do licencji Cruxera [?]); lista przed wydaniem: `07-demo.md`
 - [x] Zakończenie: strażniczka otwiera drogę do stolicy, kadry, plansza „Koniec dema”, napisy końcowe, powrót do menu
-- [x] Ostatnia scena: stolica i odmieniony Higan (`tools/maps/build_capital.gd`); grafika tymczasowa
+- [x] Spotkanie z odmienionym Higanem (teraz na trakcie do Wakaby, `scripts/world/road_meeting.gd`)
+- [x] Trakt do Wakaby: herbaciarnia, dawny kandydat, schowek latarnika, walki z boku drogi (`tools/maps/build_road.gd`, 2027-01-01); grafika tymczasowa
 - [x] Próba zagadki w sztolni: latarnie, iskry i żywe korzenie
 - [x] Ocena zagadki przez projektanta
 - [x] Dwa nowe poziomy sztolni (woda i zastawki, światło i lustra), nowa fabuła odyńca, wybory w rozmowach
 - [ ] Ocena nowych poziomów i fabuły przez projektanta
-- [ ] Zadania poboczne w Kohaku
+- [x] Zadania poboczne w Kohaku
 - [x] Nazwa twórcy w napisach: Sunbloom Games (`data/credits/demo.tres`)
 - [x] Dźwięk: 10 utworów, 30 efektów, odgłosy miejsc, osobna głośność muzyki i efektów
 - [ ] Odsłuch muzyki i efektów przez projektanta, poprawki
@@ -119,15 +120,18 @@ Kolejność budowy, małymi krokami. `[x]` zrobione, `[ ]` do zrobienia. Kolejno
 - [x] Obóz kandydatów między Kohaku a stolicą: próba nie do wygrania, śmierć kandydata, czerwony płatek (2026-12-27)
 - [x] Słoneczne ruiny na mapie świata: zagadka z lustrami (2026-12-27; szczegóły [?])
 - [x] Kwitnące Wzgórze na mapie świata: znaki rodziców na drzewie (2026-12-27; obietnica ojca zatwierdzona, reszta szczegółów [?])
-- [ ] [?] Kolejne miejsce na mapie świata: źródło
+- [ ] [?] Pierwsza mapa skarbu: uczony z Erabary i źródło na mapie świata (opis w `03-swiat.md`)
 - [ ] Wersje na Windows, macOS i Linux (z tekstem licencji Godota), strona itch.io
 
 ## Etap 3: egzamin gildii
-- [ ] Stolica i Gildia Cruxerów
-- [ ] Część 1: pomiar siły i walki między kandydatami
-- [ ] Część 2 i 3 (do zaprojektowania), łączenie w grupy
-- [ ] Przyjaciel dołącza do drużyny, pojawia się główny wróg
-- [ ] Licencja Cruxera
+- [x] Stolica Wakaba, Gildia Cruxerów i plac egzaminu (2026-12-31, gałąź `exam`; do przejścia przez projektanta)
+- [x] Część 1: dzwon i dwie walki z kandydatami, Asebi dołącza (2026-12-31, gałąź `exam`; szczegóły [?])
+- [x] Menu, sklep i nauka umiejętności w jednym stylu (2026-12-31, gałąź `exam`)
+- [x] Część 2 i 3, łączenie w grupy
+- [x] Przyjaciel dołącza do drużyny, pojawia się główny wróg
+- [x] Licencja Cruxera
+- [x] Część 2: noc, świt, labirynt (3 mapy), para w kłopocie, zniknięcie Suzu, strażnik (2027-01-01, gałąź `exam`; do przejścia przez projektanta)
+- [x] Część 3: Drzwi Hanataki, próba Liścia, Karta Cruxera, koniec rozdziału (2027-01-01, gałąź `exam`; do przejścia przez projektanta)
 
 ## Etap 4: Hanataka, poziom 1
 - [ ] Bloom: etapy i kwiat umiejętności z 5 płatkami

@@ -94,6 +94,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_line(line: DialogueLine) -> void:
+	if not line.sound.is_empty():
+		Sound.play(StringName(line.sound))
 	_name_tab.visible = not line.is_narration()
 	_name.text = line.speaker_name()
 	_name_tab.size.x = name_tab_width(_name.get_minimum_size().x)

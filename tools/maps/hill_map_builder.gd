@@ -100,6 +100,13 @@ func _paint_hill(cell: Vector2i, tier: int, tile: Vector2i) -> void:
 	_solid[cell] = true
 
 
+## Kratka zamknięta kafelkiem przeszkody, bez zmiany podłoża (ścianę namalowano osobno, więc warstwę przeszkód się chowa).
+func block_cell(cell: Vector2i) -> void:
+	obstacles.set_cell(cell, HILL_SOURCE, Vector2i.ZERO)
+	_blocked[cell] = true
+	_solid[cell] = true
+
+
 ## Najniższa kratka ściany góry w kolumnie `x`, nie niżej niż `max_row`; -1, gdy jej tam nie ma.
 func hill_foot(x: int, max_row: int) -> int:
 	var patterns: WangPatterns = load(HILL_PATTERNS)

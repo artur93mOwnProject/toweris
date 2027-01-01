@@ -11,16 +11,18 @@ const LINE_HEIGHT := UiStyle.LINE_HEIGHT
 const LEFT_WIDTH := 248.0  ## lewa połowa: postać i statystyki
 const NAME_WIDTH := 100.0  ## imię między strzałkami
 const ARROW_GAP := 14.0
-const FIGURE_FEET := Vector2(60, 124)  ## stopy postaci (środek dołu sprite'a)
+const FIGURE_FEET := Vector2(58, 138)  ## stopy postaci (środek dołu sprite'a)
 const FIGURE_SCALE := 2.0
-const STATS_X := 114.0
+const STATS_X := 116.0
 const STATS_TOP_LINE := 1
-const DESCRIPTION_Y := 152.0  ## pod statystykami: miejsce i rzecz, niżej jej opis
-const LIST_WIDTH := 112.0
+const FIGURE_BOX := Rect2(10, 24, 94, 128)
+const STATS_BOX := Rect2(110, 22, 136, 130)
+const CARD := Rect2(10, 154, 236, 58)  ## pod statystykami: wybrane miejsce i rzecz
+const CHOICE_ROWS := 6
+const LIST_WIDTH := 166.0
 const LIST_GAP := 4.0
-const PADDING := Vector2(8, 6)
-const CURSOR := "> "
-const NO_CURSOR := "   "
+const LIST_PADDING := 4.0
+const GROUND := Vector2(30, 7)  ## półosie cienia pod nogami postaci
 
 var _picker: PartyPicker
 var _inventory: Inventory
@@ -31,15 +33,14 @@ var _choices: Array[Item] = []
 
 var _name: Label
 var _level: Label
-var _slot_title: Label
-var _description: ScrollText
+var _card: DetailCard
 var _stat_names: Array[Label] = []
 var _stat_values: Array[Label] = []
 var _figure_root: Node2D
 var _gear_layers: Node2D  ## warstwy założonych rzeczy; dziecko sprite'a postaci (ta sama skala i pozycja)
 var _doll: GearDoll
 var _list_panel: Panel
-var _list_rows: Array[Label] = []
+var _list: IconList
 
 
 func _init(party: Array[Battler], inventory: Inventory) -> void:
@@ -81,9 +82,12 @@ func hint() -> String:
 	return ControlNames.fill(tr("GEAR_HINT_PARTY")) if _picker.can_switch() else ControlNames.fill(tr("GEAR_HINT"))
 
 
-func _draw() -> void:
-	draw_rect(Rect2(LEFT_WIDTH, TOP, 1, size.y - TOP * 2), UiStyle.COLOR_INK_DISABLED)
-	draw_rect(Rect2(MARGIN, DESCRIPTION_Y - 4, LEFT_WIDTH - MARGIN * 2, 1), UiStyle.COLOR_INK_DISABLED)
+## Cień na ziemi pod postacią (tło rysuje StripedPanel pod spodem).
+func _draw_ground(ground: Control) -> void:
+	var center := FIGURE_FEET - Vector2(0, 5)
+	for y in range(-int(GROUND.y), int(GROUND.y) + 1):
+		var half := floorf(GROUND.x * sqrt(1.0 - pow(y / GROUND.y, 2)))
+		ground.draw_rect(Rect2(center + Vector2(-half, y), Vector2(half * 2, 1)), Color(UiStyle.COLOR_INK, 0.18))
 
 
 func _handle_list(event: InputEvent) -> bool:
@@ -103,7 +107,7 @@ func _handle_list(event: InputEvent) -> bool:
 
 func _open_list() -> void:
 	_choosing = true
-	_choices = _hero().equipment.choices(_grid.current, _inventory)
+	_choices = _hero().gear_choices(_grid.current, _inventory)
 	_cursor.count = _choices.size()
 	_cursor.index = 0
 
@@ -154,10 +158,11 @@ func _refresh() -> void:
 		_stat_names[i].text = tr(rows[i].key)
 		_stat_values[i].text = rows[i].before if rows[i].change == 0 else "%s > %s" % [rows[i].before, rows[i].after]
 		_stat_values[i].add_theme_color_override("font_color", _change_color(rows[i].change))
-	_slot_title.text = tr("GEAR_SLOT_ITEM") % [tr(_slot_key(slot)), _item_name(worn)]
-	_description.text = tr(candidate.description) if candidate else ""
+	_card.show_entry(ItemLook.tile(candidate) if candidate else null, tr("GEAR_SLOT_ITEM") % [tr(_slot_key(slot)), _item_name(candidate)], "",
+			ItemLook.SLOT_COLORS[slot], tr(candidate.description) if candidate else "")
 	_doll.show_gear(hero.equipment, slot)
-	_show_gear_layers(hero.equipment)
+	if hero.stats.shows_gear:
+		_show_gear_layers(hero.equipment)
 	_refresh_list()
 
 
@@ -176,18 +181,13 @@ func _refresh_list() -> void:
 	_list_panel.visible = _choosing
 	if not _choosing:
 		return
-	var lines := maxi(_choices.size(), 1)
-	for i in _list_rows.size():
-		var row := _list_rows[i]
-		row.visible = i < lines
-		if _choices.is_empty():
-			row.text = tr("GEAR_EMPTY")
-			UiStyle.paint_choice(row, false, false)
-		elif row.visible:
-			var active := i == _cursor.index
-			row.text = (CURSOR if active else NO_CURSOR) + (_item_name(_choices[i]) if _choices[i] else tr("EQUIP_REMOVE"))
-			UiStyle.paint_choice(row, active)
-	var height := lines * LINE_HEIGHT + PADDING.y * 2
+	var entries: Array[IconList.Entry] = []
+	for choice in _choices:
+		entries.append(IconList.Entry.new(ItemLook.tile(choice) if choice else null, _item_name(choice) if choice else tr("EQUIP_REMOVE")))
+	if entries.is_empty():
+		entries.append(IconList.Entry.new(null, tr("GEAR_EMPTY"), "", false))
+	_list.show_entries(entries, _cursor.index)
+	var height := mini(entries.size(), CHOICE_ROWS) * IconList.ROW_HEIGHT + LIST_PADDING * 2
 	var box := _doll.box_rect(_grid.current)
 	var x := box.end.x + LIST_GAP
 	if x + LIST_WIDTH > _doll.size.x:
@@ -266,37 +266,36 @@ func _build() -> void:
 	_level.size.x = LEFT_WIDTH - MARGIN * 2
 	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
+	add_child(StripedPanel.new(FIGURE_BOX, 0))
+	var ground := Control.new()
+	ground.draw.connect(_draw_ground.bind(ground))
+	add_child(ground)
 	_figure_root = Node2D.new()
 	_figure_root.position = FIGURE_FEET
 	add_child(_figure_root)
 
 	var row_count := EquipPreview.rows(_hero(), _grid.current, null).size() if _hero() else 0
+	add_child(StripedPanel.new(STATS_BOX, row_count, LINE_HEIGHT, TOP + LINE_HEIGHT * STATS_TOP_LINE - STATS_BOX.position.y + 1.0))
 	for i in row_count:
 		var y := TOP + LINE_HEIGHT * (STATS_TOP_LINE + i)
 		_stat_names.append(_add_label(Vector2(STATS_X, y)))
 		var value := _add_label(Vector2(STATS_X, y))
-		value.size.x = LEFT_WIDTH - MARGIN - STATS_X
+		value.size.x = STATS_BOX.end.x - 6.0 - STATS_X
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_stat_values.append(value)
 
-	_slot_title = _add_label(Vector2(MARGIN, DESCRIPTION_Y))
-	_description = ScrollText.new(Rect2(MARGIN, DESCRIPTION_Y + LINE_HEIGHT, LEFT_WIDTH - MARGIN * 2,
-			size.y - DESCRIPTION_Y - LINE_HEIGHT), UiStyle.COLOR_INK_NARRATION)
-	add_child(_description)
+	_card = DetailCard.new(CARD, DetailCard.Layout.SIDE)
+	add_child(_card)
 
 	_doll = GearDoll.new()
 	_doll.position = Vector2(LEFT_WIDTH, TOP)
 	_doll.size = Vector2(size.x - LEFT_WIDTH, size.y - TOP * 2)
 	add_child(_doll)
 
-	_list_panel = UiStyle.make_panel(Rect2(Vector2.ZERO, Vector2(LIST_WIDTH, LINE_HEIGHT)))
+	_list_panel = UiStyle.make_panel(Rect2(0, 0, LIST_WIDTH, IconList.ROW_HEIGHT))
 	add_child(_list_panel)
-	var max_rows := int((_doll.size.y - PADDING.y * 2) / LINE_HEIGHT)
-	for i in max_rows:
-		var row := UiStyle.make_label("")
-		row.position = PADDING + Vector2(0, LINE_HEIGHT * i)
-		_list_panel.add_child(row)
-		_list_rows.append(row)
+	_list = IconList.new(Vector2.ONE * LIST_PADDING, LIST_WIDTH - LIST_PADDING * 2, CHOICE_ROWS)
+	_list_panel.add_child(_list)
 
 
 func _add_label(at: Vector2, color := UiStyle.COLOR_INK) -> Label:

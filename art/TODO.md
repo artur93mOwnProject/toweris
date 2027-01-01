@@ -33,8 +33,11 @@ Do ustalenia raz, na początku, bo od nich zależy cała reszta:
 | Postać w zakładce Ekwipunek | bohater z mapy (`idle_south` ×2), stoi bez oddechu (projektant 2026-12-10); **gotowe: warstwy w kodzie** (`GearLayers`), warstwa siekiery (`assets/sprites/hero/gear/axe_south.png`, 6 generacji, 2026-12-10) | **2026-12-17:** warstwy czapki, kurtki, butów i tarczy (24 gen.); przypinka bez warstwy na postaci (za mała), tylko ikona; kolejne warstwy dla każdej nowej rzeczy; kierunek south, slot PixelLab np. `head`, `top`, `shoes`, `hands` | `character_equipment` `make_item` | 6 za rzecz |
 | Animacje bohatera | **gotowe: chód** (4 kierunki, 6 klatek, 7 generacji); oddech odrzucony (2026-12-10: szablon PixelLab `breathing-idle` zmieniał postać, 4 generacje wydane; ręczny też odrzucony, bohater stoi) | — | `animate_character` | 4 (wydane) |
 | Rywal w walce ze Starym Odyńcem | jedna klatka na kierunek (`npc_swordsman`), smugi z kodu (`GuestFighter`) | bieg i cios mieczem w prawo i lewo (id w `art/SOURCES.md`), potem podpiąć w `scenes/battle/guests/rival.tscn` jako `battle_frames` | `animate_character` | ok. 4, od 1.01.2027 |
+| Asebi (drugi bohater drużyny) | tymczasowo jeden z kandydatów w tle stolicy (`candidates/teal_boy`), jedna klatka na kierunek, bez chodu i ruchów walki; igła z gradientu w kodzie, „Drętwe igły” to przebarwiony efekt Osłabienia, igły bez ikony | własna postać i portret; chód, rzut, czar, trafienie, obrona, upadek, radość; ikona igieł, pocisk, własny efekt Drętwych igieł (`vfx_workbench`); potem podpiąć w `data/sprites/asebi_frames.tres` i `scenes/battle/party/asebi.tscn` | `create_character` pro, `animate_character`, `vfx_workbench` | do sprawdzenia, od 1.01.2027 |
+| Kandydaci z prób egzaminu (młot, czerwony kaptur) | przebarwieni mieszkańcy z tła stolicy (`candidates/green_shirt`, `candidates/red_hood`), jedna klatka, bez broni i ruchów; strzała to ta sama igła z gradientu | dwie własne postacie z bronią; zamach młotem i cios, skok z nożem, napięcie łuku i strzał, trafienie, upadek; pocisk strzały, ikona łuku nad głową | `create_character` pro, `animate_character` | do sprawdzenia, od 1.01.2027 |
 | Higan, etap 2 (stolica) | szermierz przerobiony skryptem, chód z 2 klatek tylko w dół | nowa postać i portret: siwe rozpuszczone włosy, cienie pod oczami, jedno czerwone oko, czerwona żyłka na dłoni; chód; kolejne etapy według `docs/03-swiat.md` | `create_character` pro, `create_portrait_character`, `animate_character` | do sprawdzenia, od 1.01.2027 |
 | Stolica (koniec dema) | domy z Erabary i Kohaku, bruk i kandydaci przebarwieni skryptem | własne kamienice, brama albo mury, bruk, 4–6 kandydatów | `create_map_object`, `create_topdown_tileset`, `create_character` | do sprawdzenia, od 1.01.2027 |
+| Wakaba, Gildia i plac egzaminu | domy, budynek Gildii, mieszkańcy, sala, dzwon, girlandy liści i ring ze ściętego korzenia złożone skryptami z gotowych grafik (`tools/art/make_wakaba.py`, `make_guild_room.py`) | własne kamienice i budynek Gildii, dzwon z drewna Hanataki, sala, mieszkańcy i 6–8 kandydatów, trybuny | `create_map_object`, `create_room`, `create_character` | do sprawdzenia, od 1.01.2027 |
 | Bohater w walce | **w grze 2026-12-26:** cios, trafienie, rzucanie czaru, obrona, upadek (3 kierunki), radość; siekiera w ręku przez całą walkę; własny efekt każdej z 14 umiejętności | każda nowa broń: komplet ruchów (ok. 116 gen.); każda nowa umiejętność: efekt w `vfx_workbench` (0 gen.) | `edit_animation`, `animate_character`, `vfx_workbench` | 40 (wydane) |
 | Bohater śpiący w łóżku | brak (stoi przy łóżku) | jedna klatka do pierwszej sceny po intro | `create_character_state` | 1 |
 | Ikona mikstury leczenia | brak (w Plecaku bez obrazka) | ikona do `data/items/potion.tres` przed sklepem (etap 2) | `create_map_object` | 1 |
@@ -160,9 +163,29 @@ Nikt nie może wyglądać jak bohater w innych kolorach: inna sylwetka, fryzura 
 | Dziewczyna w kapturze w pojedynku | stoi nieruchomo (jedna klatka) | animacje: postawa, cios, zbieranie cienia, wielki cios z cieniem całego obozu, trafienie |
 | Namioty i czerwony płatek | narysowane skryptem | 2–3 namioty w stylu gry, płatek czerwonej lilii pajęczej |
 | Rzeźba i skrzynie w ruinach | zwykły głaz, skrzynia ze sztolni | płyta z kręgiem ludzi i kwiatem o pazurach, stara kamienna skrzynia, złamane kolumny |
+| Suzu | portret chłopca z Kohaku przebarwiony skryptem, postać z tła stolicy | własna postać i portret (zniknie w części 2, więc ma być zapamiętany) |
 
 **Kolejność po resecie 1 stycznia [?]** (27.12 zostało 0 z 2000 generacji):
 1. Dziewczyna w kapturze: animacje pojedynku.
 2. Brodaty kandydat, potem dwoje pozostałych kandydatów, z chodem i portretami.
 3. Chłopiec z Kohaku, mieszkaniec przy studni i dziecko z Erabary.
 4. Namioty, czerwony płatek, rzeźba z ruin.
+
+## 12. Egzamin, części 2 i 3 (tymczasowe z kodu, do wygenerowania po 2027-01-01) [?]
+| Co | Teraz | Do zrobienia |
+|---|---|---|
+| Chód Asebiego | 4 klatki z kodu | animacja PixelLab |
+| Schowek w labiryncie | skrzynka z bursztynem | własna grafika |
+| Strażnik, ćma, korzonek | malowane kodem | potwory PixelLab |
+
+## 13. Trakt do Wakaby (tymczasowe z istniejących grafik, do wygenerowania w poniedziałek 2027-01-04) [?]
+| Co | Teraz | Do zrobienia |
+|---|---|---|
+| Herbaciarnia | chata kryta strzechą z Erabary, beczki i latarnia | własny domek z daszkiem, czajnikiem i czarkami |
+| Herbaciarka | postać i portret babci z Erabary | własna postać i portret |
+| Dawny kandydat | fioletowa koszula bez chodu (jak brodaty kandydat z obozu) | własna postać i portret kogoś starszego, bez kwiatu |
+| Ławka herbaciarni, tablica Gildii | ławka i tablica z Erabary | ławka z czarkami, tablica z godłem Gildii |
+| Słupek latarnika i drogowskaz | ten sam drogowskaz | kamienny słupek z wyrytą rymowanką |
+| Skrzynka latarnika | skrzynia z ruin | żelazna skrzynka z latarenką |
+| Kandydaci w drodze | mieszkańcy stolicy z Wakaby | 2–3 własne postacie z tobołkami |
+| Skały przy trakcie | malowane kodem (`paint_places.py road`) | — (chyba że projektant chce inaczej) |

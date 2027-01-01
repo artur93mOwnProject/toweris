@@ -3,6 +3,8 @@ extends TestCase
 
 const PASSAGE := "res://scenes/world/passage.tscn"
 const CAMP := "res://scenes/world/camp.tscn"
+const ROAD := "res://scenes/world/road.tscn"
+const WAKABA := "res://scenes/world/wakaba.tscn"
 const KOHAKU := "res://scenes/world/kohaku.tscn"
 const ENDING := "res://scenes/intro/demo_end.tscn"
 const GUARD: Talk = preload("res://data/talks/guard.tres")
@@ -26,14 +28,30 @@ func test_guard_opens_the_road_after_the_boar() -> void:
 	assert_eq(_guard_rule().sets_flag, "")
 
 
-func test_save_stays_on_the_map() -> void:
-	var map := (load(CAMP) as PackedScene).instantiate()
-	var road := map.get_node("ExitCapital") as MapExit
-	assert_true(road.is_ending)
-	var obstacles := map.get_node("Obstacles") as TileMapLayer
-	assert_eq(obstacles.get_cell_source_id(road.spawn_cell), -1, "bohater wraca na wolną kratkę")
-	assert_false(Grid.covers(Grid.to_cell(road.position), road.area, road.spawn_cell), "poza przejściem")
+func test_road_leads_to_the_capital() -> void:
+	_assert_leads(CAMP, "ExitCapital", ROAD)
+	_assert_leads(ROAD, "ExitCamp", CAMP)
+	var map := (load(ROAD) as PackedScene).instantiate()
+	var last := map.get_node("ExitCapital") as MapExit
+	assert_false(last.is_ending, "demo nie kończy się już na drodze")
+	assert_eq(last.target_map, WAKABA)
+	var city := (load(WAKABA) as PackedScene).instantiate()
+	var hero := city.get_node("Hero") as Node2D
+	assert_eq(last.spawn_cell, Grid.to_cell(hero.position), "bohater wchodzi tam, gdzie zaczyna się mapa")
 	map.free()
+	city.free()
+
+
+## Przejście `exit_name` z mapy `from` prowadzi na `to` i stawia bohatera na kratce, po której da się chodzić.
+func _assert_leads(from: String, exit_name: String, to: String) -> void:
+	var map := (load(from) as PackedScene).instantiate()
+	var exit := map.get_node(exit_name) as MapExit
+	assert_eq(exit.target_map, to, exit_name)
+	var target := (load(to) as PackedScene).instantiate()
+	var collision := MapCollision.new(target)
+	assert_true(collision.is_walkable(exit.spawn_cell), "przybycie z " + exit_name)
+	map.free()
+	target.free()
 
 
 func test_credits_roll_ends_after_all_text_leaves() -> void:
@@ -71,21 +89,6 @@ func test_ending_has_texts_and_required_credits() -> void:
 	assert_true("Daniel Linssen" in lines, "licencja czcionki wymaga podania autora")
 	assert_true(ResourceLoader.exists(ending.title_scene))
 	ending.free()
-
-
-func test_capital_shows_the_changed_higan() -> void:
-	var ending := (load(ENDING) as PackedScene).instantiate() as DemoEndScreen
-	assert_true(ending.capital != null and ending.capital.can_instantiate(), "scenka w stolicy")
-	ending.free()
-	var changed: Texture2D = null
-	for dialogue: Dialogue in [CapitalScene.ARRIVAL, CapitalScene.MEETING, CapitalScene.VEIN, CapitalScene.FAREWELL]:
-		for line in dialogue.lines:
-			assert_translated(line.text, "scenka")
-			if line.speaker == "NAME_HIGAN":
-				changed = line.portrait
-	assert_true(changed != null, "Higan ma w stolicy nową twarz")
-	var book: PortraitBook = load("res://data/portraits.tres")
-	assert_true(book.portraits["NAME_HIGAN"] != changed, "w Kohaku wygląda jeszcze po staremu")
 
 
 func _guard_rule() -> TalkRule:

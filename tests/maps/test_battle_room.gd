@@ -6,6 +6,7 @@ const MAPS_DIR := "res://scenes/world/"
 const VIEW := Vector2(480, 270)
 const SAMPLES := 60  ## tyle miejsc spotkania na mapę, równo rozłożonych
 const MAX_CROWD := 3
+const PARTY_SIZES: Array[int] = [1, 2]  ## sam bohater i z Asebim
 
 
 func test_fights_stay_on_walkable_ground_on_every_map() -> void:
@@ -34,7 +35,8 @@ func _check_map(file: String, map: Node) -> void:
 			if not floor_cells.has(hero + side):
 				continue
 			var crowd := 1 + i % MAX_CROWD
-			var arena := BattleArena.layout(Grid.to_position(hero), Grid.to_position(hero + side), rect, VIEW, walkable, 1, crowd)
-			for spot in arena.hero_spots + arena.monster_spots:
-				assert_true(floor_cells.has(Grid.to_cell(spot)), "%s: spotkanie %s, ktoś stoi w ścianie %s" % [file, hero, Grid.to_cell(spot)])
+			for party in PARTY_SIZES:
+				var arena := BattleArena.layout(Grid.to_position(hero), Grid.to_position(hero + side), rect, VIEW, walkable, party, crowd)
+				for spot in arena.hero_spots + arena.monster_spots:
+					assert_true(floor_cells.has(Grid.to_cell(spot)), "%s: spotkanie %s, ktoś stoi w ścianie %s" % [file, hero, Grid.to_cell(spot)])
 			break

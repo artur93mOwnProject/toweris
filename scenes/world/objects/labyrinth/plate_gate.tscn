@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/plate_gate.gd" id="1_obj"]
+[ext_resource type="Resource" path="res://data/talks/maze_roots.tres" id="2_talk"]
+
+[node name="PlateGate" type="Node2D"]
+script = ExtResource("1_obj")
+talk = ExtResource("2_talk")

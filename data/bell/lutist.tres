@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BellTurn" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bell/bell_turn.gd" id="1_turn"]
+[ext_resource type="Resource" path="res://data/dialogues/bell_lutist.tres" id="after"]
+
+[resource]
+script = ExtResource("1_turn")
+person = "WakabaLutist"
+name_key = "NAME_CONTENDER_MAN"
+score = 97
+sound = "bell_thin"
+after = ExtResource("after")
+leaves = 2

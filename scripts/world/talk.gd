@@ -20,6 +20,7 @@ func marker(context: TalkContext) -> TalkRule.Marker:
 	return TalkRule.Marker.NONE if rule == null else rule.marker
 
 
-## Czy ta postać w ogóle miewa znacznik (inaczej nie trzeba tworzyć widoku).
+## Czy ta postać w ogóle miewa znacznik albo dymek (inaczej nie trzeba tworzyć widoku).
 func has_markers() -> bool:
-	return rules.any(func(rule: TalkRule) -> bool: return rule.marker != TalkRule.Marker.NONE)
+	return rules.any(func(rule: TalkRule) -> bool:
+			return rule.marker != TalkRule.Marker.NONE or MarkerLook.of(rule) != MarkerLook.Kind.NONE)

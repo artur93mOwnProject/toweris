@@ -155,6 +155,9 @@ King Slime atakuje z zaskoczenia, gdy bohater z drewnem chce wyjść z lasu (pro
   1. **Stolica:** pomiar siły i walki między kandydatami dobranymi według siły; odpada połowa chętnych.
   2. i 3. W innych lokacjach, między innymi łączenie się w grupy.
 - Na egzaminie poznajemy najważniejsze postacie gry: przyjaciela, głównego wroga i innych.
+- [?] **Dzień pierwszej części w Wakabie:** Asebi drwi z szala, Suzu trzęsie się w kolejce, zapisy u urzędnika, ośmioro kandydatów uderza
+  w dzwon (od 100 punktów się zdaje, dwoje odpada), dzwon milczy pod bohaterem i odzywa się dopiero, gdy ten odchodzi. Potem ring: brat brodatego z młotem, przerwa z Asebim, pojedynek z łucznikiem w czerwonym
+  kapturze. Wieczorem lista par na placu, pod liśćmi tych, którzy przeszli przed nami.
 - **Droga z wioski do stolicy:** dość długa, żeby bohater zdobył trochę doświadczenia, ale nie za długa.
 
 ## System mocy: Bloom (Rozkwit)
@@ -240,6 +243,9 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   3. Noc przy ognisku. Rano brodaty kandydat nie żyje, a jego piwonii nie ma (projektant). Nikt niczego nie słyszał.
      Zrobił to Higan, ale nikt w grze o tym nie wie.
   4. Przy namiocie leży czerwony płatek, wygięty jak pazur. Dziewczyna: takie sadzi się na grobach. Nikt nie wymienia Higana.
+- [?] **Trakt do Wakaby** (projektant zlecił, 2027-01-01; szczegóły AI), między obozem a stolicą: herbaciarnia ze wspomnieniem o ojcu
+  (dwie czarki, wypita jedna, towarzysz w kapturze), dawny kandydat, który stracił kwiat w nagłej ciemności w południe, ogłoszenie
+  Gildii, schowek latarnika za zagadką ze światłem i spotkanie z odmienionym Higanem przed miastem. Los ojca i towarzysz zostają tajemnicą.
 - **Słoneczne ruiny** (projektant wybrał, 2026-12-27; szczegóły [?]), nieobowiązkowe, na mapie świata przed Kohaku: soczewka łapie
   słońce, a cztery bursztynowe lustra otwierają jedną z dwóch wnęk (mikstura albo 60 złota i rzeźba). Rzeźba pokazuje kogoś
   z kwiatem jak pazury, a wokół ludzi bez kwiatów: ktoś już dawno przed Higanem kradł bloomy (projektant zatwierdził). Kto ją widział, poznaje potem czerwony płatek.
@@ -247,4 +253,12 @@ Jedna na płatek, każda zmienia walkę, a nie tylko mocniej bije:
   bez walk, z ławką do odpoczynku. Na pniu różowego drzewa jest znak taty (liść i kreska), kwiatek mamy i zdanie: „Kiedy wrócę,
   przyprowadzę tu was oboje”. Rodzice wycięli je dzień przed jego wyjazdem. Mamie można o tym opowiedzieć. Nie mówi, co się
   z ojcem stało, a strony dziennika nadal leżą dopiero na Hanatace.
-- [?] **Kolejne miejsce na mapie** (propozycja AI, 2026-12-27): źródło pod korzeniem (odpoczynek i mała historia).
+- [?] **Pierwsza mapa skarbu: źródło pod korzeniem** (pomysł map: projektant, 2026-12-31; szczegóły AI), nieobowiązkowe:
+  - **Sprzedawca:** uczony z Erabary, którego dotąd nie ma w domu (są jego rysunki Drzewa i książki o korzeniach). Wraca po
+    prologu i sprzedaje jeden rysunek za 120 zł. Sam znalazł wejście, ale nie odważył się wejść.
+  - **Mapa:** rysunek w Plecaku, bez znacznika na mapie świata. Uczony rysuje świat od strony Drzewa, więc mapa jest obrócona:
+    Hanataka jest na dole. Widać most, rzekę i miejsce, gdzie woda znika pod korzeniem.
+  - **Miejsce:** źródło, które już widać na mapie świata na początku rzeki. Bez mapy bohater widzi tylko wodę, z mapą odchyla zasłonę z korzonków.
+  - **Zagadka:** komora z kilkoma strumieniami. Płatki spływają tylko jednym z nich; trzy razy idzie się pod prąd za płatkami.
+  - **Strażnik źródła:** co trzecią turę zaczyna się leczyć, a mocny cios to przerywa.
+  - **Nagroda:** Opatrzenie (Mend). Nie uczy go dziś żaden nauczyciel. Do tego miejsce do odpoczynku i kubek uczonego przy wejściu.

@@ -92,9 +92,9 @@ func test_rolls_can_still_be_solved_in_the_camp() -> void:
 func test_evening_ends_with_the_night() -> void:
 	var map := (load(CAMP) as PackedScene).instantiate()
 	var evening := map.get_node("EveningLight") as EveningLight
-	assert_false(evening.is_over(_has))
+	assert_true(evening.is_evening(_has))
 	_mark(["camp_night"])
-	assert_true(evening.is_over(_has))
+	assert_false(evening.is_evening(_has))
 	map.free()
 
 
@@ -140,4 +140,4 @@ func _exit_from(map: String, target: String) -> MapInfo.Exit:
 
 
 func _road() -> MapInfo.Exit:
-	return _exit_from(CAMP, "res://scenes/intro/demo_end.tscn")
+	return _exit_from(CAMP, "res://scenes/world/road.tscn")

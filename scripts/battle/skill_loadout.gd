@@ -24,6 +24,9 @@ var prepared: Array[Skill]:
 					var skill := at(petal, ring, side)
 					if skill:
 						result.append(skill)
+		for skill in known:  # wspólna technika rośnie między dwoma kwiatami, więc działa też bez miejsca w płatku
+			if skill.partner and not result.has(skill):
+				result.append(skill)
 		return result
 
 var _places := {}  # Vector3i(płatek, pierścień, strona) -> Skill

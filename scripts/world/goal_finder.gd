@@ -34,7 +34,7 @@ static func find(current: String, info_of: Callable, context: TalkContext) -> Ar
 				best_rank = rank
 				best_distance = distance
 			if distance == 0:
-				best.append(MapGoal.new(Rect2i(spot.cell, Vector2i.ONE), marker, spot.talk))
+				best.append(MapGoal.new(Rect2i(spot.place(context.has_flag), Vector2i.ONE), marker, spot.talk))
 				continue
 			for cells: Rect2i in first_exits:
 				if not best.any(func(goal: MapGoal) -> bool: return goal.cells == cells):

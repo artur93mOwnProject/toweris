@@ -22,6 +22,7 @@ const SCROLL_ARROW := [Vector2(-3, 2), Vector2(4, 2), Vector2(0.5, -2)]  ## tró
 
 const COLOR_WINDOW := Color("f1e3bf")  # papier
 const COLOR_BORDER := Color("164c2d")  # łodyżka
+const COLOR_ROW := Color("e4cd96")  # podświetlony wiersz listy
 const COLOR_INK := Color("3d2b1f")  # tekst na papierze
 const COLOR_INK_HIGHLIGHT := Color("b8361e")  # aktywny wybór na papierze, imię mówcy
 const COLOR_INK_DISABLED := Color("a89478")
@@ -37,6 +38,7 @@ const COLOR_BAR_EMPTY := Color("3a2030")  # puste tło pasków HP i SP
 const COLOR_BAR_HP := Color("6cd05a")
 const COLOR_BAR_HP_LOW := Color("e8504a")
 const COLOR_BAR_SP := Color("5aa8f0")
+const PULSE_TIME := 0.9  ## ramka wyboru
 const BAR_LOW_HP := 0.3  ## poniżej tej części HP pasek robi się czerwony
 
 
@@ -93,6 +95,32 @@ static func add_outline(label: Label, size := OUTLINE_SIZE) -> void:
 static func paint_choice(label: Label, active: bool, usable := true) -> void:
 	var color := COLOR_INK_HIGHLIGHT if active else COLOR_INK
 	label.add_theme_color_override("font_color", color if usable else COLOR_INK_DISABLED)
+
+
+## Podświetlenie wybranego wiersza listy: ciemniejszy papier z czerwoną kreską z lewej, szeroki na `width`.
+static func make_row_highlight(width: float) -> Panel:
+	var style := StyleBoxFlat.new()
+	style.bg_color = COLOR_ROW
+	style.border_color = COLOR_INK_HIGHLIGHT
+	style.border_width_left = 2
+	var panel := Panel.new()
+	panel.add_theme_stylebox_override("panel", style)
+	panel.size = Vector2(width, LINE_HEIGHT)
+	return panel
+
+
+## Puste gniazdo na rzecz albo umiejętność: zagłębienie w kolorze `color`.
+static func draw_socket(item: CanvasItem, rect: Rect2, color: Color) -> void:
+	item.draw_rect(rect, color.darkened(0.55))
+	item.draw_rect(rect.grow(-1), color.lerp(COLOR_WINDOW, 0.7))
+	item.draw_rect(Rect2(rect.position + Vector2.ONE, Vector2(rect.size.x - 2, 2)), color.lerp(COLOR_WINDOW, 0.35))
+
+
+## Złota ramka wybranego miejsca; rośnie i maleje o piksel, więc trzeba ją rysować co klatkę.
+static func draw_selection(item: CanvasItem, rect: Rect2) -> void:
+	var grown := rect.grow((1 if fmod(Time.get_ticks_msec() / 1000.0, PULSE_TIME) < PULSE_TIME / 2.0 else 2) + 0.5)
+	item.draw_rect(grown, COLOR_OUTLINE, false, 3.0)
+	item.draw_rect(grown, COLOR_HIGHLIGHT, false, 1.0)
 
 
 ## Pasek (HP, SP) w prostokącie `rect` wnętrza: ciemna ramka 1 px dookoła, puste tło, wypełnienie `part` (0–1).

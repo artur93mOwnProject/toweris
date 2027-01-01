@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje obóz kandydatów (scenes/world/camp.tscn) po drugiej stronie korzenia, na drodze z Kohaku do stolicy: z bramy
-## w korzeniu wychodzi się na polanę z ogniskiem i namiotami, a droga wiedzie dalej na wschód (na razie koniec dema).
+## w korzeniu wychodzi się na polanę z ogniskiem i namiotami, a droga wiedzie dalej na wschód (traktem do Wakaby).
 ## Pierwszego dnia jest wieczór (EveningLight); po nocy przy ognisku postacie stoją gdzie indziej, a brodatego kandydata już nie ma.
 ##
 ## Uruchomienie: godot --headless --path . --script res://tools/maps/build_camp.gd [-- --force], potem
@@ -15,7 +15,8 @@ const OBJ := "res://scenes/world/objects/"
 const GLOW := OBJ + "hollow/lantern_glow.tscn"
 const PASSAGE := "res://scenes/world/passage.tscn"
 const PASSAGE_ARRIVAL := Vector2i(27, 22)  ## przy prawym wylocie tunelu (build_passage.gd wypisuje tę kratkę)
-const DEMO_END := "res://scenes/intro/demo_end.tscn"  ## na razie droga do stolicy kończy demo
+const ROAD := "res://scenes/world/road.tscn"
+const ROAD_ARRIVAL := Vector2i(1, 18)  ## przy zachodnim brzegu traktu do Wakaby (build_road.gd wypisuje tę kratkę)
 const LOCKED_ROAD := "res://data/dialogues/locked_camp_road.tres"
 const ROAD_FLAG := "red_petal_seen"
 const EVENING_SCRIPT := "res://scripts/world/evening_light.gd"
@@ -84,7 +85,7 @@ func _initialize() -> void:
 	var east := map.edge_area(Vector2i.RIGHT)
 	var back := MapBuilder.arrival_cell(east, Vector2i.RIGHT)
 	map.add_exit("ExitPassage", Rect2i(gate, Vector2i.ONE), PASSAGE, PASSAGE_ARRIVAL, Vector2i.UP)
-	map.add_exit("ExitCapital", east, DEMO_END, back, Vector2i.LEFT, LOCKED_ROAD, ROAD_FLAG).set("is_ending", true)
+	map.add_exit("ExitCapital", east, ROAD, ROAD_ARRIVAL, Vector2i.RIGHT, LOCKED_ROAD, ROAD_FLAG)
 	map.plant_south_edge()
 	map.fill_thicket(map.blobs(WOODS, noise))
 	map.seal_border(1)
@@ -92,7 +93,7 @@ func _initialize() -> void:
 	map.scatter_decorations(DECORATION_CHANCE)
 	var start := gate + Vector2i.DOWN
 	map.report_leaks(start, [east] as Array[Rect2i])
-	print("Brama: ", gate, "; przybycie spod korzenia: ", start, "; koniec dema: ", back)
+	print("Brama: ", gate, "; przybycie spod korzenia: ", start, "; droga do stolicy: ", back)
 	map.add_ambience(true)
 	_add_evening(map.root)
 	map.add_intro("res://data/dialogues/camp_arrival.tres", "camp_reached")

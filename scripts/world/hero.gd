@@ -55,6 +55,11 @@ func is_moving() -> bool:
 	return _moving
 
 
+## Czas bieżącego (albo ostatniego) kroku: towarzysz idzie w tym samym tempie.
+func step_length() -> float:
+	return _duration
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and not _moving:
 		get_viewport().set_input_as_handled()
@@ -143,6 +148,25 @@ func walk(dirs: Array[Vector2i], entering: bool, lifts: Array[int] = []) -> void
 		await tween.finished
 		_walk.next_step()
 	_moving = false
+	_stand()
+
+
+## Jeden krok w scence (StagedScene), także w pauzie świata; bez kolizji i przejść.
+func stroll(direction: Vector2i, time: float) -> void:
+	_moving = true
+	release_keys()
+	_duration = time
+	_gait = WALK
+	facing = direction
+	cell += direction
+	await _move_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).finished
+	_walk.next_step()
+	_moving = false
+
+
+## Staje twarzą w stronę `direction` (koniec scenki).
+func stand(direction: Vector2i) -> void:
+	facing = direction
 	_stand()
 
 

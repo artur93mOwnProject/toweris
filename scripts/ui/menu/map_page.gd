@@ -1,10 +1,13 @@
 class_name MapPage
 extends MenuPage
-## Zakładka Mapa: cała lokacja (obraz, cel, przejścia) z nazwą i legendą.
+## Zakładka Mapa: cała lokacja (obraz, cel, przejścia) na karcie z nazwą, legenda i bieżące cele.
 
-const MAP_BOX := Rect2(14, 22, 312, 188)
-const LEGEND := Rect2(336, 18, 116, 84)
-const TITLE_Y := 2.0
+const MAP_CARD := Rect2(10, 2, 318, 210)
+const MAP_BOX := Rect2(13, 27, 312, 182)  ## pod wstążką z nazwą
+const LEGEND := Rect2(336, 2, 118, 84)
+const GOALS := Rect2(336, 92, 118, 120)
+const MAP_TINT := Color("2f7a4a")  ## jak wstążka zakładki
+const GOAL_TINT := Color("c98a1a")
 const ICON_X := 20.0  ## środek kolumny znaków
 const ICON_GAP := 12.0  ## odstęp środków, gdy w wierszu jest kilka znaków
 const TEXT_X := 44.0
@@ -31,14 +34,13 @@ func _ready() -> void:
 		goal.follow(_whereabouts())
 	var view := MapView.new(snapshot, _hero_cell, _ways(), goals, MAP_BOX.size, _cloud_cover())
 	view.position = MAP_BOX.position + ((MAP_BOX.size - view.size) / 2.0).floor()
+	_add_card(MAP_CARD, tr("MAP_" + _map.scene_file_path.get_file().get_basename().to_upper()), MAP_TINT)
 	add_child(UiStyle.make_border(Rect2(view.position, view.size)))
 	add_child(view)
-	var title := UiStyle.make_label(tr("MAP_" + _map.scene_file_path.get_file().get_basename().to_upper()))
-	title.position = Vector2(MAP_BOX.position.x, TITLE_Y)
-	title.size.x = MAP_BOX.size.x
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(title)
 	_add_legend()
+	var goal_lines := Game.quest_lines()
+	if not goal_lines.is_empty():
+		_add_card(GOALS, tr("MAP_GOALS"), GOAL_TINT, "\n".join(goal_lines))
 
 
 func hint() -> String:
@@ -69,12 +71,15 @@ func _ways() -> Array[Rect2i]:
 	return ways
 
 
+func _add_card(rect: Rect2, title: String, tint: Color, text := "") -> DetailCard:
+	var card := DetailCard.new(rect, DetailCard.Layout.SLIM)
+	card.show_entry(null, title, "", tint, text)
+	add_child(card)
+	return card
+
+
 func _add_legend() -> void:
-	var panel := UiStyle.make_panel(LEGEND)
-	add_child(panel)
-	var heading := UiStyle.make_label(tr("MAP_LEGEND"))
-	heading.position = Vector2(8, 4)
-	panel.add_child(heading)
+	var panel := _add_card(LEGEND, tr("MAP_LEGEND"), MAP_TINT)
 	var rows := [
 		[[MapIcons.hero()], MapView.HERO_COLOR, "MAP_YOU"],
 		[[QuestMarkerArt.pixels(TalkRule.Marker.QUEST), QuestMarkerArt.pixels(TalkRule.Marker.TURN_IN),

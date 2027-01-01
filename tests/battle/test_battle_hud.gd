@@ -9,15 +9,20 @@ func test_first_card_sits_in_bottom_right_corner() -> void:
 	assert_eq(at + PartyCard.SIZE, VIEW - BattleHud.CARD_MARGIN, "prawy dolny róg karty przy marginesie")
 
 
-func test_next_cards_stack_upward_with_a_gap() -> void:
-	var first := BattleHud.card_position(VIEW, 0)
-	var second := BattleHud.card_position(VIEW, 1)
+func test_party_cards_stack_with_the_first_hero_on_top() -> void:
+	var first := BattleHud.card_position(VIEW, 0, 2)
+	var second := BattleHud.card_position(VIEW, 1, 2)
+	assert_eq(second + PartyCard.COMPACT_SIZE, VIEW - BattleHud.CARD_MARGIN, "ostatnia w rogu")
 	assert_eq(second.x, first.x, "w jednej kolumnie")
-	assert_eq(first.y - second.y, PartyCard.SIZE.y + BattleHud.CARD_GAP, "nad poprzednią, z odstępem")
+	assert_eq(second.y - first.y, PartyCard.COMPACT_SIZE.y + BattleHud.CARD_GAP, "pierwsza nad nią")
+
+
+func test_two_cards_stay_below_the_feet_of_the_fighters() -> void:
+	assert_true(BattleHud.card_position(VIEW, 0, 2).y >= BattleArena.SCREEN_LOW, "karty nie zasłaniają walczących")
 
 
 func test_full_party_fits_on_screen() -> void:
-	assert_true(BattleHud.card_position(VIEW, Battle.MAX_PARTY - 1).y >= 0.0, "cała drużyna mieści się na ekranie")
+	assert_true(BattleHud.card_position(VIEW, 0, Battle.MAX_PARTY).y >= 0.0, "cała drużyna mieści się na ekranie")
 
 
 func test_targets_read_left_to_right_then_top_down() -> void:

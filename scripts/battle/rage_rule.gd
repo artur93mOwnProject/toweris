@@ -26,7 +26,9 @@ func check() -> bool:
 	if _boss.charge:
 		_boss.charge.charging = false
 		if rage.finisher:
-			_boss.charge.move = rage.finisher
+			_boss.charge.only(rage.finisher)
+		elif not rage.moves.is_empty():
+			_boss.charge.switch_to(rage.moves)
 	return true
 
 

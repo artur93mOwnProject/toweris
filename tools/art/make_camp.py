@@ -21,6 +21,10 @@ TOP, LEFT, RIGHT, FOOT, BACK = (22, 6), (4, 42), (38, 42), 42, 14  # tylny konie
 
 GATE_SOURCE = "art/pixellab/world/places/kohaku_gate.png"
 GATE = "art/pixellab/world/places/camp_gate.png"
+ARENA_GATE = "art/pixellab/world/places/arena_gate.png"  # ta sama brama nad ringiem w Wakabie
+ARENA_EDGE, ARENA_BANK = 121, 104  # bez paska trawy na prawo od łuku, nad brzegiem łąki
+CLEAR = (0, 0, 0, 0)
+ARENA_CUT = 12  # tyle pustych rzędów u góry wystawałoby za mapę
 GATE_CUT = [(50, 118), (50, 66), (60, 44), (74, 34), (92, 34), (106, 44), (116, 60), (122, 66), (122, 118), (102, 130), (74, 130)]
 CAMPERS = ["violet_shirt", "blue_hood", "red_miner"]
 
@@ -72,6 +76,9 @@ def gate():
     ImageDraw.Draw(mask).polygon(GATE_CUT, fill=255)
     source.putalpha(mask)
     source.save(GATE)
+    arena = source.copy()
+    arena.paste(CLEAR, (ARENA_EDGE, 0, source.width, ARENA_BANK))
+    arena.crop((0, ARENA_CUT, source.width, source.height)).save(ARENA_GATE)
 
 
 def portraits():

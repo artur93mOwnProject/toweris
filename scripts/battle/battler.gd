@@ -29,7 +29,7 @@ func _init(s: BattlerStats) -> void:
 	if stats.guard_regrow_turns > 0:
 		guard = Guard.new(stats.guard_regrow_turns)
 	if stats.heavy:
-		charge = Charge.new(stats.heavy)
+		charge = Charge.new(stats.heavy, stats.other_heavies)
 
 
 ## Nowy bohater na początku drogi: zna już to, z czym się urodził.
@@ -111,6 +111,21 @@ func _grown(base: int, per_level: float) -> int:
 func damage_with(weapon: Item) -> Vector2i:
 	var bonus := (weapon.attack_bonus if weapon else 0) - equipment.attack_bonus()
 	return Vector2i(damage_min() + bonus, damage_max() + bonus)
+
+
+## Czy postać umie używać tej rzeczy: broń musi być jej rodzaju, reszta pasuje każdemu.
+func can_wear(item: Item) -> bool:
+	return item.slot != Item.Slot.WEAPON or stats.weapon_kinds.is_empty() or stats.weapon_kinds.has(item.weapon_kind)
+
+
+## Rzeczy z plecaka do wyboru w miejscu `slot` (Equipment.choices), tylko takie, których ta postać umie używać.
+func gear_choices(slot: Item.Slot, inventory: Inventory) -> Array[Item]:
+	return equipment.choices(slot, inventory, can_wear)
+
+
+## Zapełnienie środka kwiatu w walce; postać bez ciosu Crux nie ma czego ładować.
+func crux_fill() -> float:
+	return crux.fill() if stats.crux_skill else 0.0
 
 
 func xp_to_next_level() -> int:
@@ -202,9 +217,9 @@ func damage_taken(amount: int) -> int:
 	return ceili(amount / 2.0) if defending else amount
 
 
-## Przyjmuje cios `amount` (obrona go zmniejsza); zwraca, ile HP ubyło.
-func take_damage(amount: int) -> int:
-	var taken := damage_taken(amount)
+## Przyjmuje cios `amount` (obrona go zmniejsza, chyba że cios ją przebija: `pierced`); zwraca, ile HP ubyło.
+func take_damage(amount: int, pierced := false) -> int:
+	var taken := amount if pierced else damage_taken(amount)
 	hp = maxi(hp - taken, mini(hp_floor, hp))
 	return taken
 
@@ -228,6 +243,11 @@ func heal(amount: int) -> int:
 func heal_full() -> void:
 	hp = max_hp()
 	sp = max_sp()
+
+
+## Powalony wstaje po walce z odrobiną sił; stojącemu nic to nie daje.
+func get_up() -> void:
+	hp = maxi(hp, 1)
 
 
 ## Dodaje PD; zwraca, o ile poziomów bohater awansował. Awans leczy do pełna.

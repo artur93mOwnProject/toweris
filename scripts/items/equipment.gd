@@ -10,6 +10,8 @@ const SLOTS: Array[Item.Slot] = [
 	Item.Slot.HELMET, Item.Slot.BADGE, Item.Slot.ARMOR, Item.Slot.WEAPON, Item.Slot.SHIELD, Item.Slot.BOOTS,
 ]
 
+var keepsakes: Array[Item] = []  ## pamiątki z plecaka, których premie też się liczą (ustawia Keepsakes)
+
 var _worn: Dictionary[int, Item] = {}  ## Item.Slot -> założony przedmiot
 
 ## Skrót do broni (walka i umiejętności patrzą na rodzaj broni).
@@ -34,10 +36,10 @@ func attack_bonus() -> int:
 	return stat_bonus(&"attack_bonus")
 
 
-## Suma premii założonych rzeczy do statystyki: `property` to pole Item, np. &"defense_bonus".
+## Suma premii założonych rzeczy i pamiątek do statystyki: `property` to pole Item, np. &"defense_bonus".
 func stat_bonus(property: StringName) -> int:
 	var total := 0
-	for item: Item in _worn.values():
+	for item: Item in _worn.values() + keepsakes:
 		total += int(item.get(property))
 	return total
 
@@ -67,11 +69,11 @@ func unequip(slot: Item.Slot, inventory: Inventory) -> bool:
 
 
 ## Wybór w menu dla miejsca: pasujące rzeczy z plecaka (bez powtórzeń), a na końcu null = „zdejmij”,
-## gdy coś jest założone.
-func choices(slot: Item.Slot, inventory: Inventory) -> Array[Item]:
+## gdy coś jest założone. `fits`: (item: Item) -> bool, czy postać umie tego używać; pusty = wszystko pasuje.
+func choices(slot: Item.Slot, inventory: Inventory, fits := Callable()) -> Array[Item]:
 	var result: Array[Item] = []
 	for item in inventory.for_slot(slot):
-		if not result.has(item):
+		if not result.has(item) and (not fits.is_valid() or fits.call(item)):
 			result.append(item)
 	if item_in(slot):
 		result.append(null)

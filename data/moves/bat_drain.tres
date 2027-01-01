@@ -7,9 +7,10 @@
 script = ExtResource("1_move")
 announce = "MOVE_BAT_DRAIN"
 hint = "HINT_BAT_DRAIN"
-damage_min = 11
-damage_max = 13
+damage_min = 18
+damage_max = 20
 chance = 0.5
-breaks_on_brace = true
+breaks_on_brace = false
+breaks_on_damage = 0.12
 drain = true
 icon = ExtResource("2_icon")

@@ -1,13 +1,13 @@
 class_name MenuTabBar
 extends Control
-## Pasek zakładek u góry menu: Q i E po bokach, zakładki jak wstążki z książki zwisające z górnej krawędzi
+## Pasek zakładek u góry menu i sklepu: Q i E po bokach, zakładki jak wstążki z książki zwisające z górnej krawędzi
 ## papieru. Nieaktywne są krótkie i wyblakłe, aktywna zjeżdża niżej w pełnym kolorze, a po niej co chwilę
 ## przelatuje błysk (ruch o całe piksele).
 
 const TITLES: Array[String] = ["TAB_HERO", "TAB_EQUIPMENT", "TAB_FLOWER", "TAB_BAG", "TAB_MAP", "TAB_SYSTEM"]  ## jak MenuTabs.Tab
 const COLORS: Array[Color] = [Color("b8361e"), Color("6a4a8a"), Color("c98a1a"), Color("7a4a2a"), Color("2f7a4a"), Color("3d5a8a")]
-const SIDE := 22.0  ## miejsce na literę klawisza z każdej strony
-const KEY_INSET := 10.0
+const SIDE := 28.0  ## miejsce na literę klawisza z każdej strony
+const KEY_INSET := 17.0  ## litery obok listków ramki, nie na nich
 const KEY_TOP := 2.0
 const MAX_GAP := 16.0  ## przy krótkich napisach wstążki nie rozjeżdżają się dalej
 const RIBBON_PAD := 7.0  ## wstążka szersza od napisu o tyle z każdej strony
@@ -20,6 +20,8 @@ const GLINT_PERIOD := 2.4  ## co ile sekund przelatuje błysk
 const GLINT_TIME := 0.45  ## jak długo leci
 const GLINT_COLOR := Color(1, 1, 0.85, 0.45)
 
+var _titles: Array[String]
+var _colors: Array[Color]
 var _labels: Array[Label] = []
 var _widths: Array[float] = []
 var _lefts: Array[float] = []
@@ -29,7 +31,10 @@ var _clock := 0.0
 var _keys: Dictionary[Label, String] = {}  # napis z klawiszem -> jego znacznik (ControlNames)
 
 
-func _init(width: float) -> void:
+## Bez `titles` i `colors` to zakładki głównego menu; sklep podaje swoje półki.
+func _init(width: float, titles: Array[String] = TITLES, colors: Array[Color] = COLORS) -> void:
+	_titles = titles
+	_colors = colors
 	size = Vector2(width, LONG + 2.0)
 
 
@@ -37,7 +42,7 @@ func _ready() -> void:
 	Controls.device_changed.connect(_refresh_keys)
 	_add_key("{tab_prev}", KEY_INSET)
 	_add_key("{tab_next}", size.x - KEY_INSET - 6.0)
-	for i in TITLES.size():
+	for i in _titles.size():
 		var label := UiStyle.make_label("")
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(label)
@@ -46,7 +51,7 @@ func _ready() -> void:
 
 
 ## Zaznacza zakładkę `tab`; napisy tłumaczy od nowa (po zmianie języka).
-func show_current(tab: MenuTabs.Tab) -> void:
+func show_current(tab: int) -> void:
 	if tab != _current:
 		_drop = 0.0
 		_clock = 0.0
@@ -58,7 +63,7 @@ func show_current(tab: MenuTabs.Tab) -> void:
 func _measure() -> void:
 	var titles: Array[String] = []
 	for i in _labels.size():
-		_labels[i].text = tr(TITLES[i])
+		_labels[i].text = tr(_titles[i])
 		titles.append(_labels[i].text)
 	_widths = ribbon_widths(titles)
 	_lefts = ribbon_lefts(_widths, size.x)
@@ -82,9 +87,9 @@ func _layout() -> void:
 
 
 func _draw() -> void:
-	for i in TITLES.size():
+	for i in _titles.size():
 		var rect := _ribbon(i)
-		var color: Color = COLORS[i] if i == _current else COLORS[i].lerp(UiStyle.COLOR_WINDOW, FADE)
+		var color: Color = _colors[i] if i == _current else _colors[i].lerp(UiStyle.COLOR_WINDOW, FADE)
 		var points := _ribbon_points(rect)
 		draw_colored_polygon(points, color)
 		points.append(points[0])
@@ -153,7 +158,7 @@ func _refresh_keys() -> void:
 
 
 func _add_key(key: String, x: float) -> void:
-	var label := UiStyle.make_label(ControlNames.fill(key), UiStyle.COLOR_INK_DISABLED)
+	var label := UiStyle.make_label(ControlNames.fill(key), UiStyle.COLOR_INK_NARRATION)
 	_keys[label] = key
 	label.position = Vector2(x, KEY_TOP)
 	add_child(label)

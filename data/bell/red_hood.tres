@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BellTurn" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bell/bell_turn.gd" id="1_turn"]
+
+[resource]
+script = ExtResource("1_turn")
+person = "WakabaRedHood"
+name_key = "NAME_CANDIDATE_RED_HOOD"
+score = 121
+sound = "bell_low"

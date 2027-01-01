@@ -20,6 +20,7 @@ signal battle_finished(monster: Monster, result: Battle.Result)
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const HERO_STATS := preload("res://data/battlers/hero.tres")
+const TRIAL_LESSON := preload("res://data/dialogues/trial_lesson.tres")
 const BATTLE_INTRO_HINT := preload("res://data/dialogues/tutorial_battle_intro.tres")
 const BATTLE_VICTORY_HINT := preload("res://data/dialogues/tutorial_battle_victory.tres")
 const FLEE_REST := 2.0  # po ucieczce potwór stoi tyle sekund
@@ -53,6 +54,7 @@ func _ready() -> void:
 	if Game.party.is_empty():
 		for stats in (party_stats if not party_stats.is_empty() else [HERO_STATS]):
 			Game.party.append(Battler.newcomer(stats))
+	Game.gather_party()
 	for child in get_children():
 		if child is Hero or child is Monster or child is Townsperson:
 			child.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -123,6 +125,10 @@ func _is_monster_at(cell: Vector2i) -> bool:
 
 
 func _on_hero_stepped(cell: Vector2i) -> void:
+	for moment: WalkAwayMoment in get_tree().get_nodes_in_group("walk_away_moments"):
+		if moment.is_due(cell, Game.has_flag):
+			await moment.play(_hero)
+			return
 	var exit := _exit_at(cell)
 	if exit == null:
 		_roll_encounter()
@@ -222,19 +228,30 @@ func _on_hero_interacted(cell: Vector2i) -> void:
 		await _open_trade(rule.trader)
 
 
-## Pojedynek z rozmówcą: na czas walki zastępuje go potwór na tej samej kratce. To próba (Monster.spar), więc
-## rozmowa po niej jest zawsze ta sama, a uciec się nie da.
+## Pojedynek z rozmówcą: na czas walki zastępuje go potwór na tej samej kratce. Uciec się nie da.
+## Po walce na próbę (Monster.spar) rozmowa jest zawsze ta sama, po próbie kandydata (Monster.trial) zależy od wyniku.
 func _duel(rival: Interactable, rule: TalkRule) -> void:
 	var fighter := _spawn_monster(rule.duel, rival.cell)
 	rival.step_aside(true)
-	await _on_encounter(fighter, false)
+	var won := await _on_encounter(fighter, false)
 	if is_instance_valid(fighter):
 		fighter.vanish()
 		fighter.queue_free()
 	rival.step_aside(false)
-	if rule.after_duel:
+	var words := rule.words_after_duel(won)
+	if words:
 		rival.attend(_hero.cell)
-		await DialogueService.play(rule.after_duel)
+		await DialogueService.play(words)
+	if not won and rule.duel_lost:
+		await _learn_from_loss()
+
+
+## Przegrana próba: trochę PD dla słabszego bohatera (TrialLesson).
+func _learn_from_loss() -> void:
+	var xp := TrialLesson.xp_for(party[0].level)
+	if xp > 0:
+		party[0].gain_xp(xp)
+		await DialogueService.play(TRIAL_LESSON)
 
 
 ## Okno sklepu albo nauki; kupuje i uczy się pierwszy bohater, świat stoi do zamknięcia.
@@ -327,10 +344,7 @@ func _close_door_behind(door: Door) -> void:
 
 
 func _door_at(cell: Vector2i) -> Door:
-	for door: Door in get_tree().get_nodes_in_group("doors"):
-		if door.cell() == cell:
-			return door
-	return null
+	return Door.at(get_tree(), cell)
 
 
 func _exit_at(cell: Vector2i) -> MapExit:
@@ -411,20 +425,21 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 	Sound.play(&"encounter")
 	battle_started.emit(monsters[0])
 	var battle: Battle = BATTLE_SCENE.instantiate()
-	battle.inventory = Game.inventory
 	battle.bestiary = Game.bestiary
 	battle.wallet = Game.wallet
-	var spar := monsters[0].spar
-	if spar:
+	var terms := FightTerms.new(monsters[0].spar, monsters[0].trial, monsters[0].forgiving)
+	battle.inventory = terms.bag(Game.inventory)
+	if terms.is_free():
 		battle.spar = Spar.new(Game.inventory)
 	add_child(battle)
 	var enemies: Array[Battler] = []
 	for monster in monsters:
 		enemies.append(Battler.new(monster.stats))
+		Game.bestiary.see(monster.stats)
 	var heroes: Array[Hero] = [_hero]
-	battle.stage_on(self, heroes, monsters, _hero.can_enter, can_flee)
+	battle.stage_on(self, heroes, monsters, _hero.can_enter, terms.allows_fleeing(can_flee))
 	var tutorial := not Game.has_flag(BATTLE_TUTORIAL_FLAG)
-	battle.start(party, enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
+	battle.start(terms.fighters(party), enemies, BATTLE_INTRO_HINT if tutorial else null, BATTLE_VICTORY_HINT if tutorial else null)
 	var result: Battle.Result = await battle.finished
 	var won := result == Battle.Result.WON
 	var after_battle: Array[Dialogue] = []
@@ -442,15 +457,17 @@ func _fight(monsters: Array[Monster], can_flee: bool) -> bool:
 			monster.rest(FLEE_REST)  # po ucieczce potwór chwilę stoi, żeby bohater zdążył odejść
 	get_tree().paused = false
 	in_battle = false
-	if spar:
+	if not won and terms.is_done(won) and not monsters[0].defeat_flag.is_empty():
 		Game.set_flag(monsters[0].defeat_flag)
-	if (won or spar) and monsters.any(func(m: Monster) -> bool: return not m.defeat_flag.is_empty()):
+	if terms.is_done(won) and monsters.any(func(m: Monster) -> bool: return not m.defeat_flag.is_empty()):
 		_autosave()  # strażnik, boss albo próba
 	if _encounters:
 		_encounters.reset()
 	battle_finished.emit(monsters[0], result)
-	if result == Battle.Result.LOST and not spar and not Game.return_to_last_save():
+	var lesson := BossLesson.xp_for(monsters[0].stats, party[0].level)
+	if result == Battle.Result.LOST and not terms.is_free() and not Game.return_to_last_save(lesson):
 		DefeatPenalty.apply(party, Game.wallet)  # bez zapisu: początek mapy
+		BossLesson.teach(party, lesson)
 		_hero.place_at(_hero_start)
 	for dialogue in after_battle:
 		await DialogueService.play(dialogue)

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "counter",
+  "x": 47,
+  "y": 80,
+  "foot": 111
+ },
+ {
+  "name": "bookshelf_left",
+  "x": 18,
+  "y": 36,
+  "foot": 71
+ },
+ {
+  "name": "bookshelf_right",
+  "x": 50,
+  "y": 36,
+  "foot": 71
+ },
+ {
+  "name": "plant_left",
+  "x": 18,
+  "y": 184,
+  "foot": 238
+ },
+ {
+  "name": "plant_right",
+  "x": 332,
+  "y": 184,
+  "foot": 238
+ },
+ {
+  "name": "round_table",
+  "x": 326,
+  "y": 122,
+  "foot": 160
+ }
+]
