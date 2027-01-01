@@ -23,7 +23,9 @@ static func tabs(offers: Array[Offer]) -> Array[Offer.Shelf]:
 	for shelf: Offer.Shelf in TITLES:
 		if shelf != Offer.Shelf.ALL and offers.any(func(offer: Offer) -> bool: return offer.shelf() == shelf):
 			result.append(shelf)
-	return result if result.size() > 2 else [] as Array[Offer.Shelf]
+	if result.size() <= 2:  # jedna półka: bez zakładek
+		result.clear()
+	return result
 
 
 ## Oferty z półki `shelf` w kolejności sprzedawcy.

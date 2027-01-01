@@ -20,7 +20,9 @@ func test_goods_lie_on_their_shelves() -> void:
 
 
 func test_tabs_only_for_mixed_goods() -> void:
-	assert_true(Shelves.tabs(_goods(["potion", "throwing_stone"])).is_empty())
+	var none := Shelves.tabs(_goods(["potion", "throwing_stone"]))
+	assert_true(none.is_empty())
+	assert_true(none.is_typed(), "okno sklepu przypisuje to do Array[Offer.Shelf]")
 	assert_eq(Shelves.tabs(_goods(["potion", "axe"])), [Offer.Shelf.ALL, Offer.Shelf.WEAPONS, Offer.Shelf.SUPPLIES] as Array[Offer.Shelf])
 
 

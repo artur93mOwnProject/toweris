@@ -8,7 +8,7 @@ extends WalkAwayMoment
 const CLOSE_UP := 3.0  ## całkowite, żeby piksele zostały równe
 const CLOSE_UP_LIFT := Vector2(0, -20)  ## postacie niżej na ekranie, pod oknem dialogu
 const BEAT := 0.6
-const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT]
+const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]  ## najpierw przed bohaterem: mija go i staje
 
 @export var walker: PackedScene  ## Higan (Townsperson bez rozmów)
 @export var entry := Vector2i.ZERO  ## stąd nadchodzi
@@ -62,7 +62,7 @@ func _meet(stage: StagedScene, hero: Hero) -> void:
 	Game.set_flag(sets_flag)
 
 
-## Wolna kratka obok bohatera: nad nim, pod nim albo za nim.
+## Wolna kratka obok bohatera: przed nim (widać oboje z boku), nad nim albo pod nim.
 func _beside(hero: Hero) -> Vector2i:
 	for side in SIDES:
 		if hero.can_enter(hero.cell + side):

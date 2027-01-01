@@ -120,6 +120,7 @@ func _initialize() -> void:
 			entry = HIGAN_ENTRY, way_out = HIGAN_WAY_OUT, dialogue = "capital_arrival", meeting = "capital_meeting",
 			vein = "capital_vein", farewell = "capital_farewell"})
 	StoryNodes.add_approach(map.root, CITY_SPOT, 2, "road_city", "", MET_FLAG, "road_city_seen")
+	map.root.get_node("RoadCitySeen").set("shakes", false)
 	map.add_hero(start)
 	map.save(SCENE_PATH)
 	quit()
