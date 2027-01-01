@@ -91,6 +91,8 @@ func test_lamplighter_stash_needs_the_mirrors() -> void:
 
 func test_every_fight_is_optional_and_off_the_road() -> void:
 	var map := (load(ROAD) as PackedScene).instantiate()
+	var all := MapCollision.new(map)
+	var open := MapReach.reachable(all.hero_cell, all.bounds, all.is_walkable)
 	var near := {}  # kratki, na które potwory mogą wejść albo tuż przy nich
 	var xp := 0
 	var monsters := 0
@@ -100,6 +102,7 @@ func test_every_fight_is_optional_and_off_the_road() -> void:
 		monsters += 1
 		assert_false(node.defeat_flag.is_empty(), "%s wraca po walce" % node.name)
 		var home := Grid.to_cell(node.position)
+		assert_true(open.has(home), "%s stoi w ścianie albo poza drogą dojścia: %s" % [node.name, home])
 		var reach: int = node.wander_radius + 1
 		for y in range(-reach, reach + 1):
 			for x in range(-reach, reach + 1):

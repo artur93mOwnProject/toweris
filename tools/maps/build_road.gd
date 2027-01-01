@@ -37,16 +37,16 @@ const CLEAR: Array[Rect2i] = [
 	Rect2i(17, 6, 12, 7), Rect2i(NICHE - 1, 4, 3, 7), Rect2i(42, 12, 11, 3), Rect2i(36, 21, 11, 3), Rect2i(43, 13, 3, 10),
 ]
 const HIGAN := "res://scenes/world/npcs/road_higan.tscn"
-const MEETING_COLUMN := 47  ## tu dogania bohatera Higan
-const HIGAN_ENTRY := Vector2i(39, 16)
+const MEETING_COLUMN := 53  ## tu dogania bohatera Higan; dalej na wschód niż schowek i potwory
+const HIGAN_ENTRY := Vector2i(45, 16)
 const HIGAN_WAY_OUT := Vector2i(58, 15)
 const MET_FLAG := "higan_met_road"
-const CITY_SPOT := Vector2i(56, 15)  ## tu widać już dachy stolicy
+const CITY_SPOT := Vector2i(57, 15)  ## tu widać już dachy stolicy
 const SIGN_EAST := Vector2i(54, 12)
 ## Kandydaci w drodze do stolicy: [scena, przystanki, spojrzenia].
 const WALKERS := [
 	["road_walker_a", [Vector2i(52, 15)], [Vector2i.RIGHT]],
-	["road_walker_b", [Vector2i(49, 13)], [Vector2i.RIGHT, Vector2i.DOWN]],
+	["road_walker_b", [Vector2i(48, 14)], [Vector2i.RIGHT, Vector2i.DOWN]],
 	["road_walker_c", [Vector2i(57, 16)], [Vector2i.RIGHT, Vector2i.LEFT]],
 ]
 ## Herbaciarnia: chata, przed nią staruszka i ławka.
@@ -68,7 +68,7 @@ const MONSTERS_DIR := "res://scenes/monsters/"
 const WANDER := 2  ## małe, żeby nie wchodziły na drogę: każdą walkę da się ominąć
 ## [scena, nazwa, kratka, towarzysze].
 const MONSTERS := [
-	["boar", "RoadBoar", Vector2i(12, 23), []],
+	["boar", "RoadBoar", Vector2i(12, 21), []],
 	["mushroom", "RoadMushroom", Vector2i(28, 22), ["slime"]],
 	["wolf", "RoadWolf", Vector2i(51, 22), []],
 ]
@@ -119,7 +119,7 @@ func _initialize() -> void:
 	StoryNodes.add_road_meeting(map.root, {spot = Vector2i(MEETING_COLUMN, 0), sets_flag = MET_FLAG, walker = load(HIGAN),
 			entry = HIGAN_ENTRY, way_out = HIGAN_WAY_OUT, dialogue = "capital_arrival", meeting = "capital_meeting",
 			vein = "capital_vein", farewell = "capital_farewell"})
-	StoryNodes.add_approach(map.root, CITY_SPOT, 2, "road_city", "", MET_FLAG, "road_city_seen")
+	StoryNodes.add_approach(map.root, CITY_SPOT, 1, "road_city", "", MET_FLAG, "road_city_seen")
 	map.root.get_node("RoadCitySeen").set("shakes", false)
 	map.add_hero(start)
 	map.save(SCENE_PATH)

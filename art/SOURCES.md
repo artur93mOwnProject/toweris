@@ -96,6 +96,7 @@
 | `assets/sprites/npc_boy/*`, `assets/ui/portraits/boy.png` | chłopiec z Kohaku (PixelLab, id wyżej) przerobiony skryptem `tools/art/make_ginger_boy.py`, 2026-12-27: kaszkiet, rude włosy, bez szala; oryginały: `art/pixellab/kohaku/boy_original/`; tymczasowe | wygenerowane |
 | `assets/objects/camp/*` | namioty i czerwony płatek narysowane skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | własne |
 | `assets/world/camp_terrain.png` | korzeń przy obozie: `tools/art/paint_places.py`, brama wycięta z `kohaku_gate.png` (PixelLab) przez `make_camp.py` | własne + wygenerowane |
+| `assets/world/road_terrain.png` | skały przy trakcie do Wakaby malowane kodem: `tools/art/paint_places.py` | własne |
 | `assets/ui/portraits/candidate_*.png` | portrety mieszkańców (PixelLab) przebarwione skryptem `tools/art/make_camp.py`, 2026-12-27; tymczasowe | wygenerowane |
 | `assets/world/ruins_terrain.png` | skały ruin: `tools/art/paint_places.py ruins`, 2026-12-27; reszta ruin to grafiki już użyte w grze (słupy, głazy, lustra, soczewka, skrzynia) | własne |
 | `assets/objects/blossom/*` | różowe drzewo: `assets/objects/village/swing_oak.png` (PixelLab) bez huśtawki, przebarwione, ze znakami na pniu; płatki narysowane; skrypt `tools/art/make_blossom.py`, 2026-12-27 | wygenerowane + własne |
