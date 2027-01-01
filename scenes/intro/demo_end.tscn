@@ -9,3 +9,4 @@ script = ExtResource("1_screen")
 sequence = ExtResource("2_seq")
 credits = ExtResource("3_credits")
 title_scene = "res://scenes/title/title.tscn"
+feedback_url = "https://sunbloomgames.itch.io/toweris"

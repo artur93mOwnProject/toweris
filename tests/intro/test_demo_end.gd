@@ -88,6 +88,7 @@ func test_ending_has_texts_and_required_credits() -> void:
 	assert_eq(lines[0], "Sunbloom Games", "autor na początku napisów")
 	assert_true("Daniel Linssen" in lines, "licencja czcionki wymaga podania autora")
 	assert_true(ResourceLoader.exists(ending.title_scene))
+	assert_true(ending.feedback_url.begins_with("https://"), "adres strony dema")
 	ending.free()
 
 
